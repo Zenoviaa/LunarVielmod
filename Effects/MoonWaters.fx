@@ -21,6 +21,11 @@ sampler2D HeightMapTextureSampler = sampler_state
     Texture = <HeightMapTexture>;
 };
 
+Texture2D ReflectionHeightTexture;
+sampler2D ReflectionHeightMapTextureSampler = sampler_state
+{
+    Texture = <ReflectionHeightTexture>;
+};
 
 Texture2D WaterTexture;
 sampler2D WaterTextureSampler = sampler_state
@@ -257,7 +262,7 @@ float4 ReflectPS(VertexShaderOutput input) : COLOR
     
     //Step 1. Sample the current height map at this point
     float2 coords = input.TextureCoordinates;
-    float heightSample = tex2D(HeightMapTextureSampler, coords).a;
+    float heightSample = tex2D(ReflectionHeightMapTextureSampler, coords).a;
 
     heightSample = saturate(heightSample);
     

@@ -51,6 +51,7 @@ public class DarkButterfly : ModNPC
     float Glow => ExtraMath.Osc(0.1f, 0.7f, offset: NPC.whoAmI);
     ref float Timer => ref NPC.ai[0];
     ref float WanderTimer => ref NPC.ai[1];
+    ref float SpawnFriends => ref NPC.ai[2];
     public override string Texture => TextureRegistry.EmptyTexture;
     public override void SetStaticDefaults()
     {
@@ -106,16 +107,45 @@ public class DarkButterfly : ModNPC
         _wanderPos.Y += Main.rand.Next(-8, 8);
     }
 
+    bool TooCloseToGround()
+    {
+        var pos = NPC.Center.ToTileCoordinates();
+        for(var i =0; i < 4; i++)
+        {
+            var tilePos = pos + new Point(0, i);
+            if(MoonUtils.QuickSolid(tilePos.X, tilePos.Y))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public override void AI()
     {
         base.AI();
         _alpha = 1f;
         Timer++;
+        if(Timer == 1 && MultiplayerHelper.IsHost && SpawnFriends == 0)
+        {
+            var numFriends = MoonUtils.Rand.Next(3, 5);
+            for(var n = 0; n < numFriends; n++)
+            {
+                var pos = NPC.Center;
+                pos += Main.rand.NextVector2Circular(32, 24);
+                NPC.NewNPC(NPC.GetSource_FromAI(), (int)pos.X, (int)pos.Y, Type, ai2: 1);
+            }
+        }
+
         Vector2 targetPos = _wanderPos;
         targetPos.X += MathF.Sin(Timer * 0.005f) * 9;
         targetPos.Y += MathF.Sin(Timer * 0.01f) * 9;
         Vector2 targetVelocity = targetPos - NPC.Center;
         targetVelocity = targetVelocity.SafeNormalize(Vector2.Zero);
+        if (TooCloseToGround())
+        {
+            targetVelocity.Y -= 0.5F;
+        }
         float speed = 1f;
         targetVelocity *= speed;
         NPC.velocity = Vector2.Lerp(NPC.velocity, targetVelocity, 0.03f);

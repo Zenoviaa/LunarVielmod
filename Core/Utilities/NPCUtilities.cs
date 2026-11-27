@@ -27,7 +27,7 @@ public static class NPCUtilities
 
             // These three are typical critter values
             NPCID.Sets.CountsAsCritter[Type] = true;
-            NPCID.Sets.TakesDamageFromHostilesWithoutBeingFriendly[Type] = true;
+
        //     NPCID.Sets.TownCritter[Type] = true;
 
             // This is so it appears between the frog and the gold frog

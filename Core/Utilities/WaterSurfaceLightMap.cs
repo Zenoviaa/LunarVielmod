@@ -43,12 +43,10 @@ public struct WaterSurfaceLightData
     public int TileY;
     public int VertexStartIndex;
 }
+
 public class WaterSurfacePointLightMap
 {
     const float LIGHT_RADIUS = 212;
-    const float MAX_STEPS = LIGHT_RADIUS / 16;
-    const float STEP_SIZE = 16;
-    const int RECT_SIZE = (int)(LIGHT_RADIUS / 16);
 
     float _lightRadius;
     float _maxSteps;

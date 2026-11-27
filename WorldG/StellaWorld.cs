@@ -81,7 +81,7 @@ public static class SavedGenerationParameters
     {
         var ratio = GetXRatio(x);
         var p = Vector2.Lerp(DarkspaceBottomLeftCenter.ToVector2(), DarkspaceTopRightCenter.ToVector2(), ratio).ToPoint();
-        p.Y += 75;
+        p.Y += 150;
         return p;
     }
 }

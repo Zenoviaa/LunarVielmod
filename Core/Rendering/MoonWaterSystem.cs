@@ -1,26 +1,18 @@
-﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using MonoMod.Cil;
+﻿using MonoMod.Cil;
 using Stellamod.Assets;
-using Stellamod.Common;
 using Stellamod.Common.Metaballs;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
-using Terraria.GameContent.Liquid;
-using Terraria.Graphics.Effects;
-using Terraria.Graphics.Shaders;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.Rendering;
@@ -38,7 +30,9 @@ public class MoonWaterSystem : ModSystem
         return new Point(Main.waterTarget.Width, Main.waterTarget.Height);
     }
     private Vector3[] _surfaceLiquidPointsBuffer = new Vector3[252];
+    VertexPositionColor[] _reflectionGradientVerticesBuffer = new VertexPositionColor[252 * 4];
     private int _surfaceLiquidPointsLength;
+    int _reflectionGradientVertexCount;
     private WaterSurfacePointLightMap _waterSurfacePointLightMap;
     private readonly HashSet<Point> _edgeWaterPoints = new();
     private LazyRenderTargetProvider _reflectionRT = new(RenderTargetParameters.DownsizedFunc(GetWaterTargetSize, 2));
@@ -49,6 +43,8 @@ public class MoonWaterSystem : ModSystem
     private LazyRenderTargetProvider _waterLightMapRT = new(RenderTargetParameters.DownsizedFunc(GetWaterTargetSize, 1));
 
     private LazyRenderTargetProvider _waterHeightMapRT = new(RenderTargetParameters.DownsizedFunc(GetWaterTargetSize, 1));
+
+    private LazyRenderTargetProvider _waterReflectionHeightMapRT = new(RenderTargetParameters.DownsizedFunc(GetWaterTargetSize, 1));
 
     private LazyRenderTargetProvider _waterEdgeShadingRT = new(() =>
     {
@@ -165,6 +161,11 @@ outliner.Shader, Main.Transform);
         sb.Begin(oldParameters);
     }
 
+    void DrawTest(SpriteBatch sb, Vector2 sp)
+    {
+        sb.Draw(_waterReflectionHeightMapRT, Vector2.Zero, Color.White);
+    }
+
     void NewDraw()
     {
         if (!LunarVeilClientConfig.Instance.LiquidsToggle)
@@ -172,6 +173,7 @@ outliner.Shader, Main.Transform);
         if (_waterEffect == null)
             return;
 
+       
         var sb = Main.spriteBatch;
         Vector2 pos = Main.sceneWaterPos - Main.screenPosition;
         sb.EndOut(out var oldParameters);
@@ -209,7 +211,7 @@ outliner.Shader, Main.Transform);
             pass.Parameters.maskTexture = Main.waterTarget;
             pass.Apply();
             sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, pass.Shader);
-            sb.Draw(_waterHeightMapRT, Main.sceneWaterPos - Main.screenPosition, Color.White);
+            sb.Draw(_waterReflectionHeightMapRT, Main.sceneWaterPos - Main.screenPosition, Color.White);
             sb.End();
         }
 
@@ -707,9 +709,11 @@ outliner.Shader, Main.Transform);
                 _waterSurfacePointLightMap.SetCastSize(_pixelWater.lightRadius);
                 _waterSurfacePointLightMap.ApplyWaterSurfacePoints(_surfaceLiquidPointsBuffer, _surfaceLiquidPointsLength);
                 _renderCountdown = 3;
+                CalculateGradientVertices();
             }
 
             RenderIntoHeightMapTargetV2();
+            RenderIntoReflectionHeightMap();
         }
 
         //V2 Gradientizing
@@ -904,15 +908,15 @@ outliner.Shader, Main.Transform);
     }
     private void DrawReflection(SpriteBatch spriteBatch, RenderTarget2D reflectionRT, RenderTarget2D heightMapRT)
     {
-        float reflectionDistance = 256;
+        float reflectionDistance = 300;
         Vector2 reflectionTexelSize = reflectionRT.GetTexelSize();
 
 
         _waterEffect.CurrentTechnique = _waterEffect.Techniques["ReflectionDrawing"];
         _waterEffect.Parameters["reflectionDistance"].SetValue(reflectionDistance);
         _waterEffect.Parameters["reflectionTexelSize"].SetValue(reflectionTexelSize);
-        _waterEffect.Parameters["reflectionPower"].SetValue(3.5f);
-        _waterEffect.Parameters["HeightMapTexture"].SetValue(heightMapRT);
+        _waterEffect.Parameters["reflectionPower"].SetValue(4f);
+        _waterEffect.Parameters["ReflectionHeightTexture"].SetValue(heightMapRT);
 
 
         _waterEffect.Parameters["time"].SetValue(_time * 2);
@@ -998,10 +1002,6 @@ outliner.Shader, Main.Transform);
         UpdatePixelWater();
         DrawWaterBase(spriteBatch);
 
-        /*
-        if (!_pixelWater.noReflection)
-            DrawReflection(spriteBatch);
-        DrawPosterization(spriteBatch);*/
     }
 
     private void CalculateHeightsToDraw()
@@ -1087,7 +1087,6 @@ outliner.Shader, Main.Transform);
         //I'll look again at this later since it feels like an unnecessary render target use, wait,
         //Make we could just translate it after it projects?
         GraphicsDevice graphicsDevice = Main.graphics.GraphicsDevice;
-
         RenderTargetBinding[] binding = new RenderTargetBinding[]
         {
             new RenderTargetBinding(_waterHeightMapRT),
@@ -1096,7 +1095,6 @@ outliner.Shader, Main.Transform);
 
         using (RT.Clear(binding, Color.Transparent))
         {
-
             var waterlightPass = AssetReferences.Effects.Generic.WaterLight.CreatePixelPass();
             Vector2 pos = -Main.screenPosition;
             pos += new Vector2(Main.offScreenRange);
@@ -1109,11 +1107,125 @@ outliner.Shader, Main.Transform);
             graphicsDevice.BlendState = CustomBlendStates.Max;
             graphicsDevice.DepthStencilState = DepthStencilState.None;
             _waterSurfacePointLightMap.Draw(graphicsDevice);
-
         }
+    }
+
+    void CalculateGradientVertices()
+    {
+        _reflectionGradientVertexCount = 0;
+        for(var i = 0; i < _surfaceLiquidPointsLength; i++)
+        {
+            ref var worldPos = ref _surfaceLiquidPointsBuffer[i];
+            //Moving tile per tile is prob the fastest
+            var tilePoint = new Vector2(worldPos.X, worldPos.Y + 16).ToTileCoordinates();
+
+            int height = 0;
+            int maxGradientHeight = _pixelWater.maxHeight;
+
+            var bottom = tilePoint.Y + maxGradientHeight;
+            var diff = (Main.maxTilesY - bottom);
+            if (diff < 0)
+                maxGradientHeight += diff;
+            while (height < maxGradientHeight)
+            {
+                var tile = Main.tile[tilePoint.X, tilePoint.Y];
+                if (tile.LiquidAmount == 0 && !tile.IsHalfBlock)
+                {
+                    break;
+                }
+
+                height++;
+                tilePoint.Y++;
+            }
 
 
+   
+            //we should not have the bottom point
+            var bottomCenter = tilePoint.ToWorldCoordinates();
+            var ySize = bottomCenter.Y - worldPos.Y;
 
+            var offset = 42;
+            var tl = new VertexPositionColor(
+                new Vector3(worldPos.X - offset, worldPos.Y, 0), Color.White);
+
+            var tr = new VertexPositionColor(
+                new Vector3(worldPos.X + offset, worldPos.Y, 0), Color.White);
+
+            var bottomColor = Color.White * (1f - ((float)height / (float)maxGradientHeight));
+            var bl = new VertexPositionColor(
+                new Vector3(bottomCenter.X - offset, bottomCenter.Y, 0), bottomColor);
+
+            var br = new VertexPositionColor(
+                new Vector3(bottomCenter.X + offset, bottomCenter.Y, 0), bottomColor);
+
+
+            /*
+             * 
+             *                 //0
+                vertices[index++] = topLeft;
+
+                //1
+                vertices[index++] = bottomRight;
+
+                //2
+                vertices[index++] = topRight;
+
+                //3
+                vertices[index++] = bottomLeft;
+             */
+            _reflectionGradientVerticesBuffer[_reflectionGradientVertexCount++] = tl;
+            _reflectionGradientVerticesBuffer[_reflectionGradientVertexCount++] = bl;
+            _reflectionGradientVerticesBuffer[_reflectionGradientVertexCount++] = tr;
+            _reflectionGradientVerticesBuffer[_reflectionGradientVertexCount++] = br;
+        
+        
+ 
+        }
+    }
+
+    void RenderIntoReflectionHeightMap()
+    {
+        GraphicsDevice graphicsDevice = Main.graphics.GraphicsDevice;
+        RenderTargetBinding[] binding = new RenderTargetBinding[]
+        {
+            new RenderTargetBinding(_waterReflectionHeightMapRT),
+        };
+   
+
+        using (RT.Clear(binding, Color.Transparent))
+        {
+            var waterlightPass = AssetReferences.Effects.Generic.WaterLightGradient.CreatePixelPass();
+            Vector2 pos = -Main.screenPosition;
+            pos += new Vector2(Main.offScreenRange);
+            Vector3 offset = new Vector3(pos, 0);
+            waterlightPass.Parameters.transformMatrix = TrailDrawer.SpritebatchTransformMatrix(Main.spriteBatch, Matrix.CreateTranslation(offset));
+            waterlightPass.Apply();
+
+            graphicsDevice.RasterizerState = RasterizerState.CullNone;
+            graphicsDevice.SamplerStates[0] = SamplerState.AnisotropicClamp;
+            graphicsDevice.BlendState =CustomBlendStates.Max;
+            graphicsDevice.DepthStencilState = DepthStencilState.None;
+            graphicsDevice.DrawUserIndexedPrimitives(PrimitiveType.TriangleList, 
+                _reflectionGradientVerticesBuffer, 0, _reflectionGradientVertexCount, 
+                DrawUtilities.Indices, 0, _reflectionGradientVertexCount / 2);
+            //Before we can draw we need to create the vertices and indices for the reflection gradient
+            //So we have the surface points in world coordinates
+            //we just take that and raycast downward until it hits something
+
+            /*
+            var waterlightPass = AssetReferences.Effects.Generic.WaterLight.CreatePixelPass();
+            Vector2 pos = -Main.screenPosition;
+            pos += new Vector2(Main.offScreenRange);
+            Vector3 offset = new Vector3(pos, 0);
+            waterlightPass.Parameters.transformMatrix = TrailDrawer.SpritebatchTransformMatrix(Main.spriteBatch, Matrix.CreateTranslation(offset));
+            waterlightPass.Apply();
+
+            graphicsDevice.RasterizerState = RasterizerState.CullNone;
+            graphicsDevice.SamplerStates[0] = SamplerState.AnisotropicClamp;
+            graphicsDevice.BlendState = CustomBlendStates.Max;
+            graphicsDevice.DepthStencilState = DepthStencilState.None;
+            _waterSurfacePointLightMap.Draw(graphicsDevice);*/
+        }
     }
 
     private void RenderIntoHeightMapTarget()
