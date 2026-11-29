@@ -61,9 +61,6 @@ public class Dreamwalker : ModNPC
 
             //hain.lengths[1] =
 
-            armature = new ArmatureV2();
-            armature.r1 = 62;
-            armature.r2 = 62;
             rootMidAngle = Angle.Up;
             radiansOfFreedom = 3.8F;
             rootLength = 60;
@@ -74,7 +71,6 @@ public class Dreamwalker : ModNPC
             legLengths[2] = 64;
         }
 
-        public ArmatureV2 armature;
         public FabrikSegment[] segments;
         public Vector2[] legPositions;
         public float[] legAngles;
