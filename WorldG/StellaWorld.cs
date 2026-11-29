@@ -1823,7 +1823,7 @@ public partial class StellaWorld : ModSystem
         DarkspaceStart = yMin;
         DarkspaceEnd = yMax;
         int darkspaceLeft = 3420;
-        int darkspaceRight = Main.maxTilesX - 2100;
+        int darkspaceRight = Main.maxTilesX - 2700;
         int crystalLakeCenter = Main.maxTilesX / 2;
         int crystalLakeLeft = crystalLakeCenter - 600;
         int crystalLakeRight = crystalLakeCenter + 1050;

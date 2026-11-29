@@ -485,6 +485,7 @@ public partial class VeilGen
         var sprayPaintCountPerTile = 6;
         var halfCaveHeight = caveHeight / 2;
         var tileManipulator = VeilGen.RedSetTileManipulator(SetDarkspaceStone);
+        var ch = (int)(caveHeight * 1.5F);
         //Fill the cave with the spray paint textures
         for (var x = darkspaceLeft; x < darkspaceRight; x++)
         {
@@ -495,7 +496,7 @@ public partial class VeilGen
             VeilGen.SprayPaint(x, middle, tileManipulator);
             for (var n = 0; n < sprayPaintCountPerTile; n++)
             {
-                var sprayMiddle = middle + _random.Next(-caveHeight * 2, caveHeight * 2);
+                var sprayMiddle = middle + _random.Next(-ch,ch);
                 VeilGen.SprayPaint(x, sprayMiddle, tileManipulator);
             }
         }
