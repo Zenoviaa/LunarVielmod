@@ -77,8 +77,6 @@ namespace Stellamod
         public bool SingularityFragment;
         public float StealthTime;
 
-        public bool CorsageRune;
-        public float CorsageTime;
 
         public bool GIBomb = false;
         public bool RadiantBomb = false;
@@ -151,87 +149,6 @@ namespace Stellamod
                 }
                 StealthTime = 0;
             }
-            if (CorsageRune && CorsageTime == 0)
-            {
-
-                if (Main.rand.NextBool(5))
-                {
-                    SoundEngine.PlaySound(new SoundStyle("Stellamod/Assets/Sounds/CorsageRune1"), Player.position);
-                    for (int i = 0; i < 20; i++)
-                    {
-                        var entitySource = Player.GetSource_FromThis();
-                        int num1 = Gore.NewGore(entitySource, new Vector2(Player.Center.X + Main.rand.Next(-10, 10), Player.Center.Y + Main.rand.Next(-10, 10)), Player.velocity, 911);
-                        Main.gore[num1].position.X += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        Main.gore[num1].position.Y += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        if (Main.dust[num1].position != Player.Center)
-                        {
-                            Main.dust[num1].velocity = Player.DirectionTo(Main.dust[num1].position) * 6f;
-                        }
-
-                        int num = Gore.NewGore(entitySource, new Vector2(Player.Center.X + Main.rand.Next(-10, 10), Player.Center.Y + Main.rand.Next(-10, 10)), Player.velocity, 911);
-
-                        Main.gore[num].position.X += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        Main.gore[num].position.Y += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        if (Main.dust[num].position != Player.Center)
-                        {
-                            Main.dust[num].velocity = Player.DirectionTo(Main.dust[num].position) * 6f;
-
-                        }
-                    }
-
-
-                    CorsageTime = 1;
-                }
-
-            }
-            if (CorsageTime >= 1 && CorsageRune)
-            {
-                int Sound = Main.rand.Next(1, 3);
-                if (Sound == 1)
-                {
-                    SoundEngine.PlaySound(new SoundStyle("Stellamod/Assets/Sounds/CorsageRune2"), Player.position);
-                }
-                else
-                {
-                    SoundEngine.PlaySound(new SoundStyle("Stellamod/Assets/Sounds/CorsageRune3"), Player.position);
-                }
-                for (int i = 0; i < 200; i++)
-                {
-                    if (Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].type != NPCID.TargetDummy)
-                    {
-                        int distance = (int)Main.npc[i].Distance(Player.Center);
-                        if (distance < 320)
-                        {
-                            Main.npc[i].AddBuff(BuffID.Poisoned, 120);
-                        }
-
-                    }
-                }
-                for (int i = 0; i < 20; i++)
-                {
-                    if (Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].type != NPCID.TargetDummy)
-                    {
-                        var entitySource = Main.npc[i].GetSource_FromThis();
-                        int num1 = Gore.NewGore(entitySource, new Vector2(Main.npc[i].Center.X + Main.rand.Next(-10, 10), Main.npc[i].Center.Y + Main.rand.Next(-10, 10)), Main.npc[i].velocity, 911);
-                        Main.gore[num1].position.X += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        Main.gore[num1].position.Y += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        if (Main.dust[num1].position != Main.npc[i].Center)
-                        {
-                            Main.dust[num1].velocity = Main.npc[i].DirectionTo(Main.dust[num1].position) * 6f;
-                        }
-
-                        int num = Gore.NewGore(entitySource, new Vector2(Main.npc[i].Center.X + Main.rand.Next(-10, 10), Main.npc[i].Center.Y + Main.rand.Next(-10, 10)), Main.npc[i].velocity, 911);
-
-                        Main.gore[num].position.X += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        Main.gore[num].position.Y += Main.rand.Next(-50, 51) * .05f - 1.5f;
-                        if (Main.dust[num].position != Main.npc[i].Center)
-                        {
-                            Main.dust[num].velocity = Main.npc[i].DirectionTo(Main.dust[num].position) * 6f;
-                        }
-
-                    }
-                }
-            }
         }
 
 
@@ -254,7 +171,6 @@ namespace Stellamod
             HasAlcaliteSet = false;
 
 
-            CorsageRune = false;
             StealthRune = false;
 
             RadiantBomb = false;
@@ -408,26 +324,6 @@ namespace Stellamod
             }
 
 
-
-
-
-            if (CorsageTime >= 1)
-            {
-                var entitySource = Player.GetSource_FromThis();
-                if (Main.rand.NextBool(5))
-                {
-                    int a = Gore.NewGore(entitySource, new Vector2(Player.Center.X + Main.rand.Next(-10, 10), Player.Center.Y + Main.rand.Next(-10, 10)), Player.velocity, 911);
-                    Main.gore[a].timeLeft = 20;
-                    Main.gore[a].scale = Main.rand.NextFloat(.5f, 1f);
-                }
-                Player.lifeRegen += 30;
-                CorsageTime++;
-                if (CorsageTime >= 300)
-                {
-
-                    CorsageTime = 0;
-                }
-            }
 
 
             if (Daedstruck && DaedstruckBCooldown == 0)
