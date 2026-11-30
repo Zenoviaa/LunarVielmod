@@ -1,35 +1,26 @@
-﻿using Stellamod.Buffs;
-using Stellamod.Content.Areas.WondrousDarkspace.ArmorWD;
-using Stellamod.Content.Armors.Lovestruck;
-using Stellamod.Content.Biomes;
-using Stellamod.Content.Dusts;
+﻿using Stellamod.Content.Areas.WondrousDarkspace.ArmorWD;
 using Stellamod.Items.Consumables;
 using Stellamod.Items.Special.Sirestias;
 using Stellamod.Items.Weapons.Melee;
 using Stellamod.Projectiles.Swords;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace Stellamod;
+
 public class MyPlayer : ModPlayer
 {
 
     public bool Dice;
-    public int ArcaneMCooldown = 0;
     public int Timer = 0;
     public int SwordCombo;
     public int SwordComboR;
-    public bool Lovestruck;
-    public int LovestruckBCooldown = 0;
-    public bool ADisease;
     public bool ZoneFable = false;
-    public bool GovheilB;
-    public bool GovheilC;
-    public int GovheilBCooldown = 0;
+
     public bool Daedstruck;
     public int DaedstruckBCooldown = 1;
 
@@ -78,12 +69,13 @@ public class MyPlayer : ModPlayer
 
     public void ShakeAtPosition(Vector2 position, float distance, float strength)
     {
-        LunarVeilClientConfig config = LunarVeilClientConfig.Instance;
+        var config = LunarVeilClientConfig.Instance;
         if (!config.ShakeToggle)
             return;
 
         var dq = distance * distance;
-        shakeDrama = strength * (1f - Player.Center.DistanceSQ(position) / dq) * 0.5f;
+        var wantedShake = strength * (1f - Player.Center.DistanceSQ(position) / dq) * 0.5f;
+        shakeDrama = MathF.Max(shakeDrama, wantedShake);
     }
 
     public override void ModifyScreenPosition()
@@ -117,28 +109,13 @@ public class MyPlayer : ModPlayer
     }
 
 
-
     public override void ResetEffects()
     {
-
-        // Reset our equipped flag. If the accessory is equipped somewhere, ExampleShield.UpdateAccessory will be called and set the flag before PreUpdateMovement
-
-
         Waterwhisps = false;
         Dice = false;
 
-        Lovestruck = false;
-        ADisease = false;
-        GovheilB = false;
-
-        GovheilC = false;
         Daedstruck = false;
-
         HasAlcaliteSet = false;
-
-
-
-
         RadiantBomb = false;
         GIBomb = false;
 
@@ -159,9 +136,6 @@ public class MyPlayer : ModPlayer
         Onion4 = false;
         OnionDamage = 0;
 
-
-
-
         IgniterVelocity = 1f;
         if (ZoneColloseum)
             Player.ZoneDesert = true;
@@ -172,7 +146,6 @@ public class MyPlayer : ModPlayer
     public static float AuroreanB = 0.5f;
     public override void PostUpdateMiscEffects()
     {
-
         if (Main.netMode == NetmodeID.Server)
             return;
 
@@ -193,10 +166,8 @@ public class MyPlayer : ModPlayer
         Main.NewText(LangText.Misc("EnterWorld"));
     }
 
-
     public override void PostUpdate()
     {
-
         if (Aurorean >= 0.5f)
         {
             AuroreanBool = true;
@@ -204,14 +175,12 @@ public class MyPlayer : ModPlayer
         if (Aurorean <= 0f)
         {
             AuroreanBool = false;
-
         }
 
         if (AuroreanBool)
         {
             AuroreanB += 0.02f;
             Aurorean -= 0.02f;
-
         }
         else
         {
@@ -223,8 +192,6 @@ public class MyPlayer : ModPlayer
         Player player = Player;
         MyPlayer CVA = player.GetModPlayer<MyPlayer>();
 
-
-        bool expertMode = Main.expertMode;
         if (ZoneIlluria)
         {
             SingularityFragment = true;
@@ -296,24 +263,8 @@ public class MyPlayer : ModPlayer
         {
             DaedstruckBCooldown = 600;
             Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Player.velocity * 0f, ModContent.ProjectileType<LightBomb>(), 30, 1f, Player.whoAmI);
-
         }
 
-
-
-        if (GovheilB && GovheilBCooldown == 540)
-        {
-            GovheilBCooldown = 0;
-        }
-
-
-
-        if (GovheilC && GovheilBCooldown == 520)
-        {
-            GovheilBCooldown = 0;
-
-
-        }
 
         if (Dice)
         {
@@ -693,139 +644,16 @@ public class MyPlayer : ModPlayer
                     }
                 }
 
-
-
                 break;
-
             }
-
-
-
-
-
-
-
-
-
-
-
-
-
         }
 
         #endregion 
     }
-    public const int CAMO_DELAY = 100;
-    bool Sirestiastalk;
-    bool Zuitalk;
-    public override void SaveData(TagCompound tag)
-    {
-        tag["Sirestiastalk"] = Sirestiastalk;
-        tag["Zuitalk"] = Zuitalk;
-    }
 
-    public override void LoadData(TagCompound tag)
-    {
-        Sirestiastalk = tag.GetBool("Sirestiastalk");
-        Zuitalk = tag.GetBool("Zuitalk");
-    }
-
-
-    public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)/* tModPorter If you don't need the Item, consider using OnHitNPC instead */
-    {
-
-
-        if (Lovestruck)
-        {
-
-            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Player.velocity, ModContent.ProjectileType<LovestruckP>(), 4, 1f, Player.whoAmI);
-
-
-        }
-
-
-    }
-
-    public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)/* tModPorter If you don't need the Projectile, consider using OnHitNPC instead */
-    {
-        if (Lovestruck && LovestruckBCooldown <= 0)
-        {
-
-            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Player.velocity, ModContent.ProjectileType<LovestruckP>(), 4, 1f, Player.whoAmI);
-            LovestruckBCooldown = 30;
-
-        }
-    }
-
-
-    public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
-    {
-
-
-        if (ADisease)
-        {
-            switch (Main.rand.Next(8))
-            {
-                case 0:
-
-                    npc.AddBuff((BuffID.Poisoned), 120);
-                    break;
-                case 1:
-
-                    npc.AddBuff((BuffID.Slow), 120);
-
-                    break;
-                case 2:
-
-                    npc.AddBuff((BuffID.OnFire3), 240);
-
-                    break;
-                case 3:
-
-                    npc.AddBuff((BuffID.OnFire), 120);
-
-                    break;
-                case 4:
-
-                    npc.AddBuff((BuffID.Frostburn2), 240);
-
-                    break;
-                case 5:
-
-                    npc.AddBuff((BuffID.BrainOfConfusionBuff), 240);
-
-                    break;
-
-                case 6:
-
-                    npc.AddBuff((BuffID.Lovestruck), 240);
-
-                    break;
-                case 7:
-
-                    break;
-            }
-        }
-    }
 
     public override void PostUpdateEquips()
     {
-        //Terric Setbonus
-
-
-        if (GovheilC && GovheilBCooldown > 300)
-        {
-            Player.GetDamage(DamageClass.Ranged) *= 1.5f;
-            Player.GetDamage(DamageClass.Melee) *= 1.5f;
-
-        }
         Player.ZoneLihzhardTemple = BiomeTileCounts.InAshotiTemple;
-        if (GovheilB && GovheilBCooldown > 300)
-        {
-            Player.GetDamage(DamageClass.Magic) *= 1.1f;
-            Player.GetDamage(DamageClass.Summon) *= 1.1f;
-
-        }
-
     }
 }
