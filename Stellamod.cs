@@ -71,16 +71,15 @@ public class Stellamod : Mod
         Instance = this;
 
         //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        //   Instance = this;
         if (Main.netMode != NetmodeID.Server)
         {
             ShaderLoader.LoadShaders(this);
             ShaderRegistry.LoadShaders();
             CrystalShaderRegistry.LoadShaders();
-            MedalCurrencyID = CustomCurrencyManager.RegisterCurrency(new Helpers.Medals(ModContent.ItemType<RuinMedal>(), 999L, "Ruin Medals"));
-            EreshstylCurrencyID = CustomCurrencyManager.RegisterCurrency(new Helpers.Medals(ModContent.ItemType<Ereshstyl>(), 999L, "Ereshstyl"));
-            NoHitCrystalCurrencyID = CustomCurrencyManager.RegisterCurrency(new Helpers.Medals(ModContent.ItemType<NoHitCrystal>(), 999L, "No Hit Crystal"));
-            DragonShardCurrencyID = CustomCurrencyManager.RegisterCurrency(new Helpers.Medals(ModContent.ItemType<DragonShard>(), 999L, "Dragon Shard"));
+            MedalCurrencyID = CustomCurrencyManager.RegisterCurrency(new Medals(ModContent.ItemType<RuinMedal>(), 999L, "Ruin Medals"));
+            EreshstylCurrencyID = CustomCurrencyManager.RegisterCurrency(new Medals(ModContent.ItemType<Ereshstyl>(), 999L, "Ereshstyl"));
+            NoHitCrystalCurrencyID = CustomCurrencyManager.RegisterCurrency(new Medals(ModContent.ItemType<NoHitCrystal>(), 999L, "No Hit Crystal"));
+            DragonShardCurrencyID = CustomCurrencyManager.RegisterCurrency(new Medals(ModContent.ItemType<DragonShard>(), 999L, "Dragon Shard"));
 
             //----------------------------------------------- Shaders
             Filters.Scene["Stellamod:Illuria"] = new Filter(new ScreenShaderData("FilterMiniTower").UseColor(0.4f, -0.3f, 1.3f).UseOpacity(0.275f), EffectPriority.Medium);
@@ -92,18 +91,14 @@ public class Stellamod : Mod
             Filters.Scene["Shockwave"] = new Filter(new ScreenShaderData(screenRef, "Shockwave"), EffectPriority.VeryHigh);
             Filters.Scene["Shockwave"].Load();
 
-            SkyManager.Instance["Stellamod:Starbloom"] = new StarbloomSky();
-
             SkyManager.Instance["Stellamod:WorldsEndSky"] = new WorldsEndSky();
             SkyManager.Instance["Stellamod:WorldsEndSky"].Load();
 
             SkyManager.Instance["LunarVeil:FableSky"] = new FableSky();
             SkyManager.Instance["LunarVeil:FableSky"].Load();
 
-
             SkyManager.Instance["Stellamod:AegislavSky"] = new AegislavSky();
             SkyManager.Instance["Stellamod:AegislavSky"].Load();
-
 
             SkyManager.Instance["Stellamod:EdgeofTheMoonSky"] = new EdgeofTheMoonSky();
             SkyManager.Instance["Stellamod:EdgeofTheMoonSky"].Load();
@@ -176,8 +171,8 @@ public class Stellamod : Mod
             TextureAssets.ScrollLeftButton = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/BackButton");
             TextureAssets.ScrollRightButton = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/ForwardButton");
         }
+
         On_UICharacterSelect.OnInitialize += ChangeColor;
-        // On_Main.UpdateMenu += EditCharacterSelectColor;
         On_UIPanel.DrawPanel += SetPanelColors;
     }
 
@@ -185,13 +180,12 @@ public class Stellamod : Mod
     private void ChangeColor(On_UICharacterSelect.orig_OnInitialize orig, UICharacterSelect self)
     {
         orig(self);
-        var containerPanel = (UIPanel)typeof(UICharacterSelect).GetField("_containerPanel", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(self);
-        containerPanel.BackgroundColor = Color.Black * 0.8f;
+        self._containerPanel.BackgroundColor = Color.Black * 0.8f;
     }
 
     private void SetPanelColors(On_UIPanel.orig_DrawPanel orig, UIPanel self, SpriteBatch spriteBatch, Texture2D texture, Color color)
     {
-        var borderTexture = (Asset<Texture2D>)typeof(UIPanel).GetField("_borderTexture", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(self);
+        var borderTexture = self._borderTexture;//(Asset<Texture2D>)typeof(UIPanel).GetField("_borderTexture", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(self);
         if (ModContent.GetInstance<MainMenuOverhaul>().IsMenuActive && Main.gameMenu)
         {
             if (texture == borderTexture.Value)
