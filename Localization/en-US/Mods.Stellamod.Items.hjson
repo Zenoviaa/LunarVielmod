@@ -433,11 +433,6 @@ SetBonus: {
 		You build up magical crit chance over time!
 		+20 Max Life
 		'''
-	AstolfoMask:
-		'''
-		Increases life regen
-		Anyone that touches you gets an ATD (Astolfo Transmitted Disease)
-		'''
 	VerlHat:
 		'''
 		Auto gain the abilities of Magic cuffs and Mana Flower!
@@ -724,34 +719,18 @@ StoniaHat: {
 }
 
 AstolfoBody: {
-	DisplayName: Astolfo Breasts
-	Tooltip:
-		'''
-		Nya~
-		Yummy!
-		+20 Health
-		'''
+	DisplayName: Astolfo Blouse
+	Tooltip: ""
 }
 
 AstolfoMask: {
 	DisplayName: Astolfo Wig
-	Tooltip:
-		'''
-		Yummy kummy :3
-		+2% increased damage
-		+35 Health
-		Increased Pickaxe Speed!
-		'''
+	Tooltip: ""
 }
 
 AstolfoSkirt: {
 	DisplayName: Astolfo Skirt
-	Tooltip:
-		'''
-		Woa it even smells like water!
-		5% increased movement speed
-		Rizz Thighs
-		'''
+	Tooltip: ""
 }
 
 VerlBreastplate: {
