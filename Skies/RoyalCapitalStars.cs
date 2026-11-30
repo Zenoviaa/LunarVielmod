@@ -33,14 +33,6 @@ public class RoyalCapitalStars : ModSystem
         On_Main.DrawDust += DrawStars;
     }
 
-
-    public override void OnModUnload()
-    {
-        base.OnModUnload();
-        On_Main.DrawNPCs -= DrawBlack;
-        On_Main.DrawWaters -= DrawBlackWaters;
-        On_Main.DrawDust -= DrawStars;
-    }
     private void DrawBlackWaters(On_Main.orig_DrawWaters orig, Main self, bool isBackground)
     {
         if (inStarField)
