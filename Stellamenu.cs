@@ -9,9 +9,8 @@ namespace Stellamod;
 
 public class Stellamenu : ModMenu
 {
-    private const string menuAssetPath = "Stellamod/Assets/Textures/Menu";
-    public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>($"{menuAssetPath}/Logo");
-    public override int Music => MusicLoader.GetMusicSlot(Mod, "Assets/Music/BeforeTheFlames");
+    public override Asset<Texture2D> Logo => AssetReferences.Assets.Textures.Menu.Logo.Asset;
+    public override int Music => AssetReferences.Assets.Music.BeforeTheFlames.Slot;
     public override ModSurfaceBackgroundStyle MenuBackgroundStyle => ModContent.GetInstance<NoBackgroundStyle>();
     public override string DisplayName => "Lunar Veil";
     public override void OnSelected()
@@ -29,7 +28,6 @@ public class Stellamenu : ModMenu
         drawColor.A = 0;
         spriteBatch.Draw(logo, logoDrawPos, new Rectangle(0, 0, logo.Width, logo.Height), drawColor, logoRotation, new Vector2(logo.Width * 0.5f, logo.Height * 0.5f), scale, SpriteEffects.None, 0f);
         return false;
-
     }
 }
 
