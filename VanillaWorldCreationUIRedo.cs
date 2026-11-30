@@ -13,38 +13,23 @@ namespace Stellamod
     [Autoload(Side = ModSide.Client)]
     public class VanillaWorldCreationUIRedo : ModSystem
     {
-        private Asset<Texture2D> _BorderTexture;
+        private Asset<Texture2D> _BorderTexture => AssetReferences.Assets.Textures.UI.PreviewBorder.Asset;
         private Asset<Texture2D> _BackgroundExpertTexture;
         private Asset<Texture2D> _BackgroundNormalTexture;
         private Asset<Texture2D> _BackgroundMasterTexture;
-        private Asset<Texture2D> _BunnyExpertTexture;
-        private Asset<Texture2D> _BunnyNormalTexture;
-        private Asset<Texture2D> _BunnyCreativeTexture;
-        private Asset<Texture2D> _BunnyMasterTexture;
-        private Asset<Texture2D> _EvilRandomTexture;
-        private Asset<Texture2D> _EvilCorruptionTexture;
-        private Asset<Texture2D> _EvilCrimsonTexture;
-        private Asset<Texture2D> _SizeSmallTexture;
-        private Asset<Texture2D> _SizeMediumTexture;
-        private Asset<Texture2D> _SizeLargeTexture;
+        private Asset<Texture2D> _BunnyExpertTexture => AssetReferences.Assets.Textures.UI.PreviewDifficultyExpert.Asset;
+        private Asset<Texture2D> _BunnyNormalTexture => AssetReferences.Assets.Textures.UI.PreviewDifficultyNormal.Asset;
+        private Asset<Texture2D> _BunnyCreativeTexture => AssetReferences.Assets.Textures.UI.PreviewDifficultyMJourny.Asset;
+        private Asset<Texture2D> _BunnyMasterTexture => AssetReferences.Assets.Textures.UI.PreviewDifficultyMaster.Asset;
+        private Asset<Texture2D> _EvilRandomTexture => AssetReferences.Assets.Textures.UI.PreviewBlankWorld.Asset;
+        private Asset<Texture2D> _EvilCorruptionTexture => AssetReferences.Assets.Textures.UI.PreviewBlankWorld.Asset;
+        private Asset<Texture2D> _EvilCrimsonTexture => AssetReferences.Assets.Textures.UI.PreviewBlankWorld.Asset;
+        private Asset<Texture2D> _SizeSmallTexture => AssetReferences.Assets.Textures.UI.PreviewSizeWorldVeil.Asset;
+        private Asset<Texture2D> _SizeMediumTexture => AssetReferences.Assets.Textures.UI.PreviewSizeWorldVeil.Asset;
+        private Asset<Texture2D> _SizeLargeTexture => AssetReferences.Assets.Textures.UI.PreviewSizeWorldVeil.Asset;
         public override void Load()
         {
             base.Load();
-            _SizeSmallTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewSizeWorldVeil");
-            _SizeMediumTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewSizeWorldVeil");
-            _SizeLargeTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewSizeWorldVeil");
-
-            _EvilRandomTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewBlankWorld");
-            _EvilCorruptionTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewBlankWorld");
-            _EvilCrimsonTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewBlankWorld");
-
-
-            _BunnyMasterTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewDifficultyMaster");
-            _BunnyExpertTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewDifficultyExpert");
-            _BunnyNormalTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewDifficultyNormal");
-            _BunnyCreativeTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewDifficultyMJourny");
-
-            _BorderTexture = ModContent.Request<Texture2D>("Stellamod/Assets/Textures/UI/PreviewBorder");
             _BackgroundNormalTexture = Main.Assets.Request<Texture2D>("Images/UI/WorldCreation/PreviewDifficultyNormal1");
             _BackgroundExpertTexture = Main.Assets.Request<Texture2D>("Images/UI/WorldCreation/PreviewDifficultyExpert1");
             _BackgroundMasterTexture = Main.Assets.Request<Texture2D>("Images/UI/WorldCreation/PreviewDifficultyMaster1");
@@ -54,28 +39,14 @@ namespace Stellamod
         public override void Unload()
         {
             base.Unload();
-            _SizeSmallTexture = null;
-            _SizeMediumTexture = null;
-            _SizeLargeTexture = null;
-            _EvilRandomTexture = null;
-            _EvilCorruptionTexture = null;
-            _EvilCrimsonTexture = null;
-            _BunnyMasterTexture = null;
-            _BunnyExpertTexture = null;
-            _BunnyNormalTexture = null;
-            _BunnyCreativeTexture = null;
-            _BorderTexture = null;
             _BackgroundNormalTexture = null;
             _BackgroundExpertTexture = null;
             _BackgroundMasterTexture = null;
-            On_UIWorldCreationPreview.DrawSelf -= DrawWorldPreviewUI;
         }
 
         private void DrawWorldPreviewUI(On_UIWorldCreationPreview.orig_DrawSelf orig, UIWorldCreationPreview self, SpriteBatch spriteBatch)
         {
-            //Completely overriding this function
-            //orig(self, spriteBatch);
-            if (!ModContent.GetInstance<LunarVeilClientConfig>().VanillaUIRespritesToggle)
+            if (!LunarVeilClientConfig.Instance.VanillaUIRespritesToggle)
             {
                 orig(self, spriteBatch);
                 return;
@@ -86,10 +57,9 @@ namespace Stellamod
 
         private void DrawWorldPreview(UIWorldCreationPreview uiItem, SpriteBatch spriteBatch)
         {
-            Type type = typeof(UIWorldCreationPreview);
-            byte _difficulty = (byte)type.GetField("_difficulty", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(uiItem);
-            byte _evil = (byte)type.GetField("_evil", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(uiItem);
-            byte _size = (byte)type.GetField("_size", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(uiItem);
+            byte _difficulty = uiItem._difficulty;
+            byte _evil = uiItem._evil;
+            byte _size = uiItem._size;
 
             CalculatedStyle dimensions = uiItem.GetDimensions();
             Vector2 position = new Vector2(dimensions.X + 4f, dimensions.Y + 4f);
