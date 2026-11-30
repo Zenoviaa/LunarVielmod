@@ -19,7 +19,6 @@ public class MyPlayer : ModPlayer
 {
 
     public bool Dice;
-    public bool ArcaneM;
     public int ArcaneMCooldown = 0;
     public int Timer = 0;
     public int SwordCombo;
@@ -124,7 +123,7 @@ public class MyPlayer : ModPlayer
 
         // Reset our equipped flag. If the accessory is equipped somewhere, ExampleShield.UpdateAccessory will be called and set the flag before PreUpdateMovement
 
-        ArcaneM = false;
+
         Waterwhisps = false;
         Dice = false;
 
@@ -813,29 +812,6 @@ public class MyPlayer : ModPlayer
     {
         //Terric Setbonus
 
-
-        //Sap Container's Effect
-        if (ArcaneM)
-        {
-            if (ArcaneMCooldown == 601)
-            {
-                SoundEngine.PlaySound(new SoundStyle($"Stellamod/Assets/Sounds/ArcaneExplode"));
-            }
-
-            if (ArcaneMCooldown > 600)
-            {
-                Player.GetDamage(DamageClass.Magic) *= 1.25f;
-            }
-
-            if (ArcaneMCooldown > 720)
-            {
-                ArcaneMCooldown = 0;
-            }
-        }
-        else
-        {
-            ArcaneMCooldown = 0;
-        }
 
         if (GovheilC && GovheilBCooldown > 300)
         {
