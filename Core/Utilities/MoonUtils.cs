@@ -47,6 +47,34 @@ public struct Targeter
     }
 }
 
+
+public static class MRand
+{
+    static Random _random => MoonUtils.Rand;
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool NextBool(int denom) => _random.NextBool(denom);
+
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 NextVector2CircularEdge(float halfWidth, float halfHeight)
+    {
+        var rot = _random.NextSingle() * MathHelper.TwoPi;
+        return rot.ToRotationVector2() * new Vector2(halfWidth, halfHeight);
+    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 NextVector2Circular(float halfWidth, float halfHeight)
+    {
+        var rot = _random.NextSingle() * MathHelper.TwoPi;
+        return rot.ToRotationVector2() * new Vector2(halfWidth * _random.NextSingle(), halfHeight * _random.NextSingle());
+    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 NextVector2Circular(float radius)
+    {
+        var rot = _random.NextSingle() * MathHelper.TwoPi;
+        return rot.ToRotationVector2() * radius * _random.NextSingle();
+    }
+}
+
 /// <summary>
 ///  A collection of common functions for implementing projectiles and npcs
 /// </summary>

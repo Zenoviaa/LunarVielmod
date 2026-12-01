@@ -14,13 +14,9 @@ public static class DarkspaceEnemyCommon
 {
     public static void HitAndDeathEffectsMini(NPC NPC)
     {
-        float numDust = 3;
-        for (float n = 0; n < numDust; n++)
-        {
-            var factory = ParticleUtils.ParticleFactory.FromSmallBurst(NPC.Center, TriColorPalette.Moonly, new Vector2(4, 10));
-            ParticleUtils.CreateSwirlingDustCircle(factory);
-            
-        }
+        var factory = ParticleUtils.ParticleFactory.FromSmallBurst(NPC.Center, TriColorPalette.Moonly, new Vector2(4, 10));
+        factory.scaleRange *= 0.6F;
+        ParticleUtils.CreateSwirlingDustCircle(factory);
         if (NPC.life <= 0)
         {
             if (Main.netMode != NetmodeID.Server)

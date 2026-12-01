@@ -20,6 +20,12 @@ using Terraria.ModLoader;
 
 namespace Stellamod.Common;
 
+public enum SpawnStyle : byte
+{
+    None,
+    PreferLand,
+    OnlyInWater
+}
 /// <summary>
 /// Classifies all of our NPCs, keep track of where they spawn and weights
 /// </summary>
@@ -51,7 +57,7 @@ public class SpawnSets : ModSystem
     {
         base.ResizeArrays();
         ModifiedWeights = NPCID.Sets.Factory.CreateFloatSet(1f);
-        TryNotToSpawnOnWater = NPCID.Sets.Factory.CreateBoolSet();
+        NPCSpawnStyle = NPCID.Sets.Factory.CreateCustomSet<SpawnStyle>(SpawnStyle.None);
     }
     public static List<int> DarkspaceEnemy;
     public static List<int> DarkspaceCritter;
@@ -70,20 +76,29 @@ public class SpawnSets : ModSystem
     public static List<int> StarrTempleEnemy;
     public static List<int> HiveKingdomEnemy;
     public static float[] ModifiedWeights;
-    public static bool[] TryNotToSpawnOnWater;
+    public static SpawnStyle[] NPCSpawnStyle;
 
 }
 
 public static class NPCSpawnExtensions
 {
+    extension(NPC npc)
+    {
+
+        public SpawnStyle StaticDefaults_SpawnStyle
+        {
+            get => NPCID.Sets.SpawnStyle[npc.type];
+            set => NPCID.Sets.SpawnStyle[npc.type] = value;
+        }
+    }
     extension(NPCID.Sets)
     {
-        public static bool[] TryNotToSpawnOnWater => SpawnSets.TryNotToSpawnOnWater;
+        public static SpawnStyle[] SpawnStyle => SpawnSets.NPCSpawnStyle;
     }
 
     public static void PreferLand(this ModNPC npc)
     {
-        NPCID.Sets.TryNotToSpawnOnWater[npc.Type] = true;
+        NPCID.Sets.SpawnStyle[npc.Type] = SpawnStyle.PreferLand;
     }
     public static void AddToUnderground(this ModNPC npc)
     {
@@ -158,12 +173,30 @@ public static class NPCSpawnExtensions
 
 public class NPCSpawnHelper : GlobalNPC
 {
+    bool AllowSpawnHere(int enemyType, NPCSpawnInfo spawnInfo)
+    {
+        switch (NPCID.Sets.SpawnStyle[enemyType])
+        {
+            case SpawnStyle.PreferLand:
+                if (spawnInfo.Water)
+                    return false;
+
+                break;
+
+            case SpawnStyle.OnlyInWater:
+                if (!spawnInfo.Water)
+                    return false;
+
+                break;
+        }
+        return true;
+    }
     private void AddEnemiesFromSpawnSet(List<int> set, IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
     {
         for (int i = 0; i < set.Count; i++)
         {
             int enemyType = set[i];
-            if (spawnInfo.Water && NPCID.Sets.TryNotToSpawnOnWater[enemyType])
+            if (!AllowSpawnHere(enemyType, spawnInfo))
                 continue;
 
             float totalWeight = 3f;
@@ -186,7 +219,7 @@ public class NPCSpawnHelper : GlobalNPC
         for (int i = 0; i < set.Count; i++)
         {
             int enemyType = set[i];
-            if (spawnInfo.Water && NPCID.Sets.TryNotToSpawnOnWater[enemyType])
+            if (spawnInfo.Water && NPCID.Sets.SpawnStyle[enemyType] == SpawnStyle.PreferLand)
                 continue;
 
             float totalWeight = 1f;
@@ -197,6 +230,8 @@ public class NPCSpawnHelper : GlobalNPC
             pool.TryAdd(enemyType, weight);
         }
     }
+
+
     private void AddEnemiesFromSpawnSet(List<int> set, IDictionary<int, float> pool, NPCSpawnInfo spawnInfo, Rectangle ignoreTileRectangle)
     {
         if (ignoreTileRectangle.Contains(new Point(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY)))
@@ -205,8 +240,9 @@ public class NPCSpawnHelper : GlobalNPC
         for (int i = 0; i < set.Count; i++)
         {
             int enemyType = set[i];
-            if (spawnInfo.Water && NPCID.Sets.TryNotToSpawnOnWater[enemyType])
+            if (!AllowSpawnHere(enemyType, spawnInfo))
                 continue;
+
 
             float totalWeight = 1f;
             float weight = totalWeight / (float)set.Count;
