@@ -60,7 +60,19 @@ public class Stellamod : Mod
     }
 
     public override void HandlePacket(BinaryReader reader, int whoAmI) => MultiplayerHelper.HandlePacket(reader, whoAmI);
-    public static Stellamod Instance;
+    public static Stellamod Instance
+    {
+        get
+        {
+            if (field == null)
+                field = ModContent.GetInstance<Stellamod>();
+            return field;
+        }
+        set
+        {
+            field = value;
+        }
+    }
     public static int MedalCurrencyID;
     public static int EreshstylCurrencyID;
     public static int NoHitCrystalCurrencyID;
@@ -68,7 +80,7 @@ public class Stellamod : Mod
 
     public override void Load()
     {
-        Instance = this;
+
 
         //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         if (Main.netMode != NetmodeID.Server)
