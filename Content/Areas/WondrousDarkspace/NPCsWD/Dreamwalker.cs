@@ -32,6 +32,16 @@ public class Dreamwalker : ModNPC
 
 
 
+    public static int GlowOffset => 112;
+    public static Rectangle GetGlowFrame(Rectangle sourceFrame)
+    {
+        return new Rectangle(sourceFrame.X, sourceFrame.Y + GlowOffset, sourceFrame.Width, sourceFrame.Height);
+    }
+    public static readonly Rectangle FrameLegPart3Glow = GetGlowFrame(FrameLegPart3);
+    public static readonly Rectangle FrameLegPart2Glow = GetGlowFrame(FrameLegPart2);
+    public static readonly Rectangle FrameLegPart1Glow = GetGlowFrame(FrameLegPart1);
+    public static readonly Rectangle FrameButtGlow = GetGlowFrame(FrameButt);
+    public static readonly Rectangle FrameHeadGlow = GetGlowFrame(FrameHead);
     public static Vector2[] LegOrigins = new Vector2[]
     {
         FrameLegPart1Origin,
@@ -44,6 +54,13 @@ public class Dreamwalker : ModNPC
         FrameLegPart1,
         FrameLegPart2,
         FrameLegPart3
+    };
+
+    public static Rectangle[] LegFramesGlow = new Rectangle[]
+    {
+        FrameLegPart1Glow,
+        FrameLegPart2Glow,
+        FrameLegPart3Glow
     };
 
     #endregion
@@ -558,7 +575,7 @@ public class Dreamwalker : ModNPC
     }
 
 
-    void DrawLeg(SpriteBatch sb, Vector2 screenPos, Color drawColor, int index, bool isBehind = false)
+    void DrawLeg(SpriteBatch sb, Vector2 screenPos, Color drawColor, int index, bool isBehind = false, bool glowLayer = false)
     {
         SpiderLeg leg = Legs[index];
 
@@ -583,10 +600,15 @@ public class Dreamwalker : ModNPC
 
             var drawer = SpritebatchDrawer.FromTextureGetLightingColor(TextureAssets.Npc[Type], _actualLegPositions[i]);
             drawer.drawOrigin = LegOrigins[i];
-            drawer.sourceRect = LegFrames[i];
+            drawer.sourceRect = glowLayer ? LegFramesGlow[i] : LegFrames[i] ;
             drawer.rotation = leg.interpolatingLegAngles[i];
             if (isBehind)
                 drawer.color = drawer.color.MultiplyRGB(new Color(125, 125, 125));
+            if (glowLayer)
+            {
+                drawer.color = Color.Blue * ExtraMath.Osc(0.2f, 1f, speed: 2, i);
+                drawer.color.A = 0;
+            }
             switch (i)
             {
                 case 0:
@@ -604,74 +626,58 @@ public class Dreamwalker : ModNPC
         }
     }
 
-    void DrawFrontLegs(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    void DrawFrontLegs(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor, bool glowLayer)
     {
-        DrawLeg(spriteBatch, screenPos, drawColor, 0);
-        DrawLeg(spriteBatch, screenPos, drawColor, 1);
-        DrawLeg(spriteBatch, screenPos, drawColor, 2);
-        DrawLeg(spriteBatch, screenPos, drawColor, 3);
+        DrawLeg(spriteBatch, screenPos, drawColor, 0, false, glowLayer);
+        DrawLeg(spriteBatch, screenPos, drawColor, 1, false, glowLayer);
+        DrawLeg(spriteBatch, screenPos, drawColor, 2, false, glowLayer);
+        DrawLeg(spriteBatch, screenPos, drawColor, 3, false, glowLayer);
     }
 
-    void DrawBehindLegs(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    void DrawBehindLegs(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor, bool glowLayer)
     {
-        DrawLeg(spriteBatch, screenPos, drawColor, 4, true);
-        DrawLeg(spriteBatch, screenPos, drawColor, 5, true);
-        DrawLeg(spriteBatch, screenPos, drawColor, 6, true);
-        DrawLeg(spriteBatch, screenPos, drawColor, 7, true);
+        DrawLeg(spriteBatch, screenPos, drawColor, 4, true, glowLayer);
+        DrawLeg(spriteBatch, screenPos, drawColor, 5, true, glowLayer);
+        DrawLeg(spriteBatch, screenPos, drawColor, 6, true, glowLayer);
+        DrawLeg(spriteBatch, screenPos, drawColor, 7, true, glowLayer);
     }
 
-    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    void DrawEntireSpider(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor, bool glowLayer)
     {
-        DrawBehindLegs(spriteBatch, screenPos, drawColor);
+        DrawBehindLegs(spriteBatch, screenPos, drawColor, glowLayer);
         var drawer = SpritebatchDrawer.FromTextureGetLightingColor(TextureAssets.Npc[Type], NPC.Center);
-        drawer.sourceRect = FrameButt;
+        drawer.sourceRect = glowLayer ? FrameButtGlow : FrameButt;
         drawer.drawOrigin = FrameButtOrigin;
         drawer.rotation = NPC.rotation;
         if (NPC.spriteDirection == -1)
             drawer.FlipHorizontally();
+     
+        if (glowLayer)
+        {
+            drawer.color = Color.Blue * ExtraMath.Osc(0.2f, 1f, speed: 2, 0);
+            drawer.color.A = 0;
+        }
         spriteBatch.Draw(drawer);
 
         drawer = SpritebatchDrawer.FromTextureGetLightingColor(TextureAssets.Npc[Type], NPC.Center);
         drawer.rotation = NPC.rotation;
-        drawer.sourceRect = FrameHead;
+        drawer.sourceRect = glowLayer ? FrameHeadGlow : FrameHead;
         drawer.sourceRect = new Rectangle(268, 62, FrameHead.Width, FrameHead.Height);
         drawer.drawOrigin = FrameHeadOrigin;
         if (NPC.spriteDirection == -1)
             drawer.FlipHorizontally();
+        if (glowLayer)
+        {
+            drawer.color = Color.Blue * ExtraMath.Osc(0.2f, 1f, speed: 2, 0);
+            drawer.color.A = 0;
+        }
         spriteBatch.Draw(drawer);
-        DrawFrontLegs(spriteBatch, screenPos, drawColor);
+        DrawFrontLegs(spriteBatch, screenPos, drawColor, glowLayer);
+    }
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        DrawEntireSpider(spriteBatch, screenPos, drawColor, false);
+        DrawEntireSpider(spriteBatch, screenPos, drawColor, true);
         return false;
-        /*
-        _pathfinder.DebugDrawPath(spriteBatch, Color.Red);
-        var leg = Legs[0];
-        var left = NPC.Center + leg.leftBoundaryOffset.RotatedBy(NPC.rotation);
-        var upPoint = NPC.Center + leg.up * 64;
-        drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteCircle.Asset);
-        drawer.worldPosition = left;
-        drawer.scale *= 0.05f;
-        spriteBatch.Draw(drawer);*/
-        /*
- var down = GetDownVector();
- drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteCircle.Asset);
- drawer.worldPosition = NPC.Center + down * 24;
- drawer.color = Color.White;
- drawer.scale *= 0.07F;
- spriteBatch.Draw(drawer);
-
- Vector2[] offsets = new Vector2[4]
- {
-     new Vector2(-120, 0),
-     new Vector2(-90, 0),
-     new Vector2(90, 0),
-     new Vector2(120, 0)
- };
-
- for (var i = 0; i < 4; i++)
- {
-     drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteCircle.Asset);
-     drawer.worldPosition = Legs[i].legPositions[2] + Legs[i].legAngles[2].ToRotationVector2() * 64;
-     drawer.scale *= 0.05f;
-     spriteBatch.Draw(drawer);
- }*/
     }
 }
