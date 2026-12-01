@@ -128,7 +128,7 @@ public class DarkButterfly : ModNPC
         Timer++;
         if(Timer == 1 && MultiplayerHelper.IsHost && SpawnFriends == 0)
         {
-            var numFriends = MoonUtils.Rand.Next(3, 5);
+            var numFriends = MoonUtils.Rand.Next(2, 4);
             for(var n = 0; n < numFriends; n++)
             {
                 var pos = NPC.Center;
@@ -179,7 +179,7 @@ public class DarkButterfly : ModNPC
         Texture2D glowCircle = AssetManager.GlowMask.SimpleGlowCircle.Value;
         SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureWhite(glowCircle);
         drawer.worldPosition = NPC.Center;
-        drawer.color = Color.SkyBlue * Glow * 0.2f * _alpha;
+        drawer.color = Color.Blue * Glow * 0.35f * _alpha;
         drawer.color.A = 0;
         drawer.scale *= 0.25f;
         spriteBatch.Draw(drawer);
