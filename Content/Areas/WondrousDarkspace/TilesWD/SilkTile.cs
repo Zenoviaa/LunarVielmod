@@ -72,10 +72,14 @@ public class MiracleSilkRenderer : ModSystem
     private void DrawSilk(On_Main.orig_DrawDust orig, Main self)
     {
         orig(self);
-        renderSilk--;
+        if (Main.gameMenu)
+            return;
+
+        if(renderSilk > 0)
+            renderSilk--;
         if (renderSilk > 0 || Main.LocalPlayer.ZoneWonder) 
         {
-            PixelationManager.QueueSpritebatchDrawAction(DrawSilkStrands, DrawLayer.OverPlayers);
+            PixelationManager.QueueSpritebatchDrawAction(DrawSilkStrands, DrawLayer.OverNPCsAdditive);
         }
     }
    
@@ -85,18 +89,19 @@ public class MiracleSilkRenderer : ModSystem
         _silkTile ??= ModContent.GetInstance<MiracleSilkTile>();
         Color rgbColor = Color.Lerp(Color.DarkViolet, Color.Pink, MathUtil.Osc(0.5f, 1f, speed: 1));
         var pass = AssetReferences.Effects.Darkspace.SilkStrand.CreateBlackPass();   
-        pass.Parameters.time = Main.GlobalTimeWrappedHourly * 1.3f;
+        pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.bloomColor = rgbColor.ToVector3();
         pass.Parameters.noiseSampler = new()
         {
-            Texture = AssetReferences.Assets.NoiseTextures.BeamTrail.Asset.Value,
+            Texture = AssetReferences.Assets.NoiseTextures.WhispyTrail.Asset.Value,
             Sampler = SamplerState.PointWrap
         };
         pass.Apply();
 
         var start = SpritebatchParams.InWorldAndZoomed();
         start.effect = pass.Shader;
-        start.samplerState = SamplerState.AnisotropicClamp;
+        start.samplerState = SamplerState.AnisotropicWrap;
+        start.blendState = BlendState.Additive;
         sb.End();
         sb.Begin(start);
         for (int x = topLeft.X; x < bottomRight.X; x++)
@@ -106,18 +111,7 @@ public class MiracleSilkRenderer : ModSystem
                 Tile tile = Main.tile[x, y];
                 if (tile.TileType != _silkTile.Type)
                     continue;
-                _silkTile.DrawString(x, y, Main.spriteBatch, AssetReferences.Assets.NoiseTextures.SilkTrail.Asset);
-            }
-        }
-
-        for (int x = topLeft.X; x < bottomRight.X; x++)
-        {
-            for (int y = topLeft.Y; y < bottomRight.Y; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                if (tile.TileType != _silkTile.Type)
-                    continue;
-                _silkTile.DrawStringBig(x, y, Main.spriteBatch, AssetReferences.Assets.NoiseTextures.BeamTrail.Asset);
+                _silkTile.DrawString(x, y, sb, AssetReferences.Assets.NoiseTextures.SilkTrail.Asset);
             }
         }
         sb.End();
@@ -180,19 +174,22 @@ public class MiracleSilkTile : ModTile
         center *= 0.5f;
         float rot = (endWorld - startWorld).ToRotation();
 
-        float w = trail.Width();
+        float w = 128;
         float scaleX = Vector2.DistanceSquared(endWorld, startWorld) / (w * w);
-        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(trail, center);
+        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(trail, startWorld);
         drawer.rotation = rot;
-        drawer.scale.X = scaleX;
-        drawer.scale.Y *= 0.25f;
-        drawer.color = Color.White * 0.5f;
-        drawer.color.A = 0;
+
+        var srcRect = new Rectangle(0, 0, (int)(128 * scaleX), 256);
+        drawer.sourceRect = srcRect;
+
+        drawer.scale.Y *= 0.3F;
+        drawer.color = Color.White * 1f;
+       // drawer.color.A = 0;
         spriteBatch.Draw(drawer);
 
         drawer.scale.Y *= 2f;
         drawer.color = Color.DarkBlue * 0.5f;
-        drawer.color.A = 0;
+   
         spriteBatch.Draw(drawer);
     }
 
