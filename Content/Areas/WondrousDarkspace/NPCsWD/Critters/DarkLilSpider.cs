@@ -5,6 +5,7 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Bestiary.IL_BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions;
 
 namespace Stellamod.Content.Areas.WondrousDarkspace.NPCsWD.Critters;
 
@@ -43,6 +44,8 @@ public class DarkLilSpiderItem : ModItem
 
 public class DarkLilSpider : ModNPC
 {
+
+    Vector2 _gravity;
     enum AIState : byte
     {
         Idle,
@@ -60,7 +63,7 @@ public class DarkLilSpider : ModNPC
         set => NPC.ai[1] = (float)value;
     }
     float IdleTime => 90;
-    float CrawlTime => ExtraMath.Osc(90, 120, 0, NPC.whoAmI);
+    float CrawlTime => ExtraMath.Osc(90, 240, 0, NPC.whoAmI);
     public override string Texture => TextureRegistry.EmptyTexture;
     public override void SetStaticDefaults()
     {
@@ -91,7 +94,7 @@ public class DarkLilSpider : ModNPC
         NPC.HitSound = SoundID.NPCHit1;
         NPC.DeathSound = SoundID.NPCDeath1;
         NPC.aiStyle = -1;
-        NPC.noGravity = false;
+        NPC.noGravity = true;
         NPC.catchItem = ModContent.ItemType<DarkLilSpiderItem>();
         NPC.lavaImmune = true;
     }
@@ -103,12 +106,19 @@ public class DarkLilSpider : ModNPC
 
     private void FaceMovement()
     {
-        if (NPC.velocity.X < 0)
+        if (NPC.velocity.X < 0 || NPC.velocity.Y < 0)
             NPC.spriteDirection = -1;
         else
             NPC.spriteDirection = 1;
     }
 
+    private void FaceMovementReversed()
+    {
+        if (NPC.velocity.X < 0)
+            NPC.spriteDirection = 1;
+        else
+            NPC.spriteDirection = -1;
+    }
 
     public override void AI()
     {
@@ -127,8 +137,10 @@ public class DarkLilSpider : ModNPC
 
 
         //this.AseAnimator.PlayAnimation("Idle", AnimationParams.Default);
+        var down = MoonUtils.GetDownVectorCardinal(NPC.Center, 24);
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, down.ToRotation() - MathHelper.PiOver2, 0.2f);
 
-        NPC.DrawOrigin = new Vector2(15, 18);
+        NPC.DrawOrigin = new Vector2(15, 9);
         Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
     }
 
@@ -141,7 +153,7 @@ public class DarkLilSpider : ModNPC
     void AI_Idle()
     {
         Timer++;
-        NPC.velocity.X *= 0.96F;
+        NPC.velocity *= 0.9F;
         NPC.PlayAnimationLooped(ANIM_IDLE);
         if (Timer >= IdleTime)
         {
@@ -149,8 +161,45 @@ public class DarkLilSpider : ModNPC
         }
     }
 
+    void AI_OldCrawl()
+    {
+        var tiles = MoonUtils.GetAirTilesAroundTouchingAir(NPC.Center.ToTileCoordinates(), NPC.velocity);
+        var down = MoonUtils.GetDownVectorCardinal(NPC.Center, 24);
+        var nextTile = MoonUtils.NextAirTile(tiles);
+        var vel = (nextTile.World - NPC.Center).SafeNormalize(Vector2.Zero) * 2;
+
+        NPC.velocity = Vector2.Lerp(NPC.velocity, vel, 0.1f);
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, down.ToRotation() - MathHelper.PiOver2, 0.2f);
+        NPC.noGravity = tiles.Count != 0;
+
+        //NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, _wanderVelocity.X, 0.1f);
+        NPC.PlayAnimationLooped(ANIM_CRAWL);
+        {
+            var downNormal = down.SafeNormalize(Vector2.Zero);
+            float threshold = 0.4F;
+            bool isUpsideDown = Vector2.Dot(downNormal, -Vector2.UnitY) >= threshold;
+            bool isLeftside = Vector2.Dot(downNormal, -Vector2.UnitX) >= threshold;
+            bool isRightSide = Vector2.Dot(downNormal, Vector2.UnitY) >= threshold;
+            bool isTopSide = Vector2.Dot(downNormal, Vector2.UnitY) >= threshold;
+
+            bool isMovingRightUpsideDown = isUpsideDown && NPC.velocity.X > 0;
+            bool isMovingLeftUp = isLeftside && NPC.velocity.Y < 0;
+            bool isMovingRightDown = isRightSide && NPC.velocity.Y > 0;
+            bool isMovingLeft = isTopSide && NPC.velocity.X < 0;
+            if (isMovingRightUpsideDown || isMovingLeftUp || isMovingRightDown || isMovingLeft)
+            {
+                NPC.spriteDirection = -1;
+            }
+            else
+            {
+                NPC.spriteDirection = 1;
+            }
+        }
+    }
     void AI_Crawl()
     {
+        if (_gravity == default)
+            _gravity = Vector2.UnitY * 5;
         Timer++;
         if (Timer == 1)
         {
@@ -160,10 +209,8 @@ public class DarkLilSpider : ModNPC
                 NPC.netUpdate = true;
             }
         }
-        NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, _wanderVelocity.X, 0.1f);
-        NPC.PlayAnimationLooped(ANIM_CRAWL);
-        NPC.QuickStepUp();
-        FaceMovement();
+        AI_OldCrawl();
+        //FaceMovement();
         if (Timer >= CrawlTime)
         {
             SwitchState(AIState.Idle);
