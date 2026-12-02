@@ -391,7 +391,8 @@ public static class BackgroundHelper
         Color drawColor = baseColor * alpha;
 
         //view size scales with zoom scaling, by factoring this in the texture will always wrap much more than whatever your adapter is
-        Rectangle drawRect = new Rectangle(0, 0, (int)Main.ViewSize.X, (int)Main.ViewSize.Y);
+        Rectangle drawRect = new Rectangle(0, 0, (int)Main.screenWidth, (int)Main.screenHeight);
+
 
         for (int i = numBackgrounds; i >= 0; i--)
         {
