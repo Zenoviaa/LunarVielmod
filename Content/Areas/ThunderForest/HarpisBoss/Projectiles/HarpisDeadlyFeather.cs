@@ -1,4 +1,5 @@
-﻿using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common.Particles;
+using Stellamod.Core.Pixelation;
 using System;
 using Terraria;
 using Terraria.ModLoader;
@@ -66,7 +67,7 @@ public class HarpisDeadlyFeather : ModProjectile,
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-        Projectile.SetTrailCacheLength(16);
+        Projectile.SetTrailCacheLength(8);
         Main.projFrames[Type] = 2;
     }
 
@@ -89,6 +90,25 @@ public class HarpisDeadlyFeather : ModProjectile,
             Projectile.ai[1] = MRand.Next(0, Main.projFrames[Type]);
             Projectile.netUpdate = true;
         }
+
+        if (MRand.NextBool(8))
+        {
+            PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = Projectile.Center,
+                velocity = Projectile.velocity,
+                color = Color.White.ToVector4(),
+                outerColor = Color.White.ToVector4(),
+                innerColor = Color.White.ToVector4(),
+                timeLeft = 45,
+                scale = new Vector2(1f),
+                
+            });
+        }
+        if (MRand.NextBool(64))
+        {
+            HarpisCommon.MakeFeatherParticle(Projectile.Center, Projectile.velocity * 0.6F);
+        }
         Projectile.frame = Frame;
         Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
         if(Projectile.velocity.Length() < 16)
@@ -97,10 +117,22 @@ public class HarpisDeadlyFeather : ModProjectile,
 
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.SkyBlue, Color.Transparent, 0.2f);
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.SkyBlue with {  A = 0 }, Color.Transparent, 0.2f);
         var drawer = Projectile.Drawer;
         Main.spriteBatch.Draw(drawer);
+
         return false;
+    }
+
+    void FeatherGlint(SpriteBatch sb, Vector2 sp)
+    {
+        var d = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.Textures.ThunderForest.Harpis.HarpisFeatherShine.Asset);
+        d.worldPosition = Projectile.Center + Projectile.velocity * 1.45F;
+        var ease = EasingFunction.InOutSine(Timer / 45F);
+        d.scale = Vector2.Lerp(Vector2.One, Vector2.Zero, ease);
+        d.color *= ExtraMath.Osc(0.5f, 1f, speed: 64);
+        d.rotation = MathHelper.TwoPi * ease;
+        sb.Draw(d);
     }
 
     public override void OnKill(int timeLeft)
@@ -130,6 +162,7 @@ public class HarpisDeadlyFeather : ModProjectile,
             drawer.color = Color.Red;
             Main.spriteBatch.Draw(drawer);
         }
+        PixelationManager.QueueSpritebatchDrawAction(FeatherGlint, DrawLayer.OverPlayers);
         OutlineRenderer.Queue(DrawOutline);
     }
 }

@@ -72,7 +72,6 @@ public class HarpisFeather : ParticleUpdater<HarpisFeather.Data>
         drawer.sourceRect = frame;
         drawer.CenterOrigin();
         drawer.color *= inAlpha * outAlpha;
-        drawer.color *= 3;
         drawer.scale *= particle.scale;
         drawer.rotation = particle.rotation;
         spriteBatch.Draw(drawer);

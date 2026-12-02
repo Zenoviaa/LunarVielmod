@@ -79,7 +79,7 @@ public partial class Harpis
                     if (Timer < t * 0.5F)
                         NPC.velocity = Vector2.Lerp(FeatherThrow_InitialVelocity, velToGoTo, EasingFunction.InSine(Timer / (t * 0.5F)));
                     else
-                        NPC.velocity *= 0.96F;
+                        NPC.velocity *= 0.95F;
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
                     NPC.SpriteFaceTarget();
                     NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
@@ -141,7 +141,7 @@ public partial class Harpis
                     }
 
                     _outliner.attacking = true;
-                    NPC.velocity *= 0.96F;
+                    NPC.velocity *= 0.95F;
                     NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
                     NPC.FaceDirectionsToVelocity();
                     if (Timer >= FeatherThrow_ThrowTime)
@@ -161,7 +161,7 @@ public partial class Harpis
                 break;
             case 3:
                 {
-                    NPC.velocity *= 0.96F;
+                    NPC.velocity *= 0.95F;
                     if (Timer >= FeatherThrow_EndTime)
                     {
                         SwitchState(AIState.Idle);
@@ -201,7 +201,7 @@ public partial class Harpis
                     }
 
                     _outliner.attacking = true;
-                    NPC.velocity *= 0.96F;
+                    NPC.velocity *= 0.95F;
                     NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
                     NPC.FaceDirectionsToVelocity();
                     if (Timer >= FeatherThrow_ThrowTime)

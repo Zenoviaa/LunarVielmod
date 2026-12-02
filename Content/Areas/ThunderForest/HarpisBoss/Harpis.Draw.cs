@@ -16,7 +16,7 @@ public partial class Harpis
         drawer.worldPosition = NPC.Center;
         drawer.color = Color.Lerp(Color.Orange, Color.SkyBlue, _glintAlpha) * ExtraMath.Osc(0.5f, 1f, speed: 16) * _glintAlpha;
         drawer.color.A = 0;
-        drawer.scale = Vector2.Lerp(new Vector2(2), Vector2.Zero, _glintAlpha);
+        drawer.scale = Vector2.Lerp(new Vector2(2.4F), Vector2.Zero, _glintAlpha);
         drawer.rotation = MathHelper.TwoPi * _glintAlpha;
         spriteBatch.Draw(drawer);
     }
