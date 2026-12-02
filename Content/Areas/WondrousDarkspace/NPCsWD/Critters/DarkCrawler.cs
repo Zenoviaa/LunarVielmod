@@ -1,6 +1,7 @@
 ﻿
 using Stellamod.Assets;
 using Stellamod.Common;
+using Stellamod.Common.Particles;
 using Stellamod.Core.NPCHelpers;
 using System;
 using System.IO;
@@ -48,7 +49,7 @@ public class DarkCrawler : ModNPC
     const string ANIM_IDLE = "Idle";
     float _alpha;
     Vector2 _wanderPos;
-    float Glow => ExtraMath.Osc(0.1f, 0.7f, offset: NPC.whoAmI);
+    float Glow => ExtraMath.Osc(0.4f, 0.7f, offset: NPC.whoAmI);
     ref float Timer => ref NPC.ai[0];
     ref float WanderTimer => ref NPC.ai[1];
     public override string Texture => TextureRegistry.EmptyTexture;
@@ -119,7 +120,7 @@ public class DarkCrawler : ModNPC
         targetVelocity = targetVelocity.SafeNormalize(Vector2.Zero);
         float speed = 1f;
         targetVelocity *= speed;
-        NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, targetVelocity.X, 0.1f);
+        NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, targetVelocity.X, 0.15f);
         NPC.QuickStepUp();
 
         FaceMovement();
@@ -131,8 +132,26 @@ public class DarkCrawler : ModNPC
             NPC.netUpdate = true;
         }
 
-        //this.AseAnimator.PlayAnimation("Idle", AnimationParams.Default);
-        NPC.PlayAnimationLooped(ANIM_IDLE);
+        if (MRand.NextBool(64))
+        {
+            var top = NPC.Center;
+            var randPos = top + MRand.NextVector2Circular(64);
+            PS.HypnoticSparkle.Spawn(new()
+            {
+                position = randPos,
+                scale = 0.6F,
+                timeLeft = 120,
+            });
+        }
+        if (MathF.Abs(NPC.velocity.X) > 0.3f)
+        {
+            NPC.PlayAnimationLooped(ANIM_IDLE);
+        }
+        else
+        {
+            NPC.PlayAnimationLooped("NoMove");
+        }
+
         NPC.DrawOrigin = new Vector2(44, 34);
         Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
     }
@@ -141,7 +160,7 @@ public class DarkCrawler : ModNPC
     {
         NPC.DrawAnimator(spriteBatch, drawColor * _alpha);
 
-        Color glowColor = Color.White * Glow;
+        Color glowColor = Color.SkyBlue * Glow;
         glowColor.A = 0;
         NPC.DrawAnimator(spriteBatch, glowColor * _alpha);
         return false;
@@ -153,7 +172,7 @@ public class DarkCrawler : ModNPC
         Texture2D glowCircle = AssetManager.GlowMask.SimpleGlowCircle.Value;
         SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureWhite(glowCircle);
         drawer.worldPosition = NPC.Center;
-        drawer.color = Color.White * Glow * 0.2f * _alpha;
+        drawer.color = Color.Blue * Glow * 0.3f * _alpha;
         drawer.color.A = 0;
         drawer.scale *= 0.5f;
         spriteBatch.Draw(drawer);

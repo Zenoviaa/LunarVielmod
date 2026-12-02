@@ -448,8 +448,6 @@ public class KaleidoscopicInk : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 12;
-        Item.height = 12;
         Item.maxStack = Item.CommonMaxStack;
         Item.useTurn = true;
         Item.autoReuse = true;
@@ -476,12 +474,9 @@ public class MiracleThread : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 30; // The item texture's width
-        Item.height = 24; // The item texture's height
-
         Item.rare = ModContent.RarityType<MiracleThreadRarity>();
         Item.maxStack = Item.CommonMaxStack; // The item's max stack value
-        Item.value = Item.buyPrice(gold: 10); // The value of the item in copper coins. Item.buyPrice & Item.sellPrice are helper methods that returns costs in copper coins based on platinum/gold/silver/copper arguments provided to it.
+   
     }
 
     public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
@@ -498,13 +493,7 @@ public class MiracleThread : ModItem
 
     public override void Update(ref float gravity, ref float maxFallSpeed)
     {
-        //The below code makes this item hover up and down in the world
-        //Don't forget to make the item have no gravity, otherwise there will be weird side effects
-        float hoverSpeed = 5;
-        float hoverRange = 0.2f;
-        float y = VectorHelper.Osc(-hoverRange, hoverRange, hoverSpeed);
-        Vector2 position = new Vector2(Item.position.X, Item.position.Y + y);
-        Item.position = position;
+
     }
 }
 

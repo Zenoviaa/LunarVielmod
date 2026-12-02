@@ -523,6 +523,7 @@ public class Dreamwalker : ModNPC
         var right = down.RotatedBy(-MathHelper.PiOver2);
         NPC.rotation = Utils.AngleLerp(NPC.rotation, right.ToRotation(), 0.1f);
         MakeIK();
+        Lighting.AddLight(NPC.Center, new Vector3(0.2F));
     }
 
     void SwitchState(AIState state)

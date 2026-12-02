@@ -1,6 +1,7 @@
 ﻿
 using Stellamod.Assets;
 using Stellamod.Common;
+using Stellamod.Common.Particles;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.WorldG;
 using System;
@@ -156,17 +157,28 @@ public class DarkGlowFly : ModNPC
                 }
                 break;
         }
+        if (MRand.NextBool(64))
+        {
+            var top = NPC.Center;
+            var randPos = top + MRand.NextVector2Circular(64);
+            PS.HypnoticSparkle.Spawn(new()
+            {
+                position = randPos,
+                scale = 0.6F,
+                timeLeft = 120,
+            });
+        }
 
 
         NPC.PlayAnimationLooped(ANIM_IDLE);
-        Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
+        Lighting.AddLight(NPC.Center,new Vector3(0.7F));
     }
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         NPC.DrawAnimator(spriteBatch, drawColor * _alpha);
 
-        Color glowColor = Color.White * Glow;
+        Color glowColor = Color.SkyBlue * Glow;
         glowColor.A = 0;
         NPC.DrawAnimator(spriteBatch, glowColor * _alpha);
         return false;
@@ -178,7 +190,7 @@ public class DarkGlowFly : ModNPC
         Texture2D glowCircle = AssetManager.GlowMask.SimpleGlowCircle.Value;
         SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureWhite(glowCircle);
         drawer.worldPosition = NPC.Center;
-        drawer.color = Color.White * Glow * 0.2f * _alpha;
+        drawer.color = Color.Blue * Glow * 0.4f * _alpha;
         drawer.color.A = 0;
         drawer.scale *= 0.5f;
         spriteBatch.Draw(drawer);
