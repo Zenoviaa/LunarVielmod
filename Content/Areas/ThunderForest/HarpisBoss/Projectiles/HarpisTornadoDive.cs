@@ -15,7 +15,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
-
 public class HarpisTornadoDive : ModProjectile
 {
     public override string Texture => ModType.NoTexture;

@@ -26,6 +26,12 @@ public static class HarpisCommon
     {
 
     }
+
+    public static void MakeWindSliceParticle(Vector2 pos, Vector2 velocity)
+    {
+
+    }
+
     public static void MakeFeatherDeathEffect(Vector2 pos, Vector2 velocity)
     {
 
