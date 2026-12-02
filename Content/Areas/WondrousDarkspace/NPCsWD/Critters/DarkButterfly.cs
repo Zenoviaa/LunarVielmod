@@ -110,7 +110,7 @@ public class DarkButterfly : ModNPC
     bool TooCloseToGround()
     {
         var pos = NPC.Center.ToTileCoordinates();
-        for(var i =0; i < 4; i++)
+        for(var i =0; i < 16; i++)
         {
             var tilePos = pos + new Point(0, i);
             if(MoonUtils.QuickSolid(tilePos.X, tilePos.Y))
@@ -144,11 +144,12 @@ public class DarkButterfly : ModNPC
         targetVelocity = targetVelocity.SafeNormalize(Vector2.Zero);
         if (TooCloseToGround())
         {
-            targetVelocity.Y -= 0.5F;
+            targetVelocity.Y -= 2.5F;
         }
         float speed = 1f;
         targetVelocity *= speed;
         NPC.velocity = Vector2.Lerp(NPC.velocity, targetVelocity, 0.03f);
+        NPC.rotation = NPC.velocity.X * 0.05f;
         FaceMovement();
         WanderTimer--;
         if ((WanderTimer <= 0 || Vector2.DistanceSquared(NPC.Center, targetPos) < 64) && MultiplayerHelper.IsHost)

@@ -52,7 +52,7 @@ public class DarkLilSpider : ModNPC
     const string ANIM_CRAWL = "Crawl";
     float _alpha;
     Vector2 _wanderVelocity;
-    float Glow => ExtraMath.Osc(0.1f, 0.7f, offset: NPC.whoAmI);
+    float Glow => ExtraMath.Osc(0.25f, 0.7f, offset: NPC.whoAmI);
     ref float Timer => ref NPC.ai[0];
     AIState State
     {
@@ -174,7 +174,7 @@ public class DarkLilSpider : ModNPC
     {
         NPC.DrawAnimator(spriteBatch, drawColor * _alpha);
 
-        Color glowColor = Color.White * Glow;
+        Color glowColor = Color.SkyBlue * Glow;
         glowColor.A = 0;
         NPC.DrawAnimator(spriteBatch, glowColor * _alpha);
         return false;

@@ -469,7 +469,7 @@ public class HypnotizedSoulEnemy : ModNPC,
         Texture2D texture2D4 = AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset.Value;
         var drawer = SpritebatchDrawer.FromTextureWhite(texture2D4);
         drawer.worldPosition = NPC.Center;
-        drawer.color = Color.SkyBlue * 0.15f;
+        drawer.color = Color.Blue * 0.15f;
         drawer.color.A = 0;
         drawer.scale *= 0.6F;
         spriteBatch.Draw(drawer);
