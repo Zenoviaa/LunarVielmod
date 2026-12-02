@@ -45,7 +45,9 @@ public partial class Harpis
                     var ratio = Timer / FeatherThrow_ReadyTime;
                     var ease = EasingFunction.InSine(ratio);
                     var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn;
+                    posToGoTo.Y -= MathHelper.Lerp(0, 64, EasingFunction.QuadraticBump(ratio));
                     var velToGoTo = Vector2.Lerp(FeatherThrow_InitialVelocity, (posToGoTo - NPC.Center), ease);
+
                     NPC.velocity = velToGoTo;
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
                     NPC.SpriteFaceTarget();
