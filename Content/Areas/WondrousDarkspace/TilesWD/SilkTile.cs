@@ -176,21 +176,33 @@ public class MiracleSilkTile : ModTile
 
         float w = 128;
         float scaleX = Vector2.DistanceSquared(endWorld, startWorld) / (w * w);
-        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(trail, startWorld);
-        drawer.rotation = rot;
 
-        var srcRect = new Rectangle(0, 0, (int)(128 * scaleX), 256);
-        drawer.sourceRect = srcRect;
+        void DrawStringInner(Vector2 pos, float rotOffset, float scale)
+        {
+            SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(trail, pos);
+            drawer.rotation = rot + rotOffset;
 
-        drawer.scale.Y *= 0.3F;
-        drawer.color = Color.White * 1f;
-       // drawer.color.A = 0;
-        spriteBatch.Draw(drawer);
+            var srcRect = new Rectangle(0, 0, (int)(128 * scaleX), 256);
+            drawer.sourceRect = srcRect;
 
-        drawer.scale.Y *= 2f;
-        drawer.color = Color.DarkBlue * 0.5f;
-   
-        spriteBatch.Draw(drawer);
+            
+            drawer.scale.Y *= 0.4F * scale;
+            drawer.color = Color.Gray * 0.5F;
+            // drawer.color.A = 0;
+            spriteBatch.Draw(drawer);
+
+            drawer.scale.Y *= 2f;
+            drawer.color = Color.SkyBlue * 0.5f;
+
+            spriteBatch.Draw(drawer);
+        }
+
+        var offset = ExtraMath.Osc(-0.1f, 0.1f, speed: 0, i);
+        DrawStringInner(startWorld, 0, 1f);
+        DrawStringInner(startWorld, -0.08f + offset, 0.4f);
+        DrawStringInner(startWorld, 0.05f + offset, 0.4f);
+
+        DrawStringInner(startWorld, -0.02f + offset, 0.2f );
     }
 
     public void DrawStringBig(int i, int j, SpriteBatch spriteBatch, Asset<Texture2D> trail)
