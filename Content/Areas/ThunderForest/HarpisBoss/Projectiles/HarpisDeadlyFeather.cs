@@ -1,4 +1,5 @@
 ﻿using Stellamod.Core.Pixelation;
+using System;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -35,6 +36,8 @@ public class HarpisDeadlyFeatherLodged : ModProjectile
             HarpisCommon.PlayFeatherLodgeSound(Projectile.Center);
         }
         Projectile.frame = Frame;
+        Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+        Projectile.rotation += MathF.Sin(Timer * 0.4f) * 0.25f * MathHelper.Lerp(1f, 0f, EasingFunction.InOutSine(Timer / 60F));
     }
 
     public override bool ShouldUpdatePosition()
@@ -45,6 +48,7 @@ public class HarpisDeadlyFeatherLodged : ModProjectile
     public override bool PreDraw(ref Color lightColor)
     {
         var drawer = Projectile.Drawer;
+
         var outAlpha = EasingFunction.InOutSine((float)Projectile.timeLeft / 100F);
         drawer.color *= outAlpha;
         Main.spriteBatch.Draw(drawer);
@@ -69,7 +73,7 @@ public class HarpisDeadlyFeather : ModProjectile,
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = Projectile.height = 32;
+        Projectile.width = Projectile.height = 16;
         Projectile.hostile = true;
         Projectile.timeLeft = 120;
         Projectile.light = 0.5F;
@@ -86,7 +90,9 @@ public class HarpisDeadlyFeather : ModProjectile,
             Projectile.netUpdate = true;
         }
         Projectile.frame = Frame;
-        Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.ToRotation(), 0.1f);
+        Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+        if(Projectile.velocity.Length() < 16)
+            Projectile.velocity *= 1.1f;
     }
 
     public override bool PreDraw(ref Color lightColor)
@@ -109,6 +115,8 @@ public class HarpisDeadlyFeather : ModProjectile,
         {
             var firer = ProjFirer.From<HarpisDeadlyFeatherLodged>(Projectile);
             firer.ai1 = Frame;
+            firer.position = Projectile.position + oldVelocity * 2;
+            firer.velocity = oldVelocity;
             firer.New();
         }
         return base.OnTileCollide(oldVelocity);

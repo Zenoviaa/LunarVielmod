@@ -75,6 +75,21 @@ public static class HarpisCommon
 
     }
 
+    public static void CreateMusicCircleStep(Vector2 pos)
+    {
+        for(var n = 0; n < 16; n ++)
+        {
+            var pos2 = pos + MRand.NextVector2CircularEdge(16, 4);
+            var vel = (pos2 - pos) * 0.2f;
+            PS.MusicNote.Spawn(new()
+            {
+                position = pos2,
+                velocity = vel,
+                color = Color.Goldenrod * 0.4F,
+                timeLeft = 30
+            });
+        }
+    }
     public static void MakeEggShellParticle(Vector2 pos, Vector2 velocity, bool isBig)
     {
         if (isBig)

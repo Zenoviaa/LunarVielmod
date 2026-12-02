@@ -9,6 +9,17 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+    void DrawGlint(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        var glint = AssetReferences.Assets.GlowMasks.MagicCastSparkle.Asset;
+        var drawer = SpritebatchDrawer.FromTextureWhite(glint);
+        drawer.worldPosition = NPC.Center;
+        drawer.color = Color.Lerp(Color.Orange, Color.SkyBlue, _glintAlpha) * ExtraMath.Osc(0.5f, 1f, speed: 16) * _glintAlpha;
+        drawer.color.A = 0;
+        drawer.scale = Vector2.Lerp(new Vector2(2), Vector2.Zero, _glintAlpha);
+        drawer.rotation = MathHelper.TwoPi * _glintAlpha;
+        spriteBatch.Draw(drawer);
+    }
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         if (_afterImageAlpha > 0.05f)
@@ -33,6 +44,9 @@ public partial class Harpis
         }
 
         NPC.DrawAnimator(spriteBatch, drawColor );
+        DrawGlint(spriteBatch, screenPos, drawColor);
+
+
         OutlineRenderer.Queue(DrawOutline);
         return false;
     }

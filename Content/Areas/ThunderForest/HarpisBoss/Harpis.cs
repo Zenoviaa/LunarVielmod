@@ -27,10 +27,13 @@ public partial class Harpis : ScarletBoss
         Tornado_Dive,
     }
 
+    float _glintAlpha;
+
     Vector2 _vec1;
     Vector2 _vec2;
     float _afterImageAlpha;
     float _targetAfterImageAlpha;
+    float _targetGlintAlpha;
     private Outliner _outliner;
     private ref float Timer => ref NPC.ai[0];
     private AIState State
@@ -57,15 +60,16 @@ public partial class Harpis : ScarletBoss
         }
     }
 
+    Vector2 _idleVelocity;
     ref Vector2 SpawnInitialVelocity => ref _vec1;
 
     ref Vector2 Idle_InitialVelocity => ref _vec1;
     ref Vector2 Idle_HoverCenter => ref _vec2;
 
-    float IdleHoverXRadius => 128;
-    float IdleHoverYRadius => 96;
-    float IdleHoverXSpeed => 0.1F;
-    float IdleHoverYSpeed => 0.4F;
+    float IdleHoverXRadius => 187;
+    float IdleHoverYRadius => 64;
+    float IdleHoverXSpeed => 0.05F;
+    float IdleHoverYSpeed => 0.1F;
 
     public override string Texture => TextureRegistry.EmptyTexture;
     public override Asset<Texture2D> BossBarTextureAsset => AssetReferences.Assets.Textures.ThunderForest.Harpis.Harpis_BossBar.Asset;
@@ -73,7 +77,7 @@ public partial class Harpis : ScarletBoss
 
     float DespawnTime => 100;
     float SpawnTime => 90;
-    float IdleTime => 90;
+    float IdleTime => 130;
 
     float DeathReadyTime => 60;
     float DeathReadyAnnoyedTime => 120;
@@ -128,7 +132,7 @@ public partial class Harpis : ScarletBoss
         NPC.boss = true;
         NPC.npcSlots = 30;
         NPC.noGravity = true;
-
+        NPC.noTileCollide = true;
         if(!Main.dedServ)
             Music = AssetReferences.Assets.Music.NostalgicFoe.Slot;
         NPC.HitSound = SoundID.NPCHit1;
@@ -146,6 +150,7 @@ public partial class Harpis : ScarletBoss
         }
 
         _targetAfterImageAlpha = 0f;
+        _targetGlintAlpha = 0F;
         _outliner.SetDefaults();
         switch (State)
         {
@@ -176,6 +181,7 @@ public partial class Harpis : ScarletBoss
 
         }
         NPC.DrawOrigin = new Vector2(76, 64);
+        _glintAlpha = MathHelper.Lerp(_glintAlpha, _targetGlintAlpha, 0.1f);
         _afterImageAlpha = MathHelper.Lerp(_afterImageAlpha, _targetAfterImageAlpha, 0.1f);
         _outliner.Update();
     }
@@ -261,6 +267,10 @@ public partial class Harpis : ScarletBoss
             Idle_HoverCenter = NPC.Center;
             Idle_InitialVelocity = NPC.velocity;
         }
+
+        var vecToPlayer = (NPC.PlayerImTargeting.Center - Idle_HoverCenter).Resize(6);
+        _idleVelocity = Vector2.Lerp(_idleVelocity, vecToPlayer, 0.1f);
+        Idle_HoverCenter += _idleVelocity;
 
         var xOffset = MathHelper.Lerp(-IdleHoverXRadius, IdleHoverXRadius, MathF.Sin(Timer * IdleHoverXSpeed) * 0.5f + 0.5f);
         var yOffset = MathHelper.Lerp(-IdleHoverYRadius, IdleHoverYRadius, MathF.Cos(Timer * IdleHoverYSpeed) * 0.5f + 0.5f);
