@@ -325,7 +325,6 @@ public partial class StellaWorld : ModSystem
         passWriter.DisablePass("Micro Biomes");
         passWriter.NextPass(new PassLegacy("World Gen Worlds End", WorldGenWorldsEnd));
         passWriter.NextPass(new PassLegacy("World Gen Ice Ores", WorldGenGlisteningOre));
-        passWriter.NextPass(new PassLegacy("World Gen Flame Ores", WorldGenFlameOre));
         passWriter.NextPass(new PassLegacy("World Gen Dragon Ores", WorldGenDragonpieceOre));
         passWriter.NextPass(new PassLegacy("World Gen Illuria", WorldGenIlluria));
         passWriter.NextPass(new PassLegacy("World Gen Ice Ores", WorldGenFrileOre));
