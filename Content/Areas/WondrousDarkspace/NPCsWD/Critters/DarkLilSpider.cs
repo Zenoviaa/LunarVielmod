@@ -62,6 +62,15 @@ public class DarkLilSpider : ModNPC
         Idle,
         Crawl
     }
+    enum Dir : byte
+    {
+       
+        Right,
+        Up,
+        Left,
+        Down,
+
+    }
     const string ANIM_IDLE = "Idle";
     const string ANIM_CRAWL = "Crawl";
     float _alpha;
@@ -74,6 +83,12 @@ public class DarkLilSpider : ModNPC
         set => NPC.ai[1] = (float)value;
     }
      int SeedOffset => (int)NPC.ai[2];
+    ref float SwapTimer => ref NPC.ai[3];
+    Dir Direction
+    {
+        get => (Dir)NPC.ai[3];
+        set => NPC.ai[3] = (float)value;
+    }
     float IdleTime => 90;
     float CrawlTime => ExtraMath.Osc(90, 240, 0, NPC.whoAmI);
     public override string Texture => TextureRegistry.EmptyTexture;
@@ -146,11 +161,7 @@ public class DarkLilSpider : ModNPC
                 AI_Crawl();
                 break;
         }
-
-
-        //this.AseAnimator.PlayAnimation("Idle", AnimationParams.Default);
-        var down = MoonUtils.GetDownVectorCardinal(NPC.Center, 24);
-        NPC.rotation = Utils.AngleLerp(NPC.rotation, down.ToRotation() - MathHelper.PiOver2, 0.2f);
+        NPC.noGravity = IsNearTile();
 
         NPC.DrawOrigin = new Vector2(15, 9);
         Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
@@ -208,21 +219,122 @@ public class DarkLilSpider : ModNPC
             }
         }
     }
+    void AI_OldCrawlV2()
+    {
+        var down = MoonUtils.GetDownVectorCardinal(NPC.Center, 24);
+        if (down != default)
+            _oldDown = down;
+        var downNormal = _oldDown.SafeNormalize(Vector2.Zero);
+        var tileInFront = (NPC.Center + _wanderVelocity.SafeNormalize(Vector2.Zero) * 16).ToTileCoordinates();
+        var tileUnderneath = (NPC.Center + downNormal * 16).ToTileCoordinates();
+        NPC.velocity = Vector2.Lerp(NPC.velocity, _wanderVelocity, 0.1f);
+        NPC.noGravity = IsNearTile();
+        NPC.spriteDirection = 1;
+        NPC.PlayAnimationLooped(ANIM_CRAWL);
+        SwapTimer--;
+        if (SwapTimer <= 0)
+        {
+            if (MoonUtils.QuickSolid(tileInFront.X, tileInFront.Y))
+            {
+                _wanderVelocity = _wanderVelocity.RotatedBy(-MathHelper.PiOver2);
+                SwapTimer = 15;
+            }
+            else if (!MoonUtils.QuickSolid(tileUnderneath.X, tileUnderneath.Y))
+            {
+                _wanderVelocity = _wanderVelocity.RotatedBy(MathHelper.PiOver2);
+                SwapTimer = 15;
+            }
+
+        }
+
+    }
+
+    bool IsNearTile()
+    {
+        var centerTile = NPC.Center.ToTileCoordinates();
+        for (var i = -1; i <= 1; i++)
+        {
+            for (var j = -1; j <= 1; j++)
+            {
+                var t = centerTile + new Point(i, j);
+                if (MoonUtils.QuickSolid(t.X, t.Y))
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    Vector2 _oldDown;
     void AI_Crawl()
     {
-        if (_gravity == default)
-            _gravity = Vector2.UnitY * 5;
+        if (_wanderVelocity == default)
+            _wanderVelocity = Vector2.UnitX * 3;
         Timer++;
         if (Timer == 1)
         {
-            if (MultiplayerHelper.IsHost)
-            {
-                NPC.ai[2] = Main.rand.Next(2000);
-                _wanderVelocity.X = Main.rand.NextBool(2) ? -1 : 1;
-                NPC.netUpdate = true;
-            }
+
         }
-        AI_OldCrawl();
+        var dirVec = Vector2.UnitX;
+        switch (Direction)
+        {
+            case Dir.Right:
+                dirVec = Vector2.UnitX;
+                break;
+            case Dir.Up:
+                dirVec = -Vector2.UnitY;
+                break;
+            case Dir.Left:
+                dirVec = -Vector2.UnitX;
+                break;
+            case Dir.Down:
+                dirVec = Vector2.UnitY;
+                break;
+        }
+        var tilePosInFront = (NPC.Center + dirVec * 16).ToTileCoordinates();
+
+        var tileInFront = MoonUtils.QuickSolidNoSlope(tilePosInFront.X, tilePosInFront.Y);
+        var nearTile = IsNearTile();
+        switch (Direction)
+        {
+            case Dir.Right:
+                dirVec = Vector2.UnitX;
+
+                if (tileInFront)
+                    Direction = Dir.Up;
+                NPC.QuickStepUp();
+
+                break;
+            case Dir.Up:
+                dirVec = -Vector2.UnitY;
+                if (tileInFront)
+                    Direction = Dir.Left;
+                if (!nearTile)
+                {
+                    Direction = Dir.Right;
+                }
+ 
+                break;
+            case Dir.Left:
+                dirVec = -Vector2.UnitX;
+                if (tileInFront)
+                    Direction = Dir.Down;
+                break;
+            case Dir.Down:
+                dirVec = Vector2.UnitY;
+                if (tileInFront)
+                    Direction = Dir.Right;
+                break;
+        }
+
+        var targetVelocity = dirVec * 3;
+        var targetRotation = dirVec.ToRotation();
+        NPC.velocity = Vector2.Lerp(NPC.velocity, targetVelocity, 0.2f);
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, targetRotation, 0.1f);
+
+        NPC.PlayAnimationLooped(ANIM_CRAWL);
+        NPC.spriteDirection = 1;
+
         //FaceMovement();
         if (Timer >= CrawlTime)
         {

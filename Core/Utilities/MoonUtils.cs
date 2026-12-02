@@ -151,10 +151,17 @@ public static class MoonUtils
         return down;
     }
 
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool QuickSolid(int x, int y)
     {
         return Main.tile[x,y].HasTile && Main.tileSolid[Main.tile[x, y].TileType];
+    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool QuickSolidNoSlope(int x, int y)
+    {
+        var t = Main.tile[x, y];
+        return t.HasTile && Main.tileSolid[t.TileType] && t.Slope == Terraria.ID.SlopeType.Solid;
     }
     public static WeightedTile NextAirTile(List<WeightedTile> tiles, FastRandom random)
     {
