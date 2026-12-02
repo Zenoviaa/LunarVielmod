@@ -151,7 +151,8 @@ public class DarkCrawler : ModNPC
         {
             NPC.PlayAnimationLooped("NoMove");
         }
-
+        var down = MoonUtils.GetDownVector(NPC.Center, 64);
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, down.ToRotation() - MathHelper.PiOver2, 0.1f);
         NPC.DrawOrigin = new Vector2(44, 34);
         Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
     }

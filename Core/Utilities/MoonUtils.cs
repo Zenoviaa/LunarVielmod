@@ -114,6 +114,22 @@ public static class MoonUtils
             return (r * (max - min) + min);
         }
     }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 GetDownVector(Vector2 position, float maxDistance)
+    {
+        Vector2 down = Vector2.Zero;
+        foreach (var direction in Vector2.OctagonalOffsets)
+        {
+            var dist = maxDistance;
+            var hitPoint = CollisionHelper.SolidTileRayCast(position, direction, dist);
+            var dq = Vector2.DistanceSquared(position, hitPoint);
+            down += direction * MathHelper.Lerp(1f, 0f, dq / (dist * dist));
+        }
+        down /= 8F;
+        return down;
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool QuickSolid(int x, int y)
     {

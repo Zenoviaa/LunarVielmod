@@ -1,6 +1,7 @@
 ﻿
 using Stellamod.Assets;
 using Stellamod.Common;
+using Stellamod.Common.Particles;
 using Stellamod.Core.NPCHelpers;
 using System;
 using System.IO;
@@ -158,7 +159,17 @@ public class DarkButterfly : ModNPC
             WanderTimer = 120;
             NPC.netUpdate = true;
         }
-
+        if (MRand.NextBool(100))
+        {
+            var top = NPC.Center;
+            var randPos = top + MRand.NextVector2Circular(64);
+            PS.HypnoticSparkle.Spawn(new()
+            {
+                position = randPos,
+                scale = 0.6F,
+                timeLeft = 120,
+            });
+        }
         //this.AseAnimator.PlayAnimation("Idle", AnimationParams.Default);
         NPC.PlayAnimationLooped(ANIM_IDLE);
         Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);

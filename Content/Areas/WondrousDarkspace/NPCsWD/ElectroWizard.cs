@@ -826,7 +826,7 @@ public class ElectroWizard : ModNPC,
         var glow = AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset;
         var drawer = SpritebatchDrawer.FromTextureWhite(glow);
         drawer.worldPosition = NPC.Center;
-        drawer.color = new Color(5, 25, 25, 0);
+        drawer.color = new Color(5, 25, 75, 0);
         drawer.scale = new Vector2(0.4f);
         spriteBatch.Draw(drawer);
         return false;
