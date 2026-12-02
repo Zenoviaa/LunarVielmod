@@ -817,7 +817,8 @@ public class ElectroWizard : ModNPC,
             for (var i = 0; i < NPC.oldPos.Length; i++)
             {
                 var pos = NPC.oldPos[i] + NPC.Size * 0.5f;
-                var color = Color.Lerp(Color.OrangeRed, Color.Transparent, i / (float)NPC.oldPos.Length) * _afAlpha * 0.2f;
+                var color = Color.Lerp(Color.SkyBlue, Color.Transparent, i / (float)NPC.oldPos.Length) * _afAlpha * 0.2f;
+                color.A = 0;
                 NPC.DrawAnimator(spriteBatch, color, pos);
             }
         }
