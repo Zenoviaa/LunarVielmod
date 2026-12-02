@@ -727,27 +727,6 @@ outliner.Shader, Main.Transform);
     }
 
 
-    private void CopyWaterTarget()
-    {
-        //So we'er copying the water target here cause it doesn't render every frame
-        //This seems kinda stupid for performance but I'm not sure how to fix that jiterring issue otherwise?
-        GraphicsDevice graphicsDevice = Main.graphics.GraphicsDevice;
-        graphicsDevice.SetRenderTarget(Main.waterTarget);
-        graphicsDevice.Clear(Microsoft.Xna.Framework.Color.Transparent);
-
-        SpriteBatch spriteBatch = Main.spriteBatch;
-        spriteBatch.Begin();
-        WaterHelpers.DrawWaters(Main.instance, isBackground: false);
-
-        Main.sceneWaterPos.X = Main.screenPosition.X - Main.offScreenRange;
-        Main.sceneWaterPos.Y = Main.screenPosition.Y - Main.offScreenRange;
-
-        spriteBatch.End();
-        graphicsDevice.SetRenderTarget(null);
-
-  
-    }
-
 
     private void ApplyScreenOffset(float scale)
     {

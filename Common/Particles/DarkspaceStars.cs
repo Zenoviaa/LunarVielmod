@@ -119,8 +119,7 @@ public class DarkspaceStars : ParticleUpdater<DarkspaceStars.Data>
                 SamplerState.PointWrap,
                 DepthStencilState.None,
                 Main.Rasterizer,
-                eff.Shader,
-                Main.BackgroundViewMatrix.TransformationMatrix);
+                eff.Shader);
 
             //     spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, Main.Rasterizer, eff.Shader, Main.BackgroundViewMatrix.TransformationMatrix);
             spriteBatch.Draw(starsTexture.Value,
@@ -137,7 +136,7 @@ public class DarkspaceStars : ParticleUpdater<DarkspaceStars.Data>
         var maskPass = AssetReferences.Effects.MaskA.CreatePixelPass();
         maskPass.Parameters.maskTexture = maskTarget;
         maskPass.Apply();
-        spriteBatch.Begin(oldParameters with { effect = maskPass.Shader});
+        spriteBatch.Begin(oldParameters with { effect = maskPass.Shader, matrix = Matrix.Identity});
         spriteBatch.Draw(starryTarget, Vector2.Zero, Color.White);
         spriteBatch.Draw(starryTarget2, Vector2.Zero, Color.White);
         spriteBatch.End();
