@@ -42,7 +42,8 @@ namespace Stellamod.Helpers
         RoyalSTARR=29,
         Sporedom=30,
         Rek=31,
-        Prismadolph = 32
+        Prismadolph = 32,
+        Harpis = 33
     }
 
     public class Flawless : ModBuff

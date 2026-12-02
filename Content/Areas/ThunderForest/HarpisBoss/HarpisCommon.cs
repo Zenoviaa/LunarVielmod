@@ -1,4 +1,7 @@
-﻿namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
+﻿using Stellamod.Common.Particles;
+using Terraria;
+
+namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public static class HarpisCommon
 {
@@ -7,12 +10,24 @@ public static class HarpisCommon
     {
 
     }
+    public static void PlayGruntReadySound(Vector2 pos)
+    {
+
+    }
     public static void PlayFeatherLodgeSound(Vector2 pos)
     {
 
     }
 
+    public static void PlayFeatherThrowSound(Vector2 pos)
+    {
+
+    }
     public static void PlayFeatherBoomSound(Vector2 pos)
+    {
+
+    }
+    public static void PlayLoseSound(Vector2 pos)
     {
 
     }
@@ -32,6 +47,23 @@ public static class HarpisCommon
 
     }
 
+    public static void MakeFeatherBurstEffect(Vector2 pos, Vector2 velocity)
+    {
+        var burst = ParticleUtils.ParticleFactory.FromSmallBurst(pos, pos + velocity, TriColorPalette.Silver, new Vector2(4, 15));
+        ParticleUtils.CreateSwirlingDustBurst2(burst);
+        for(var n = 0; n < 8; n++)
+        {
+            var v = velocity.RotatedBy(MRand.NextFloat(-0.3f, 0.3F)) * MRand.NextFloat(0.6f, 1f);
+            var p = pos + MRand.NextVector2Circular(32, 32);
+            PS.HarpisFeather.Spawn(new()
+            {
+                position = p,
+                velocity = v,
+                timeLeft = 120 + MRand.Next(-30, 0),
+            });
+        }
+    }
+
     public static void MakeFeatherDeathEffect(Vector2 pos, Vector2 velocity)
     {
 
@@ -43,18 +75,43 @@ public static class HarpisCommon
 
     }
 
-    public static void MakeEggShellParticle(Vector2 pos, Vector2 velocity)
+    public static void MakeEggShellParticle(Vector2 pos, Vector2 velocity, bool isBig)
     {
-
+        if (isBig)
+        {
+            PS.HarpisEggShell.Spawn(new()
+            {
+                position = pos,
+                velocity = velocity,
+                frame = MRand.Next(4, 8),
+                timeLeft = 120,
+            });
+        }
+        else
+        {
+            PS.HarpisEggShell.Spawn(new()
+            {
+                position = pos,
+                velocity = velocity,
+                frame = MRand.Next(0, 4),
+                timeLeft = 120,
+            });
+        }
     }
 
     public static void MakeEggParticle(Vector2 pos, Vector2 velocity)
     {
 
+  
     }
 
     public static void MakeFeatherParticle(Vector2 pos, Vector2 velocity)
     {
-
+        PS.HarpisFeather.Spawn(new()
+        {
+            position = pos,
+            velocity = velocity,
+            timeLeft = 120 + MRand.Next(-30, 0),
+        });
     }
 }

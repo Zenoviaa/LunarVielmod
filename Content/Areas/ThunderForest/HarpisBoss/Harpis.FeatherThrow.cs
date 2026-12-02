@@ -1,11 +1,181 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
+using Terraria;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+    ref Vector2 FeatherThrow_SideToGoOn => ref _vec1;
+    ref Vector2 FeatherThrow_InitialVelocity => ref _vec2;
+    int Damage_FeatherThrow => 34;
+
+    float FeatherThrow_NumFeathersToThrow => 5;
+    float FeatherThrow_NumFeathersFinalWave => 9;
+    float FeatherThrow_Spread => 2.5F;
+    float FeatherThrow_ReallyReadyTime => 45;
+    float FeatherThrow_ReadyTime => 60;
+    float FeatherThrow_ThrustSpeed => 7;
+    float FeatherThrow_ThrowSpeed => 12;
+    float FeatherThrow_ThrowTime => 45;
+    float FeatherThrow_EndTime => 30;
+    Vector2 GetFeatherThrowSideOffset(float side)
+    {
+        return new Vector2(side * 128, 0);
+    }
+
+    void AI_FeatherThrow()
+    {
+        Timer++;
+        switch (AttackCycle)
+        {
+            case 0:
+                {
+                    if (Timer == 1)
+                    {
+                        NPC.TargetClosest();
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            FeatherThrow_SideToGoOn = GetFeatherThrowSideOffset(MRand.NextBool(2) ? -1 : 1);
+                            NPC.netUpdate = true;
+                        }
+                        FeatherThrow_InitialVelocity = NPC.velocity;
+                        HarpisCommon.PlayGruntReadySound(NPC.Center);
+                    }
+                    _targetAfterImageAlpha = 1f;
+                    var ratio = Timer / FeatherThrow_ReadyTime;
+                    var ease = EasingFunction.InSine(ratio);
+                    var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn;
+                    var velToGoTo = Vector2.Lerp(FeatherThrow_InitialVelocity, (posToGoTo - NPC.Center), ease);
+                    NPC.velocity = velToGoTo;
+                    NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
+                    NPC.SpriteFaceTarget();
+                    NPC.PlayAnimationLooped(ANIM_IDLE);
+                    _outliner.warning = true;
+                    if (Timer >= FeatherThrow_ReadyTime)
+                    {
+                        Timer = 0;
+                        AttackCycle++;
+                    }
+                }
+                break;
+            case 1:
+                {
+                    var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn;
+                    var velToGoTo = (posToGoTo - NPC.Center);
+                    NPC.velocity = velToGoTo;
+                    NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
+                    NPC.SpriteFaceTarget();
+                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+                    _outliner.warning = true;
+                    if (AttackCount >= 2)
+                    {
+                        if (Timer % 15 == 0)
+                        {
+                            PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.White, 15, 252);
+                        }
+                    }
+
+                    if (Timer >= FeatherThrow_ReallyReadyTime)
+                    {
+                        Timer = 0;
+                        AttackCycle++;
+                        if (AttackCount >= 2)
+                        {
+                            AttackCycle = 10;
+                        }
+                    }
+                }
+                break;
+            case 2:
+                {
+                    _targetAfterImageAlpha = 1f;
+                    if (Timer == 1)
+                    {
+                        NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(FeatherThrow_ThrustSpeed);
+                        HarpisCommon.PlayFeatherThrowSound(NPC.Center);
+                        HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            var firer = ProjFirer.From<HarpisDeadlyFeather>(NPC);
+                            firer.damage = Damage_FeatherThrow;
+                            var numFeathers = FeatherThrow_NumFeathersToThrow;
+                            var halfSpread = FeatherThrow_Spread * 0.5F;
+                            var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
+                            for (var f = 0F; f < numFeathers; f++)
+                            {
+                                var ratio = f / numFeathers;
+                                var radians = MathHelper.Lerp(-halfSpread, halfSpread, ratio);
+                                firer.velocity = dir.RotatedBy(radians) * FeatherThrow_ThrowSpeed;
+                                firer.New();
+                            }
+                        }
+                    }
+
+                    _outliner.attacking = true;
+                    NPC.velocity *= 0.96F;
+                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    if (Timer >= FeatherThrow_ThrowTime)
+                    {
+                        Timer = 0;
+                        AttackCount++;
+                        if (AttackCount >= 3)
+                        {
+                            AttackCycle++;
+                        }
+                        else
+                        {
+                            AttackCycle = 0;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                {
+                    NPC.velocity *= 0.96F;
+                    if (Timer >= FeatherThrow_EndTime)
+                    {
+                        SwitchState(AIState.Idle);
+                    }
+
+                }
+                break;
+            case 10:
+                {
+                    _targetAfterImageAlpha = 1f;
+                    if (Timer % 15 == 0 && Timer < 50)
+                    {
+                        NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+                        NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(FeatherThrow_ThrustSpeed);
+                        HarpisCommon.PlayFeatherThrowSound(NPC.Center);
+                        HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            var firer = ProjFirer.From<HarpisDeadlyFeather>(NPC);
+                            firer.damage = Damage_FeatherThrow;
+                            var numFeathers = FeatherThrow_NumFeathersToThrow;
+                            var halfSpread = FeatherThrow_Spread * 0.5F;
+                            var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
+                            for (var f = 0F; f < numFeathers; f++)
+                            {
+                                var ratio = f / numFeathers;
+                                var radians = MathHelper.Lerp(-halfSpread, halfSpread, ratio);
+                                firer.velocity = dir.RotatedBy(radians) * FeatherThrow_ThrowSpeed;
+                                firer.New();
+                            }
+                        }
+                    }
+
+                    _outliner.attacking = true;
+                    NPC.velocity *= 0.96F;
+                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    if (Timer >= FeatherThrow_ThrowTime)
+                    {
+                        Timer = 0;
+                        AttackCycle = 3;
+                    }
+                }
+                break;
+        }
+    }
+
 }

@@ -8,4 +8,11 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+
+    void AI_EggThrow()
+    {
+
+    }
+
+
 }

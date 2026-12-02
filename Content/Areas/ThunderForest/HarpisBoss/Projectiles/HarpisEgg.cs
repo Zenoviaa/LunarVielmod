@@ -232,7 +232,7 @@ public class HarpisEgg : ModProjectile,
             var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
             var vel = (pos - Projectile.Center);
             vel = vel.SafeNormalize(Vector2.Zero) * MRand.NextFloat(4F, 12f);
-            HarpisCommon.MakeEggShellParticle(pos, vel);
+            HarpisCommon.MakeEggShellParticle(pos, vel, IsFake);
         }
     }
 

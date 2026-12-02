@@ -1,7 +1,9 @@
 ﻿using ReLogic.Content;
+using Stellamod.Core.Camera;
 using Stellamod.Core.NPCHelpers;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,6 +27,8 @@ public partial class Harpis : ScarletBoss
         Tornado_Dive,
     }
 
+    Vector2 _vec1;
+    Vector2 _vec2;
     float _afterImageAlpha;
     float _targetAfterImageAlpha;
     private Outliner _outliner;
@@ -34,8 +38,8 @@ public partial class Harpis : ScarletBoss
         get => (AIState)NPC.ai[1];
         set => NPC.ai[1] = (float)value;
     }
-
-
+    ref float AttackCycle => ref NPC.ai[2];
+    ref float AttackCount => ref NPC.ai[3];
     PatternManager<AIState> AttackPattern
     {
         get
@@ -53,12 +57,55 @@ public partial class Harpis : ScarletBoss
         }
     }
 
+    ref Vector2 SpawnInitialVelocity => ref _vec1;
+
+    ref Vector2 Idle_InitialVelocity => ref _vec1;
+    ref Vector2 Idle_HoverCenter => ref _vec2;
+
+    float IdleHoverXRadius => 128;
+    float IdleHoverYRadius => 96;
+    float IdleHoverXSpeed => 0.1F;
+    float IdleHoverYSpeed => 0.4F;
+
     public override string Texture => TextureRegistry.EmptyTexture;
     public override Asset<Texture2D> BossBarTextureAsset => AssetReferences.Assets.Textures.ThunderForest.Harpis.Harpis_BossBar.Asset;
     public override Asset<Texture2D> BossIconTextureAsset => AssetReferences.Assets.Textures.ThunderForest.Harpis.Harpis_BossIcon.Asset;
+
+    float DespawnTime => 100;
+    float SpawnTime => 90;
+    float IdleTime => 90;
+
+    float DeathReadyTime => 60;
+    float DeathReadyAnnoyedTime => 120;
+    float DeathTime => 240;
+    Vector2 SpawnHoverOffset => new Vector2(0, -120);
+    #region Animations
+
+    const string ANIM_IDLE = "Idle";
+    const string ANIM_FEATHERTHROWREADY = "FeatherThrowReady";
+    const string ANIM_FEATHERTHROW = "FeatherThrow";
+    const string ANIM_LONGDASH = "LongDash";
+    const string ANIM_LONGDASHLOOP = "LongDashLoop";
+    const string ANIM_TORNADOSPINREADY = "TornadoSpinReady";
+    const string ANIM_TORNADODIVESPIN = "TornadoDiveSpin";
+    const string ANIM_ANNOYED = "Annoyed";
+    #endregion
     public override bool CanHitPlayer(Player target, ref int cooldownSlot)
     {
         return false;
+    }
+
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        base.SendExtraAI(writer);
+        writer.WriteVector2(_vec1);
+        writer.WriteVector2(_vec2);
+    }
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        base.ReceiveExtraAI(reader);
+        _vec1 = reader.ReadVector2();
+        _vec2 = reader.ReadVector2();
     }
 
     public override void SetStaticDefaults()
@@ -72,18 +119,222 @@ public partial class Harpis : ScarletBoss
     public override void SetDefaults()
     {
         base.SetDefaults();
-        NPC.width = 128;
-        NPC.height = 158;
+        NPC.width = NPC.height = 64;
         NPC.damage = 50;
-        NPC.defense = 5;
-        NPC.lifeMax = 5200;
+        NPC.defense = 24;
+        NPC.lifeMax = 12000;
         NPC.knockBackResist = 0f;
 
         NPC.boss = true;
         NPC.npcSlots = 30;
+        NPC.noGravity = true;
 
-        Music = MusicLoader.GetMusicSlot(Mod, "Assets/Music/NostalgicFoe");
+        if(!Main.dedServ)
+            Music = AssetReferences.Assets.Music.NostalgicFoe.Slot;
         NPC.HitSound = SoundID.NPCHit1;
         NPC.DeathSound = SoundID.NPCDeath1;
+    }
+
+    public override void AI()
+    {
+        base.AI();
+        if (!NPC.HasValidTarget)
+        {
+            NPC.TargetClosest();
+            if (!NPC.HasValidTarget && State != AIState.Despawn)
+                SwitchState(AIState.Despawn);
+        }
+
+        _targetAfterImageAlpha = 0f;
+        _outliner.SetDefaults();
+        switch (State)
+        {
+            case AIState.Spawn:
+                AI_Spawn();
+                break;
+            case AIState.Despawn:
+                AI_DeSpawn();
+                break;
+            case AIState.Idle:
+                AI_Idle();
+                break;
+            case AIState.Death:
+                AI_Death();
+                break;
+            case AIState.Feather_Throw:
+                AI_FeatherThrow();
+                break;
+            case AIState.Egg_Throw:
+                AI_EggThrow();
+                break;
+            case AIState.Infinity_Dash:
+                AI_InfinityDash();
+                break;
+            case AIState.Tornado_Dive:
+                AI_TornadoDive();
+                break;
+
+        }
+        NPC.DrawOrigin = new Vector2(76, 64);
+        _afterImageAlpha = MathHelper.Lerp(_afterImageAlpha, _targetAfterImageAlpha, 0.1f);
+        _outliner.Update();
+    }
+
+    void ChooseAttack()
+    {
+        var state = AttackPattern.NextPattern();
+        SwitchState(state);
+        SwitchState(AIState.Feather_Throw);
+    }
+
+    void SwitchState(AIState state)
+    {
+        if (MultiplayerHelper.IsHost)
+        {
+            Timer = 0;
+            State = state;
+            AttackCycle = 0;
+            AttackCount = 0;
+            NPC.netUpdate = true;
+        }
+    }
+    public override bool AllowNameplateToBeShown()
+    {
+        return State != AIState.Spawn;
+        //return base.AllowNameplateToBeShown();
+    }
+    void AI_Spawn()
+    {
+        Timer++;
+        if(Timer == 1)
+        {
+            SpawnInitialVelocity = NPC.velocity;
+            NPC.TargetClosest();
+            HarpisCommon.PlayGruntReadySound(NPC.Center);
+        }
+
+
+        var spawnRatio = Timer / SpawnTime;
+        var easeSpawn = EasingFunction.InOutSine(spawnRatio);
+        var posToMoveTo = NPC.PlayerImTargeting.Center + SpawnHoverOffset;
+        var velToMoveTo = posToMoveTo - NPC.Center;
+        var myVel = Vector2.Lerp(SpawnInitialVelocity, velToMoveTo, easeSpawn);
+        NPC.velocity = myVel;
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.05f, 0.1f);
+        NPC.PlayAnimationLooped(ANIM_IDLE);
+        NPC.SpriteFaceTarget();
+        if (MoonUtils.Rand.NextBool(16))
+        {
+            HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(1, 1));
+        }
+
+        if(Timer >= SpawnTime)
+        {
+            SwitchState(AIState.Idle);
+        }
+    }
+
+    void AI_DeSpawn()
+    {
+        Timer++;
+        NPC.velocity.X *= 0.96F;
+        NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, -0.1f, 0.1f);
+        var rot = NPC.velocity.X * 0.05F;
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, rot, 0.1f);
+        NPC.PlayAnimationLooped(ANIM_IDLE);
+        NPC.FaceDirectionsToVelocity();
+        if (Timer >= DespawnTime)
+        {
+            NPC.active = false;
+        }
+    }
+
+    void AI_Idle()
+    {
+
+        //I want her to anchor at where she's at and basically fly back and forth while going up and down
+        //So two sin waves from a center point
+        //And she's facing you while doing this, p-simple
+        Timer++;
+        if(Timer == 1)
+        {
+            Idle_HoverCenter = NPC.Center;
+            Idle_InitialVelocity = NPC.velocity;
+        }
+
+        var xOffset = MathHelper.Lerp(-IdleHoverXRadius, IdleHoverXRadius, MathF.Sin(Timer * IdleHoverXSpeed) * 0.5f + 0.5f);
+        var yOffset = MathHelper.Lerp(-IdleHoverYRadius, IdleHoverYRadius, MathF.Cos(Timer * IdleHoverYSpeed) * 0.5f + 0.5f);
+        var posToMoveTo = Idle_HoverCenter + new Vector2(xOffset, yOffset);
+        var velToMoveTo = Vector2.Lerp(Idle_InitialVelocity, posToMoveTo - NPC.Center, EasingFunction.InOutSine(Timer / 35F));
+        NPC.velocity = velToMoveTo;
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.05f, 0.1f);
+        NPC.PlayAnimationLooped(ANIM_IDLE);
+        NPC.SpriteFaceTarget();
+        if (Timer >= IdleTime)
+        {
+            ChooseAttack();
+        }
+    }
+
+    void AI_Death()
+    {
+        //Pause for a bit and then fly up off screen and die
+        Timer++;
+        if(Timer == 1)
+        {
+            HarpisCommon.PlayLoseSound(NPC.Center);
+        }
+
+        if(Timer < DeathReadyTime)
+        {
+            CameraTargetSystem.AddTarget(NPC.Center);
+            NPC.velocity *= 0.96F;
+            NPC.PlayAnimationOneShot(ANIM_TORNADOSPINREADY);
+        }
+        else if(Timer < DeathReadyAnnoyedTime)
+        {
+            CameraTargetSystem.AddTarget(NPC.Center);
+            NPC.velocity *= 0.96F;
+            NPC.PlayAnimationLooped(ANIM_ANNOYED);
+        }
+        else
+        {
+            NPC.velocity.X *= 0.96F;
+            var targetY = MathF.Sin(Timer * 0.5F) - 1f;
+            NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, targetY, 0.1f);
+            NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.1f);
+            NPC.PlayAnimationLooped(ANIM_IDLE);
+            NPC.SpriteFaceTarget();
+            if (MRand.NextBool(8))
+            {
+                HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(1, 1));
+            }
+            if (Timer >= DeathTime)
+            {
+                NPC.Kill();
+            }
+        }
+    }
+
+
+    public override void HitEffect(NPC.HitInfo hit)
+    {
+        base.HitEffect(hit);
+        if (MRand.NextBool(16))
+        {
+            HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(4, 4));
+        }
+        if(NPC.life <= 0)
+        {
+            NPC.life = 1;
+            if (State != AIState.Death)
+                SwitchState(AIState.Death);
+        }
+    }
+
+    public override void OnKill()
+    {
+        base.OnKill();
+        DownedBossTracker.ClearFlag(DownedBossFlag.Harpis);
     }
 }

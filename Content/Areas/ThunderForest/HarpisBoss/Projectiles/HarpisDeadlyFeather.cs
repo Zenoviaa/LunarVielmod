@@ -6,7 +6,13 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 public class HarpisDeadlyFeatherLodged : ModProjectile
 {
     ref float Timer => ref Projectile.ai[0];
+    int Frame => (int)Projectile.ai[1];
     public override string Texture => AssetReferences.Assets.Textures.ThunderForest.Harpis.HarpisDeadlyFeather.KEY;
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        Main.projFrames[Type] = 2;
+    }
     public override void SetDefaults()
     {
         base.SetDefaults();
@@ -28,6 +34,7 @@ public class HarpisDeadlyFeatherLodged : ModProjectile
             HarpisCommon.MakeFeatherLodgeEffect(Projectile.Center, Projectile.velocity);
             HarpisCommon.PlayFeatherLodgeSound(Projectile.Center);
         }
+        Projectile.frame = Frame;
     }
 
     public override bool ShouldUpdatePosition()
@@ -56,7 +63,7 @@ public class HarpisDeadlyFeather : ModProjectile,
     {
         base.SetStaticDefaults();
         Projectile.SetTrailCacheLength(16);
-        Main.projFrames[Type] = 3;
+        Main.projFrames[Type] = 2;
     }
 
     public override void SetDefaults()
@@ -101,6 +108,7 @@ public class HarpisDeadlyFeather : ModProjectile,
         if (this.OwnedByLocalClient())
         {
             var firer = ProjFirer.From<HarpisDeadlyFeatherLodged>(Projectile);
+            firer.ai1 = Frame;
             firer.New();
         }
         return base.OnTileCollide(oldVelocity);
