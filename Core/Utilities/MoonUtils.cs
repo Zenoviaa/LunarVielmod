@@ -3,6 +3,7 @@ using Stellamod.Common.MeteorHammerSystem;
 using Stellamod.Core.Astar;
 using Stellamod.Core.SwingSystem;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using Terraria;
@@ -75,6 +76,11 @@ public static class MRand
     }
 }
 
+public readonly record struct WeightedTile(Point TIle, Vector2 World, float Weight)
+{
+
+}
+
 /// <summary>
 ///  A collection of common functions for implementing projectiles and npcs
 /// </summary>
@@ -131,9 +137,100 @@ public static class MoonUtils
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 GetDownVectorCardinal(Vector2 position, float maxDistance)
+    {
+        Vector2 down = Vector2.Zero;
+        foreach (var direction in Vector2.CardinalOffsets)
+        {
+            var dist = maxDistance;
+            var hitPoint = CollisionHelper.SolidTileRayCast(position, direction, dist);
+            var dq = Vector2.DistanceSquared(position, hitPoint);
+            down += direction * MathHelper.Lerp(1f, 0f, dq / (dist * dist));
+        }
+        down /= 4F;
+        return down;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool QuickSolid(int x, int y)
     {
         return Main.tile[x,y].HasTile && Main.tileSolid[Main.tile[x, y].TileType];
+    }
+
+    public static WeightedTile NextAirTile(List<WeightedTile> tiles)
+    {
+        //default value
+        if(tiles.Count <= 0)
+        {
+            return new(new Point(1, 1), new Vector2(1, 1), 1);
+        }
+
+        var totalWeight = 0;
+        foreach(var tile in tiles)
+        {
+            totalWeight += (int)tile.Weight;
+        }
+        var currentWeight = 0;
+        var rand = MoonUtils.Rand.Next(0, totalWeight);
+        for(var i = 0; i < tiles.Count; i++)
+        {
+            var tile =  tiles[i];
+            currentWeight += (int)tile.Weight;
+            if (rand < currentWeight)
+            {
+                return tile;
+            }
+      
+        }
+        return tiles[0];
+    }
+    public static List<WeightedTile> GetAirTilesAroundTouchingAir(Point centerTile, Vector2 currentVelocity)
+    {
+        var centerWorld = centerTile.ToWorldCoordinates();
+        currentVelocity = currentVelocity.SafeNormalize(Vector2.Zero);
+        List<WeightedTile> tiles = new();
+        for(var i = -1; i <= 1; i++)
+        {
+            for(var j = -1; j <= 1; j++)
+            {
+                if (i == 0 && j == 0)
+                    continue;
+                var offset = new Point(i, j);
+                var tilePoint = centerTile + offset;
+                if (tilePoint.X <= 1 || tilePoint.X >= Main.maxTilesX - 1 || tilePoint.Y <= 1 || tilePoint.Y >= Main.maxTilesY - 1)
+                    continue;
+
+                var tile = Main.tile[tilePoint];
+                if (MoonUtils.QuickSolid(tilePoint.X, tilePoint.Y))
+                    continue;
+
+                bool IsTouchingGround(Point c)
+                {
+                    for (var x = -1; x <= 1; x++)
+                    {
+                        for (var y = -1; y <= 1; y++)
+                        {
+                            if (x == 0 && y == 0)
+                                continue;
+                            var adjTilePoint = c + new Point(x, y);
+                            if (MoonUtils.QuickSolid(adjTilePoint.X, adjTilePoint.Y))
+                                return true;
+                        }
+                    }
+                    return false;
+                }
+         
+                if ( IsTouchingGround(tilePoint))
+                {
+                    var otherTileWorld = tilePoint.ToWorldCoordinates();
+                    var diff = (otherTileWorld - centerWorld).SafeNormalize(Vector2.Zero);
+                    var weight = Vector2.Dot(diff, currentVelocity);
+                    weight = MathHelper.Clamp(weight, 0.01f, 1f) * 100000;
+                    tiles.Add(new(tilePoint, otherTileWorld, weight));
+                }
+            }
+        }
+        return tiles;
     }
     public static (float angle1, float angle2) SolveTwoLimbIK(Vector2 position, float arm1, float arm2, bool elbowUp)
     {
