@@ -156,7 +156,33 @@ public static class MoonUtils
     {
         return Main.tile[x,y].HasTile && Main.tileSolid[Main.tile[x, y].TileType];
     }
+    public static WeightedTile NextAirTile(List<WeightedTile> tiles, FastRandom random)
+    {
+        //default value
+        if (tiles.Count <= 0)
+        {
+            return new(new Point(1, 1), new Vector2(1, 1), 1);
+        }
 
+        var totalWeight = 0;
+        foreach (var tile in tiles)
+        {
+            totalWeight += (int)tile.Weight;
+        }
+        var currentWeight = 0;
+        var rand = random.Next(0, totalWeight);
+        for (var i = 0; i < tiles.Count; i++)
+        {
+            var tile = tiles[i];
+            currentWeight += (int)tile.Weight;
+            if (rand < currentWeight)
+            {
+                return tile;
+            }
+
+        }
+        return tiles[0];
+    }
     public static WeightedTile NextAirTile(List<WeightedTile> tiles)
     {
         //default value

@@ -1,10 +1,12 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common;
 using Stellamod.Core.NPCHelpers;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Utilities;
 using static Terraria.GameContent.Bestiary.IL_BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions;
 
 namespace Stellamod.Content.Areas.WondrousDarkspace.NPCsWD.Critters;
@@ -44,7 +46,16 @@ public class DarkLilSpiderItem : ModItem
 
 public class DarkLilSpider : ModNPC
 {
+    FastRandom Random
+    {
+        get
+        {
 
+
+            return new(NPC.whoAmI + SeedOffset);
+          //  return field;
+        }
+    }
     Vector2 _gravity;
     enum AIState : byte
     {
@@ -62,6 +73,7 @@ public class DarkLilSpider : ModNPC
         get => (AIState)NPC.ai[1];
         set => NPC.ai[1] = (float)value;
     }
+     int SeedOffset => (int)NPC.ai[2];
     float IdleTime => 90;
     float CrawlTime => ExtraMath.Osc(90, 240, 0, NPC.whoAmI);
     public override string Texture => TextureRegistry.EmptyTexture;
@@ -165,7 +177,7 @@ public class DarkLilSpider : ModNPC
     {
         var tiles = MoonUtils.GetAirTilesAroundTouchingAir(NPC.Center.ToTileCoordinates(), NPC.velocity);
         var down = MoonUtils.GetDownVectorCardinal(NPC.Center, 24);
-        var nextTile = MoonUtils.NextAirTile(tiles);
+        var nextTile = MoonUtils.NextAirTile(tiles, Random);
         var vel = (nextTile.World - NPC.Center).SafeNormalize(Vector2.Zero) * 2;
 
         NPC.velocity = Vector2.Lerp(NPC.velocity, vel, 0.1f);
@@ -205,6 +217,7 @@ public class DarkLilSpider : ModNPC
         {
             if (MultiplayerHelper.IsHost)
             {
+                NPC.ai[2] = Main.rand.Next(2000);
                 _wanderVelocity.X = Main.rand.NextBool(2) ? -1 : 1;
                 NPC.netUpdate = true;
             }
