@@ -268,8 +268,16 @@ public partial class Harpis : ScarletBoss
             Idle_InitialVelocity = NPC.velocity;
         }
 
-        var vecToPlayer = (NPC.PlayerImTargeting.Center - Idle_HoverCenter).Resize(6);
-        _idleVelocity = Vector2.Lerp(_idleVelocity, vecToPlayer, 0.1f);
+        if(Vector2.DistanceSquared(NPC.PlayerImTargeting.Center, Idle_HoverCenter) > 252 * 252)
+        {
+            var vecToPlayer = (NPC.PlayerImTargeting.Center - Idle_HoverCenter).Resize(6);
+            _idleVelocity = Vector2.Lerp(_idleVelocity, vecToPlayer, 0.1f);
+        }
+        else
+        {
+            _idleVelocity *= 0.96F;
+        }
+
         Idle_HoverCenter += _idleVelocity;
 
         var xOffset = MathHelper.Lerp(-IdleHoverXRadius, IdleHoverXRadius, MathF.Sin(Timer * IdleHoverXSpeed) * 0.5f + 0.5f);

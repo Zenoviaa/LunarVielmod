@@ -1,5 +1,6 @@
 ﻿using Stellamod.Common.Particles;
 using Terraria;
+using Terraria.Audio;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
@@ -21,7 +22,9 @@ public static class HarpisCommon
 
     public static void PlayFeatherThrowSound(Vector2 pos)
     {
-
+        SoundStyle soundStyle = AssetRegistry.Sounds.Jiitas.JiitasKnifeThrow;
+        soundStyle.PitchVariance = 0.4f;
+        SoundEngine.PlaySound(soundStyle, pos);
     }
     public static void PlayFeatherBoomSound(Vector2 pos)
     {

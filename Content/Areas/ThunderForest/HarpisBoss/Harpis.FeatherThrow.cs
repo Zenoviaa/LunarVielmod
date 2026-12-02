@@ -203,6 +203,7 @@ public partial class Harpis
                     _outliner.attacking = true;
                     NPC.velocity *= 0.96F;
                     NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    NPC.FaceDirectionsToVelocity();
                     if (Timer >= FeatherThrow_ThrowTime)
                     {
                         Timer = 0;
