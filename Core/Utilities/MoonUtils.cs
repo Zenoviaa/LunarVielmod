@@ -55,6 +55,16 @@ public static class MRand
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool NextBool(int denom) => _random.NextBool(denom);
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static float NextFloat(float min, float max)
+    {
+        return (_random.NextSingle() * (max - min)) + min;
+    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static int Next(int min, int max)
+    {
+        return _random.Next(min, max);
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Vector2 NextVector2CircularEdge(float halfWidth, float halfHeight)
