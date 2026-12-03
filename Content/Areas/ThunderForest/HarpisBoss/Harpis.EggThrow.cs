@@ -18,17 +18,67 @@ public partial class Harpis
     float EggThrow_ThrustSpeed => 4;
     float EggThrow_ReadyTime => 120;
     float EggThrow_EndTime => 90;
-    int EggThrow_NumEggsToThrow => 9;
+    int EggThrow_NumEggsToThrow => 16;
     int EggThrow_NumFakeEggsToThrow => 3;
     float EggThrow_ReadyStartTime => 90;
     float EggThrow_ThrowTime => 300;
 
+
+    float EggThrow_Spread => 900;
     float EggThrow_BurstTime => 100;
     float FakeEggThrow_ReadyTime => 60;
     float FakeEggThrow_ThrowTime => 60;
-
+    float FakeEggThrow_QuickReadyTime => 30;
     void AI_EggThrow()
     {
+        void ChargeGoNextStateAtEnd(float chargeTime)
+        {
+            if (Timer == 1)
+            {
+                FeatherThrow_InitialVelocity = NPC.velocity;
+                NPC.PlayAnimationOneShot(ANIM_IDLE);
+            }
+
+            _outliner.warning = true;
+            var ratio = Timer / chargeTime;
+            _glintAlpha = ratio;
+
+            NPC.velocity *= 0.96F;
+            NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
+            NPC.SpriteFaceTarget();
+
+
+            if (Timer % 10 == 0)
+            {
+                PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.SkyBlue, 20, 90, 7);
+            }
+
+            if (ratio >= 0.2f)
+            {
+                NPC.PlayAnimationLooped(ANIM_FEATHERTHROWREADYHOLD);
+
+            }
+            else
+            {
+                NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+
+            }
+            if (MRand.NextBool(2))
+            {
+                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var vel = (NPC.Center - pos) * 0.12f;
+                var fx = FXUtil.GlowStretch(pos, vel);
+                fx.VectorScale.Y *= 0.3f;
+                fx.InnerColor = Color.White;
+                fx.OuterGlowColor = Color.Blue;
+            }
+            OffsetCameraModifier.FocusTargetOffset = new Vector2(0, -100);
+            if (Timer >= chargeTime)
+            {
+                Timer = 0;
+                AttackCycle++;
+            }
+        }
         Timer++;
         switch (AttackCycle)
         {
@@ -118,7 +168,7 @@ public partial class Harpis
 
                     NPC.AnimationSpeed = 2.45F;
                     EggBurstTimer++;
-                    if(EggBurstTimer % 20 == 0 && EggBurstTimer < 61)
+                    if(EggBurstTimer % 20 == 0 && EggBurstTimer < 46)
                     {
                         NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
                         NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(-EggThrow_ThrustSpeed);
@@ -130,11 +180,11 @@ public partial class Harpis
                             firer.damage = EggThrow_Damage;
                             var numProjs = EggThrow_NumEggsToThrow;
 
-                            var dir = (NPC.PlayerImTargeting.Center.X > NPC.Center.X) ? 1 : -1;
-                            var offset = MRand.NextFloat(-2, 2);
-                            var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X) / 64F;
-                            var skipLow = 2;
+    
+                            var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X);
+                            var skipLow = MRand.Next(2, 6);
                             var skipEnd = skipLow + 4;
+                            var halfSpread = EggThrow_Spread * 0.5F;
                             for (var f = 0F; f < numProjs; f++)
                             {
                                 if (f >= skipLow && f < skipEnd)
@@ -142,19 +192,20 @@ public partial class Harpis
 
                                 var ratio = f / numProjs;
 
-                                firer.velocity = new Vector2(dir * (offset + MathHelper.Lerp(1f, 7, ratio)), -22);
-                                firer.velocity.X += playerOffset;
+
+        
+                                var spread = MathHelper.Lerp(-EggThrow_Spread * 0.5F, EggThrow_Spread  * 0.75F, ratio);
+                                firer.velocity = new Vector2(playerOffset + spread, 384);
+                                firer.velocity.X += NPC.PlayerImTargeting.velocity.X * 24;
                                 firer.New();
                             }
                         }
                     }
-                    if(EggBurstTimer == 71)
+                    if(EggBurstTimer == 54)
                     {
                         NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(EggThrow_ThrustSpeed * 1.4F);
-                    }
-                    if(EggBurstTimer >= EggThrow_BurstTime)
-                    {
-                        EggBurstTimer = 0;
+                        Timer = 0;
+                        AttackCycle = 6;
                     }
 
 
@@ -172,39 +223,8 @@ public partial class Harpis
                 break;
             case 3:
                 {
-                    if (Timer == 1)
-                    {
-                        FeatherThrow_InitialVelocity = NPC.velocity;
-                        NPC.PlayAnimationOneShot(ANIM_IDLE);
-                    }
-
-                    _outliner.warning = true;
-                    var ratio = Timer / FakeEggThrow_ReadyTime;
-                    _glintAlpha = ratio;
-
-                    NPC.velocity *= 0.96F;
-                    NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
-                    NPC.SpriteFaceTarget();
-                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
-
-                    if(Timer % 10 == 0)
-                    {
-                        PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.SkyBlue, 20, 90, 7);
-                    }
-                    if (MRand.NextBool(2))
-                    {
-                        var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
-                        var vel = (NPC.Center - pos) * 0.12f;
-                        var fx = FXUtil.GlowStretch(pos, vel);
-                        fx.VectorScale.Y *= 0.3f;
-                        fx.InnerColor = Color.White;
-                        fx.OuterGlowColor = Color.Blue;
-                    }
-                    if (Timer >= FakeEggThrow_ReadyTime)
-                    {
-                        Timer = 0;
-                        AttackCycle++;
-                    }
+                    
+                    ChargeGoNextStateAtEnd(FakeEggThrow_ReadyTime);
                 }
                 break;
             case 4:
@@ -224,17 +244,15 @@ public partial class Harpis
                             firer.ai1 = 1;
                             var numProjs = EggThrow_NumFakeEggsToThrow;
 
-                            var dir = (NPC.PlayerImTargeting.Center.X > NPC.Center.X) ? 1 : -1;
-                            var offset = MRand.NextFloat(-2, 2);
-                            var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X) / 64F;
+                            var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X) ;
   
                             for (var f = 0F; f < numProjs; f++)
                             {
   
                                 var ratio = f / numProjs;
-
-                                firer.velocity = new Vector2(dir * (offset + MathHelper.Lerp(1f, 7, ratio)), -22 + MRand.NextFloat(0, 4));
-                                firer.velocity.X += playerOffset;
+                                firer.velocity.X = playerOffset;
+                                firer.velocity.X += MRand.NextFloat(-100, 100);
+                                firer.velocity.Y = 252 + MRand.NextFloat(-100, 0);
                                 firer.New();
                             }
                         }
@@ -262,6 +280,56 @@ public partial class Harpis
                     if (Timer >= EggThrow_EndTime)
                     {
                         SwitchState(AIState.Idle);
+                    }
+                }
+                break;
+            case 6:
+                {
+                    ChargeGoNextStateAtEnd(FakeEggThrow_QuickReadyTime);
+                }
+                break;
+            case 7:
+                {
+                    _targetAfterImageAlpha = 1f;
+                    if (Timer == 1)
+                    {
+                        ShockCircles.CreateQuickWhiteFlash(NPC.Center);
+                        NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+                        NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(EggThrow_ThrustSpeed);
+                        HarpisCommon.PlayFeatherThrowSound(NPC.Center);
+                        HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            var firer = ProjFirer.From<HarpisEgg>(NPC);
+                            firer.damage = EggThrow_Damage;
+                            firer.ai1 = 1;
+                            var offset = MRand.NextFloat(-2, 2);
+                            var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X);
+                            firer.velocity.X += playerOffset + offset;
+                            firer.velocity.Y = 252;
+                            firer.New();
+                        }
+                    }
+
+
+                    OffsetCameraModifier.FocusTargetOffset = new Vector2(0, -100);
+                    if (Timer == 14)
+                    {
+                        NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(EggThrow_ThrustSpeed * 1.4F);
+                    }
+                    _outliner.attacking = true;
+                    NPC.velocity *= 0.95F;
+                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    NPC.FaceDirectionsToVelocity();
+                    if (Timer >= FakeEggThrow_ThrowTime)
+                    {
+                        Timer = 0;
+                        AttackCycle = 2;
+                        AttackCount++;
+                        if(AttackCount >= 3)
+                        {
+                            AttackCycle = 3;
+                        }
                     }
                 }
                 break;

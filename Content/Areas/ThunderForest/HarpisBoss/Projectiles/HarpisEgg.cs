@@ -2,8 +2,10 @@
 using Stellamod.Common.Particles;
 using Stellamod.Core.Pixelation;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
@@ -195,8 +197,13 @@ public class HarpisEggBird : ModProjectile,
 public class HarpisEgg : ModProjectile,
     IDrawToRenderTarget
 {
-    float SpinSpeed => 0.06F;
+    float ArcTime => IsFake ? 180 : 130;
+    float _arcDown;
+    Vector2 _startThrow;
+    Vector2 _endThrow;
+    float SpinSpeed => 0.12F;
     float Gravity => 0.25F;
+    float ArcHeight => 832;
     ref float Timer => ref Projectile.ai[0];
     bool IsFake
     {
@@ -245,10 +252,36 @@ public class HarpisEgg : ModProjectile,
         return false;
     }
 
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        base.SendExtraAI(writer);
+        writer.WriteVector2(_startThrow);
+        writer.WriteVector2(_endThrow);
+        writer.Write(_arcDown);
+    }
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        base.ReceiveExtraAI(reader);
+        _startThrow = reader.ReadVector2();
+        _endThrow = reader.ReadVector2();
+        _arcDown = reader.ReadSingle();
+    }
+    public override bool ShouldUpdatePosition()
+    {
+        return false;
+    }
     public override void AI()
     {
         base.AI();
         Timer++;
+        if(Timer == 1)
+        {
+            _startThrow = Projectile.Center;
+            _endThrow = Projectile.Center + Projectile.velocity;
+            Projectile.velocity = Vector2.Zero;
+            Projectile.netUpdate = true;
+        }
+
         if (Timer == 1 && this.OwnedByLocalClient())
         {
             Frame = IsFake ? 1 : 0;
@@ -260,29 +293,39 @@ public class HarpisEgg : ModProjectile,
         {
             HarpisCommon.MakeEggParticle(Projectile.Center + MRand.NextVector2Circular(32, 32), -Projectile.velocity.SafeNormalize(Vector2.Zero));
         }
-        if (IsFake && IsCollidingWithAnyFriendlyProjectile())
-        {
 
-        }
-        var spinDirection = MathF.Abs(Projectile.velocity.X);
-        Projectile.rotation += spinDirection * SpinSpeed;
-        if (Projectile.velocity.Y < 11)
-            Projectile.velocity.Y += Gravity;
-        Projectile.velocity.Y += Gravity;
-        if (Projectile.velocity.Y > 12)
-            Projectile.velocity.Y *= 0.96F;
-        if (Projectile.velocity.Y > 0)
-            Projectile.tileCollide = true;
+        var dir = MathF.Sign(_endThrow.X - _startThrow.X);
+        Projectile.rotation += dir * SpinSpeed;
+
+
+        var ratio = Timer / ArcTime;
+        var leftRight = Vector2.Lerp(_startThrow, _endThrow, EasingFunction.OutQuint(ratio));
+        var arcUp = MathHelper.Lerp(0, -ArcHeight , EasingFunction.OutExpo(ratio));
+        arcUp = MathHelper.Lerp(arcUp, _arcDown, EasingFunction.InExpo(ratio));
+        var pos = leftRight;
+        pos.Y += arcUp;
+        Projectile.Center = pos;
+        if (Timer >= ArcTime)
+            Projectile.Kill();
     }
 
     void BurstIntoBirds()
     {
+        SoundEngine.PlaySound(SoundID.DD2_WyvernHurt, Projectile.Center);
+        for(var i= 0; i < 16; i++)
+        {
+            var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
+            var vel = (pos - Projectile.Center) * 0.04f;
+            HarpisCommon.MakeFeatherParticle(pos, vel);
+        }
+
         HarpisCommon.PlayBirdSummonSound(Projectile.Center);
 
         if (this.OwnedByLocalClient())
         {
             var firer = ProjFirer.From<HarpisEggBird>(Projectile);
-            firer.velocity = -Projectile.oldVelocity;
+            firer.velocity = -Vector2.UnitY * 12;
+            firer.velocity = firer.velocity.RotatedByRandom(1.5F);
             firer.New();
         }
     }
@@ -319,7 +362,7 @@ public class HarpisEgg : ModProjectile,
 
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.2f);
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.1f);
         var drawer = Projectile.Drawer;
         Main.spriteBatch.Draw(drawer);
         return false;
