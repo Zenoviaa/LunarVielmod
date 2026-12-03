@@ -95,6 +95,7 @@ public partial class Harpis : ScarletBoss
     const string ANIM_TORNADOSPINREADY = "TornadoSpinReady";
     const string ANIM_TORNADODIVESPIN = "TornadoDiveSpin";
     const string ANIM_ANNOYED = "Annoyed";
+    const string ANIM_LONGDASHOUT = "LongDashOut";
     #endregion
     public override bool CanHitPlayer(Player target, ref int cooldownSlot)
     {
@@ -196,7 +197,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Egg_Throw);
+        SwitchState(AIState.Infinity_Dash);
     }
 
     void SwitchState(AIState state)

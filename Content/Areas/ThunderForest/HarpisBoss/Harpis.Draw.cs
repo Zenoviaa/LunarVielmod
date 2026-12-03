@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Stellamod.Common.Shaders;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -34,13 +35,35 @@ public partial class Harpis
                 var posToDraw = op + NPC.Size * 0.5f;
                 afDrawInfo.rotation = NPC.oldRot[i];
                 afDrawInfo.worldPosition = posToDraw;
-                afDrawInfo.color = Color.Lerp(Color.SkyBlue, Color.Transparent, ratio) * 0.06f;
+                afDrawInfo.color = Color.Lerp(Color.SkyBlue, Color.Transparent, ratio) * 0.06f * _afterImageAlpha;
                 afDrawInfo.color.A = 0;
 
                 var offset = afDrawInfo.drawOrigin - this.AseAnimator.centerDrawOrigin;
                 afDrawInfo.worldPosition += offset;
                 Main.spriteBatch.Draw(afDrawInfo);
             }
+
+            /*
+           using(new SpritebatchContext(spriteBatch, spriteBatch.Parameters with {  effect = SpriteWhiteShader.Instance }))
+            {
+                for (var i = 0; i < NPC.oldPos.Length; i++)
+                {
+
+                    var ratio = (float)i / (float)NPC.oldPos.Length;
+                    var afDrawInfo = drawInfo;
+                    var op = NPC.oldPos[i];
+                    var posToDraw = op + NPC.Size * 0.5f;
+                    afDrawInfo.rotation = NPC.oldRot[i];
+                    afDrawInfo.worldPosition = posToDraw;
+                    afDrawInfo.color = Color.Lerp(new Color(74, 152, 213), new Color(24, 68, 171), ratio) * _afterImageAlpha * 0.4f;
+                    afDrawInfo.color *= MathHelper.Lerp(1f, 0f, ratio);
+                    //afDrawInfo.color.A = 0;
+                    var offset = afDrawInfo.drawOrigin - this.AseAnimator.centerDrawOrigin;
+                    afDrawInfo.worldPosition += offset;
+                    Main.spriteBatch.Draw(afDrawInfo);
+                }
+            }*/
+
         }
 
         NPC.DrawAnimator(spriteBatch, drawColor );

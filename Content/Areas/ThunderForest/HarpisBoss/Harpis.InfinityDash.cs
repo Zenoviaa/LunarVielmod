@@ -8,6 +8,8 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+    Vector2 _lastDashVelocity;
+    float _burstNum;
     bool _madeTrail;
     float _figure8Speed;
     float _figure8Timer;
@@ -31,6 +33,7 @@ public partial class Harpis
     float InfinityDash_EndTime => 60;
     float InfinityDash_MinSpeed => 0.05F;
     float InfinityDash_ZoomPrepTime => 100;
+    float InfinityDash_Speed => 7.5F;
 
     void MakeTrail()
     {
@@ -46,31 +49,46 @@ public partial class Harpis
 
     void AI_InfinityDash()
     {
+        void MakeSonicBoom()
+        {
+            FXUtil.ShakeCamera(NPC.Center, 1024, 8);
+            ShockCircles.CreateQuickWhiteFlash(NPC.Center);
+            HarpisCommon.PlayFeatherThrowSound(NPC.Center);
+            HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
+        }
+        void Prepare()
+        {
+            if (Timer == 1)
+            {
+                NPC.TargetClosest();
+                InfinityDash_InitialVelocity = NPC.velocity;
+            }
+
+            var ratio = Timer / InfinityDash_PrepTime;
+            var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset;
+            var velTo = (posToMoveTo - NPC.Center);
+            velTo *= 0.1F;
+            var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InOutCubic(ratio));
+            NPC.velocity = vel;
+            NPC.PlayAnimationLooped(ANIM_IDLE);
+            NPC.SpriteFaceTarget();
+            NPC.rotation = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
+            if (Timer >= InfinityDash_PrepTime)
+            {
+                Timer = 0;
+                AttackCycle=1;
+            }
+        }
         Timer++;
         switch (AttackCycle)
         {
             case 0:
                 {
-                    if (Timer == 1)
+                    if(Timer == 1)
                     {
-                        _madeTrail = false;
-                        NPC.TargetClosest();
-                        InfinityDash_InitialVelocity = NPC.velocity;
+                        _burstNum = 4;
                     }
-
-                    var ratio = Timer / InfinityDash_PrepTime;
-                    var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset;
-                    var velTo = (posToMoveTo - NPC.Center);
-                    var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InOutCubic(ratio));
-                    NPC.velocity = vel;
-                    NPC.PlayAnimationLooped(ANIM_IDLE);
-                    NPC.SpriteFaceTarget();
-                    NPC.rotation = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
-                    if (Timer >= InfinityDash_PrepTime)
-                    {
-                        Timer = 0;
-                        AttackCycle++;
-                    }
+                    Prepare();
                 }
                 break;
 
@@ -84,9 +102,10 @@ public partial class Harpis
                     }
                     _outliner.warning = true;
                     var ratio = Timer / InfinityDash_PrepTime2;
-                    var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * 2;
+                    var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * MathHelper.Lerp(5, -2, EasingFunction.InQuad(ratio));
                     var velTo = (posToMoveTo - NPC.Center);
-                    var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InOutCubic(ratio));
+                    velTo *= 0.06f;
+                    var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InQuad(ratio));
                     NPC.velocity = vel;
                     NPC.PlayAnimationOneShot(ANIM_LONGDASH);
                     NPC.SpriteFaceTarget();
@@ -103,88 +122,91 @@ public partial class Harpis
                 {
                     if (Timer == 1)
                     {
-                        _figure8Speed = 0;
-                                InfinityDash_InitialVelocity = NPC.velocity;
+                        var dirToPlayer = (NPC.PlayerImTargeting.Center - NPC.Center);
+                        InfinityDash_InitialVelocity = NPC.Center;
+                        InfinityDash_CenterPoint = NPC.Center + dirToPlayer + dirToPlayer.Resize(384);
+                        MakeSonicBoom();
+                        MakeTrail();
                     }
 
                     _targetAfterImageAlpha = 1f;
-                    InfinityDash_CenterPoint = Vector2.Lerp(InfinityDash_CenterPoint, NPC.PlayerImTargeting.Center, 0.04f);
-                    var posToMoveTo = InfinityDash_CenterPoint;
-                    _figure8Timer += _figure8Speed;
-                    if (_figure8Speed > InfinityDash_MinSpeed)
-                    {
-                        if (Timer % 4 == 0)
-                        {
-                            FXUtil.GlowDonut(NPC.Center, -NPC.velocity.SafeNormalize(Vector2.Zero), Color.White, Color.SkyBlue, Color.DarkBlue);
-                        }
-                        _figure8Speed -= 0.003f;
-                    } else if(_figure8Speed < InfinityDash_MinSpeed)
-                    {
-                        _figure8Speed = MathHelper.Lerp(_figure8Speed, InfinityDash_MinSpeed, 0.06f);
-                    }
-
-                    AttackCount++;
-                    var step = InfinityDash_ZoomPrepTime * 0.6F;
-                    var otherHalf = InfinityDash_ZoomPrepTime * 0.4F;
-                    if (AttackCount >= step)
-                    {
-                        _glintAlpha = MathHelper.Lerp(0f, 1f, (AttackCount - step) / otherHalf);
-                        if(Timer % 15 == 0)
-                        {
-                            PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
-                            {
-                                position = NPC.Center + MRand.NextVector2Circular(64, 64),
-                                velocity = -NPC.velocity.Resize(5),
-                                color = Color.White.ToVector4(),
-                                outerColor = Color.White.ToVector4(),
-                                innerColor = Color.White.ToVector4(),
-                                timeLeft = 45,
-                                scale = new Vector2(1f),
-                            });
-                        }
-                    }
-
-                    if (AttackCount >= InfinityDash_ZoomPrepTime)
-                    {
-                        if (!_madeTrail)
-                        {
-                            MakeTrail();
-                            _madeTrail = true;
-                        }
-                        FXUtil.ShakeCamera(NPC.Center, 1024, 8);
-                        ShockCircles.CreateQuickWhiteFlash(NPC.Center);
-                        HarpisCommon.PlayFeatherThrowSound(NPC.Center);
-                        HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
-
-                        _figure8Speed *= 3.7F;
-                        AttackCount = 0;
-                    }
-
-                    posToMoveTo.X += MathF.Cos(_figure8Timer) * InfinityDash_XRadius;
-                    posToMoveTo.Y += MathF.Sin(2 * _figure8Timer) * InfinityDash_XRadius * 0.36F;
-                    var velTo = (posToMoveTo - NPC.Center);
-                    var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InOutCubic(Timer / 144F));
-                    NPC.PlayAnimationLooped(ANIM_LONGDASHLOOP);
-                    NPC.velocity = vel;
-                    NPC.rotation = Utils.AngleLerp(NPC.rotation, vel.ToRotation(), 0.2f);
                     _outliner.attacking = true;
-                    if (Timer >= InfinityDash_Time)
+
+                    NPC.velocity = Vector2.Zero;
+
+                    var reachedDest = Vector2.Distance(NPC.Center, InfinityDash_CenterPoint);
+                    float dashSpeedMult = MathHelper.Lerp(1,   3, Vector2.Distance(InfinityDash_InitialVelocity, InfinityDash_CenterPoint) / 384);
+                    float dashSpeed = InfinityDash_Speed * dashSpeedMult * MathHelper.Lerp(1.5f, 1f, MathHelper.Clamp(reachedDest / 384f, 0f, 1f));
+                    var nextPos = NPC.Center.MoveTowards(InfinityDash_CenterPoint, dashSpeed);
+                    _lastDashVelocity = (nextPos - NPC.Center);
+                    _squishScale.Y = MathHelper.Lerp(1f, 0.85f, dashSpeed / 15F);
+                    NPC.Center = nextPos;
+                    var rot = (InfinityDash_CenterPoint - InfinityDash_InitialVelocity).ToRotation();
+                    NPC.rotation = rot;
+                    NPC.PlayAnimationLooped(ANIM_LONGDASHLOOP);
+
+                    if (MRand.NextBool(2))
+                    {
+                        HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(64, 64), MRand.NextVector2Circular(1, 1));
+                    }
+                    _outliner.attacking = true;
+                    if (reachedDest <= 86)
                     {
                         Timer = 0;
-                        AttackCycle++;
+                        AttackCount++;
+                        if(AttackCount >= _burstNum)
+                        {
+                            AttackCount = 0;
+                            AttackCycle = 4;
+                            _burstNum++;
+                            if(_burstNum >= 7)
+                            {
+                                AttackCycle = 3;
+                                Timer = 0;
+                            }
+                        }
                     }
                 }
                 break;
             case 3:
                 {
-                    NPC.velocity.X *= 0.95F;
-                    if(NPC.velocity.Y > -5)
-                        NPC.velocity.Y -= 0.3f;
-                    NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.2f);
+                    if(Timer == 1)
+                    {
+                        NPC.velocity = _lastDashVelocity;
+                    }
+
+                    NPC.velocity *= 0.9F;
+                    NPC.PlayAnimationOneShot(ANIM_LONGDASHOUT);                    
+                    //NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.2f);
                     if (Timer >= InfinityDash_EndTime)
                     {
                         SwitchState(AIState.Idle);
                     }
+                }
+                break;
+
+            case 4:
+                {
+                    if (Timer == 1)
+                    {
+                        NPC.velocity = _lastDashVelocity;
+                    }
+
+                    NPC.velocity *= 0.89F;
+                    NPC.velocity.Y -= 1;
+                    NPC.rotation = NPC.velocity.ToRotation();
+                    NPC.PlayAnimationOneShot(ANIM_LONGDASHOUT);
+                    if(Timer >= 30)
+                    {
+                        Timer = 0;
+                        AttackCycle = 5;
+                    }
+       
+                }
+                break;
+            case 5:
+                {
+                    Prepare();
                 }
                 break;
         }

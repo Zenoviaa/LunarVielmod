@@ -12,6 +12,7 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
     float Alpha => EasingFunction.InOutSine((float)Projectile.timeLeft / 20F);
     ref float Timer => ref Projectile.ai[0];
     NPC Parent => Main.npc[(int)Projectile.ai[1]];
+    ref float TimeLeft => ref Projectile.ai[2];
     public override string Texture => ModType.NoTexture;
     public override void SetStaticDefaults()
     {
@@ -28,7 +29,7 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
         Projectile.light = 0.6f;
         Projectile.ignoreWater = true;
         Projectile.hostile = true;
-        Projectile.timeLeft = 400;
+        Projectile.timeLeft = 60;
     }
 
     public override bool ShouldUpdatePosition()
