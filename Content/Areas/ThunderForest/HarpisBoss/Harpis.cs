@@ -77,7 +77,7 @@ public partial class Harpis : ScarletBoss
 
     float DespawnTime => 100;
     float SpawnTime => 90;
-    float IdleTime => 130;
+    float IdleTime => 180;
 
     float DeathReadyTime => 60;
     float DeathReadyAnnoyedTime => 120;
@@ -180,6 +180,7 @@ public partial class Harpis : ScarletBoss
                 break;
 
         }
+        Lighting.AddLight(NPC.Center, new Vector3(0.7F));
         NPC.DrawOrigin = new Vector2(76, 64);
         _glintAlpha = MathHelper.Lerp(_glintAlpha, _targetGlintAlpha, 0.1f);
         _afterImageAlpha = MathHelper.Lerp(_afterImageAlpha, _targetAfterImageAlpha, 0.1f);
@@ -190,7 +191,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Egg_Throw);
+        SwitchState(AIState.Tornado_Dive);
     }
 
     void SwitchState(AIState state)

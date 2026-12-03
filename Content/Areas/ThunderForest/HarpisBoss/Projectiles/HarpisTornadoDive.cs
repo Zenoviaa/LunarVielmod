@@ -28,8 +28,6 @@ public class HarpisTornadoDive : ModProjectile
             {
                 field = new(height: 1024, radius: 180, heightPerBand: 256, sidesPerBand: 32, Color.White, (float f) =>
                 {
-                    if (f <= 0f)
-                        return 32;
                     return 1;
                 });
             }
@@ -163,8 +161,8 @@ public class HarpisTornadoDive : ModProjectile
         {
             var lifeTimer = EasingFunction.InOutSine(Timer / 90f);
             lifeTimer *= EasingFunction.InOutSine((float)Projectile.timeLeft / 90f);
-            var scale = MathHelper.Lerp(3f, 1f, lifeTimer);
-            return Matrix.CreateScale(scale, 1f, scale) * BandRotationMatrix * PerspectiveMatrix * Matrix.CreateTranslation(TornadoCenter.X, TornadoCenter.Y, 0);
+            var scale = 0.5F;
+            return Matrix.CreateScale(scale, 0.45f, scale) * BandRotationMatrix * PerspectiveMatrix * Matrix.CreateTranslation(TornadoCenter.X, TornadoCenter.Y, 0);
         }
     }
 
@@ -204,7 +202,7 @@ public class HarpisTornadoDive : ModProjectile
     Color BackColor => Color.Lerp(Color.Lerp(Color.White, Color.Black, 0.75f), FlashColor, _glowStrikeAlpha * 0.3f);
     Color FrontColor => Color.Lerp(Color.White, FlashColor, _glowStrikeAlpha * 0.3f);
     float _glowStrikeAlpha;
-    ref float Timer => ref Projectile.ai[0];
+    ref float Timer => ref Projectile.ai[1];
 
     Vector2 TornadoTarget => Main.player[Projectile.owner].Center;
     Vector2 TornadoCenter => Projectile.Center + new Vector2(0, 64);
@@ -212,22 +210,12 @@ public class HarpisTornadoDive : ModProjectile
     Vector3[] CalculateBandWarpOffsets()
     {
         Vector3[] centerOffsets = new Vector3[8];
-        for (var i = 0; i < centerOffsets.Length; i++)
-        {
-            var mwOffset = TornadoTarget - Projectile.Center;
-            mwOffset = mwOffset.SafeNormalize(Vector2.Zero) * Vector2.Distance(Projectile.Center, TornadoTarget) * 0f;
-            var mwOffset3 = new Vector3(mwOffset.X, mwOffset.Y, 0);
-            var ratio = (1f - ((float)i / (float)centerOffsets.Length));
-            ratio = MathHelper.Lerp(ratio, 0.5f, 1f);
-            centerOffsets[i] = Vector3.Lerp(Vector3.Zero, mwOffset3, ratio * 0.9f);
-            centerOffsets[i].X += ExtraMath.Osc(-16, 16, speed: 6);
-            centerOffsets[i].X += ExtraMath.Osc(-32, 32, speed: 6, offset: i);
 
-        }
         return centerOffsets;
     }
     void UpdateBottomTornado()
     {
+
         BottomTornadoCircles.perspectiveMatrix = Matrix.CreateFromAxisAngle(new Vector3(1, 0, 0), 1.3f);
 
         BottomTornadoCircles.upwardVelocity = -7;
@@ -308,7 +296,7 @@ public class HarpisTornadoDive : ModProjectile
 
         var ground = TileUtilities.FallToSolidTileOrPlatformOrWater(TornadoBottom);
         var dist = Vector2.DistanceSquared(ground, TornadoBottom);
-        if (dist > 232 * 232)
+        if (dist > 32 * 32)
             return;
 
         if (Projectile.timeLeft <= 120)
@@ -360,10 +348,10 @@ public class HarpisTornadoDive : ModProjectile
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = 128;
-        Projectile.height = 256;
-        Projectile.hostile = true;
-        Projectile.timeLeft = 120;
+        Projectile.width = 64;
+        Projectile.height = 128;
+        Projectile.hostile = false;
+        Projectile.timeLeft = 480;
         Projectile.tileCollide = false;
         Projectile.light = 0.6F;
     }
@@ -372,18 +360,12 @@ public class HarpisTornadoDive : ModProjectile
     {
         base.AI();
         Timer++;
-        var dist = Vector2.Distance(Projectile.Center, TornadoTarget);
-        var alpha = dist / 384f;
-        alpha = MathHelper.Clamp(alpha, 0f, 1f);
-        alpha = 1f - alpha;
-        ShakeScreenPosition.Shake = alpha * 3;
-        Projectile.Center = Parent.Center;
-        Vector3[] warpOffsets = CalculateBandWarpOffsets();
-        TornadoCircles.ApplyWarp(warpOffsets);
-        Vector3[] warpOffsets2 = CalculateBandWarpOffsets();
-        for (var i = 0; i < warpOffsets2.Length; i++)
-            warpOffsets2[i].X *= 0.5f;
-        FastTornadoCircles.ApplyWarp(warpOffsets2);
+        if(Timer >= 60)
+        {
+            Projectile.hostile = true;
+        }
+
+        Projectile.Center = Parent.Center + new Vector2(0, 64);
         TornadoCircles.perspectiveMatrix = FastTornadoCircles.perspectiveMatrix = Matrix.CreateFromAxisAngle(new Vector3(1, 0, 0), 0.4f);
 
         StreakParticles.wrappedOffsets = FastTornadoCircles.WrappedOffsets;
@@ -393,9 +375,8 @@ public class HarpisTornadoDive : ModProjectile
         StreakParticles.wrappedOffsets = FastTornadoCircles.WrappedOffsets;
         DustParticles.wrappedOffsets = TornadoCircles.WrappedOffsets;
         SmokeParticles.wrappedOffsets = TornadoCircles.WrappedOffsets;
-
-        UpdateBottomTornado();
         SimulateGroundParticles();
+        UpdateBottomTornado();
         TornadoCircles.upwardVelocity = -7;
         TornadoCircles.angularVelocity = 0.1f;
         TornadoCircles.Update(Timer);
@@ -405,7 +386,6 @@ public class HarpisTornadoDive : ModProjectile
         FastTornadoCircles.Update(Timer);
         if (Projectile.timeLeft > 120)
         {
-            LightningBoltParticles.Update();
             //TornadoCircles.Update(Timer);
             if (Timer % 1 == 0)
             {
@@ -474,89 +454,6 @@ public class HarpisTornadoDive : ModProjectile
 
             }
 
-            if (Main.rand.NextBool(1))
-            {
-                var pos = TornadoCenter + Main.rand.NextVector2Circular(275, 512);
-                pos.Y -= 256;
-                var vel = -Vector2.UnitY;
-                vel *= 2;
-                vel = vel.RotatedBy(Main.rand.NextFloat(0, 6.28f));
-
-                var color = Color.Lerp(LightGoldenColor, DarkGoldenColor, Main.rand.NextFloat(0f, 1f));
-                color = Color.Lerp(color, Color.White, 0.6f);
-
-
-                PS.LightningSpikeySpark.Spawn(new()
-                {
-                    position = pos,
-                    velocity = vel,
-                    scale = Main.rand.NextFloat(0.4f, 0.8f),
-                    color = color,
-                    timeLeft = 25
-                });
-            }
-
-            if (Main.rand.NextBool(4))
-            {
-                var pos = TornadoCenter + Main.rand.NextVector2Circular(275, 512);
-                pos.Y -= 512;
-                var vel = -Vector2.UnitY;
-                vel *= 6;
-                vel = vel.RotatedBy(Main.rand.NextFloat(0, 6.28f));
-
-                var color = Color.Lerp(Color.Gold, Color.DarkOrange, Main.rand.NextFloat(0.6f, 1f));
-                FlashParticles.Spawn(new()
-                {
-                    flashOffset = (pos - TornadoCenter),
-                    timeLeft = 25,
-                    color = color,
-                    scale = 1f
-                });
-
-                color = Color.Lerp(LightGoldenColor, DarkGoldenColor, Main.rand.NextFloat(0f, 1f));
-                color = Color.Lerp(color, Color.White, 0.6f);
-
-
-                for (var i = 0; i < 3; i++)
-                {
-                    PS.LightningSpikeySpark.Spawn(new()
-                    {
-                        position = pos + Main.rand.NextVector2Circular(97, 98),
-                        velocity = vel.RotatedByRandom(0.5f),
-                        scale = Main.rand.NextFloat(0.4f, 0.8f),
-                        color = color,
-                        timeLeft = 50
-                    });
-                }
-
-                if (Main.rand.NextBool(4))
-                {
-                    var zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain1.Asset with { PitchVariance = 1 };
-                    if (Main.rand.NextBool(2))
-                        zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain2.Asset with { PitchVariance = 1 };
-                    if (Main.rand.NextBool(2))
-                        zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain3.Asset with { PitchVariance = 1 };
-                    zapSound.Volume = 0.5f;
-                    SoundEngine.PlaySound(zapSound, Projectile.position);
-
-                    FXUtil.GlowCircleBoom(pos, Color.Gold, Color.DarkOrange, Color.DarkBlue, 20, baseSize: 0.18f);
-                    var fx2 = FXUtil.GlowCircleBoom(pos, Color.Gold, Color.DarkOrange, Color.DarkBlue, 20, baseSize: 0.18f);
-                    fx2.VectorScale *= 8;
-                    fx2.GlowColor *= 0.2f;
-                    fx2.InnerColor *= 0.2f;
-                    fx2.OuterGlowColor *= 0.2f;
-                    LightningBoltParticles.Spawn(new()
-                    {
-                        position = pos,
-                        velocity = vel,
-                        timeLeft = 90,
-                        power = 1,
-                        rotation = vel.ToRotation()
-                    });
-                    _glowStrikeAlpha = 1f;
-                }
-
-            }
         }
         _glowStrikeAlpha = MathHelper.Lerp(_glowStrikeAlpha, 0f, 0.03f);
         FlashParticles.tornadoCenter = TornadoCenter;
@@ -582,12 +479,7 @@ public class HarpisTornadoDive : ModProjectile
 
         //First we draw the tornado to a render target
         using var tornadoRT = RT.Context(RenderTargets.ScreenTarget);
-        using var flashRT = RT.Context(RenderTargets.ScreenTarget);
-        using (RT.Clear(flashRT, Color.Transparent))
-        {
-            //Now we draw the flash particles over top
-            FlashParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        }
+
         using (RT.Clear(tornadoRT, Color.Transparent))
         {
             var gDevice = spriteBatch.GraphicsDevice;
@@ -657,39 +549,33 @@ public class HarpisTornadoDive : ModProjectile
 
 
         spriteBatch.Begin(oldParameters);
-        spriteBatch.Draw(tornadoRT, Vector2.Zero, Color.White);
-        spriteBatch.End();
+        var c = Color.SkyBlue * 0.6F;
 
-        MaskCombineShader maskCombine = MaskCombineShader.Instance;
-        maskCombine.MixTexture = flashRT;
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone,
-           maskCombine.Effect, Main.GameViewMatrix.TransformationMatrix);
-
-        spriteBatch.Draw(tornadoRT, Vector2.Zero, null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        spriteBatch.Draw(tornadoRT, Vector2.Zero,  c);
         spriteBatch.End();
         spriteBatch.Begin(oldParameters);
+
     }
 
     void DrawPixelated(SpriteBatch sb, Vector2 sp)
     {
-        SmokeParticles.alpha = 0.145f;
-        SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        BottomSmokeParticles.alpha = 0.145f;
-        BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+     //   SmokeParticles.alpha = 0.145f;
+      //  SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+      //  BottomSmokeParticles.alpha = 0.145f;
+      //  BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
         DrawTornado();
         DustParticles.Draw(Main.spriteBatch, Main.screenPosition);
         BottomDustParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        SmokeParticles.alpha = 0.145f * 0.5f;
-        SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        BottomSmokeParticles.alpha = 0.145f * 0.5f;
-        BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        LightningBoltParticles.Draw(Main.spriteBatch, Main.screenPosition);
+     //   SmokeParticles.alpha = 0.145f * 0.5f;
+//SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+     //   BottomSmokeParticles.alpha = 0.145f * 0.5f;
+      //  BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
     }
 
     public override bool PreDraw(ref Color lightColor)
     {
-        PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverNPCs);
-        PixelationManager.QueuePrimitivesDrawAction(StreakParticles.DrawStreaks, DrawLayer.OverPlayers);
+        PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverNPCsAdditive);
+//        PixelationManager.QueuePrimitivesDrawAction(StreakParticles.DrawStreaks, DrawLayer.OverPlayers);
         return false;
     }
 }
