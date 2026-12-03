@@ -697,6 +697,7 @@ outliner.Shader, Main.Transform);
                 _renderCountdown = 3;
             }
             RenderIntoHeightMapTarget();
+         //         RenderIntoReflectionHeightMap();
         }
 
         void V2HeightGradient()
@@ -1243,6 +1244,19 @@ outliner.Shader, Main.Transform);
                 spriteBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), drawColor);
             }
 
+            spriteBatch.End();
+
+        }
+
+        binding = new RenderTargetBinding[]
+       {
+            new RenderTargetBinding(_waterReflectionHeightMapRT),
+       };
+        using (RT.Clear(binding, Color.Transparent))
+        {
+
+            spriteBatch.Begin();
+            spriteBatch.Draw( _waterHeightMapRT, Vector2.Zero, Color.White);
             spriteBatch.End();
 
         }

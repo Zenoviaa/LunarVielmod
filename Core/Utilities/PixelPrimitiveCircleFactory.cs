@@ -425,6 +425,21 @@ public static class PixelPrimitiveCircleFactory
 
         CreateDefaultFireBloomCircle(position, GetTrailWidthFunction, GetTrailColorFunction, new(startColor, endColor, Color.Lerp(endColor, Color.Black, 0.5f), startColor, endColor), endRadius, 0, time);
     }
+    public static void CreateGenericInBoom(Vector2 position, Color startColor, Color endColor, float time, float endRadius, float w)
+    {
+        float GetTrailWidthFunction(TrailCircleStep interpolant)
+        {
+            return MathHelper.SmoothStep(w, 0, interpolant.progressInCircle);
+        }
+        Color GetTrailColorFunction(TrailCircleStep interpolant)
+        {
+            Color lerp1 = Color.Lerp(startColor, endColor, ExtraMath.Osc(0.5f, 1f, speed: 8));
+            lerp1 = Color.Lerp(lerp1, Color.Lerp(endColor, Color.Black, 0.75f), interpolant.progressInCircle);
+            return lerp1;
+        }
+
+        CreateDefaultFireBloomCircle(position, GetTrailWidthFunction, GetTrailColorFunction, new(startColor, endColor, Color.Lerp(endColor, Color.Black, 0.5f), startColor, endColor), endRadius, 0, time);
+    }
     public static void CreateGenericBoom(Vector2 position, Color startColor, Color endColor, float time, float endRadius)
     {
         float GetTrailWidthFunction(TrailCircleStep interpolant)

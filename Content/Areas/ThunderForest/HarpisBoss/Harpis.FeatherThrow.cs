@@ -9,7 +9,7 @@ public partial class Harpis
 {
     ref Vector2 FeatherThrow_SideToGoOn => ref _vec1;
     ref Vector2 FeatherThrow_InitialVelocity => ref _vec2;
-    int Damage_FeatherThrow => 34;
+    int Damage_FeatherThrow => 54;
 
     float FeatherThrow_NumFeathersToThrow => 6;
     float FeatherThrow_NumFeathersFinalWave => 9;

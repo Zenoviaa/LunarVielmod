@@ -190,7 +190,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Feather_Throw);
+        SwitchState(AIState.Egg_Throw);
     }
 
     void SwitchState(AIState state)
@@ -283,7 +283,7 @@ public partial class Harpis : ScarletBoss
         var xOffset = MathHelper.Lerp(-IdleHoverXRadius, IdleHoverXRadius, MathF.Sin(Timer * IdleHoverXSpeed) * 0.5f + 0.5f);
         var yOffset = MathHelper.Lerp(-IdleHoverYRadius, IdleHoverYRadius, MathF.Cos(Timer * IdleHoverYSpeed) * 0.5f + 0.5f);
         var posToMoveTo = Idle_HoverCenter + new Vector2(xOffset, yOffset);
-        var velToMoveTo = Vector2.Lerp(Idle_InitialVelocity, posToMoveTo - NPC.Center, EasingFunction.InOutSine(Timer / 35F));
+        var velToMoveTo = Vector2.Lerp(Idle_InitialVelocity, posToMoveTo - NPC.Center, EasingFunction.InQuad(Timer / 70F));
         NPC.velocity = velToMoveTo;
         NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.05f, 0.1f);
         NPC.PlayAnimationLooped(ANIM_IDLE);

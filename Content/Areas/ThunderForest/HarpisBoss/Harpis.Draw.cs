@@ -34,7 +34,7 @@ public partial class Harpis
                 var posToDraw = op + NPC.Size * 0.5f;
                 afDrawInfo.rotation = NPC.oldRot[i];
                 afDrawInfo.worldPosition = posToDraw;
-                afDrawInfo.color = Color.Lerp(Color.SkyBlue, Color.Transparent, ratio) * 0.15f;
+                afDrawInfo.color = Color.Lerp(Color.SkyBlue, Color.Transparent, ratio) * 0.06f;
                 afDrawInfo.color.A = 0;
 
                 var offset = afDrawInfo.drawOrigin - this.AseAnimator.centerDrawOrigin;

@@ -28,7 +28,7 @@ public class HarpisEggBoom : ModProjectile
         if (Timer == 1)
         {
             var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.White, Color.SkyBlue, Color.DarkBlue, 20, 0.2f);
-            fx.Scale *= 1.3f;
+
             var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, TriColorPalette.Moonly, new Vector2(4, 15));
             ParticleUtils.CreateSwirlingDustCircle(fac);
             for (var i = 0; i < 16; i++)
@@ -37,6 +37,37 @@ public class HarpisEggBoom : ModProjectile
                 var vel = (pos - Projectile.Center).SafeNormalize(Vector2.Zero) * 6;
                 HarpisCommon.MakeFeatherParticle(pos, vel);
             }
+            for (var x = 0; x < 6; x++)
+            {
+                var pos = Projectile.Center + MoonUtils.Rand.NextVector2CircularEdge(128, 128);
+                var vel = (pos - Projectile.Center) * 0.04f;
+                var fx2 = FXUtil.GlowStretch(pos, vel);
+                fx2.VectorScale.Y *= 0.3F;
+            }
+            FXUtil.ShakeCamera(Projectile.Center, 1024, 16);
+            {
+                var pos = Projectile.Center;
+                var vel = (pos - Projectile.Center) * 0.05f;
+                PS.SmokeBoom.Spawn(new()
+                {
+                    position = pos,
+                    velocity = vel,
+                    rot = MoonUtils.Rand.NextFloat(0, 6),
+                    color = Color.White
+                });
+            }
+
+            for (var x = 0; x < 8; x++)
+            {
+                var vel = MoonUtils.Rand.NextVector2CircularEdge(8, 8);
+                PS.SmokeImpact.Spawn(new()
+                {
+                    position = Projectile.Center + vel * 2,
+                    velocity = vel,
+                    rot = vel.ToRotation(),
+                    color = Color.White
+                });
+            }
             HarpisCommon.PlayFeatherBoomSound(Projectile.Center);
         }
     }
@@ -44,7 +75,7 @@ public class HarpisEggBoom : ModProjectile
 public class HarpisEggBird : ModProjectile,
     IDrawToRenderTarget
 {
-    float AccelSpeed => 1;
+    float AccelSpeed => 0.4F;
     float ChaseSpeed => 16;
     float SqrExplodeDistance => 100 * 100;
     Player Target => Main.player[(int)Projectile.ai[0]];
@@ -55,6 +86,7 @@ public class HarpisEggBird : ModProjectile,
     {
         base.SetStaticDefaults();
         Projectile.SetTrailCacheLength(8);
+        Main.projFrames[Type] = 5;
     }
 
     public override void SetDefaults()
@@ -77,18 +109,18 @@ public class HarpisEggBird : ModProjectile,
         {
             HarpisCommon.MakeFeatherParticle(Projectile.Center, MRand.NextVector2Circular(2, 2));
         }
-
+        Main.projFrames[Type] = 5;
         if (Timer < 60)
         {
             Projectile.velocity *= 0.96F;
-            Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.X * 0.05f, 0.1F);
+            Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.X * 0.4f, 0.1F);
         }
         else if (Explode == 0)
         {
             var velToTarget = (Target.Center - Projectile.Center);
             velToTarget = velToTarget.SafeNormalize(Vector2.Zero) * ChaseSpeed;
             Projectile.velocity = Projectile.velocity.MoveTowards(velToTarget, AccelSpeed);
-            Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.X * 0.05f, 0.1F);
+            Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.X * 0.04f, 0.1F);
 
 
             var sqrDistToTarget = Vector2.DistanceSquared(Projectile.Center, Target.Center);
@@ -99,6 +131,7 @@ public class HarpisEggBird : ModProjectile,
         }
         else
         {
+            Projectile.velocity *= 0.94F;
             Explode++;
             if (Explode >= 60)
             {
@@ -110,6 +143,10 @@ public class HarpisEggBird : ModProjectile,
                 Projectile.Kill();
             }
         }
+        if (Projectile.velocity.X < 0)
+            Projectile.spriteDirection = -1;
+        else
+            Projectile.spriteDirection = 1;
         DrawHelper.AnimateTopToBottom(Projectile, 5);
     }
 
@@ -137,7 +174,7 @@ public class HarpisEgg : ModProjectile,
     IDrawToRenderTarget
 {
     float SpinSpeed => 0.06F;
-    float Gravity => 0.07F;
+    float Gravity => 0.25F;
     ref float Timer => ref Projectile.ai[0];
     bool IsFake
     {
@@ -154,15 +191,15 @@ public class HarpisEgg : ModProjectile,
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-        Main.projFrames[Type] = 4;
+        Main.projFrames[Type] = 2;
         Projectile.SetTrailCacheLength(8);
     }
 
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = 32;
-        Projectile.height = 32;
+        Projectile.width = Projectile.height = 14;
+
         Projectile.penetrate = -1;
         Projectile.light = 0.5F;
         Projectile.tileCollide = false;
@@ -192,16 +229,10 @@ public class HarpisEgg : ModProjectile,
         Timer++;
         if (Timer == 1 && this.OwnedByLocalClient())
         {
-            if (IsFake)
-            {
-                Frame = 3;
-            }
-            else
-            {
-                Frame = Main.rand.Next(3);
-            }
+            Frame = IsFake ? 1 : 0;
             Projectile.netUpdate = true;
         }
+
         Projectile.frame = Frame;
         if (MRand.NextBool(32))
         {
@@ -209,31 +240,59 @@ public class HarpisEgg : ModProjectile,
         }
         if (IsFake && IsCollidingWithAnyFriendlyProjectile())
         {
-            BurstIntoBirds();
+
         }
         var spinDirection = MathF.Abs(Projectile.velocity.X);
         Projectile.rotation += spinDirection * SpinSpeed;
+        if (Projectile.velocity.Y < 11)
+            Projectile.velocity.Y += Gravity;
         Projectile.velocity.Y += Gravity;
+        if (Projectile.velocity.Y > 12)
+            Projectile.velocity.Y *= 0.96F;
+        if (Projectile.velocity.Y > 0)
+            Projectile.tileCollide = true;
     }
 
     void BurstIntoBirds()
     {
         HarpisCommon.PlayBirdSummonSound(Projectile.Center);
-        HarpisCommon.MakeBirds(Projectile.Center, 3);
-        Projectile.Kill();
+
+        if (this.OwnedByLocalClient())
+        {
+            var firer = ProjFirer.From<HarpisEggBird>(Projectile);
+            firer.velocity = -Projectile.oldVelocity;
+            firer.New();
+        }
     }
 
     public override void OnKill(int timeLeft)
     {
         base.OnKill(timeLeft);
+        if (IsFake)
+        {
+            BurstIntoBirds();
+        }
         HarpisCommon.PlayEggBreakSound(Projectile.Center);
         for (var i = 0; i < 4; i++)
         {
-            var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
+            var pos = Projectile.Center + MRand.NextVector2Circular(16, 16);
             var vel = (pos - Projectile.Center);
-            vel = vel.SafeNormalize(Vector2.Zero) * MRand.NextFloat(4F, 12f);
+            vel = vel.SafeNormalize(Vector2.Zero) * MRand.NextFloat(2, 6);
+            vel.Y -= 7;
             HarpisCommon.MakeEggShellParticle(pos, vel, IsFake);
         }
+        var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, Projectile.Center + Projectile.velocity, TriColorPalette.Moonly, new Vector2(3, 6));
+        fac.particleCount /= 3;
+        if (IsFake)
+        {
+            fac.particleCount *= 6;
+            fac.scaleRange *= 2;
+            fac.speedRange *= 2;
+            FXUtil.ShakeCamera(Projectile.Center, 1024, 8);
+        }
+ 
+        fac.scaleRange *= 0.4F;
+        ParticleUtils.CreateSwirlingDustCircle(fac);
     }
 
     public override bool PreDraw(ref Color lightColor)

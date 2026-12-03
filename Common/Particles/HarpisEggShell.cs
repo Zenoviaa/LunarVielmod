@@ -32,8 +32,7 @@ public class HarpisEggShell : ParticleUpdater<HarpisEggShell.Data>
             particle.velocity.Y += 0.5F;
             particle.velocity.X *= 0.99F;
             particle.rotation += particle.velocity.X * 0.03f;
-            Vector2 collisionVelocity = Collision.TileCollision(particle.position, particle.velocity, 2, 2);
-            particle.velocity = collisionVelocity;
+
             particle.timeLeft--;
         }
     }
@@ -65,7 +64,6 @@ public class HarpisEggShell : ParticleUpdater<HarpisEggShell.Data>
         drawer.sourceRect = frame;
         drawer.CenterOrigin();
         drawer.color *= outAlpha;
-        drawer.color *= 3;
         drawer.scale *= particle.scale;
         drawer.rotation = particle.rotation;
         spriteBatch.Draw(drawer);
