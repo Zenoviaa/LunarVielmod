@@ -191,7 +191,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Tornado_Dive);
+        SwitchState(AIState.Infinity_Dash);
     }
 
     void SwitchState(AIState state)

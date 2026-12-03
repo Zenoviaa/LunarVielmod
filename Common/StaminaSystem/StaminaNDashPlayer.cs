@@ -61,6 +61,14 @@ public class DashProjectile : ModProjectile
             _oldSwingPos[0] = Owner.Center;
     }
 
+
+
+    public override bool PreDraw(ref Color lightColor)
+    {
+        //Draw Trail
+        PixelationManager.QueuePrimitivesDrawAction(DrawPixelTrail);
+        return false;
+    }
     public float WidthFunction(float completionRatio)
     {
         float baseWidth = Projectile.scale * Owner.height * 0.62f;
@@ -71,14 +79,6 @@ public class DashProjectile : ModProjectile
     {
         return Color.Lerp(Color.White, Color.Transparent, MathHelper.SmoothStep(0f, 1f, completionRatio)) * EasingFunction.QuadraticBump(completionRatio);
     }
-
-    public override bool PreDraw(ref Color lightColor)
-    {
-        //Draw Trail
-        PixelationManager.QueuePrimitivesDrawAction(DrawPixelTrail);
-        return false;
-    }
-
     private void DrawPixelTrail(GraphicsDevice graphicsDevice)
     {
         var shader = RichLaserShader.Instance;
