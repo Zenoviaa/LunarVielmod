@@ -268,13 +268,25 @@ public class HarpisEgg : ModProjectile,
     }
     public override bool ShouldUpdatePosition()
     {
-        return false;
+        return Projectile.ai[1] == 2;
     }
     public override void AI()
     {
         base.AI();
+        if (Projectile.ai[1] != 2)
+        {
+            AI_Arcing();
+        }
+        else
+        {
+            AI_NormalVelocity();
+        }
+    }
+
+    void AI_Arcing()
+    {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _startThrow = Projectile.Center;
             _endThrow = Projectile.Center + Projectile.velocity;
@@ -300,13 +312,27 @@ public class HarpisEgg : ModProjectile,
 
         var ratio = Timer / ArcTime;
         var leftRight = Vector2.Lerp(_startThrow, _endThrow, EasingFunction.OutQuint(ratio));
-        var arcUp = MathHelper.Lerp(0, -ArcHeight , EasingFunction.OutExpo(ratio));
+        var arcUp = MathHelper.Lerp(0, -ArcHeight, EasingFunction.OutExpo(ratio));
         arcUp = MathHelper.Lerp(arcUp, _arcDown, EasingFunction.InExpo(ratio));
         var pos = leftRight;
         pos.Y += arcUp;
         Projectile.Center = pos;
         if (Timer >= ArcTime)
             Projectile.Kill();
+    }
+    
+    void AI_NormalVelocity()
+    {
+        Timer++;
+        if (MRand.NextBool(32))
+        {
+            HarpisCommon.MakeEggParticle(Projectile.Center + MRand.NextVector2Circular(32, 32), -Projectile.velocity.SafeNormalize(Vector2.Zero));
+        }
+
+        Projectile.frame = Frame;
+        Projectile.velocity.Y += Gravity;
+        Projectile.tileCollide = true;
+        Projectile.rotation += MathF.Sign(Projectile.velocity.X) * 0.05f;
     }
 
     void BurstIntoBirds()
@@ -364,6 +390,8 @@ public class HarpisEgg : ModProjectile,
     {
         DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.1f);
         var drawer = Projectile.Drawer;
+        if (Projectile.ai[1] == 2)
+            drawer.scale *= ExtraMath.Osc(0.5f, 1f, 0, Projectile.identity);
         Main.spriteBatch.Draw(drawer);
         return false;
     }
@@ -374,6 +402,8 @@ public class HarpisEgg : ModProjectile,
         {
             var drawer = Projectile.Drawer;
             drawer.color = Color.Red;
+            if (Projectile.ai[1] == 2)
+                drawer.scale *= ExtraMath.Osc(0.5f, 1f, 0, Projectile.identity);
             Main.spriteBatch.Draw(drawer);
         }
         OutlineRenderer.Queue(DrawOutline);

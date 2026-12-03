@@ -98,8 +98,9 @@ public partial class Harpis
                     _outliner.warning = true;
                     var progress = Timer / Bowling_ThrowPrepTime;
                     var posToGoTo = Bowling_PosStart;
-                    posToGoTo.X += _opp * MathHelper.Lerp(0, 128, EasingFunction.InSine(progress));
-                 
+                    posToGoTo.X += _opp * MathHelper.Lerp(0, 128, EasingFunction.QuickOutSlowIn(progress));
+
+                    _glintAlpha = progress;
                     var vel = posToGoTo - NPC.Center;
                     vel *= 0.1f;
                     NPC.velocity = vel;

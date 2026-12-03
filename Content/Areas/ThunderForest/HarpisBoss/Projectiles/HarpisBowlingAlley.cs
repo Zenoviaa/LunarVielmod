@@ -22,6 +22,7 @@ public class HarpisBowlingBall : ModProjectile
     ref float ArcHeight => ref Projectile.ai[0];
     ref float Timer => ref Projectile.ai[1];
     ref float Speed => ref Projectile.ai[2];
+    float NumSwarm => 32;
     float FeatherCount => 9;
     public override string Texture => AssetReferences.Assets.Textures.ThunderForest.Harpis.HarpisEgg.KEY;
     public override void SendExtraAI(BinaryWriter writer)
@@ -133,6 +134,28 @@ public class HarpisBowlingBall : ModProjectile
             firer.New();
         }
     }
+
+    void MakeSwarm()
+    {
+        if (MultiplayerHelper.IsHost)
+        {
+            var p1 = HarpisCommon.GetArcPoint(_startPoint, Projectile.velocity, ArcHeight, 0.95F);
+            var p2 = HarpisCommon.GetArcPoint(_startPoint, Projectile.velocity, ArcHeight, 1f);
+            var dir = (p2 - p1);
+            dir = dir.Resize(15);
+            var firer = ProjFirer.From<HarpisEgg>(Projectile);
+            firer.ai1 = 2;
+            for (var n = 0F; n < NumSwarm; n++)
+            {
+                var vel = dir;
+                vel.X *= MRand.NextFloat(-1.6f, 1.6f);
+                firer.velocity = vel;
+                firer.velocity.Y -= MRand.NextFloat(0f, 6F);
+                firer.New();
+            }
+        }
+    }
+
     void KillBall()
     {
         var t = ModContent.ProjectileType<HarpisBowlingAlley>();
@@ -150,6 +173,7 @@ public class HarpisBowlingBall : ModProjectile
         BurstIntoBird();
         NineWayFeathers();
         KillBall();
+        MakeSwarm();
         HarpisCommon.PlayBowlingHitSound(Projectile.Center);
         FXUtil.ShakeCamera(Projectile.Center, 1024, 24);
     }
