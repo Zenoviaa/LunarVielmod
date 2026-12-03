@@ -86,6 +86,22 @@ public static class AnimationExtensions
             }
         }
 
+        public float AnimationSpeed
+        {
+            get
+            {
+                if (!npc.TryGetGlobalNPC<AnimatorGlobalNPC>(out var animatorNPC))
+                    return 1f;
+                return animatorNPC.Animator.animationSpeed;
+            }
+            set
+            {
+                if (!npc.TryGetGlobalNPC<AnimatorGlobalNPC>(out var animatorNPC))
+                    return;
+                animatorNPC.Animator.animationSpeed = value;
+            }
+        }
+
 
         /// <summary>
         /// Plays an animation that will not loop
@@ -310,7 +326,7 @@ public class AseAnimator
     {
 
         drawEffects = default;
-
+        animationSpeed = 1f;
     }
 
 
@@ -325,6 +341,7 @@ public class AseAnimator
         set => drawEffects.DrawOrigin = value;
         get => drawEffects.DrawOrigin;
     }
+    public float animationSpeed;
     public int Frame;
     public int FrameCount => Sprite.Value.frames.Count;
 
@@ -371,7 +388,8 @@ public class AseAnimator
 
         //rn just increasing by 1 / 60 since that's the game's tick rate
         _frameCounter += 1f / 60f;
-        float ft = Sprite.Value.frames[Frame].frameTime;
+        float frameTimeMult = 1f / animationSpeed;
+        float ft = Sprite.Value.frames[Frame].frameTime * frameTimeMult;
         while (_frameCounter >= ft)
         {
             _frameCounter -= ft;

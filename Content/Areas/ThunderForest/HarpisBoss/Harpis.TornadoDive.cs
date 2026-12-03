@@ -19,13 +19,15 @@ public partial class Harpis
     Vector2 _correctionVelocity;
     Vector2 TornadoDiveStartOffset => new Vector2(0, -256);
     float TornadoDive_JumpDistance => MathHelper.Lerp(128, 256, EasingFunction.InSine(AttackCount / (float)TornadoDive_Count));
-    float TornadoDive_ReadyTime => 120;
+    float TornadoDive_ReadyTime => 90;
     float TornadoDive_QuickReadyTime => 30;
     float TornadoDive_JumpTime => MathHelper.Lerp(90, 55, EasingFunction.OutExpo(AttackCount / (float)TornadoDive_Count));
     float TornadoDive_JumpHeight => MathHelper.Lerp(348, 200, EasingFunction.InSine(AttackCount / (float)TornadoDive_Count));
     float TornadoDive_EndTime => 55;
     int TornadoDive_Count => 6;
     int TornadoDive_Damage => 66;
+    float TornadoDive_FeatherCount => 9;
+    float TornadoDive_SpinRevTime => 90;
     void MakeTornado()
     {
         if (MultiplayerHelper.IsHost)
@@ -43,19 +45,14 @@ public partial class Harpis
             var speed = 8;
             var firer = ProjFirer.From<HarpisDeadlyFeather>(NPC);
             firer.damage = TornadoDive_Damage;
-            firer.velocity = new Vector2(-speed, 0);
-            firer.position += new Vector2(0, -24);
-            firer.New();
-
-            firer.velocity = new Vector2(speed, 0);
-            firer.New();
-
-            firer.velocity = new Vector2(-speed, -speed);
-            firer.New();
-
-            firer.velocity = new Vector2(speed, -speed);
-            firer.New();
-
+            firer.position.Y -= 24;
+            for (var i = 0F; i < TornadoDive_FeatherCount; i++)
+            {
+                var ratio = i / TornadoDive_FeatherCount;
+                firer.velocity = Vector2.UnitY.RotatedBy(MathHelper.TwoPi * ratio) * speed;
+  
+                firer.New();
+            }
 
             firer = ProjFirer.From<HarpisEggBoom>(NPC);
             firer.New();
@@ -110,6 +107,7 @@ public partial class Harpis
                     {
                         NPC.TargetClosest();
                         TornadoDive_InitialVelocity = NPC.velocity;
+                        TornadoDive_LandPoint = NPC.PlayerImTargeting.Center + TornadoDiveStartOffset;
                     }
 
                     //Ok so what we need to do is make her ready up and fly above the player, then she comes down
@@ -129,9 +127,14 @@ public partial class Harpis
                     _targetAfterImageAlpha = 0.5F;
                     var ratio = Timer / TornadoDive_ReadyTime;
                     var ease = EasingFunction.InOutQuad(ratio);
-                    var posToMoveTo = NPC.PlayerImTargeting.Center + TornadoDiveStartOffset;
+                    if(ratio < 0.5F)
+                    {
+                        TornadoDive_LandPoint = NPC.PlayerImTargeting.Center + TornadoDiveStartOffset;
+                    }
+                    var posToMoveTo = TornadoDive_LandPoint;
                     posToMoveTo.Y += MathHelper.Lerp(0, 129, ease);
                     var velToMoveTo = posToMoveTo - NPC.Center;
+                    velToMoveTo *= 0.1F;
                     var myVelocity = Vector2.Lerp(TornadoDive_InitialVelocity, velToMoveTo, ease);
                     NPC.velocity = myVelocity;
                     NPC.SpriteFaceTarget();
@@ -176,6 +179,7 @@ public partial class Harpis
                     var myVelocity = Vector2.Lerp(TornadoDive_InitialVelocity, velToMoveTo, ease);
                     NPC.velocity = myVelocity;
                     NPC.SpriteFaceTarget();
+              
                     NPC.PlayAnimationOneShot(ANIM_TORNADOSPINREADY);
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.03f, 0.1f);
                     _outliner.warning = true;
@@ -191,26 +195,21 @@ public partial class Harpis
                     //Move up and fall down, then after going past the target bounce up and try to reposition again (it's predictive)
                     if(Timer == 1)
                     {
-                        NPC.velocity.X = 0;
-                        NPC.velocity.Y = -8;
+
                         HarpisCommon.CreateMusicCircleStep(NPC.Bottom);
                         FXUtil.ShakeCamera(NPC.Center, 1024, 12);
                         MakeTornado();
                     }
+
                     _outliner.attacking = true;
                     _targetAfterImageAlpha = 1f;
-                    if (NPC.velocity.Y < 1.3f)
-                        NPC.velocity.Y += 0.2f;
-                    else if (NPC.velocity.Y < 22)
-                        NPC.velocity.Y *= 1.1f;
-                    if(NPC.velocity.Y > 0)
-                        MakeTornadoParticles();
+                    NPC.AnimationSpeed = MathHelper.Lerp(0.1f, 2f, Timer / TornadoDive_SpinRevTime);
+                    NPC.velocity.X *= 0.94F;
+                    NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, -MathHelper.Lerp(0, 5, EasingFunction.InCubic(Timer/ TornadoDive_SpinRevTime)), 0.1f);
                     NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
                     NPC.SpriteFaceTarget();
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.1f);
-
-                    var bottom = NPC.Bottom.ToTileCoordinates();
-                    if (IsBelowTarget() || (MoonUtils.QuickSolid(bottom.X, bottom.Y) && NPC.velocity.Y > 0))
+                    if (Timer >= TornadoDive_SpinRevTime)
                     {
                         _tornadoDirection = (NPC.PlayerImTargeting.Center.X < NPC.Center.X) ? -1 : 1;
                         Timer = 0;
@@ -225,6 +224,7 @@ public partial class Harpis
                         HarpisCommon.CreateMusicCircleStep(NPC.Bottom);
                         FXUtil.ShakeCamera(NPC.Center, 1024, 12);
                         MakeTornadoImpact();
+                        _squishScale = new Vector2(1.5f, 0.9F);
                         TornadoDive_InitialVelocity = NPC.Center;
                         var dif = MathF.Abs(NPC.PlayerImTargeting.Center.X - NPC.Center.X);
                         var mult = 1F;
@@ -232,6 +232,7 @@ public partial class Harpis
                             mult = 1.5F;
           
                         TornadoDive_LandPoint = TornadoDive_InitialVelocity + new Vector2(dif * _tornadoDirection * mult, 0);
+                        TornadoDive_LandPoint.Y = NPC.PlayerImTargeting.Bottom.Y + 32;
                         _correctionVelocity = Vector2.Zero;            
                     }
 
@@ -246,6 +247,7 @@ public partial class Harpis
                     var yDown = MathHelper.Lerp(yUp, 0, EasingFunction.InExpo(ratio));
                     posToMoveTo.Y += yDown;
                     var vel = posToMoveTo - NPC.Center;
+                    NPC.AnimationSpeed = 2;
                     NPC.velocity = vel;
                     NPC.SpriteFaceTarget();
                     NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
@@ -295,6 +297,7 @@ public partial class Harpis
                     var yUp = MathHelper.Lerp(0, -TornadoDive_JumpHeight, EasingFunction.OutExpo(ratio));
                     posToMoveTo.Y += yUp;
                     var vel = posToMoveTo - NPC.Center;
+                    NPC.AnimationSpeed = 2;
                     NPC.velocity = vel;
                     NPC.SpriteFaceTarget();
                     NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
@@ -313,8 +316,9 @@ public partial class Harpis
                 {
                     NPC.velocity *= 0.96F;
                     NPC.SpriteFaceTarget();
-                    NPC.PlayAnimationLooped(ANIM_IDLE);
-                    if (Timer >= TornadoDive_EndTime)
+                    NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
+                    NPC.AnimationSpeed = MathHelper.Lerp(2f, 0.1f, EasingFunction.InOutSine(Timer / TornadoDive_EndTime));
+                    if (Timer >= TornadoDive_EndTime * 1.4F)
                     {
                         SwitchState(AIState.Idle);
                     }

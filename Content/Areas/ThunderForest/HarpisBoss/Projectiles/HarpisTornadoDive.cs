@@ -156,6 +156,15 @@ public class HarpisTornadoDive : ModProjectile
 
         }
     }
+    float XScale
+    {
+        get
+        {
+            var yV = MathHelper.Clamp((float)Parent.velocity.Y / 12F, 0F, 1F);
+            var xScale = MathHelper.Lerp(1f, 0.5f, yV);
+            return xScale;
+        }
+    }
     Matrix TornadoMatrixBase
     {
         get
@@ -163,7 +172,10 @@ public class HarpisTornadoDive : ModProjectile
             var lifeTimer = EasingFunction.InOutSine(Timer / 90f);
             lifeTimer *= EasingFunction.InOutSine((float)Projectile.timeLeft / 90f);
             var scale = 0.5F;
-            return Matrix.CreateScale(scale, 0.45f, scale) * BandRotationMatrix * PerspectiveMatrix * Matrix.CreateTranslation(TornadoCenter.X, TornadoCenter.Y, 0);
+
+
+            var xScale = XScale;
+            return Matrix.CreateScale(scale * xScale, 0.45f, scale * xScale) * BandRotationMatrix * PerspectiveMatrix * Matrix.CreateTranslation(TornadoCenter.X, TornadoCenter.Y, 0);
         }
     }
 
@@ -568,22 +580,22 @@ public class HarpisTornadoDive : ModProjectile
 
     void DrawPixelated(SpriteBatch sb, Vector2 sp)
     {
-     //   SmokeParticles.alpha = 0.145f;
-      //  SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
-      //  BottomSmokeParticles.alpha = 0.145f;
-      //  BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+        //SmokeParticles.alpha = 0.145f;
+        //SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+        //BottomSmokeParticles.alpha = 0.145f;
+        //BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
         DrawTornado();
         DustParticles.Draw(Main.spriteBatch, Main.screenPosition);
         BottomDustParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        //   SmokeParticles.alpha = 0.145f * 0.5f;
+        //SmokeParticles.alpha = 0.145f * 0.5f;
         //SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
-        //   BottomSmokeParticles.alpha = 0.145f * 0.5f;
-        //  BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+        //BottomSmokeParticles.alpha = 0.145f * 0.5f;
+        //BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
     }
     public float WidthFunction(float completionRatio)
     {
         float baseWidth = 128;
-        return MathHelper.SmoothStep(0, baseWidth, completionRatio);
+        return MathHelper.SmoothStep(0, baseWidth, completionRatio) * XScale;
     }
 
     public Color ColorFunction(float completionRatio)

@@ -60,6 +60,7 @@ public partial class Harpis : ScarletBoss
         }
     }
 
+    Vector2 _squishScale;
     Vector2 _idleVelocity;
     ref Vector2 SpawnInitialVelocity => ref _vec1;
 
@@ -68,8 +69,8 @@ public partial class Harpis : ScarletBoss
 
     float IdleHoverXRadius => 187;
     float IdleHoverYRadius => 64;
-    float IdleHoverXSpeed => 0.05F;
-    float IdleHoverYSpeed => 0.1F;
+    float IdleHoverXSpeed => 0.025F;
+    float IdleHoverYSpeed => 0.05F;
 
     public override string Texture => TextureRegistry.EmptyTexture;
     public override Asset<Texture2D> BossBarTextureAsset => AssetReferences.Assets.Textures.ThunderForest.Harpis.Harpis_BossBar.Asset;
@@ -152,6 +153,8 @@ public partial class Harpis : ScarletBoss
         _targetAfterImageAlpha = 0f;
         _targetGlintAlpha = 0F;
         _outliner.SetDefaults();
+        _squishScale = Vector2.Lerp(_squishScale, Vector2.One, 0.1F);
+        NPC.AnimationSpeed = 1f;
         switch (State)
         {
             case AIState.Spawn:
@@ -181,6 +184,7 @@ public partial class Harpis : ScarletBoss
 
         }
         Lighting.AddLight(NPC.Center, new Vector3(0.7F));
+        NPC.VectorScale = _squishScale;
         NPC.DrawOrigin = new Vector2(76, 64);
         _glintAlpha = MathHelper.Lerp(_glintAlpha, _targetGlintAlpha, 0.1f);
         _afterImageAlpha = MathHelper.Lerp(_afterImageAlpha, _targetAfterImageAlpha, 0.1f);
@@ -191,6 +195,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
+        SwitchState(AIState.Tornado_Dive);
     }
 
     void SwitchState(AIState state)
