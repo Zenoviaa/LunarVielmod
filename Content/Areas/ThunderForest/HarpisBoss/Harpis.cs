@@ -25,8 +25,10 @@ public partial class Harpis : ScarletBoss
         Egg_Throw,
         Infinity_Dash,
         Tornado_Dive,
+        BOWLING
     }
 
+    bool _bowlingBallInHand;
     float _glintAlpha;
 
     Vector2 _vec1;
@@ -54,6 +56,7 @@ public partial class Harpis : ScarletBoss
                 field.AddPattern(AIState.Egg_Throw, 1f);
                 field.AddPattern(AIState.Infinity_Dash, 1f);
                 field.AddPattern(AIState.Tornado_Dive, 1f);
+                field.AddPattern(AIState.BOWLING, 1f);
             }
 
             return field;
@@ -152,6 +155,7 @@ public partial class Harpis : ScarletBoss
                 SwitchState(AIState.Despawn);
         }
 
+        _bowlingBallInHand = false;
         _targetAfterImageAlpha = 0f;
         _targetGlintAlpha = 0F;
         _outliner.SetDefaults();
@@ -183,6 +187,9 @@ public partial class Harpis : ScarletBoss
             case AIState.Tornado_Dive:
                 AI_TornadoDive();
                 break;
+            case AIState.BOWLING:
+                AI_Bowling();
+                break;
 
         }
         Lighting.AddLight(NPC.Center, new Vector3(0.7F));
@@ -197,7 +204,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Infinity_Dash);
+        SwitchState(AIState.BOWLING);
     }
 
     void SwitchState(AIState state)

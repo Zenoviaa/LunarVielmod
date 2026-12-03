@@ -1,4 +1,5 @@
 ﻿using Stellamod.Common.Particles;
+using System;
 using Terraria;
 using Terraria.Audio;
 
@@ -7,6 +8,14 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 public static class HarpisCommon
 {
 
+    public static Vector2 GetArcPoint(Vector2 start, Vector2 end, float arcHeight, float progress)
+    {
+        var p = Vector2.Lerp(start, end, progress);
+        var arc = EasingFunction.OutExpo(progress) * MathHelper.Lerp(1f, 0f, EasingFunction.InQuad(progress));
+        p.Y += MathHelper.Lerp(0, arcHeight, arc);
+        return p;
+    }
+    
     public static void MakeBirds(Vector2 pos, int num)
     {
 
@@ -42,7 +51,19 @@ public static class HarpisCommon
 
     public static void PlayEggBreakSound(Vector2 pos)
     {
+        var sound = AssetReferences.Assets.Sounds.Harpis.EggCrack.Asset with { PitchVariance = 0.6f, Volume = 0.6f, MaxInstances = 2 };
+        SoundEngine.PlaySound(sound, pos);
+    }
+    public static void PlayBowlingHitSound(Vector2 center)
+    {
+        var sound = AssetReferences.Assets.Sounds.Harpis.BowlingBallHit.Asset with { PitchVariance = 0.3f };
+        SoundEngine.PlaySound(sound, center);
+    }
 
+    public static void PlayBowlingLandSound(Vector2 center)
+    {
+        var sound = AssetReferences.Assets.Sounds.Harpis.BowlingBallLand.Asset with { PitchVariance = 0.3f };
+        SoundEngine.PlaySound(sound, center);
     }
 
     public static void MakeWindSliceParticle(Vector2 pos, Vector2 velocity)
@@ -132,4 +153,6 @@ public static class HarpisCommon
             timeLeft = 120 + MRand.Next(-30, 0),
         });
     }
+
+
 }

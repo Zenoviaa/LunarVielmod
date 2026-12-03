@@ -68,7 +68,18 @@ public partial class Harpis
 
         NPC.DrawAnimator(spriteBatch, drawColor );
         DrawGlint(spriteBatch, screenPos, drawColor);
+        if (_bowlingBallInHand)
+        {
+            var pos = NPC.Center;
+            pos.X += NPC.spriteDirection * -48;
+            pos.Y -= 32;
 
+            var drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.ThunderForest.Harpis.HarpisEgg.Asset, pos);
+            drawer.VerticalFrame(1, 2);
+            drawer.CenterOrigin();
+            drawer.rotation = ExtraMath.Osc(-0.1f, 0.1f, speed: 3);
+            Main.spriteBatch.Draw(drawer);
+        }
 
         OutlineRenderer.Queue(DrawOutline);
         return false;
