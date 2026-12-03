@@ -1,4 +1,5 @@
-﻿using Stellamod.Common;
+﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
+using Stellamod.Common;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.TornadoRendering;
@@ -313,15 +314,19 @@ public class HarpisTornadoDive : ModProjectile
         dust.position.X += Main.rand.Next(-32, 32);
 
         ground.Y -= Main.rand.Next(32, 64);
-        TornadoDestructionRenderer.DestructionMaskParticleSystem.Spawn(new()
+        void Yeah()
         {
-            position = ground + Main.rand.NextVector2Circular(32, 8),
-            upPosition = ground + Main.rand.NextVector2Circular(32, 32) + new Vector2(0, -16),
-            scale = Vector2.One * new Vector2(Main.rand.NextFloat(0.6f, 1f), Main.rand.NextFloat(1f, 5f)),
-            rotation = Main.rand.NextFloat(-0.5f, 0.5f),
-            color = Color.White * Main.rand.NextFloat(0.2f, 1f),
-            timeLeft = 129
-        });
+            TornadoDestructionRenderer.DestructionMaskParticleSystem.Spawn(new()
+            {
+                position = ground + Main.rand.NextVector2Circular(32, 8),
+                upPosition = ground + Main.rand.NextVector2Circular(32, 32) + new Vector2(0, -16),
+                scale = Vector2.One * new Vector2(Main.rand.NextFloat(0.6f, 1f), Main.rand.NextFloat(1f, 5f)),
+                rotation = Main.rand.NextFloat(-0.5f, 0.5f),
+                color = Color.White * Main.rand.NextFloat(0.2f, 1f),
+                timeLeft = 129
+            });
+
+        }
 
         if (Main.rand.NextBool(12))
         {
@@ -349,7 +354,7 @@ public class HarpisTornadoDive : ModProjectile
     {
         base.SetDefaults();
         Projectile.width = 64;
-        Projectile.height = 128;
+        Projectile.height = 64;
         Projectile.hostile = false;
         Projectile.timeLeft = 480;
         Projectile.tileCollide = false;
@@ -566,16 +571,40 @@ public class HarpisTornadoDive : ModProjectile
         DrawTornado();
         DustParticles.Draw(Main.spriteBatch, Main.screenPosition);
         BottomDustParticles.Draw(Main.spriteBatch, Main.screenPosition);
-     //   SmokeParticles.alpha = 0.145f * 0.5f;
-//SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
-     //   BottomSmokeParticles.alpha = 0.145f * 0.5f;
-      //  BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+        //   SmokeParticles.alpha = 0.145f * 0.5f;
+        //SmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+        //   BottomSmokeParticles.alpha = 0.145f * 0.5f;
+        //  BottomSmokeParticles.Draw(Main.spriteBatch, Main.screenPosition);
+    }
+    public float WidthFunction(float completionRatio)
+    {
+        float baseWidth = 128;
+        return MathHelper.SmoothStep(0, baseWidth, completionRatio);
+    }
+
+    public Color ColorFunction(float completionRatio)
+    {
+        var c = Color.Lerp(Color.White, Color.Transparent, completionRatio) * 1.5F * EasingFunction.InOutSine((float)Projectile.timeLeft / 60F) * EasingFunction.InOutSine(Timer / 60F);
+        return c;
+    }
+
+    private void DrawTornadoSpirals(GraphicsDevice graphicsDevice)
+    {
+        var pos = Projectile.Bottom + new Vector2(0, 0);
+        var points = DrawUtilities.InterpolateBetweenPoints(pos, pos + new Vector2(0, -300), 64);
+        var shader = BasicLaserAlphaShader.Instance;
+   //     float alpha = MathHelper.Lerp(1f, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
+        shader.InnerColor = Color.White;
+        shader.OuterColor = Color.White;
+        shader.LaserTexture = AssetReferences.Assets.LaserTextures.TornadoTrail.Asset;
+        TrailDrawer.Draw(points, ColorFunction, WidthFunction, shader);
     }
 
     public override bool PreDraw(ref Color lightColor)
     {
         PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverNPCsAdditive);
-//        PixelationManager.QueuePrimitivesDrawAction(StreakParticles.DrawStreaks, DrawLayer.OverPlayers);
+        PixelationManager.QueuePrimitivesDrawAction(DrawTornadoSpirals, DrawLayer.OverNPCsAdditive);
+        //        PixelationManager.QueuePrimitivesDrawAction(StreakParticles.DrawStreaks, DrawLayer.OverPlayers);
         return false;
     }
 }

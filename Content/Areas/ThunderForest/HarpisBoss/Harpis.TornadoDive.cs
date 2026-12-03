@@ -66,10 +66,10 @@ public partial class Harpis
         if (MRand.NextBool(4))
         {
             var pos = NPC.Bottom;
-            pos.X += MRand.NextFloat(-16, 16);
-            var vel = -Vector2.UnitY;
+            pos.X += MRand.NextFloat(-24, 24);
+            var vel = -Vector2.UnitY * 5;
             var fx = FXUtil.GlowStretch(pos, vel);
-            fx.VectorScale.Y *= 0.4f;
+          //  fx.VectorScale.Y *= 0.4f;
         }
 
         if (MRand.NextBool(4))

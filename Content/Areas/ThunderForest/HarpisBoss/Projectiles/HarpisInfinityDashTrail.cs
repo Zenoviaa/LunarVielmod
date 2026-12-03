@@ -9,7 +9,7 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 
 public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
 {
-    float Alpha => EasingFunction.InOutSine((float)Projectile.timeLeft / 240F);
+    float Alpha => EasingFunction.InOutSine((float)Projectile.timeLeft / 20F);
     ref float Timer => ref Projectile.ai[0];
     NPC Parent => Main.npc[(int)Projectile.ai[1]];
     public override string Texture => ModType.NoTexture;
@@ -22,12 +22,13 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = 64;
-        Projectile.height = 64;
+        Projectile.width = 32;
+        Projectile.height = 32;
         Projectile.tileCollide = false;
         Projectile.light = 0.6f;
         Projectile.ignoreWater = true;
-        Projectile.timeLeft = 240;
+        Projectile.hostile = true;
+        Projectile.timeLeft = 400;
     }
 
     public override bool ShouldUpdatePosition()
@@ -43,23 +44,24 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
 
     public float WidthFunction(float completionRatio)
     {
-        float baseWidth = 32;
-        return MathHelper.SmoothStep(baseWidth, baseWidth, completionRatio);
+        float baseWidth = 36;
+        return MathHelper.SmoothStep(baseWidth, 16, completionRatio);
     }
 
     public Color ColorFunction(float completionRatio)
     {
-        return Color.Lerp(Color.White, Color.Transparent, MathHelper.SmoothStep(0f, 1f, completionRatio)) * EasingFunction.QuadraticBump(completionRatio);
+        var c = Color.Lerp(Color.White, Color.Transparent, completionRatio) * Alpha * 0.7f;
+
+        return c;
     }
 
     private void DrawPixelTrail(GraphicsDevice graphicsDevice)
     {
-        var shader = RichLaserShader.Instance;
-        float alpha = MathHelper.Lerp(1f, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
-        shader.LaserColor = Color.Lerp(Color.White, Color.Black, alpha);
+        var shader = BasicLaserAlphaShader.Instance;
+        float alpha = MathHelper.Lerp(0.15F, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
         shader.InnerColor = Color.Lerp(Color.LightGray, Color.Black, alpha);
         shader.OuterColor = Color.Lerp(Color.DarkGray, Color.Black, alpha);
-        shader.LaserTexture = TrailRegistry.Dashtrail;
+        shader.LaserTexture = AssetReferences.Assets.LaserTextures.Aura.Asset;
         TrailDrawer.Draw(Main.spriteBatch, Projectile.oldPos, ColorFunction, WidthFunction, shader, Projectile.Size * 0.5f);
     }
 
@@ -70,7 +72,7 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
 
     private float DashTrailWidthFunction(float completionRatio)
     {
-        return MathHelper.SmoothStep(64, 64, completionRatio);
+        return MathHelper.SmoothStep(32, 16, completionRatio);
     }
 
     void DrawTrail(GraphicsDevice gDevice)
@@ -89,6 +91,6 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
     public void DrawToRenderTargets()
     {
         PixelationManager.QueuePrimitivesDrawAction(DrawTrail, DrawLayer.OverNPCs);
-        PixelationManager.QueuePrimitivesDrawAction(DrawPixelTrail, DrawLayer.OverNPCs);
+        PixelationManager.QueuePrimitivesDrawAction(DrawPixelTrail, DrawLayer.OverNPCsAdditive);
     }
 }

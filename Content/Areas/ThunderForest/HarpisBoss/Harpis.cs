@@ -126,7 +126,7 @@ public partial class Harpis : ScarletBoss
         NPC.width = NPC.height = 64;
         NPC.damage = 50;
         NPC.defense = 24;
-        NPC.lifeMax = 12000;
+        NPC.lifeMax = 20000;
         NPC.knockBackResist = 0f;
 
         NPC.boss = true;
@@ -191,7 +191,6 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Infinity_Dash);
     }
 
     void SwitchState(AIState state)

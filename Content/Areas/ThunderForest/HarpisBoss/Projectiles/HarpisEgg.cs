@@ -3,6 +3,7 @@ using Stellamod.Common.Particles;
 using Stellamod.Core.Pixelation;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
@@ -27,6 +28,9 @@ public class HarpisEggBoom : ModProjectile
         Timer++;
         if (Timer == 1)
         {
+            var boom = AssetReferences.Assets.Sounds.Explosions.ExplosionGeneric1.Asset with { PitchVariance = 0.6f };
+            SoundEngine.PlaySound(boom, Projectile.position);
+
             var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.White, Color.SkyBlue, Color.DarkBlue, 20, 0.2f);
 
             var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, TriColorPalette.Moonly, new Vector2(4, 15));
@@ -81,6 +85,7 @@ public class HarpisEggBird : ModProjectile,
     Player Target => Main.player[(int)Projectile.ai[0]];
     ref float Timer => ref Projectile.ai[1];
     ref float Explode => ref Projectile.ai[2];
+    float ExplosionTime => 60;
     public override string Texture => AssetReferences.Assets.Textures.ThunderForest.Harpis.HarpisEggBird.KEY;
     public override void SetStaticDefaults()
     {
@@ -109,7 +114,7 @@ public class HarpisEggBird : ModProjectile,
         {
             HarpisCommon.MakeFeatherParticle(Projectile.Center, MRand.NextVector2Circular(2, 2));
         }
-        Main.projFrames[Type] = 5;
+ 
         if (Timer < 60)
         {
             Projectile.velocity *= 0.96F;
@@ -131,9 +136,11 @@ public class HarpisEggBird : ModProjectile,
         }
         else
         {
-            Projectile.velocity *= 0.94F;
+            var velToTarget = (Target.Center - Projectile.Center);
+            velToTarget = velToTarget.SafeNormalize(Vector2.Zero) * ChaseSpeed;
+            Projectile.velocity = Projectile.velocity.MoveTowards(velToTarget, AccelSpeed);
             Explode++;
-            if (Explode >= 60)
+            if (Explode >= ExplosionTime)
             {
                 if (this.OwnedByLocalClient())
                 {
@@ -143,6 +150,7 @@ public class HarpisEggBird : ModProjectile,
                 Projectile.Kill();
             }
         }
+
         if (Projectile.velocity.X < 0)
             Projectile.spriteDirection = -1;
         else
@@ -150,12 +158,26 @@ public class HarpisEggBird : ModProjectile,
         DrawHelper.AnimateTopToBottom(Projectile, 5);
     }
 
+    void DrawGlint(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        float _glintAlpha = EasingFunction.InSine(Explode / ExplosionTime);
+        var glint = AssetReferences.Assets.GlowMasks.MagicCastSparkle.Asset;
+        var drawer = SpritebatchDrawer.FromTextureWhite(glint);
+        drawer.worldPosition = Projectile.Center;
+        drawer.color = Color.Lerp(Color.Orange, Color.SkyBlue, _glintAlpha) * ExtraMath.Osc(0.5f, 1f, speed: 16) * _glintAlpha;
+        drawer.color.A = 0;
+        drawer.scale = Vector2.Lerp(new Vector2(2.4F), Vector2.Zero, _glintAlpha);
+        drawer.rotation = MathHelper.TwoPi * _glintAlpha;
+        spriteBatch.Draw(drawer);
+    }
 
     public override bool PreDraw(ref Color lightColor)
     {
         DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.2f);
         var drawer = Projectile.Drawer;
+        drawer.scale *= Vector2.Lerp(Vector2.One, new Vector2(1.2f), EasingFunction.InSine(Explode / ExplosionTime));
         Main.spriteBatch.Draw(drawer);
+        DrawGlint(Main.spriteBatch, Main.screenPosition, lightColor);
         return false;
     }
     public void DrawToRenderTargets()
