@@ -16,7 +16,7 @@ public class HarpisEggShell : ParticleUpdater<HarpisEggShell.Data>
         public float timeLeft;
         public bool IsActive => timeLeft > 0;
     }
-    public override ParticleFrameData FrameData => base.FrameData with { FrameCount = 8, Texture = AssetReferences.Assets.Textures.Particle.HarpisEggShell.KEY };
+    public override ParticleFrameData FrameData => base.FrameData with { FrameCount = 12, Texture = AssetReferences.Assets.Textures.Particle.HarpisEggShell.KEY };
     public override void LoadSafe()
     {
         base.LoadSafe();

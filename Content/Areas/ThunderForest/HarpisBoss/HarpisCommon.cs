@@ -101,7 +101,7 @@ public static class HarpisCommon
             {
                 position = pos,
                 velocity = velocity,
-                frame = MRand.Next(4, 8),
+                frame = MRand.Next(8, 12),
                 timeLeft = 120,
             });
         }
@@ -111,7 +111,7 @@ public static class HarpisCommon
             {
                 position = pos,
                 velocity = velocity,
-                frame = MRand.Next(0, 4),
+                frame = MRand.Next(4, 8),
                 timeLeft = 120,
             });
         }

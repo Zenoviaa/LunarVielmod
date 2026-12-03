@@ -87,6 +87,7 @@ public partial class Harpis : ScarletBoss
     #region Animations
 
     const string ANIM_IDLE = "Idle";
+    const string ANIM_FEATHERTHROWREADYHOLD = "FeatherThrowReadyHold";
     const string ANIM_FEATHERTHROWREADY = "FeatherThrowReady";
     const string ANIM_FEATHERTHROW = "FeatherThrow";
     const string ANIM_LONGDASH = "LongDash";
@@ -195,7 +196,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Tornado_Dive);
+        SwitchState(AIState.Egg_Throw);
     }
 
     void SwitchState(AIState state)
