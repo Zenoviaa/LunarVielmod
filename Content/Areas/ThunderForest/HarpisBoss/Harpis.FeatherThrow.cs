@@ -9,7 +9,7 @@ public partial class Harpis
 {
     ref Vector2 FeatherThrow_SideToGoOn => ref _vec1;
     ref Vector2 FeatherThrow_InitialVelocity => ref _vec2;
-    int Damage_FeatherThrow => 54;
+    int Damage_FeatherThrow => 44;
 
     float FeatherThrow_NumFeathersToThrow => 6;
     float FeatherThrow_NumFeathersFinalWave => 9;
@@ -22,7 +22,7 @@ public partial class Harpis
     float FeatherThrow_EndTime => 30;
     Vector2 GetFeatherThrowSideOffset(float side)
     {
-        return new Vector2(side * 128, -128);
+        return new Vector2(side * 252, -128);
     }
 
     void AI_FeatherThrow()
@@ -37,7 +37,8 @@ public partial class Harpis
                         NPC.TargetClosest();
                         if (MultiplayerHelper.IsHost)
                         {
-                            FeatherThrow_SideToGoOn = GetFeatherThrowSideOffset(MRand.NextBool(2) ? -1 : 1);
+             
+                            FeatherThrow_SideToGoOn = GetFeatherThrowSideOffset(AttackCount % 2 == 0 ? -1 : 1);
                             NPC.netUpdate = true;
                         }
                         FeatherThrow_InitialVelocity = NPC.velocity;
@@ -74,7 +75,7 @@ public partial class Harpis
                     if (AttackCount >= 2)
                         t *= 1.5F;
                     _glintAlpha = Timer / t;
-                    var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn;
+                    var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn * MathHelper.Lerp(1f, 1.2f, _glintAlpha);
                     var velToGoTo = (posToGoTo - NPC.Center);
                     if (Timer < t * 0.5F)
                         NPC.velocity = Vector2.Lerp(FeatherThrow_InitialVelocity, velToGoTo, EasingFunction.InSine(Timer / (t * 0.5F)));

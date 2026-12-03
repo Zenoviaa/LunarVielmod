@@ -13,7 +13,7 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 public partial class Harpis
 {
 
-    int EggThrow_Damage => 45;
+    int EggThrow_Damage => 42;
     float EggThrow_ThrustSpeed => 6;
     float EggThrow_ReadyTime => 120;
     float EggThrow_EndTime => 90;

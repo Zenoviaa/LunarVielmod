@@ -370,6 +370,10 @@ public class HarpisTornadoDive : ModProjectile
             Projectile.hostile = true;
         }
 
+        if (!Parent.active && Projectile.timeLeft > 120)
+        {
+            Projectile.timeLeft = 120;
+        }
         Projectile.Center = Parent.Center + new Vector2(0, 64);
         TornadoCircles.perspectiveMatrix = FastTornadoCircles.perspectiveMatrix = Matrix.CreateFromAxisAngle(new Vector3(1, 0, 0), 0.4f);
 

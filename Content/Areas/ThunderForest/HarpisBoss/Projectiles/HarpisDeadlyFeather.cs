@@ -74,7 +74,7 @@ public class HarpisDeadlyFeather : ModProjectile,
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = Projectile.height = 16;
+        Projectile.width = Projectile.height = 12;
         Projectile.hostile = true;
         Projectile.timeLeft = 120;
         Projectile.light = 0.5F;

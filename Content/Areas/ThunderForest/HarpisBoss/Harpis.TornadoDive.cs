@@ -255,7 +255,16 @@ public partial class Harpis
                     var bottom = NPC.Bottom.ToTileCoordinates();
                     if(Timer >= TornadoDive_JumpTime ||  (MoonUtils.QuickSolid(bottom.X, bottom.Y) && NPC.velocity.Y > 0))
                     {
-                        _tornadoDirection = (NPC.PlayerImTargeting.Center.X < NPC.Center.X) ? -1 : 1;
+                        var nextDir = (NPC.PlayerImTargeting.Center.X < NPC.Center.X) ? -1 : 1;
+                        if(MathF.Sign(_tornadoDirection) == MathF.Sign(nextDir))
+                        {
+                            _tornadoDirection *= 1.5f;
+                        }
+                        else
+                        {
+                            _tornadoDirection = nextDir;
+                        }
+     
                         Timer = 0;
                         AttackCount++;
                         if (AttackCount >= TornadoDive_Count)
