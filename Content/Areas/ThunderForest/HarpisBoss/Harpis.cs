@@ -1,15 +1,11 @@
 ﻿using ReLogic.Content;
+using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 using Stellamod.Core.Camera;
 using Stellamod.Core.NPCHelpers;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
@@ -139,7 +135,7 @@ public partial class Harpis : ScarletBoss
         NPC.npcSlots = 30;
         NPC.noGravity = true;
         NPC.noTileCollide = true;
-        if(!Main.dedServ)
+        if (!Main.dedServ)
             Music = AssetReferences.Assets.Music.NostalgicFoe.Slot;
         NPC.HitSound = SoundID.NPCHit1;
         NPC.DeathSound = SoundID.NPCDeath1;
@@ -225,7 +221,7 @@ public partial class Harpis : ScarletBoss
     void AI_Spawn()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             SpawnInitialVelocity = NPC.velocity;
             NPC.TargetClosest();
@@ -247,7 +243,7 @@ public partial class Harpis : ScarletBoss
             HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(1, 1));
         }
 
-        if(Timer >= SpawnTime)
+        if (Timer >= SpawnTime)
         {
             SwitchState(AIState.Idle);
         }
@@ -275,13 +271,13 @@ public partial class Harpis : ScarletBoss
         //So two sin waves from a center point
         //And she's facing you while doing this, p-simple
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             Idle_HoverCenter = NPC.Center;
             Idle_InitialVelocity = NPC.velocity;
         }
 
-        if(Vector2.DistanceSquared(NPC.PlayerImTargeting.Center, Idle_HoverCenter) > 252 * 252)
+        if (Vector2.DistanceSquared(NPC.PlayerImTargeting.Center, Idle_HoverCenter) > 252 * 252)
         {
             var vecToPlayer = (NPC.PlayerImTargeting.Center - Idle_HoverCenter).Resize(6);
             _idleVelocity = Vector2.Lerp(_idleVelocity, vecToPlayer, 0.1f);
@@ -311,30 +307,71 @@ public partial class Harpis : ScarletBoss
     {
         //Pause for a bit and then fly up off screen and die
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             HarpisCommon.PlayLoseSound(NPC.Center);
         }
 
-        if(Timer < DeathReadyTime)
+        if (Timer < DeathReadyTime)
         {
             CameraTargetSystem.AddTarget(NPC.Center);
-            NPC.velocity *= 0.96F;
+            CameraZoomSystem.TargetZoomMultiplier = 1.2f;
+            NPC.velocity *= 0.92F;
+            NPC.rotation *= 0.96F;
             NPC.PlayAnimationOneShot(ANIM_TORNADOSPINREADY);
+
+            if (MRand.NextBool(2))
+            {
+                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var vel = (NPC.Center - pos) * 0.12f;
+                var fx = FXUtil.GlowStretch(pos, vel);
+                fx.VectorScale.Y *= 0.3f;
+                fx.InnerColor = Color.White;
+                fx.OuterGlowColor = Color.Blue;
+            }
+
+            if (Timer % 10 == 0)
+            {
+                PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.SkyBlue, 20, 90, 7);
+            }
+
         }
-        else if(Timer < DeathReadyAnnoyedTime)
+        else if (Timer < DeathReadyAnnoyedTime)
         {
             CameraTargetSystem.AddTarget(NPC.Center);
-            NPC.velocity *= 0.96F;
+            CameraZoomSystem.TargetZoomMultiplier = 1.2f;
+            NPC.velocity *= 0.92F;
+            NPC.rotation *= 0.96F;
             NPC.PlayAnimationLooped(ANIM_ANNOYED);
+
+            if (MRand.NextBool(2))
+            {
+                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var vel = (NPC.Center - pos) * 0.12f;
+                var fx = FXUtil.GlowStretch(pos, vel);
+                fx.VectorScale.Y *= 0.3f;
+                fx.InnerColor = Color.White;
+                fx.OuterGlowColor = Color.Blue;
+            }
+
+            if (Timer % 10 == 0)
+            {
+                PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.SkyBlue, 20, 90, 7);
+            }
+
         }
         else
         {
-            NPC.velocity.X *= 0.96F;
+            CameraTargetSystem.AddTarget(NPC.Center);
+            CameraTargetSystem.SetLingerTime(90);
+            CameraZoomSystem.TargetZoomMultiplier = MathHelper.Lerp(1.2f, 1.4f, (Timer - DeathReadyAnnoyedTime) / 120F);
+            NPC.velocity.X *= 0.92F;
+            NPC.rotation *= 0.96F;
             var targetY = MathF.Sin(Timer * 0.5F) - 1f;
-            NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, targetY, 0.1f);
+            NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, targetY, 0.03f);
             NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.1f);
-            NPC.PlayAnimationLooped(ANIM_IDLE);
+            NPC.AnimationSpeed = MathHelper.Lerp(0.1f, 4f, (Timer - DeathReadyAnnoyedTime) / 120F);
+            NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
             NPC.SpriteFaceTarget();
             if (MRand.NextBool(8))
             {
@@ -342,6 +379,12 @@ public partial class Harpis : ScarletBoss
             }
             if (Timer >= DeathTime)
             {
+                if (MultiplayerHelper.IsHost)
+                {
+
+                    var firer = ProjFirer.From<HarpisEggBoom>(NPC);
+                    firer.New();
+                }
                 NPC.Kill();
             }
         }
@@ -355,7 +398,7 @@ public partial class Harpis : ScarletBoss
         {
             HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(4, 4));
         }
-        if(NPC.life <= 0)
+        if (NPC.life <= 0)
         {
             NPC.life = 1;
             if (State != AIState.Death)

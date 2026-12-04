@@ -99,8 +99,8 @@ public class HarpisEggBird : ModProjectile,
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = 32;
-        Projectile.height = 32;
+        Projectile.width = 24;
+        Projectile.height = 24;
         Projectile.penetrate = -1;
         Projectile.light = 0.5F;
         Projectile.tileCollide = false;

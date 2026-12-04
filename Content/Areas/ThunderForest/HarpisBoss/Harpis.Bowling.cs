@@ -17,6 +17,7 @@ public partial class Harpis
     float Bowling_EndTime => 55;
     float Bowling_ArcHeight => 384;
     float Bowling_GoSpeed => 0.015F;
+    int Bowling_Damage => 50;
     void AI_Bowling()
     {
         void MakeBowlingAlley()
@@ -24,6 +25,7 @@ public partial class Harpis
             if (MultiplayerHelper.IsHost)
             {
                 var firer = ProjFirer.From<HarpisBowlingAlley>(NPC);
+                firer.damage = Bowling_Damage;
                 firer.position = Bowling_PosStart;
                 _bowlingAlleyTarget = NPC.PlayerImTargeting.Center;
 
@@ -40,6 +42,7 @@ public partial class Harpis
             if (MultiplayerHelper.IsHost)
             {
                 var firer = ProjFirer.From<HarpisBowlingBall>(NPC);
+                firer.damage = Bowling_Damage;
                 firer.position = Bowling_PosStart;
                 firer.velocity = _bowlingAlleyTarget;
                 firer.ai0 = Bowling_ArcHeight;

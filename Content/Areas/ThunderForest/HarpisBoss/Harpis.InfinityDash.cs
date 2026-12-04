@@ -102,7 +102,7 @@ public partial class Harpis
                     }
                     _outliner.warning = true;
                     var ratio = Timer / InfinityDash_PrepTime2;
-                    var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * MathHelper.Lerp(5, -2, EasingFunction.InQuad(ratio));
+                    var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * MathHelper.Lerp(27, -2, EasingFunction.InQuad(ratio));
                     var velTo = (posToMoveTo - NPC.Center);
                     velTo *= 0.06f;
                     var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InQuad(ratio));
