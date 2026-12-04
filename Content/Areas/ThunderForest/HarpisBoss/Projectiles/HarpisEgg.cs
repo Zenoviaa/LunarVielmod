@@ -311,6 +311,10 @@ public class HarpisEgg : ModProjectile,
 
 
         var ratio = Timer / ArcTime;
+        if(ratio >= 0.5f)
+        {
+            Projectile.tileCollide = true;
+        }
         var leftRight = Vector2.Lerp(_startThrow, _endThrow, EasingFunction.OutQuint(ratio));
         var arcUp = MathHelper.Lerp(0, -ArcHeight, EasingFunction.OutExpo(ratio));
         arcUp = MathHelper.Lerp(arcUp, _arcDown, EasingFunction.InExpo(ratio));
