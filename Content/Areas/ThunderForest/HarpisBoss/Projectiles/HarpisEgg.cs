@@ -598,6 +598,8 @@ public class HarpisEggBird : ModProjectile,
 public class HarpisEgg : ModProjectile,
     IDrawToRenderTarget
 {
+    bool _freeFall;
+    Vector2 _fallVelocity;
     float ArcTime => IsFake ? 180 : 130;
     float _arcDown;
     Vector2 _startThrow;
@@ -669,12 +671,12 @@ public class HarpisEgg : ModProjectile,
     }
     public override bool ShouldUpdatePosition()
     {
-        return Projectile.ai[1] == 2;
+        return Projectile.ai[1] == 2 || _freeFall;
     }
     public override void AI()
     {
         base.AI();
-        if (Projectile.ai[1] != 2)
+        if (Projectile.ai[1] != 2 && !_freeFall)
         {
             AI_Arcing();
         }
@@ -728,7 +730,13 @@ public class HarpisEgg : ModProjectile,
         Projectile.Center = pos;
         var t = pos.ToTileCoordinates();
         
-        if (Timer >= ArcTime || MoonUtils.QuickSolid(t.X, t.Y))
+    
+        if(Timer >= ArcTime)
+        {
+            Projectile.velocity = (Projectile.position - Projectile.oldPosition);
+            _freeFall = true;
+        }
+        if ((Timer >= ArcTime && IsFake) || MoonUtils.QuickSolid(t.X, t.Y))
             Projectile.Kill();
     }
     
