@@ -56,7 +56,12 @@ public partial class Harpis
 
             firer = ProjFirer.From<HarpisEggBoom>(NPC);
             firer.New();
+
+            firer = ProjFirer.From<InstantLightningStrike>(NPC);
+            firer.velocity = new Vector2(0, 512);
+            firer.New();
         }
+        HarpisCommon.MakeLightningBolt(NPC.Center);
     }
     void MakeTornadoParticles()
     {

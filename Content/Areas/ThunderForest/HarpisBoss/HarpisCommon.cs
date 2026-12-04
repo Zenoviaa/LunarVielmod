@@ -1,4 +1,5 @@
 ﻿using Stellamod.Common.Particles;
+using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -170,6 +171,27 @@ public static class HarpisCommon
             timeLeft = 30
         });
     }
+    static Color LightGoldenColor => Color.Lerp(Color.Gold, Color.Black, 0.5f);
+    static Color DarkGoldenColor => Color.Lerp(Color.DarkGoldenrod, Color.Black, 0.5f);
+    public static void MakeLightningBolt(Vector2 pos)
+    {
+        var vel = -Vector2.UnitY;
+        vel *= 6;
+
+        var color = Color.Lerp(LightGoldenColor, DarkGoldenColor, Main.rand.NextFloat(0f, 1f));
+        color = Color.Lerp(color, Color.White, 0.6f);
+
+
+        var zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain1.Asset with { PitchVariance = 1 };
+        if (Main.rand.NextBool(2))
+            zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain2.Asset with { PitchVariance = 1 };
+        if (Main.rand.NextBool(2))
+            zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain3.Asset with { PitchVariance = 1 };
+        zapSound.Volume = 0.5f;
+        SoundEngine.PlaySound(zapSound, pos);
+
+    }
+
 
     public static void CreateMusicCircleStep(Vector2 pos)
     {
