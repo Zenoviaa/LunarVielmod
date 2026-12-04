@@ -321,7 +321,9 @@ public class HarpisEgg : ModProjectile,
         var pos = leftRight;
         pos.Y += arcUp;
         Projectile.Center = pos;
-        if (Timer >= ArcTime)
+        var t = pos.ToTileCoordinates();
+        
+        if (Timer >= ArcTime || MoonUtils.QuickSolid(t.X, t.Y))
             Projectile.Kill();
     }
     
