@@ -56,7 +56,7 @@ public class HarpisBowlingBall : ModProjectile
         Projectile.width = 32;
         Projectile.height = 32;
         Projectile.timeLeft = 120;
-        Projectile.light = 0.2f;
+        Projectile.light = 1f;
         Projectile.ignoreWater = true;
     }
     public override bool ShouldUpdatePosition()
@@ -128,6 +128,7 @@ public class HarpisBowlingBall : ModProjectile
     }
     public override bool PreDraw(ref Color lightColor)
     {
+        DrawUtilities.DrawBasicGlow(Main.spriteBatch, Projectile.Center, 0.25f, Color.DarkOrange * ExtraMath.Osc(0.5f, 1f, speed: 6));
         PixelationManager.QueuePrimitivesDrawAction(DrawTrail, DrawLayer.OverNPCs);
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelTrail, DrawLayer.OverNPCsAdditive);
         DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.DarkOrange with { A = 0 }, Color.Transparent, 0.14f);

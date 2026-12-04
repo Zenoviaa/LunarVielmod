@@ -6,6 +6,7 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+    float _bowlingArcHeight;
     float _opp;
     Vector2 _bowlingAlleyTarget;
     ref Vector2 Bowling_InitialVelocity => ref _vec1;
@@ -22,15 +23,19 @@ public partial class Harpis
     {
         void MakeBowlingAlley()
         {
+            var bottom = TileUtilities.FallToSolidTile(NPC.Bottom);
+            _bowlingArcHeight = Vector2.Distance(NPC.Center, bottom);
+            _bowlingArcHeight = MathF.Min(_bowlingArcHeight, Bowling_ArcHeight);
             if (MultiplayerHelper.IsHost)
             {
                 var firer = ProjFirer.From<HarpisBowlingAlley>(NPC);
                 firer.damage = Bowling_Damage;
                 firer.position = Bowling_PosStart;
                 _bowlingAlleyTarget = NPC.PlayerImTargeting.Center;
-
+                _bowlingAlleyTarget.Y = Bowling_PosStart.Y;
+                
                 firer.velocity = _bowlingAlleyTarget;
-                firer.ai0 = Bowling_ArcHeight;
+                firer.ai0 = _bowlingArcHeight;
                 firer.New();
             }
         }
@@ -45,7 +50,7 @@ public partial class Harpis
                 firer.damage = Bowling_Damage;
                 firer.position = Bowling_PosStart;
                 firer.velocity = _bowlingAlleyTarget;
-                firer.ai0 = Bowling_ArcHeight;
+                firer.ai0 = _bowlingArcHeight;
   
                 firer.ai2 = Bowling_GoSpeed;
                 firer.New();

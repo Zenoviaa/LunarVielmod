@@ -322,7 +322,7 @@ public partial class Harpis
                     NPC.velocity *= 0.96F;
                     NPC.SpriteFaceTarget();
                     NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
-                    NPC.AnimationSpeed = MathHelper.Lerp(2f, 0.1f, EasingFunction.InSine(Timer / TornadoDive_EndTime));
+                    NPC.AnimationSpeed = MathHelper.Lerp(2f, 0.5F, EasingFunction.InSine(Timer / TornadoDive_EndTime));
                     if (Timer >= TornadoDive_EndTime * 1.4F)
                     {
                         SwitchState(AIState.Idle);

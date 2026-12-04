@@ -200,7 +200,7 @@ public partial class Harpis
                             AttackCount = 0;
                             AttackCycle = 4;
                             _burstNum++;
-                            if(_burstNum >= 7)
+                            if(_burstNum >= 8)
                             {
                                 AttackCycle = 3;
                                 Timer = 0;
