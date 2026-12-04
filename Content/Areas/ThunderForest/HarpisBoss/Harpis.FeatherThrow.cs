@@ -129,7 +129,7 @@ public partial class Harpis
                             var numFeathers = FeatherThrow_NumFeathersToThrow;
                             var halfSpread = FeatherThrow_Spread * 0.5F;
                             var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
-                            dir = dir.RotatedBy(MRand.NextFloat(-0.3f, 0.3f));
+                            dir = dir.RotatedBy(MRand.NextFloat(-1f, 1f));
                             for (var f = 0F; f < numFeathers; f++)
                             {
                                 var ratio = f / numFeathers;
@@ -137,6 +137,8 @@ public partial class Harpis
                                 firer.velocity = dir.RotatedBy(radians) * FeatherThrow_ThrowSpeed;
                                 firer.New();
                             }
+                            firer.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * FeatherThrow_ThrowSpeed;
+                            firer.New();
                         }
                     }
 
@@ -189,7 +191,7 @@ public partial class Harpis
                             var numFeathers = FeatherThrow_NumFeathersToThrow;
                             var halfSpread = FeatherThrow_Spread * 0.5F;
                             var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
-                            dir = dir.RotatedBy(ExtraMath.Osc(-0.3f, 0.3f, 0, offset: AttackCount));
+                            dir = dir.RotatedBy(MRand.NextFloat(-1f, 1f));
                             for (var f = 0F; f < numFeathers; f++)
                             {
                                 var ratio = f / numFeathers;
@@ -197,6 +199,8 @@ public partial class Harpis
                                 firer.velocity = dir.RotatedBy(radians) * FeatherThrow_ThrowSpeed;
                                 firer.New();
                             }
+                            firer.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * FeatherThrow_ThrowSpeed;
+                            firer.New();
                         }
                     }
 

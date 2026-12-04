@@ -138,7 +138,8 @@ public partial class Harpis : ScarletBoss
         NPC.width = NPC.height = 64;
         NPC.damage = 50;
         NPC.defense = 24;
-        NPC.lifeMax = 20000;
+        NPC.defense = 40;
+        NPC.lifeMax = 88000;
         NPC.knockBackResist = 0f;
 
         NPC.boss = true;

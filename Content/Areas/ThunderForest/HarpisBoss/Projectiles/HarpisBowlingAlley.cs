@@ -106,7 +106,7 @@ public class HarpisBowlingBall : ModProjectile
             {
                 var pos1 = HarpisCommon.GetArcPoint(_startPoint, Projectile.velocity, ArcHeight, 1f);
                 var pos2 = HarpisCommon.GetArcPoint(_startPoint, Projectile.velocity, ArcHeight, 0.95F);
-                var vel = (pos1 - pos2).Resize(24);
+                var vel = (pos1 - pos2).Resize(16);
                 Projectile.velocity = vel;
                 Timer = 1;
                 //Projectile.Kill();
