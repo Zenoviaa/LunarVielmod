@@ -12,7 +12,7 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
-
+    bool _isBack;
     ref float EggBurstTimer => ref _vec1.X;
     int EggThrow_Damage => 42;
     float EggThrow_ThrustSpeed => 4;
@@ -31,12 +31,35 @@ public partial class Harpis
     float FakeEggThrow_QuickReadyTime => 30;
     void AI_EggThrow()
     {
+        void HandleSwipeAnimation()
+        {
+            if (_isBack)
+            {
+                NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWBACK);
+            }
+            else
+            {
+                NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWFORWARD);
+            }
+
+        }
+        void HandleHoldAnimation()
+        {
+            if (!_isBack)
+            {
+                NPC.PlayAnimationLooped(ANIM_FEATHERTHROWREADYBACKHOLD);
+            }
+            else
+            {
+                NPC.PlayAnimationLooped(ANIM_FEATHERTHROWREADYHOLD);
+            }
+        }
         void ChargeGoNextStateAtEnd(float chargeTime)
         {
             if (Timer == 1)
             {
                 FeatherThrow_InitialVelocity = NPC.velocity;
-                NPC.PlayAnimationOneShot(ANIM_IDLE);
+          //      NPC.PlayAnimationOneShot(ANIM_IDLE);
             }
 
             _outliner.warning = true;
@@ -63,12 +86,13 @@ public partial class Harpis
 
             if (ratio >= 0.2f)
             {
-                NPC.PlayAnimationLooped(ANIM_FEATHERTHROWREADYHOLD);
+                HandleHoldAnimation();
+              //  NPC.PlayAnimationLooped(ANIM_FEATHERTHROWREADYHOLD);
 
             }
             else
             {
-                NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+             //   NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
 
             }
      
@@ -86,6 +110,7 @@ public partial class Harpis
                 {
                     if(Timer == 1)
                     {
+                        _isBack = false;
                         NPC.TargetClosest();
                         if (MultiplayerHelper.IsHost)
                         {
@@ -166,11 +191,12 @@ public partial class Harpis
                         EggBurstTimer = 0;
                     }
 
-                    NPC.AnimationSpeed = 2.45F;
+            
                     EggBurstTimer++;
                     if(EggBurstTimer % 20 == 0 && EggBurstTimer < 46)
                     {
-                        NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+                        _isBack = !_isBack;
+                   //    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
                         NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(-EggThrow_ThrustSpeed);
                         HarpisCommon.PlayFeatherThrowSound(NPC.Center);
                         HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
@@ -212,7 +238,8 @@ public partial class Harpis
                     OffsetCameraModifier.FocusTargetOffset = new Vector2(0, -100);
                     _outliner.attacking = true;
                     NPC.velocity *= 0.95F;
-                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    HandleSwipeAnimation();
+               
                     NPC.SpriteFaceTarget();
                     if (Timer >= EggThrow_ThrowTime)
                     {
@@ -232,8 +259,9 @@ public partial class Harpis
                     _targetAfterImageAlpha = 1f;
                     if (Timer == 1)
                     {
+                        _isBack = !_isBack;
                         ShockCircles.CreateQuickWhiteFlash(NPC.Center);
-                        NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
+                   //     NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
                         NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(EggThrow_ThrustSpeed);
                         HarpisCommon.PlayFeatherThrowSound(NPC.Center);
                         HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
@@ -265,7 +293,8 @@ public partial class Harpis
                     }
                     _outliner.attacking = true;
                     NPC.velocity *= 0.95F;
-                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    HandleSwipeAnimation();
+
                     NPC.FaceDirectionsToVelocity();
                     if (Timer >= FakeEggThrow_ThrowTime)
                     {
@@ -277,6 +306,10 @@ public partial class Harpis
             case 5:
                 {
                     NPC.velocity *= 0.95F;
+                    if (!_isBack)
+                    {
+                        NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWBACK);
+                    }
                     if (Timer >= EggThrow_EndTime)
                     {
                         SwitchState(AIState.Idle);
@@ -293,6 +326,7 @@ public partial class Harpis
                     _targetAfterImageAlpha = 1f;
                     if (Timer == 1)
                     {
+                        _isBack = !_isBack;
                         ShockCircles.CreateQuickWhiteFlash(NPC.Center);
                         NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
                         NPC.velocity = (NPC.PlayerImTargeting.Center - NPC.Center).Resize(EggThrow_ThrustSpeed);
@@ -319,7 +353,7 @@ public partial class Harpis
                     }
                     _outliner.attacking = true;
                     NPC.velocity *= 0.95F;
-                    NPC.PlayAnimationOneShot(ANIM_FEATHERTHROW);
+                    HandleSwipeAnimation();
                     NPC.FaceDirectionsToVelocity();
                     if (Timer >= FakeEggThrow_ThrowTime)
                     {

@@ -95,10 +95,11 @@ public class BarbedWireInsource : InsourceItem
     public override void UseInsource(FlaskPlayer flaskPlayer)
     {
         base.UseInsource(flaskPlayer);
+        flaskPlayer.barbedWireStacks++;
         Player player = flaskPlayer.Player;
         var berserkingPlayer = player.GetModPlayer<BarbedWireInsourcePlayer>();
         berserkingPlayer.stacks++;
-        player.AddBuff(ModContent.BuffType<BarbedWireInsourceBuff>(), 60 * 10);
+
     }
 
     public override void AddRecipes()

@@ -130,6 +130,11 @@ public partial class Harpis
                     if(ratio < 0.5F)
                     {
                         TornadoDive_LandPoint = NPC.PlayerImTargeting.Center + TornadoDiveStartOffset;
+                        NPC.PlayAnimationOneShot(ANIM_TORNADOSPINREADY);
+                    }
+                    else
+                    {
+                        NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
                     }
                     var posToMoveTo = TornadoDive_LandPoint;
                     posToMoveTo.Y += MathHelper.Lerp(0, 129, ease);
@@ -138,7 +143,7 @@ public partial class Harpis
                     var myVelocity = Vector2.Lerp(TornadoDive_InitialVelocity, velToMoveTo, ease);
                     NPC.velocity = myVelocity;
                     NPC.SpriteFaceTarget();
-                    NPC.PlayAnimationOneShot(ANIM_TORNADOSPINREADY);
+                 
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.01f, 0.1f);
                     _outliner.warning = true;
                     if (Timer >= TornadoDive_ReadyTime)
@@ -203,7 +208,7 @@ public partial class Harpis
 
                     _outliner.attacking = true;
                     _targetAfterImageAlpha = 1f;
-                    NPC.AnimationSpeed = MathHelper.Lerp(0.1f, 2f, Timer / TornadoDive_SpinRevTime);
+                    NPC.AnimationSpeed = MathHelper.Lerp(1, 2f, Timer / TornadoDive_SpinRevTime);
                     NPC.velocity.X *= 0.94F;
                     NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, -MathHelper.Lerp(0, 5, EasingFunction.InCubic(Timer/ TornadoDive_SpinRevTime)), 0.1f);
                     NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
@@ -317,7 +322,7 @@ public partial class Harpis
                     NPC.velocity *= 0.96F;
                     NPC.SpriteFaceTarget();
                     NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
-                    NPC.AnimationSpeed = MathHelper.Lerp(2f, 0.1f, EasingFunction.InOutSine(Timer / TornadoDive_EndTime));
+                    NPC.AnimationSpeed = MathHelper.Lerp(2f, 0.1f, EasingFunction.InSine(Timer / TornadoDive_EndTime));
                     if (Timer >= TornadoDive_EndTime * 1.4F)
                     {
                         SwitchState(AIState.Idle);

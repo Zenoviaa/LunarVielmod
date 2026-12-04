@@ -31,7 +31,7 @@ namespace Stellamod.Items.Insources
         {
             base.Update(player, ref buffIndex);
             BerserkingInsourcePlayer berserkPlayer = player.GetModPlayer<BerserkingInsourcePlayer>();
-            player.GetAttackSpeed(DamageClass.Generic) += 2 * berserkPlayer.stacks;
+            player.GetAttackSpeed(DamageClass.Generic) += 2;
         }
     }
 
@@ -48,7 +48,7 @@ namespace Stellamod.Items.Insources
             Player player = flaskPlayer.Player;
             BerserkingInsourcePlayer berserkingPlayer = player.GetModPlayer<BerserkingInsourcePlayer>();
             berserkingPlayer.stacks++;
-            player.AddBuff(ModContent.BuffType<BerserkingInsourceBuff>(), 300);
+            flaskPlayer.berserkingStacks++;
         }
         public override void AddRecipes()
         {

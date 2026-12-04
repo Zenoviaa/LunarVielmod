@@ -8,6 +8,7 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+    Vector2 _endPosition;
     Vector2 _lastDashVelocity;
     float _burstNum;
     bool _madeTrail;
@@ -15,9 +16,9 @@ public partial class Harpis
     float _figure8Timer;
     ref Vector2 InfinityDash_InitialVelocity => ref _vec1;
     ref Vector2 InfinityDash_CenterPoint => ref _vec2;
-    Vector2 InfinityDash_StartOffset => new Vector2(-64, 0);
-    float InfinityDash_PrepTime => 60;
-    float InfinityDash_PrepTime2 => 60;
+    Vector2 InfinityDash_StartOffset => new Vector2(-64 * InfinityDash_CenterPoint.X, 0);
+    float InfinityDash_PrepTime => 90;
+    float InfinityDash_PrepTime2 => 90;
 
     /*
      * 
@@ -56,12 +57,28 @@ public partial class Harpis
             HarpisCommon.PlayFeatherThrowSound(NPC.Center);
             HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
         }
+        void RotateToButAlwaysUp(Vector2 pos, Vector2 end)
+        {
+            var diff = (end - pos);
+            float rot = (end - pos).ToRotation();
+            if(diff.X < 0)
+            {
+                rot -= MathHelper.Pi;
+                NPC.spriteDirection = -1;
+                NPC.direction = -1;
+            }
+            NPC.rotation = Utils.AngleLerp(NPC.rotation, rot, 0.1f);
+        }
         void Prepare()
         {
             if (Timer == 1)
             {
                 NPC.TargetClosest();
                 InfinityDash_InitialVelocity = NPC.velocity;
+                if (MultiplayerHelper.IsHost)
+                {
+                    InfinityDash_CenterPoint.X = MRand.NextBool(2) ? -1 : 1;
+                }
             }
 
             var ratio = Timer / InfinityDash_PrepTime;
@@ -72,7 +89,10 @@ public partial class Harpis
             NPC.velocity = vel;
             NPC.PlayAnimationLooped(ANIM_IDLE);
             NPC.SpriteFaceTarget();
-            NPC.rotation = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
+
+  
+
+            RotateToButAlwaysUp(NPC.Center, NPC.PlayerImTargeting.Center);
             if (Timer >= InfinityDash_PrepTime)
             {
                 Timer = 0;
@@ -102,14 +122,18 @@ public partial class Harpis
                     }
                     _outliner.warning = true;
                     var ratio = Timer / InfinityDash_PrepTime2;
-                    var posToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * MathHelper.Lerp(27, -2, EasingFunction.InQuad(ratio));
+                    var backPosToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * 7;
+                    var forwardPosToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * -2;
+                    var posToMoveTo = Vector2.Lerp(backPosToMoveTo, forwardPosToMoveTo, EasingFunction.InExpo(ratio));
                     var velTo = (posToMoveTo - NPC.Center);
                     velTo *= 0.06f;
-                    var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.InQuad(ratio));
+                    var vel = Vector2.Lerp(InfinityDash_InitialVelocity, velTo, EasingFunction.OutSine(Timer / 24F));
+                    _squishScale.Y = MathHelper.Lerp(1f, 0.85f, ratio);
                     NPC.velocity = vel;
                     NPC.PlayAnimationOneShot(ANIM_LONGDASH);
                     NPC.SpriteFaceTarget();
-                    NPC.rotation = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
+                    _eyeFlash = EasingFunction.InOutSine(ratio / 0.5f);
+                    RotateToButAlwaysUp(NPC.Center, NPC.PlayerImTargeting.Center);
                     if (Timer >= InfinityDash_PrepTime2)
                     {
                         Timer = 0;
@@ -142,7 +166,9 @@ public partial class Harpis
                     _squishScale.Y = MathHelper.Lerp(1f, 0.85f, dashSpeed / 15F);
                     NPC.Center = nextPos;
                     var rot = (InfinityDash_CenterPoint - InfinityDash_InitialVelocity).ToRotation();
-                    NPC.rotation = rot;
+                  
+                    NPC.FaceDirectionsToVelocity();
+                    RotateToButAlwaysUp(InfinityDash_InitialVelocity, InfinityDash_CenterPoint);
                     NPC.PlayAnimationLooped(ANIM_LONGDASHLOOP);
 
                     if (MRand.NextBool(2))
@@ -173,9 +199,18 @@ public partial class Harpis
                     if(Timer == 1)
                     {
                         NPC.velocity = _lastDashVelocity;
+                        InfinityDash_InitialVelocity = NPC.Center;
+                        InfinityDash_CenterPoint = NPC.Center + _lastDashVelocity.SafeNormalize(Vector2.Zero) * 384;
                     }
 
-                    NPC.velocity *= 0.9F;
+
+                    var ratio = Timer / InfinityDash_EndTime;
+                    var ease = EasingFunction.OutCubic(ratio);
+                    NPC.velocity = Vector2.Zero;
+                    NPC.Center = Vector2.Lerp(InfinityDash_InitialVelocity, InfinityDash_CenterPoint, ease);
+                    NPC.rotation *= 0.9f;
+
+                    //NPC.velocity *= 0.9F;
                     NPC.PlayAnimationOneShot(ANIM_LONGDASHOUT);                    
                     //NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.2f);
                     if (Timer >= InfinityDash_EndTime)
@@ -194,7 +229,7 @@ public partial class Harpis
 
                     NPC.velocity *= 0.89F;
                     NPC.velocity.Y -= 1;
-                    NPC.rotation = NPC.velocity.ToRotation();
+                    NPC.rotation *= 0.9f;
                     NPC.PlayAnimationOneShot(ANIM_LONGDASHOUT);
                     if(Timer >= 30)
                     {

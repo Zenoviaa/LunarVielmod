@@ -1169,8 +1169,8 @@ Poison: {
 }
 
 StatInsourceBuff: {
-	DisplayName: Stat Insource Buff
-	Description: Mods.Stellamod.Buffs.StatInsourceBuff.Description
+	DisplayName: Stats Up!!!
+	Description: I'm stronger...
 }
 
 PoisonousSmoke: {

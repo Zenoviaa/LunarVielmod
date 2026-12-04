@@ -22,11 +22,8 @@ namespace Stellamod.Items.Insources
         {
             base.UseInsource(flaskPlayer);
             Player player = flaskPlayer.Player;
-            if (player.whoAmI == Main.myPlayer)
-            {
-                Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, 
-                    ModContent.ProjectileType<EchoBoom>(), player.GetModPlayer<ClassReworkPlayer>().ScalingWeaponDamage() * 2, 1, player.whoAmI);
-            }
+            flaskPlayer.echoStacks++;
+ 
         }
 
         public override void AddRecipes()

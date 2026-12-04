@@ -1,14 +1,136 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Assets;
+using Stellamod.Common;
 using Stellamod.Common.Particles;
+using Stellamod.Common.Shaders;
 using Stellamod.Core.Pixelation;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static ReLogic.Peripherals.RGB.Corsair.CorsairDeviceGroup;
+using static Stellamod.Core.AssetReferences.Assets.NoiseTextures;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
+
+[Autoload(Side = ModSide.Client)]
+public class HarpisEggTrailRenderer : ModSystem
+{
+    public static readonly List<int> Projectiles = new();
+    public override void Load()
+    {
+        base.Load();
+        On_Main.CheckMonoliths += RenderTrails;
+        PrepareRenderTargetDrawsSystem.OnRenderTargetDrawsReady += ImReady;
+    }
+
+    public override void Unload()
+    {
+        base.Unload();
+        PrepareRenderTargetDrawsSystem.OnRenderTargetDrawsReady -= ImReady;
+    }
+    private void ImReady()
+    {
+        if (Projectiles.Count <= 0)
+            return;
+        PixelationManager.QueuePrimitivesDrawAction(DrawTrails, DrawLayer.OverNPCs);
+        PixelationManager.QueuePrimitivesDrawAction(DrawPixelTrails, DrawLayer.OverNPCsAdditive);
+    }
+
+    private void RenderTrails(On_Main.orig_CheckMonoliths orig)
+    {
+
+        orig();
+  
+        //throw new NotImplementedException();
+    }
+    public float WidthFunction(float completionRatio)
+    {
+        float baseWidth = 36;
+        return MathHelper.SmoothStep(baseWidth, 24, completionRatio);
+    }
+
+    public Color ColorFunction(float completionRatio)
+    {
+        var c = Color.Lerp(Color.Lerp(Color.Transparent, Color.Orange, EasingFunction.OutExpo(completionRatio)), Color.Transparent, completionRatio);
+        return c;
+    }
+
+
+    private Color DashTrailColorFunction(float completionRatio)
+    {
+        return Color.Lerp(Color.White, Color.Transparent, completionRatio);// * MathHelper.Lerp(0f, 1f, EasingFunction.OutQuad(completionRatio));
+    }
+
+    private float DashTrailWidthFunction(float completionRatio)
+    {
+        return MathHelper.SmoothStep(20, 8, completionRatio);
+    }
+
+
+    void DrawTrails(GraphicsDevice gDevice)
+    {
+        //Draw all branches
+        List<VertexPositionColorTexture> batch = new();
+        List<VertexPositionColorTexture> batch2 = new();
+        for (var i = 0; i < Projectiles.Count; i++)
+        {
+            var proj = Main.projectile[Projectiles[i]];
+           // batch.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, ColorFunction, WidthFunction, proj.Size * 0.5F));
+            batch2.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, DashTrailColorFunction, DashTrailWidthFunction, proj.Size * 0.5F));
+        }
+
+        int primCount = batch.Count / 2;
+
+        var shader = BasicLaserAlphaShader.Instance;
+        //float alpha = MathHelper.Lerp(0.15F, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
+        float alpha = 0f;
+        shader.InnerColor = Color.LightGray;
+        shader.OuterColor = Color.DarkGray;
+        shader.LaserTexture = AssetReferences.Assets.LaserTextures.Aura.Asset;
+      //  DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, shader);
+
+
+        BasicLaserShader laserShader = BasicLaserShader.Instance;
+        laserShader.LaserTexture = AssetManager.LaserTextures.SplittingTrail;
+        laserShader.InnerColor = Color.White;
+        laserShader.OuterColor = Color.DarkGray;
+        DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch2.ToArray(), DrawUtilities.Indices, primCount, laserShader);
+      //  Projectiles.Clear();
+    }
+    void DrawPixelTrails(GraphicsDevice gDevice)
+    {
+        //Draw all branches
+        List<VertexPositionColorTexture> batch = new();
+        for (var i = 0; i < Projectiles.Count; i++)
+        {
+            var proj = Main.projectile[Projectiles[i]];
+            batch.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, ColorFunction, WidthFunction, proj.Size * 0.5F));
+     //       batch2.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, DashTrailColorFunction, DashTrailWidthFunction, proj.Size * 0.5F));
+        }
+
+        int primCount = batch.Count / 2;
+
+        var shader = BasicLaserAlphaShader.Instance;
+        //float alpha = MathHelper.Lerp(0.15F, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
+        float alpha = 0f;
+        shader.InnerColor = Color.LightGray;
+        shader.OuterColor = Color.DarkGray;
+        shader.LaserTexture = AssetReferences.Assets.LaserTextures.Aura.Asset;
+         DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, shader);
+
+
+        BasicLaserShader laserShader = BasicLaserShader.Instance;
+        laserShader.LaserTexture = AssetManager.LaserTextures.SplittingTrail;
+        laserShader.InnerColor = Color.White;
+        laserShader.OuterColor = Color.DarkGray;
+   //     DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch2.ToArray(), DrawUtilities.Indices, primCount, laserShader);
+        Projectiles.Clear();
+    }
+
+}
 public class HarpisEggBoom : ModProjectile
 {
     public override string Texture => ModType.NoTexture;
@@ -175,6 +297,7 @@ public class HarpisEggBird : ModProjectile,
 
     public override bool PreDraw(ref Color lightColor)
     {
+
         DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.2f);
         var drawer = Projectile.Drawer;
         drawer.scale *= Vector2.Lerp(Vector2.One, new Vector2(1.2f), EasingFunction.InSine(Explode / ExplosionTime));
@@ -370,7 +493,10 @@ public class HarpisEgg : ModProjectile,
             BurstIntoBirds();
         }
         HarpisCommon.PlayEggBreakSound(Projectile.Center);
-        for (var i = 0; i < 4; i++)
+        var num = 4;
+        if (IsFake)
+            num += 4;
+        for (var i = 0; i < num; i++)
         {
             var pos = Projectile.Center + MRand.NextVector2Circular(16, 16);
             var vel = (pos - Projectile.Center);
@@ -394,7 +520,12 @@ public class HarpisEgg : ModProjectile,
 
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.1f);
+        if (IsFake)
+        {
+            DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.DarkOrange with { A = 0 }, Color.Transparent, 0.14f);
+            DrawUtilities.DrawBasicGlow(Main.spriteBatch, Projectile.Center, 0.25f, Color.DarkOrange * ExtraMath.Osc(0.5f, 1f, speed: 6));
+        }
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.White, Color.Transparent, 0.4f);
         var drawer = Projectile.Drawer;
         if (Projectile.ai[1] == 2)
             drawer.scale *= ExtraMath.Osc(0.5f, 1f, 0, Projectile.identity);
@@ -404,6 +535,7 @@ public class HarpisEgg : ModProjectile,
 
     public void DrawToRenderTargets()
     {
+        HarpisEggTrailRenderer.Projectiles.Add(Projectile.whoAmI);
         void DrawOutline(SpriteBatch sb)
         {
             var drawer = Projectile.Drawer;

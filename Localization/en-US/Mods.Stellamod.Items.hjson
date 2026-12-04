@@ -10183,7 +10183,7 @@ InsourceCoolerPotion: {
 
 EchoInsource: {
 	DisplayName: Echo Insource
-	Tooltip: When you use the insource, the area around you explodes for 300 damage!
+	Tooltip: When you use the insource, the area around you explodes for 2x your weapon damage!
 }
 
 MoltenManaSphere: {

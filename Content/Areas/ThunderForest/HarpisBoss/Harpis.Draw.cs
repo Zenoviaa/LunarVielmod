@@ -1,4 +1,6 @@
 ﻿using Stellamod.Common.Shaders;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +12,21 @@ namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss;
 
 public partial class Harpis
 {
+    void DrawEggTrails()
+    {
+       
+    }
+    void DrawEyeFlash(SpriteBatch sb, Vector2 sp)
+    {
+        var eyeFlash = AssetReferences.Assets.GlowMasks.Star2.Asset;
+        var drawer = SpritebatchDrawer.FromTextureWhite(eyeFlash);
+        drawer.worldPosition = NPC.Center + new Vector2(0, -30).RotatedBy(NPC.rotation);
+        drawer.color = Color.Lerp(Color.White, Color.Transparent, _eyeFlash) * 4;
+        drawer.color.A = 0;
+        drawer.scale = Vector2.Lerp(Vector2.Zero, new Vector2(0.66f), _eyeFlash);
+        drawer.rotation = MathHelper.Pi * _eyeFlash;
+        sb.Draw(drawer);
+    }
     void DrawGlint(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         var glint = AssetReferences.Assets.GlowMasks.MagicCastSparkle.Asset;
@@ -21,8 +38,9 @@ public partial class Harpis
         drawer.rotation = MathHelper.TwoPi * _glintAlpha;
         spriteBatch.Draw(drawer);
     }
-    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    void DrawHarpis(SpriteBatch sb)
     {
+        var drawColor = Lighting.GetColor(NPC.Center.ToTileCoordinates());
         if (_afterImageAlpha > 0.05f)
         {
             var drawInfo = NPC.GetAnimatorDrawInfo(drawColor);
@@ -66,8 +84,8 @@ public partial class Harpis
 
         }
 
-        NPC.DrawAnimator(spriteBatch, drawColor );
-        DrawGlint(spriteBatch, screenPos, drawColor);
+        NPC.DrawAnimator(sb, drawColor);
+        DrawGlint(sb, Main.screenPosition, drawColor);
         if (_bowlingBallInHand)
         {
             var pos = NPC.Center;
@@ -81,6 +99,14 @@ public partial class Harpis
             Main.spriteBatch.Draw(drawer);
         }
 
+    }
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        DrawHarpis(spriteBatch);
+        if(_eyeFlash < 1)
+        {
+            PixelationManager.QueueSpritebatchDrawAction(DrawEyeFlash, DrawLayer.OverNPCs);
+        }
         OutlineRenderer.Queue(DrawOutline);
         return false;
     }

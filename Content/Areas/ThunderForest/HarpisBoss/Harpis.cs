@@ -26,6 +26,7 @@ public partial class Harpis : ScarletBoss
 
     bool _bowlingBallInHand;
     float _glintAlpha;
+    float _eyeFlash;
 
     Vector2 _vec1;
     Vector2 _vec2;
@@ -87,8 +88,11 @@ public partial class Harpis : ScarletBoss
 
     const string ANIM_IDLE = "Idle";
     const string ANIM_FEATHERTHROWREADYHOLD = "FeatherThrowReadyHold";
+    const string ANIM_FEATHERTHROWREADYBACKHOLD = "FeatherThrowReadyBackHold";
     const string ANIM_FEATHERTHROWREADY = "FeatherThrowReady";
     const string ANIM_FEATHERTHROW = "FeatherThrow";
+    const string ANIM_FEATHERTHROWBACK = "FeatherThrowBack";
+    const string ANIM_FEATHERTHROWFORWARD = "FeatherThrowForward";
     const string ANIM_LONGDASH = "LongDash";
     const string ANIM_LONGDASHLOOP = "LongDashLoop";
     const string ANIM_TORNADOSPINREADY = "TornadoSpinReady";
@@ -156,6 +160,7 @@ public partial class Harpis : ScarletBoss
         _targetGlintAlpha = 0F;
         _outliner.SetDefaults();
         _squishScale = Vector2.Lerp(_squishScale, Vector2.One, 0.1F);
+        _eyeFlash = MathHelper.Lerp(_eyeFlash, 1f, 0.1f);
         NPC.AnimationSpeed = 1f;
         switch (State)
         {
@@ -200,6 +205,7 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
+        SwitchState(AIState.Infinity_Dash);
     }
 
     void SwitchState(AIState state)

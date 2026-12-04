@@ -15,8 +15,8 @@ public partial class Harpis
     float Bowling_ThrowPrepTime => 110;
     float Bowling_ThrowTime => 30;
     float Bowling_EndTime => 55;
-    float Bowling_ArcHeight => 384;
-    float Bowling_GoSpeed => 0.015F;
+    float Bowling_ArcHeight => 512;
+    float Bowling_GoSpeed => 0.024F;
     int Bowling_Damage => 50;
     void AI_Bowling()
     {
@@ -102,6 +102,7 @@ public partial class Harpis
                     var progress = Timer / Bowling_ThrowPrepTime;
                     var posToGoTo = Bowling_PosStart;
                     posToGoTo.X += _opp * MathHelper.Lerp(0, 128, EasingFunction.QuickOutSlowIn(progress));
+                    posToGoTo.Y -= 128;
 
                     _glintAlpha = progress;
                     var vel = posToGoTo - NPC.Center;

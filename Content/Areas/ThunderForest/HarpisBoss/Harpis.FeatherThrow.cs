@@ -49,7 +49,7 @@ public partial class Harpis
                     var ease = EasingFunction.InOutSine(ratio);
                     var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn;
                     posToGoTo.Y -= MathHelper.Lerp(0, 128, EasingFunction.QuadraticBump(ratio));
-                    var velToGoTo = Vector2.Lerp(FeatherThrow_InitialVelocity, (posToGoTo - NPC.Center), ease);
+                    var velToGoTo = Vector2.Lerp(FeatherThrow_InitialVelocity, (posToGoTo - NPC.Center) * 0.15f, ease);
 
                     NPC.velocity = velToGoTo;
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
@@ -76,7 +76,7 @@ public partial class Harpis
                         t *= 1.5F;
                     _glintAlpha = Timer / t;
                     var posToGoTo = NPC.PlayerImTargeting.Center + FeatherThrow_SideToGoOn * MathHelper.Lerp(1f, 1.2f, _glintAlpha);
-                    var velToGoTo = (posToGoTo - NPC.Center);
+                    var velToGoTo = (posToGoTo - NPC.Center) * 0.15f;
                     if (Timer < t * 0.5F)
                         NPC.velocity = Vector2.Lerp(FeatherThrow_InitialVelocity, velToGoTo, EasingFunction.InSine(Timer / (t * 0.5F)));
                     else

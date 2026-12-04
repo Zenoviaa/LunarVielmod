@@ -1,4 +1,6 @@
 ﻿using Stellamod.Common.ArmorRework;
+using Stellamod.Common.ClassReworkSystem;
+using Stellamod.Items.Insources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,10 +10,12 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
+
 namespace Stellamod.Common.XixianFlaskSystem
 {
     public class FlaskPlayer : ModPlayer
     {
+        float _echoTimer;
         private List<Item> _insources = new List<Item>();
         private List<Item> _unlockedInsources = new List<Item>();
         private List<int> _itemTypes = new List<int>();
@@ -21,6 +25,10 @@ namespace Stellamod.Common.XixianFlaskSystem
         public bool unlockedFlask;
         public bool openedFlask;
         public float insourceSecondsBonusPerInsource;
+        public int honeyStacks;
+        public int barbedWireStacks;
+        public int berserkingStacks;
+        public int echoStacks;
         public Dictionary<int, int> Stacks = new Dictionary<int, int>();
         public static event Action<Player> OnProc;
         public override void ResetEffects()
@@ -29,6 +37,45 @@ namespace Stellamod.Common.XixianFlaskSystem
             maxInsourceCount = 1;
             insourceTime = 0;
             insourceSecondsBonusPerInsource = 0;
+
+
+            if(honeyStacks > 0)
+            {
+                Player.AddBuff(BuffID.Honey, 60 * 10 * honeyStacks);
+                honeyStacks = 0;
+            }
+
+            if(barbedWireStacks > 0)
+            {
+                Player.AddBuff(ModContent.BuffType<BarbedWireInsourceBuff>(), 60 * 10 * barbedWireStacks);
+                barbedWireStacks = 0;
+            }
+            if(berserkingStacks > 0)
+            {
+                Player.AddBuff(ModContent.BuffType<BerserkingInsourceBuff>(), 300 * berserkingStacks);
+                berserkingStacks = 0;
+            }
+            if(echoStacks > 0)
+            {
+                _echoTimer--;
+                if(_echoTimer <= 0)
+                {
+                    _echoTimer = 24;
+                    echoStacks--;
+                    if (Player.whoAmI == Main.myPlayer)
+                    {
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center + MRand.NextVector2Circular(32, 32), Vector2.Zero,
+                            ModContent.ProjectileType<EchoBoom>(), Player.GetModPlayer<ClassReworkPlayer>().ScalingWeaponDamage() * 2, 1, Player.whoAmI);
+                    }
+                }
+    
+            }
+            if(echoStacks <= 0)
+            {
+                _echoTimer = 0;
+            }
+            //Player.ClearBuff(ModContent.BuffType<CannotUseFlask>());
+           // Player.ClearBuff(BuffID.PotionSickness);
         }
 
         /// <summary>

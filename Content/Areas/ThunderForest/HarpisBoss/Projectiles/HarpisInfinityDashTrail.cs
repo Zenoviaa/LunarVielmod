@@ -49,9 +49,10 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
         return MathHelper.SmoothStep(baseWidth, 16, completionRatio);
     }
 
+    Color White(float completionRatio) => Color.Lerp(Color.Transparent, Color.White, EasingFunction.OutExpo(completionRatio / 0.3f));
     public Color ColorFunction(float completionRatio)
     {
-        var c = Color.Lerp(Color.White, Color.Transparent, completionRatio) * Alpha * 0.7f;
+        var c = Color.Lerp(White(completionRatio), Color.Transparent, completionRatio) * Alpha * 0.7f;
 
         return c;
     }
@@ -68,7 +69,7 @@ public class HarpisInfinityDashTrail : ModProjectile, IDrawToRenderTarget
 
     private Color DashTrailColorFunction(float completionRatio)
     {
-        return Color.Lerp(Color.White, Color.Transparent, completionRatio) * Alpha;
+        return Color.Lerp(White(completionRatio), Color.Transparent, completionRatio) * Alpha;
     }
 
     private float DashTrailWidthFunction(float completionRatio)
