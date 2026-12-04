@@ -42,7 +42,6 @@ public partial class Harpis
                             NPC.netUpdate = true;
                         }
                         FeatherThrow_InitialVelocity = NPC.velocity;
-                        HarpisCommon.PlayGruntReadySound(NPC.Center);
                     }
                     _targetAfterImageAlpha = 1f;
                     var ratio = Timer / FeatherThrow_ReadyTime;

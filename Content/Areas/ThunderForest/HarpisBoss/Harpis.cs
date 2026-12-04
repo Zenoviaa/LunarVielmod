@@ -24,10 +24,14 @@ public partial class Harpis : ScarletBoss
         BOWLING
     }
 
+    float _idleDir;
+    bool _canPlaySound;
     bool _bowlingBallInHand;
+    float FlapSpeedInSeconds => 0.72F;
     float _glintAlpha;
     float _eyeFlash;
-
+    float _flapTimer;
+    float _flapIndex;
     Vector2 _vec1;
     Vector2 _vec2;
     float _afterImageAlpha;
@@ -110,12 +114,14 @@ public partial class Harpis : ScarletBoss
         base.SendExtraAI(writer);
         writer.WriteVector2(_vec1);
         writer.WriteVector2(_vec2);
+        writer.Write(_idleDir);
     }
     public override void ReceiveExtraAI(BinaryReader reader)
     {
         base.ReceiveExtraAI(reader);
         _vec1 = reader.ReadVector2();
         _vec2 = reader.ReadVector2();
+        _idleDir = reader.ReadSingle();
     }
 
     public override void SetStaticDefaults()
@@ -205,7 +211,6 @@ public partial class Harpis : ScarletBoss
     {
         var state = AttackPattern.NextPattern();
         SwitchState(state);
-        SwitchState(AIState.Infinity_Dash);
     }
 
     void SwitchState(AIState state)
@@ -279,9 +284,48 @@ public partial class Harpis : ScarletBoss
         Timer++;
         if (Timer == 1)
         {
+            _flapTimer = 0.25F;
+            _flapIndex = 0;
             Idle_HoverCenter = NPC.Center;
             Idle_InitialVelocity = NPC.velocity;
+            if (MultiplayerHelper.IsHost)
+            {
+                _idleDir = MRand.NextBool(2) ? -1 : 1;
+                NPC.netUpdate = true;
+            }
         }
+
+        if(Timer % 16 == 0)
+        {
+            var pos = NPC.Center + new Vector2(0, -48).RotatedBy(NPC.rotation);
+            pos += MRand.NextVector2Circular(16, 16);
+            HarpisCommon.CreateMusicNoteOverHead(pos);
+        }
+
+        if(Main.netMode != NetmodeID.Server)
+        {
+
+            var frame = NPC.GetAnimator().Frame;
+            if (frame == 3 && _canPlaySound)
+            {
+                if (MRand.NextBool(2))
+                {
+                    HarpisCommon.PlayFlappingSound2(NPC.Center);
+                }
+                else
+                {
+                    HarpisCommon.PlayFlappingSound(NPC.Center);
+                }
+                _canPlaySound = false;
+            }
+            if(frame == 7)
+            {
+                _canPlaySound = true;
+            }
+        }
+
+
+        _flapTimer+= 1/60f;
 
         if (Vector2.DistanceSquared(NPC.PlayerImTargeting.Center, Idle_HoverCenter) > 252 * 252)
         {
@@ -295,7 +339,7 @@ public partial class Harpis : ScarletBoss
 
         Idle_HoverCenter += _idleVelocity;
 
-        var xOffset = MathHelper.Lerp(-IdleHoverXRadius, IdleHoverXRadius, MathF.Sin(Timer * IdleHoverXSpeed) * 0.5f + 0.5f);
+        var xOffset = MathHelper.Lerp(-IdleHoverXRadius, IdleHoverXRadius, MathF.Sin(Timer * IdleHoverXSpeed * _idleDir) * 0.5f + 0.5f);
         var yOffset = MathHelper.Lerp(-IdleHoverYRadius, IdleHoverYRadius, MathF.Cos(Timer * IdleHoverYSpeed) * 0.5f + 0.5f);
         var posToMoveTo = Idle_HoverCenter + new Vector2(xOffset, yOffset);
         var velToMoveTo = Vector2.Lerp(Idle_InitialVelocity, posToMoveTo - NPC.Center, EasingFunction.InQuad(Timer / 70F));

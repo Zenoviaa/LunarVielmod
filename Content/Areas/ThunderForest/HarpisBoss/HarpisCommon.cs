@@ -20,9 +20,59 @@ public static class HarpisCommon
     {
 
     }
+    public static void PlayFlappingSound2(Vector2 pos)
+    {
+        var harpisAirStart = AssetReferences.Assets.Sounds.Harpis.HarpWingFlap2.Asset;
+        SoundEngine.PlaySound(harpisAirStart, pos);
+    }
+
+    public static void PlayFlappingSound(Vector2 pos)
+    {
+        var harpisAirStart = AssetReferences.Assets.Sounds.Harpis.HarpWingFlap1.Asset;
+        SoundEngine.PlaySound(harpisAirStart, pos);
+    }
+
+    public static void PlayAirDashInitial(Vector2 pos)
+    {
+        var harpisAirStart = AssetReferences.Assets.Sounds.Harpis.Airdashinitial.Asset;
+        SoundEngine.PlaySound(harpisAirStart, pos);
+    }
+
+    public static void PlayHarpisStartupSound(Vector2 pos)
+    {
+        var harpisAirStart = AssetReferences.Assets.Sounds.Harpis.HarpisAirStart.Asset;
+        SoundEngine.PlaySound(harpisAirStart, pos);
+    }
+
+    public static void PlayHarpisBounce(Vector2 pos)
+    {
+        var harpisBounce = AssetReferences.Assets.Sounds.Harpis.HarpisBounce.Asset;
+        var rand = MRand.Next(0, 3);
+        switch (rand)
+        {
+            case 0:
+                {
+                    harpisBounce = AssetReferences.Assets.Sounds.Harpis.HarpisBounce.Asset;
+                }
+                break;
+            case 1:
+                {
+                    harpisBounce = AssetReferences.Assets.Sounds.Harpis.HarpisBounce2.Asset;
+                }
+                break;
+            case 2:
+                {
+                    harpisBounce = AssetReferences.Assets.Sounds.Harpis.HarpisBounce3.Asset;
+                }
+                break;
+        }
+        harpisBounce.PitchVariance = 0.5f;
+        SoundEngine.PlaySound(harpisBounce, pos);
+    }
     public static void PlayGruntReadySound(Vector2 pos)
     {
-
+        var harpisGrunt = AssetReferences.Assets.Sounds.Harpis.HarpisGrunt.Asset;
+        SoundEngine.PlaySound(harpisGrunt, pos);
     }
     public static void PlayFeatherLodgeSound(Vector2 pos)
     {
@@ -97,6 +147,28 @@ public static class HarpisCommon
     public static void MakeFeatherLodgeEffect(Vector2 pos, Vector2 velocity)
     {
 
+    }
+
+    public static void PlaySmallFlapSound(Vector2 pos)
+    {
+        
+        var sound = AssetReferences.Assets.Sounds.Harpis.SmallBirdFlapClose.Asset;
+        if(MRand.NextBool(2))
+            sound = AssetReferences.Assets.Sounds.Harpis.SmallBirdFlapClose2.Asset;
+        SoundEngine.PlaySound(sound, pos);
+    }
+
+    public static void CreateMusicNoteOverHead(Vector2 pos)
+    {
+        var pos2 = pos;
+        var vel = -Vector2.UnitY;
+        PS.MusicNote.Spawn(new()
+        {
+            position = pos2,
+            velocity = vel,
+            color = Color.Yellow ,
+            timeLeft = 30
+        });
     }
 
     public static void CreateMusicCircleStep(Vector2 pos)

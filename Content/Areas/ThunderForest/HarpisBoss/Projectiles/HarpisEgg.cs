@@ -255,6 +255,7 @@ public class HarpisEggBird : ModProjectile,
             var sqrDistToTarget = Vector2.DistanceSquared(Projectile.Center, Target.Center);
             if (sqrDistToTarget < SqrExplodeDistance || Projectile.timeLeft - 1 < ExplosionTime)
             {
+                HarpisCommon.PlaySmallFlapSound(Projectile.Center);
                 Explode = 1;
             }
         }

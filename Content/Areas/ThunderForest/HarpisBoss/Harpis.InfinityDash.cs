@@ -52,9 +52,17 @@ public partial class Harpis
     {
         void MakeSonicBoom()
         {
+            if(AttackCount == 0)
+            {
+                HarpisCommon.PlayAirDashInitial(NPC.Center);
+            }
+            else
+            {
+                HarpisCommon.PlayHarpisBounce(NPC.Center);
+            }
+        
             FXUtil.ShakeCamera(NPC.Center, 1024, 8);
             ShockCircles.CreateQuickWhiteFlash(NPC.Center);
-            HarpisCommon.PlayFeatherThrowSound(NPC.Center);
             HarpisCommon.MakeFeatherBurstEffect(NPC.Center, NPC.velocity.Resize(7));
         }
         void RotateToButAlwaysUp(Vector2 pos, Vector2 end)
@@ -119,7 +127,9 @@ public partial class Harpis
                     {
                         NPC.TargetClosest();
                         InfinityDash_InitialVelocity = NPC.velocity;
+                        HarpisCommon.PlayHarpisStartupSound(NPC.Center);
                     }
+
                     _outliner.warning = true;
                     var ratio = Timer / InfinityDash_PrepTime2;
                     var backPosToMoveTo = NPC.PlayerImTargeting.Center + InfinityDash_StartOffset * 7;
@@ -134,6 +144,11 @@ public partial class Harpis
                     NPC.SpriteFaceTarget();
                     _eyeFlash = EasingFunction.InOutSine(ratio / 0.5f);
                     RotateToButAlwaysUp(NPC.Center, NPC.PlayerImTargeting.Center);
+                    if(Timer == 78)
+                    {
+                 
+                    }
+
                     if (Timer >= InfinityDash_PrepTime2)
                     {
                         Timer = 0;
