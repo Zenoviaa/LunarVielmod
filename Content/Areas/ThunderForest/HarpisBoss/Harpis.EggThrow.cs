@@ -46,7 +46,15 @@ public partial class Harpis
             NPC.velocity *= 0.96F;
             NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
             NPC.SpriteFaceTarget();
-
+            if (MRand.NextBool(2))
+            {
+                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var vel = (NPC.Center - pos) * 0.12f;
+                var fx = FXUtil.GlowStretch(pos, vel);
+                fx.VectorScale.Y *= 0.3f;
+                fx.InnerColor = Color.White;
+                fx.OuterGlowColor = Color.Blue;
+            }
 
             if (Timer % 10 == 0)
             {
@@ -63,15 +71,7 @@ public partial class Harpis
                 NPC.PlayAnimationOneShot(ANIM_FEATHERTHROWREADY);
 
             }
-            if (MRand.NextBool(2))
-            {
-                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
-                var vel = (NPC.Center - pos) * 0.12f;
-                var fx = FXUtil.GlowStretch(pos, vel);
-                fx.VectorScale.Y *= 0.3f;
-                fx.InnerColor = Color.White;
-                fx.OuterGlowColor = Color.Blue;
-            }
+     
             OffsetCameraModifier.FocusTargetOffset = new Vector2(0, -100);
             if (Timer >= chargeTime)
             {
