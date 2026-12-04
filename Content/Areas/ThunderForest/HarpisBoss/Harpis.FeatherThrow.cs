@@ -129,7 +129,7 @@ public partial class Harpis
                             var numFeathers = FeatherThrow_NumFeathersToThrow;
                             var halfSpread = FeatherThrow_Spread * 0.5F;
                             var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
-                            dir = dir.RotatedBy(ExtraMath.Osc(-2f, 2f, 0, offset: AttackCount));
+                            dir = dir.RotatedBy(MRand.NextFloat(-0.3f, 0.3f));
                             for (var f = 0F; f < numFeathers; f++)
                             {
                                 var ratio = f / numFeathers;
