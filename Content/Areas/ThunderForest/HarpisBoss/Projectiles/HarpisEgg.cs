@@ -131,7 +131,7 @@ public class HarpisEggBird : ModProjectile,
 
 
             var sqrDistToTarget = Vector2.DistanceSquared(Projectile.Center, Target.Center);
-            if (sqrDistToTarget < SqrExplodeDistance)
+            if (sqrDistToTarget < SqrExplodeDistance || Projectile.timeLeft - 1 < ExplosionTime)
             {
                 Explode = 1;
             }
