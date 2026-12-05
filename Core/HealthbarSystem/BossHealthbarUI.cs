@@ -21,11 +21,11 @@ namespace Stellamod.Core.HealthbarSystem
         private float _oldFill;
         public int RelativeLeft => (int)((Main.screenWidth / 2) - (Width.Pixels / 2));
         public int RelativeTop => (int)(Main.screenHeight - Height.Pixels - 64);
-
+        public const string ROOT_PATH = "Stellamod/Assets/Textures/UI/BossBar";
         public BossHealthbarUI()
         {
 
-            string directory = this.GetType().DirectoryHere();
+            string directory = ROOT_PATH;
 
             string barPath = directory + "/Healthbar_";
             BarTextureAsset = new Asset<Texture2D>[3];

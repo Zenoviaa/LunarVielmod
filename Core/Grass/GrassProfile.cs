@@ -14,7 +14,6 @@ namespace Stellamod.Core.Grass
     /// </summary>
     public abstract class GrassProfile : ModTexturedType
     {
-        private UnifiedRandom _random;
         private List<ReedProfile> _reeds;
         public Asset<Texture2D> GrassTextureAsset
         {

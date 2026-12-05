@@ -1,20 +1,8 @@
-﻿
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Threading;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.LunarLightingSystem;
+﻿using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Pixelation;
-using Stellamod.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Stellamod.Core.Shaders;
 using Terraria;
 using Terraria.ModLoader;
-using static Stellamod.Content.Areas.Illuria.BossesIL.EStyr.BlackStarParticleManager;
 
 namespace Stellamod.Core.Godrays
 {
@@ -42,7 +30,7 @@ namespace Stellamod.Core.Godrays
             _texCoord = textureCoordinate;
         }
         public GodrayVertex(Vector2 position, Color color, Color color2, Vector2 textureCoordinate) : this(new Vector3(position.X, position.Y, 0), color, color2, textureCoordinate)
-        { 
+        {
         }
         VertexDeclaration IVertexType.VertexDeclaration
         {
@@ -121,7 +109,7 @@ namespace Stellamod.Core.Godrays
         public override void PostUpdateDusts()
         {
             base.PostUpdateDusts();
-            LunarVeilClientConfig config = ModContent.GetInstance<LunarVeilClientConfig>();
+            LunarVeilClientConfig config = LunarVeilClientConfig.Instance;
             if (!config.Godrays)
                 return;
 
@@ -133,7 +121,7 @@ namespace Stellamod.Core.Godrays
             base.PostDrawTiles();
             if (_godrayIndex <= 0)
                 return;
-            LunarVeilClientConfig config = ModContent.GetInstance<LunarVeilClientConfig>();
+            LunarVeilClientConfig config = LunarVeilClientConfig.Instance;
             if (!config.Godrays)
                 return;
             if (ModContent.GetInstance<DomainExpansionManager>().noRender)
@@ -143,7 +131,7 @@ namespace Stellamod.Core.Godrays
 
         private int FindFreeGodrayParticle()
         {
-           for(int i = 0; i <  Max_Particle_Count; i++)
+            for (int i = 0; i < Max_Particle_Count; i++)
             {
                 _lastIndex++;
                 _lastIndex = _lastIndex % Max_Particle_Count;
@@ -157,7 +145,7 @@ namespace Stellamod.Core.Godrays
             int nextIdnex = FindFreeGodrayParticle();
             if (nextIdnex == -1)
                 return;
-    
+
             ref GodrayParticle particle = ref _particles[nextIdnex];
             particle.position = position;
             particle.innerColor = innerColor;
@@ -187,7 +175,7 @@ namespace Stellamod.Core.Godrays
             godrayShader.ApplyPasses();
             graphicsDevice.RasterizerState = RasterizerState.CullNone;
             graphicsDevice.BlendState = BlendState.AlphaBlend;
-            graphicsDevice.DrawUserIndexedPrimitives<GodrayVertex>(PrimitiveType.TriangleList, _drawVertexBuffer, 0, _godrayIndex, 
+            graphicsDevice.DrawUserIndexedPrimitives<GodrayVertex>(PrimitiveType.TriangleList, _drawVertexBuffer, 0, _godrayIndex,
                 _indexBuffer, 0, _godrayIndex / 2);
         }
 
@@ -202,7 +190,7 @@ namespace Stellamod.Core.Godrays
                 if (!particle.active)
                     continue;
                 particle.time++;
-                if(particle.time >= godrayTime)
+                if (particle.time >= godrayTime)
                 {
                     particle.active = false;
                 }
@@ -212,7 +200,7 @@ namespace Stellamod.Core.Godrays
                 float lengthModifier = ExtraMath.Osc(0.5f, 1f, 0, i);
                 CalculateVertices(i, particle.position, 2000 * lengthModifier, 90 * width + 16, rotation);
                 PushVertices(i);
-              
+
             }
         }
         private void PushVertices(int index)
@@ -220,9 +208,9 @@ namespace Stellamod.Core.Godrays
             int startIndex = index * 4;
 
             _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex];
-            _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex+1];
-            _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex+2];
-            _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex+3];
+            _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex + 1];
+            _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex + 2];
+            _drawVertexBuffer[_godrayIndex++] = _vertexBuffer[startIndex + 3];
         }
 
 

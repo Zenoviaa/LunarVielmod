@@ -179,7 +179,6 @@ namespace Stellamod.Core.GunSystem
 
         public override void UpdateUI(GameTime gameTime)
         {
-            _reloadMeter.Activate();
             _lastUpdateUiGameTime = gameTime;
             if (_interface?.CurrentState != null)
             {
