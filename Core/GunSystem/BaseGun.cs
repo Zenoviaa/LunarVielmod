@@ -20,6 +20,7 @@ namespace Stellamod.Core.GunSystem
 {
     public class ReloadBar : ModProjectile
     {
+        public override string Texture => AssetReferences.Assets.Textures.UI.ReloadSystem.ReloadBar.KEY;
         private ref float Timer => ref Projectile.ai[0];
         private ref float FailTimer => ref Projectile.ai[1];
         private Player Owner => Main.player[Projectile.owner];
@@ -65,7 +66,7 @@ namespace Stellamod.Core.GunSystem
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D reloadBar = ModContent.Request<Texture2D>(Texture).Value;
+            Texture2D reloadBar = TextureAssets.Projectile[Type].Value;//ModContent.Request<Texture2D>(Texture).Value;
 
 
             Texture2D reloadHandle = ModContent.Request<Texture2D>(Texture + "_Handle").Value;
@@ -321,7 +322,7 @@ namespace Stellamod.Core.GunSystem
     }
     public class Reloading : ModBuff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.UI.ReloadSystem.Reloading.KEY;
     }
     public class GunSlingThrow : ModProjectile
     {

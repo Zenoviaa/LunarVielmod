@@ -1,10 +1,5 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
+﻿using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Core.Shaders;
-using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -22,7 +17,7 @@ namespace Stellamod.Core.GunSystem
         public override void OnActivate()
         {
             base.OnActivate();
-            _ammoSprite = ModContent.Request<AseSprite>(this.GetType().DirectoryHere() + "/Ammo");
+            _ammoSprite = ModContent.Request<AseSprite>("Stellamod/Assets/Textures/UI/ReloadSystem/Ammo");
         }
 
         public Color Color = Color.White;
@@ -42,7 +37,7 @@ namespace Stellamod.Core.GunSystem
                 return;
 
             Vector2 vector = _ammoSprite.Value.Size;
-            var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            var config = LunarVeilClientConfig.Instance;
             Vector2 ratioPos = new Vector2(config.AmmoBarX, config.AmmoBarY);
             if (ratioPos.X < 0f || ratioPos.X > 100f)
             {
@@ -57,7 +52,7 @@ namespace Stellamod.Core.GunSystem
             Vector2 drawPos = ratioPos;
             drawPos.X = (int)(drawPos.X * 0.01f * Main.screenWidth);
             drawPos.Y = (int)(drawPos.Y * 0.01f * Main.screenHeight);
-            
+
             Rectangle mouseRect = new Rectangle((int)Main.MouseScreen.X, (int)Main.MouseScreen.Y, 8, 8);
             Vector2 size = new Vector2(_ammoSprite.Value.Size.X, _ammoSprite.Value.Size.Y * gun.GetMaxAmmo(Main.LocalPlayer));
             Rectangle barRect = Utils.CenteredRectangle(drawPos + size / 2, size * Main.UIScale);
@@ -119,7 +114,7 @@ namespace Stellamod.Core.GunSystem
                 Vector2 o = new Vector2(l * -spacing, k * 10 % 240);
                 SpritebatchDrawer drawer = _ammoSprite.Value.GetSprite(frameIndex: 2, Main.screenPosition + o);
                 drawer.color = Color.White;
-                spriteBatch.Draw(drawer with { worldPosition = drawPos + o});
+                spriteBatch.Draw(drawer with { worldPosition = drawPos + o });
 
             }
 
@@ -139,7 +134,7 @@ namespace Stellamod.Core.GunSystem
 
 
                 Vector2 o = new Vector2(l * -spacing, k * 10 % 240);
-                float f = (float)l / 4f;
+                float f = l / 4f;
                 SpritebatchDrawer drawer = _ammoSprite.Value.GetSprite(frameIndex: frame, drawPos + o);
                 drawer.color = Color.White;
                 spriteBatch.Draw(drawer);
