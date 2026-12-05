@@ -1,14 +1,4 @@
-﻿using Stellamod.Core.GunSystem;
-using Stellamod.Core.MeleeSwingSystem;
-using Stellamod.Core.StaminaSystem;
-using Stellamod.Content.Scrolls;
-using Stellamod.Core.SwingSystem;
-using Stellamod.Core.Tooltips;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Stellamod.Core.StaminaSystem;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -70,7 +60,7 @@ public static class MeteorHammerExtensions
             }
         }
 
-        public void DefaultToMeteorHammer<ProjType>() 
+        public void DefaultToMeteorHammer<ProjType>()
             where ProjType : ModProjectile
         {
             item.DamageType = DamageClass.Ranged;

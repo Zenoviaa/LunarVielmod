@@ -1,9 +1,7 @@
 ﻿using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.Generic;
-using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
@@ -30,7 +28,7 @@ public class MetaballParticles : ParticleUpdater<MetaballParticles.Data>
         for (var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];
-            var ratio = EasingFunction.InOutSine((float)particle.timeLeft / 60F);
+            var ratio = EasingFunction.InOutSine(particle.timeLeft / 60F);
             metaballs.Add(new Vector3(DrawUtilities.WorldToScreenCoordinates(particle.position), particle.radius * ratio));
         }
     }
@@ -87,13 +85,13 @@ public class LavaMetaballRenderer : ModSystem
     public override void PreUpdateProjectiles()
     {
         base.PreUpdateProjectiles();
-     
+
         metaballs.Clear();
         metaballsFront.Clear();
         PS.LavaMetaballs.AddMetaballData(ref metaballs);
         PS.LavaMetaballsFront.AddMetaballData(ref metaballsFront);
     }
-   
+
 
 }
 
@@ -109,7 +107,7 @@ public static class MetaballRenderer
             while (metaballIndex < metaballs.Count && count < _buffer.Length)
             {
                 _buffer[count++] = metaballs[metaballIndex++];
-            } 
+            }
             while (count < _buffer.Length)
             {
                 _buffer[count++] = Vector3.Zero;

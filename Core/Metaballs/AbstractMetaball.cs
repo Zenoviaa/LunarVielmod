@@ -1,13 +1,12 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.Generic;
 using Stellamod.Effects.RekFlames;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.Metaballs;
@@ -55,7 +54,7 @@ public class RekFireBreathRenderer : ModSystem
         spriteBatch.EndOut(out var oldParameters);
 
         using var flameThrowerMask = RT.Context(RenderTargets.ScreenTarget);
-        using(RT.Clear(flameThrowerMask, Color.Transparent))
+        using (RT.Clear(flameThrowerMask, Color.Transparent))
         {
             SpritebatchParams defaultParams = SpritebatchParams.InWorldAndZoomed();
             defaultParams.effect = MetaballContent.RekFireMetaball.PrepareMetaballShader();
@@ -77,7 +76,7 @@ public class RekFireBreathRenderer : ModSystem
         flamesParams.effect = pixelatedFlamesShader;
         using (new SpritebatchContext(spriteBatch, flamesParams))
         {
-            spriteBatch.Draw(flameThrowerMask,  Vector2.Zero, Color.White);
+            spriteBatch.Draw(flameThrowerMask, Vector2.Zero, Color.White);
         }
 
         spriteBatch.Begin(oldParameters);
