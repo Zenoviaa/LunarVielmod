@@ -16,8 +16,6 @@ public class ReforgeUIState : UIState
 
     public override void OnInitialize()
     {
-
-
         ui = new ReforgeUI();
         Append(ui);
 

@@ -14,12 +14,10 @@ namespace Stellamod.Core.ArmorReforgeSystem;
 
 public class ReforgeSlot : UIElement
 {
-    private readonly Asset<Texture2D> _reforgeSlotTextureAsset;
     public Item Item;
     public int slotType;
     public ReforgeSlot()
     {
-        _reforgeSlotTextureAsset = ModContent.Request<Texture2D>($"{ReforgeUISystem.RootTexturePath}ReforgeSlot", AssetRequestMode.AsyncLoad);
         Item = new Item();
         Item.SetDefaults(ItemID.None);
 
@@ -111,9 +109,10 @@ public class ReforgeSlot : UIElement
         if (slotType == 1)
             frameNumber = 1;
 
-        Rectangle frame = _reforgeSlotTextureAsset.Value.GetFrame(frameNumber, 2);
+        var reforgeSlotTextureAsset = AssetReferences.Assets.Textures.UI.Reforging.ReforgeSlot.Asset;
+        Rectangle frame = reforgeSlotTextureAsset.Value.GetFrame(frameNumber, 2);
         Vector2 centerPos = pos + rectangle.Size() / 2f;
-        spriteBatch.Draw(_reforgeSlotTextureAsset.Value, rectangle.TopLeft(), frame, color2, 0f, default(Vector2), 1f, SpriteEffects.None, 0f);
+        spriteBatch.Draw(reforgeSlotTextureAsset.Value, rectangle.TopLeft(), frame, color2, 0f, default(Vector2), 1f, SpriteEffects.None, 0f);
 
         ItemSlot.DrawItemIcon(Item, ItemSlot.Context.InventoryItem, spriteBatch, centerPos + new Vector2(0, 3), 1f, 32, Color.White);
         if (Item.stack > 1)

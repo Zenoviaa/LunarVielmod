@@ -11,14 +11,17 @@ namespace Stellamod.Core.ArmorReforgeSystem;
 
 public class ReforgePearl : UIPanel
 {
-    private readonly Asset<Texture2D> _pearlTextureAsset;
-    private readonly Asset<Texture2D> _pearlSlotTextureAsset;
+    int _glisteningPearlType;
     public ReforgePearl()
     {
-        _pearlTextureAsset = ModContent.Request<Texture2D>($"{ReforgeUISystem.RootTexturePath}Pearl", AssetRequestMode.AsyncLoad);
-        _pearlSlotTextureAsset = ModContent.Request<Texture2D>($"{ReforgeUISystem.RootTexturePath}GlisteningPearlSlot", AssetRequestMode.AsyncLoad);
         Width.Set(96, 0f);
         Height.Set(96, 0f);
+    }
+
+    public override void OnInitialize()
+    {
+        base.OnInitialize();
+        _glisteningPearlType = ModContent.ItemType<GlisteningPearl>();
     }
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -26,11 +29,15 @@ public class ReforgePearl : UIPanel
 
         this.QuickMouseInteraction();
         Player player = Main.LocalPlayer;
-        int count = player.CountItem(ModContent.ItemType<GlisteningPearl>());
+        int count = player.CountItem(_glisteningPearlType);
         Rectangle rect = GetDimensions().ToRectangle();
-        spriteBatch.Draw(_pearlSlotTextureAsset.Value, rect, null, Color.White, 0, Vector2.Zero, SpriteEffects.None, 0);
-        spriteBatch.Draw(_pearlTextureAsset.Value, rect.TopLeft() + new Vector2(48), null, Color.White, 0,
-            _pearlTextureAsset.Value.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+
+        var pearlTextureAsset = AssetReferences.Assets.Textures.UI.Reforging.Pearl.Asset;
+        var pearlSlotTextureAsset = AssetReferences.Assets.Textures.UI.Reforging.GlisteningPearlSlot.Asset;
+
+        spriteBatch.Draw(pearlSlotTextureAsset.Value, rect, null, Color.White, 0, Vector2.Zero, SpriteEffects.None, 0);
+        spriteBatch.Draw(pearlTextureAsset.Value, rect.TopLeft() + new Vector2(48), null, Color.White, 0,
+            pearlTextureAsset.Value.Size() * 0.5f, 1f, SpriteEffects.None, 0);
 
         ChatManager.DrawColorCodedStringWithShadow(spriteBatch, FontAssets.ItemStack.Value, count.ToString(),
             rect.TopLeft() + new Vector2(48), Color.White, 0f, Vector2.Zero, new Vector2(1f), -1f, 1f);

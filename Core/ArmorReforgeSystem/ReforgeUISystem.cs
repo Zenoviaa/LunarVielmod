@@ -24,7 +24,6 @@ public class ReforgeUISystem : BaseUISystem
     private UserInterface _userInterface;
 
     public ReforgeUIState reforgeUIState;
-    public static string RootTexturePath => "Stellamod/Common/ArmorReforgeSystem/";
     public float flashTimer;
     public float inTimer;
     public bool open;
@@ -40,38 +39,36 @@ public class ReforgeUISystem : BaseUISystem
 
     public override void UpdateUI(GameTime gameTime)
     {
-        if (flashTimer > 0)
-            flashTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+        if(_userInterface.CurrentState != null)
+        {
+            if (flashTimer > 0)
+                flashTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        if (open)
-        {
-            inTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
-        }
-        else
-        {
-            inTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-            if(inTimer <= 0 && _userInterface?.CurrentState != null)
+            if (open)
             {
-                _userInterface.SetState(null);
+                inTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
             }
-        }
-      
-        inTimer = MathHelper.Clamp(inTimer, 0f, InterpolationTime);
+            else
+            {
+                inTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+                if (inTimer <= 0 && _userInterface?.CurrentState != null)
+                {
+                    _userInterface.SetState(null);
+                }
+            }
 
-        float dist = Vector2.DistanceSquared(Main.LocalPlayer.position, _worldPos);
-        if (dist > 160 * 160)
-        {
-            CloseUI();
-        }
+            inTimer = MathHelper.Clamp(inTimer, 0f, InterpolationTime);
+            float dist = Vector2.DistanceSquared(Main.LocalPlayer.position, _worldPos);
+            if (dist > 160 * 160)
+            {
+                CloseUI();
+            }
 
-        if ((!Main.playerInventory && _userInterface.CurrentState != null) || (Main.npcShop == 1))
-        {
-            CloseUI();
-        }
-
-        _lastUpdateUiGameTime = gameTime;
-        if (_userInterface?.CurrentState != null)
-        {
+            if ((!Main.playerInventory && _userInterface.CurrentState != null) || (Main.npcShop == 1))
+            {
+                CloseUI();
+            }
+            _lastUpdateUiGameTime = gameTime;
             _userInterface.Update(gameTime);
         }
     }

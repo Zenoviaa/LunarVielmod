@@ -1,11 +1,7 @@
-﻿using ReLogic.Content;
-using Stellamod.Core.ArmorReforge;
+﻿using Stellamod.Core.ArmorReforge;
 using Stellamod.Core.UI;
-using Stellamod.Core.Tooltips;
-using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -17,18 +13,18 @@ namespace Stellamod.Core.ArmorReforgeSystem
     public class ReforgeUI : UIPanel
     {
         private float _particleSpawnTimer;
-        private readonly Asset<Texture2D> _backgroundTextureAsset;
+
         public ReforgeSlot armorReforgeSlot;
         public ReforgeSlot accessoryReforgeSlot;
         public ReforgeButton reforgeButton;
         public ReforgePearl pearl;
 
-        public int RelativeLeft => Main.screenWidth / 2 - (int)(Width.Pixels / 2) ;
+        public int RelativeLeft => Main.screenWidth / 2 - (int)(Width.Pixels / 2);
         public int RelativeTop => Main.screenHeight / 2 - (int)(Height.Pixels / 2) - 64;
 
         public ReforgeUI()
         {
-            _backgroundTextureAsset = ModContent.Request<Texture2D>($"{ReforgeUISystem.RootTexturePath}ReforgeBackground", AssetRequestMode.AsyncLoad);
+
         }
 
         public override void OnDeactivate()
@@ -133,7 +129,7 @@ namespace Stellamod.Core.ArmorReforgeSystem
             float height = 0;
             if (!armorReforgeSlot.Item.IsAir)
             {
-               
+
                 Vector2 topLeft = GetDimensions().ToRectangle().TopLeft();
                 Vector2 position = topLeft;
                 position.X += 196;
@@ -153,7 +149,7 @@ namespace Stellamod.Core.ArmorReforgeSystem
                 Vector2 centerPos = position;
                 ChatManager.DrawColorCodedStringWithShadow(spriteBatch, FontAssets.MouseText.Value, globalItem.GetNameTooltip(armorReforgeSlot.Item).Text,
                      centerPos + new Vector2(10f, 12) * 1f, Color.White, 0f, Vector2.Zero, Vector2.One, -1f, 1f);
-            } 
+            }
 
             if (!accessoryReforgeSlot.Item.IsAir)
             {
@@ -180,17 +176,17 @@ namespace Stellamod.Core.ArmorReforgeSystem
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null,
                 Main.UIScaleMatrix);
 
-
-            SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(_backgroundTextureAsset, Main.screenPosition + drawPos);
+            var backgroundTextureAsset = AssetReferences.Assets.Textures.UI.Reforging.ReforgeBackground.Asset;
+            SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(backgroundTextureAsset, Main.screenPosition + drawPos);
             drawer.color = Color.White;
             drawer.drawOrigin = Vector2.Zero;
-            Rectangle frame = _backgroundTextureAsset.Value.GetFrame(0, 2);
+            Rectangle frame = backgroundTextureAsset.Value.GetFrame(0, 2);
             drawer.sourceRect = frame;
             spriteBatch.Draw(drawer);
 
 
-            drawer.sourceRect = _backgroundTextureAsset.Value.GetFrame(1, 2);
-            drawer.color = Color.Lerp(Color.Black, Color.Turquoise, ModContent.GetInstance<ReforgeUISystem>().flashTimer );
+            drawer.sourceRect = backgroundTextureAsset.Value.GetFrame(1, 2);
+            drawer.color = Color.Lerp(Color.Black, Color.Turquoise, ModContent.GetInstance<ReforgeUISystem>().flashTimer);
             drawer.color.A = 0;
             spriteBatch.Draw(drawer);
 
