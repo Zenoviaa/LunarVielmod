@@ -70,7 +70,7 @@ public class TornadoSmokeParticles : ParticleUpdater<TornadoSmokeParticles.Data>
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
 
-        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Core.Particles.BackCloud.Asset, Vector2.Zero);
+        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.Particle.BackCloud.Asset, Vector2.Zero);
         for(var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];

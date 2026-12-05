@@ -1,13 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Content.Items.MoonlightMagic.Elements;
+﻿using Stellamod.Content.Items.MoonlightMagic.Elements;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.ProjectileHelpers;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -18,12 +13,10 @@ using Terraria.ModLoader.IO;
 
 namespace Stellamod.Content.Items.MoonlightMagic
 {
-    public class AdvancedMagicProjectile : ModProjectile,
-        IProjectileNetID
+    public class AdvancedMagicProjectile : ModProjectile
     {
         private BaseElement _baseElement;
         private BaseMovement _movement;
-        private int _netID;
         private int _numUpdates;
         private float _bounceCooldownTimer;
         public override string Texture => TextureRegistry.EmptyTexture;
@@ -102,22 +95,15 @@ namespace Stellamod.Content.Items.MoonlightMagic
             ProjectileID.Sets.DrawScreenCheckFluff[Type] = 10000;
         }
 
-        public int GetNetID()
-        {
-            return _netID;
-        }
-
         public override void SendExtraAI(BinaryWriter writer)
         {
             base.SendExtraAI(writer);
-            writer.Write(_netID);
             writer.Write(_bounceCooldownTimer);
             ItemIO.Send(wand, writer);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             base.ReceiveExtraAI(reader);
-            _netID = reader.ReadInt32();
             _bounceCooldownTimer = reader.ReadSingle();
             wand = ItemIO.Receive(reader);
         }
@@ -167,7 +153,7 @@ namespace Stellamod.Content.Items.MoonlightMagic
             if (item.PrimaryElement == null || item.PrimaryElement is not BaseElement)
                 PrimaryElement = new BasicElement();
             else
-                PrimaryElement = (item.PrimaryElement as BaseElement).Instantiate();
+                PrimaryElement = item.PrimaryElement.Instantiate();
             Movement = item.Movement;
             Form = item.Form;
             Enchantments.Clear();
@@ -197,7 +183,7 @@ namespace Stellamod.Content.Items.MoonlightMagic
 
             if (Main.myPlayer == Projectile.owner)
             {
-                _netID = ProjectileNetIDHelper.RegisterID();
+
                 Projectile.netUpdate = true;
             }
 
@@ -271,12 +257,12 @@ namespace Stellamod.Content.Items.MoonlightMagic
         private void AI_BounceIfTouchSpell()
         {
             //Cooldown so it doesn't spam
-            if(_bounceCooldownTimer > 0)
+            if (_bounceCooldownTimer > 0)
             {
                 _bounceCooldownTimer--;
                 return;
             }
-         
+
             if (!this.OwnedByLocalClient())
                 return;
             if (!spellInteract)
@@ -320,7 +306,7 @@ namespace Stellamod.Content.Items.MoonlightMagic
                     SetMoonlightDefaults(staff);
                 }
             }
-    
+
             PrimaryElement?.AI();
             Movement?.AI();
 
@@ -350,10 +336,10 @@ namespace Stellamod.Content.Items.MoonlightMagic
                 if (Projectile.timeLeft > killTime)
                     Projectile.timeLeft = (int)killTime;
             }
-                
+
             if (laserLike && _numUpdates > 2)
             {
-                if(GlobalTimer % (Projectile.extraUpdates+1) == 0)
+                if (GlobalTimer % (Projectile.extraUpdates + 1) == 0)
                 {
                     if (Main.rand.NextBool(4))
                     {
@@ -391,7 +377,7 @@ namespace Stellamod.Content.Items.MoonlightMagic
                 OldPos[0] = Projectile.Center;
             if (OldRot.Length > 0)
                 OldRot[0] = Projectile.rotation;
-          
+
             _numUpdates++;
             if (TrailLength != OldPos.Length)
             {
@@ -459,7 +445,7 @@ namespace Stellamod.Content.Items.MoonlightMagic
                 isDying = true;
             else if (shouldKill)
                 Projectile.Kill();
-                return false;
+            return false;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -508,14 +494,14 @@ namespace Stellamod.Content.Items.MoonlightMagic
                 glowColor.A = 0;
                 Vector2 centerpos = OldPos[_numUpdates - 1] - Main.screenPosition;
 
-                float outScale = (float)(Projectile.timeLeft) / 60f;
+                float outScale = Projectile.timeLeft / 60f;
                 outScale = EasingFunction.InOutSine(outScale);
 
                 Vector2 vel = OldPos[_numUpdates - 1] - OldPos[_numUpdates - 2];
                 float rot = vel.ToRotation();
                 for (int i = 0; i < 4; i++)
                 {
-                    float ratio = (float)i / 4f;
+                    float ratio = i / 4f;
                     float scale = 0.27f * (7 + 0.6f) * VectorHelper.Osc(0.75f, 1f, speed: 3) * ratio;
                     Vector2 muzzleScale = Vector2.One;
                     muzzleScale.Y *= 2.5f;
@@ -530,11 +516,11 @@ namespace Stellamod.Content.Items.MoonlightMagic
                 glowColor.A = 0;
                 centerpos = OldPos[_numUpdates - 1] - Main.screenPosition;
 
-                outScale = (float)(Projectile.timeLeft) / 60f;
+                outScale = Projectile.timeLeft / 60f;
                 outScale = EasingFunction.InOutSine(outScale);
                 for (int i = 0; i < 6; i++)
                 {
-                    float ratio = (float)i / 6f;
+                    float ratio = i / 6f;
                     float scale = 0.27f * (7 + 0.6f) * VectorHelper.Osc(0.75f, 1f, speed: 3) * ratio;
 
                     Main.spriteBatch.Draw(texture2D4, centerpos, null, glowColor, rot,
@@ -556,9 +542,9 @@ namespace Stellamod.Content.Items.MoonlightMagic
 
         public float GetTrailLaserWidth(float completionRatio)
         {
-            float inScale = (float)_numUpdates / 60f;
+            float inScale = _numUpdates / 60f;
             inScale = EasingFunction.InOutSine(inScale);
-            float outScale = (float)Projectile.timeLeft / killTime;
+            float outScale = Projectile.timeLeft / killTime;
             outScale = EasingFunction.InOutSine(outScale);
             float baseWidth = 40;
 

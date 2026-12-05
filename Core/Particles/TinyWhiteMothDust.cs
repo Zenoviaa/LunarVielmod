@@ -73,7 +73,7 @@ public class TinyWhiteMothDust : ParticleUpdater<TinyWhiteMothDustData>
     {
         float fade = MathHelper.Clamp(particle.timeLeft / 120f, 0f, 1f);// Utils.GetLerpValue(0, 1, particle.timeLeft / 120f, true);
         fade = EasingFunction.QuadraticBump(fade);
-        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Core.Particles.TinyWhiteMothDust.Asset.Value, particle.position);
+        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.Particle.TinyWhiteMothDust.Asset.Value, particle.position);
         drawer.color = Color.White * fade;
 
         int frame = (int)particle.timeLeft / 3;
