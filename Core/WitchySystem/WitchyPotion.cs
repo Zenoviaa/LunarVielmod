@@ -83,6 +83,7 @@ public class WitchyPotion : ModResourceDisplaySet
     {
         base.DrawLife(spriteBatch);
 
+        //TODO: fix the bug where the liquid won't go low
         if (Main.gameMenu)
             return;
 

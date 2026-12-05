@@ -239,10 +239,10 @@ namespace Stellamod.Core.ZTileSystem.UI
 
         public int RelativeLeft => 16;
         public int RelativeTop => 64;
-
+        public const string ROOT_DIRECTORY = $"Stellamod/Assets/Textures/UI/DecorationBuilder";
         private Asset<Texture2D> LoadTextureAsset(string fileName)
         {
-            return ModContent.Request<Texture2D>(typeof(ZTileToolbar).DirectoryHere() + "/" + fileName);
+            return ModContent.Request<Texture2D>(ROOT_DIRECTORY + "/" + fileName);
         }
         public override void OnInitialize()
         {
