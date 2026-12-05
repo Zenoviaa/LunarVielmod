@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using Stellamod.Common.WeaponUpgrade.UI;
 using Stellamod.Content.Areas.PunkerTown.BossesPT.Gothivia.Projectiles;
-using Stellamod.Core;
-using Stellamod.Core.Camera;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Utilities;
+using Stellamod.Common;
+using Stellamod.Common.Camera;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

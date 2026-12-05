@@ -1,6 +1,6 @@
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.EnemiesMT;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
+using Stellamod.Common;
 using System.IO;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;

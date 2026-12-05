@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.DialogueTowning;
 using Stellamod.Common.GooberDialogue;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Helpers;
 using Stellamod.NPCs;
 using Stellamod.WorldG;

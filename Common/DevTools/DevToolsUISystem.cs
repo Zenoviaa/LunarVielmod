@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Input;
-using Stellamod.Core.TriggersSystem;
+using Stellamod.Common.TriggersSystem;
 using System;
 using System.Collections.Generic;
 using Terraria;

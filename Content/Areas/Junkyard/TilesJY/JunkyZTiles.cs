@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.ZTileSystem;
+﻿using Stellamod.Common.ZTileSystem;
 using Terraria.ID;
 
 namespace Stellamod.Content.Areas.Junkyard.TilesJY;

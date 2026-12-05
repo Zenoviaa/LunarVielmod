@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

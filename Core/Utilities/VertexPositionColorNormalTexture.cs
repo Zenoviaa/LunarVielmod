@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 /*
 To make this tornado, I think to get the 3D'ness of it, the easiest way would be to make and spin a cylinder mesh,

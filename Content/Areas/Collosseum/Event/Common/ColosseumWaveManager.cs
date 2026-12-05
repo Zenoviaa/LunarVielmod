@@ -6,7 +6,7 @@ using Stellamod.Content.Areas.Collosseum.BossesCL.EliteCommander;
 using Stellamod.Content.Areas.Collosseum.BossesCL.Gustbeak;
 using Stellamod.Content.Areas.Collosseum.Event;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.TitleSystem;
+using Stellamod.Common.TitleSystem;
 using Stellamod.Helpers;
 using Stellamod.Items.Ores;
 using Stellamod.NPCs;

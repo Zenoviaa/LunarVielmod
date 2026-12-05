@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Gores;
 using Stellamod.Helpers;
 using Terraria;

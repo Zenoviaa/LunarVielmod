@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Particles;
 using Stellamod.Content.Areas.Jungle.ZigguratraBoss.Projectiles;
-using Stellamod.Core.Camera;
+using Stellamod.Common.Camera;
 using Terraria;
 
 namespace Stellamod.Content.Areas.Jungle.ZigguratraBoss;

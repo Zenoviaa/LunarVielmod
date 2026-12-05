@@ -4,7 +4,7 @@ using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class GlobalNPCSucker : GlobalNPC
     {

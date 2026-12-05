@@ -7,7 +7,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Core.PlayerLevelingSystem;
+namespace Stellamod.Common.PlayerLevelingSystem;
 
 
 

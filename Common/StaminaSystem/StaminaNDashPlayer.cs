@@ -4,7 +4,7 @@ using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Cinderspark.AccCS;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;
 using Stellamod.Content.Buffs;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Items.Accessories;
 using Stellamod.Visual.Particles;

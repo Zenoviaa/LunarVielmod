@@ -1,4 +1,4 @@
-﻿using Stellamod.Core;
+﻿using Stellamod.Common;
 using Terraria.Audio;
 
 namespace Stellamod.Common.AudioRefreshes;

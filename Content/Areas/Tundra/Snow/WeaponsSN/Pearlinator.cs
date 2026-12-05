@@ -2,8 +2,8 @@
 using Stellamod.Common.GunSystem;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;

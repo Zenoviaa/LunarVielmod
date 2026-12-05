@@ -4,7 +4,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Palettes;
+namespace Stellamod.Common.Palettes;
 
 public class SpecialEffectsPlayer : ModPlayer
 {

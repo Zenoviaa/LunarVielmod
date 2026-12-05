@@ -1,6 +1,6 @@
-﻿using Stellamod.Core;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.Meshes;
+﻿using Stellamod.Common;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.Meshes;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;

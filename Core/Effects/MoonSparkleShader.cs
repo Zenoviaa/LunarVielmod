@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Stellamod.Assets;
 
-namespace Stellamod.Core.Effects
+namespace Stellamod.Common.Effects
 {
     public class MoonSparkleShader : Shader
     {

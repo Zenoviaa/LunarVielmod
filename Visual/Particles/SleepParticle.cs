@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using System;
 
 namespace Stellamod.Visual.Particles

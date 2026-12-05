@@ -4,7 +4,7 @@ using System.Threading;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.LunarLightingSystem;
+namespace Stellamod.Common.LunarLightingSystem;
 
 public static class LightingGlobals
 {

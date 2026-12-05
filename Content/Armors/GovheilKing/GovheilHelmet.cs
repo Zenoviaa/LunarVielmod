@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.ArmorRework;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

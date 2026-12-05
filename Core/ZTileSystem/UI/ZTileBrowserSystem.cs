@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Core.ZTileSystem.UI;
+namespace Stellamod.Common.ZTileSystem.UI;
 
 [Autoload(Side = ModSide.Client)]
 public class ZTileBrowserSystem : BaseUISystem

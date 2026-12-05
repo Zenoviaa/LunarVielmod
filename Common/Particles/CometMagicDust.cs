@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Palettes;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common;
+using Stellamod.Common.Palettes;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using System;
 using Terraria;
 using Terraria.GameContent;

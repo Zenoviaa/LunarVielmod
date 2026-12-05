@@ -10,7 +10,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core
+namespace Stellamod.Common
 {
     public class DesertSpawnRates : GlobalNPC
     {

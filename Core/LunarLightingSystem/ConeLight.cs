@@ -4,7 +4,7 @@ using Stellamod.Common.Shaders;
 using Stellamod.Helpers;
 using Terraria;
 
-namespace Stellamod.Core.LunarLightingSystem
+namespace Stellamod.Common.LunarLightingSystem
 {
     public interface ILight
     {

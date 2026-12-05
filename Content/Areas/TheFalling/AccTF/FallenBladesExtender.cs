@@ -1,6 +1,6 @@
 ﻿using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Items;
 using System.Collections.Generic;
 using Terraria;

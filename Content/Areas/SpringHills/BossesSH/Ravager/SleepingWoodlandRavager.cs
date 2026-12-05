@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Common.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Core.TriggersSystem.Triggers;
+using Stellamod.Common;
+using Stellamod.Common.Particles;
+using Stellamod.Common.TriggersSystem.Triggers;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

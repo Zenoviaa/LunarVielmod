@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Core.Effects.Trails;
+using Stellamod.Common.Effects.Trails;
 using Stellamod.Helpers;
 
 namespace Stellamod.Content.Trailers

@@ -3,7 +3,7 @@ using ReLogic.Graphics;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.UI;
+namespace Stellamod.Common.UI;
 
 [Autoload(Side = ModSide.Client)]
 public class FontLoader : ModSystem

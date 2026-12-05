@@ -4,7 +4,7 @@ using Stellamod.Common.MeteorHammerSystem;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Items;
 using System;
 using System.Collections.Generic;

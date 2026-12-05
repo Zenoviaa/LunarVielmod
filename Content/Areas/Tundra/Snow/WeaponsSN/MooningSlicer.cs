@@ -2,9 +2,9 @@
 using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Effects.Trails;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Effects.Trails;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Items;
 using Stellamod.Projectiles.Swords.Altride;
 using Stellamod.Trailing;

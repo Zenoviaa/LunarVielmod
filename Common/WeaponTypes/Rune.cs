@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.SummonerSystem;
-using Stellamod.Core;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;

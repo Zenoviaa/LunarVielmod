@@ -1,10 +1,10 @@
 ﻿using Stellamod.Common.ClassReworkSystem;
 using Stellamod.Common.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Particles;
-using Stellamod.Core.ProjectileHelpers;
+using Stellamod.Common.Bases;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Particles;
+using Stellamod.Common.ProjectileHelpers;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;

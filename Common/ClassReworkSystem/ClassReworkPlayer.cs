@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.StaminaSystem;
 using Stellamod.Common.XixianFlaskSystem;
-using Stellamod.Core.ClassSelect;
+using Stellamod.Common.ClassSelect;
 using System;
 using Terraria;
 using Terraria.ID;

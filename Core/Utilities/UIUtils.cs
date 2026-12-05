@@ -5,7 +5,7 @@ using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public static class UIUtils
 {

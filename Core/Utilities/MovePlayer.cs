@@ -1,7 +1,7 @@
 ﻿using Stellamod.Content.Areas.Cinderspark.AccCS;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;
@@ -10,7 +10,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public static class MovePlayerExtensions
 {

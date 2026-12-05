@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace Stellamod.Core.LunarLightingSystem
+namespace Stellamod.Common.LunarLightingSystem
 {
     public interface IBackLightModifier
     {

@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
-using Stellamod.Core.Camera;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Camera;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

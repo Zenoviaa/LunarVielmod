@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Terraria;
 
-namespace Stellamod.Core.SwingSystem
+namespace Stellamod.Common.SwingSystem
 {
     public interface ISwing
     {

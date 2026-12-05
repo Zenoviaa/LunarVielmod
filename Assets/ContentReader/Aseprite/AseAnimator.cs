@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.Animations;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.ProjectileHelpers;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.ProjectileHelpers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

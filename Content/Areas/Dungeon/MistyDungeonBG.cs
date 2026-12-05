@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Backgrounds;
+using Stellamod.Common.Effects;
 using Terraria;
 
 namespace Stellamod.Content.Areas.Dungeon;

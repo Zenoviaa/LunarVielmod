@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 
-namespace Stellamod.Core.Utilities
+namespace Stellamod.Common.Utilities
 {
     public struct Wallet
     {

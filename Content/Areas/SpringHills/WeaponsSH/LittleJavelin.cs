@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Particles;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;

@@ -1,10 +1,10 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Camera;
-using Stellamod.Core.Palettes;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Camera;
+using Stellamod.Common.Palettes;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using System;
 using System.Collections.Generic;
 using System.IO;

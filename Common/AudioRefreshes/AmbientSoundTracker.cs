@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Biomes;
-using Stellamod.Core;
+using Stellamod.Common;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;

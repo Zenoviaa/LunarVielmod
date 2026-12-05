@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Terraria;
 namespace Stellamod.Visual.Particles
 {

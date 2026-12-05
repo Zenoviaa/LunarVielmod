@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.ProjectileHelpers;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.ProjectileHelpers;
 using Stellamod.Effects.RoyalMagic;
 using Terraria;
 using Terraria.ID;

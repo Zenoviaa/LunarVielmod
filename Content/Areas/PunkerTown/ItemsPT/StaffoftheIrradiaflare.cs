@@ -1,6 +1,6 @@
 ﻿using Stellamod.Content.Areas.Collosseum.WeaponsCL;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Items;
 using Stellamod.Projectiles.Magic;
 using Terraria;

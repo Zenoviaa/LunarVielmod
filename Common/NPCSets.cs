@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.NPCHelpers;
+namespace Stellamod.Common.NPCHelpers;
 
 public static class NPCSetsExtensions
 {

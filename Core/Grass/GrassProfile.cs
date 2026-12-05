@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
-namespace Stellamod.Core.Grass
+namespace Stellamod.Common.Grass
 {
     /// <summary>
     /// Describes how a patch a grass should be drawn

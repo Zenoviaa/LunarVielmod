@@ -3,7 +3,7 @@ using Stellamod.Helpers;
 using Terraria;
 using Terraria.Graphics.CameraModifiers;
 
-namespace Stellamod.Core.Camera
+namespace Stellamod.Common.Camera
 {
 
     public class FocusCameraModifier : ICameraModifier

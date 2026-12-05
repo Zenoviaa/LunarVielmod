@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.ArmorRework;
 using Stellamod.Common.Shaders;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Effects.Generic;
 using Stellamod.Gores;
 using Stellamod.Visual.Particles;

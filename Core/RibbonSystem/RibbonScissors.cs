@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.RibbonSystem
+namespace Stellamod.Common.RibbonSystem
 {
     public class RibbonScissors : ModItem
     {

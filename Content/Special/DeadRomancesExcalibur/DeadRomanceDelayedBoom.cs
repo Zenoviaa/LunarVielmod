@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

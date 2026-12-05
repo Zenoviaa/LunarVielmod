@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Helpers;
 using System.IO;

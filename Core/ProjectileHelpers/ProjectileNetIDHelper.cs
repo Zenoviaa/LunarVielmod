@@ -1,6 +1,6 @@
 ﻿using Terraria;
 
-namespace Stellamod.Core.ProjectileHelpers
+namespace Stellamod.Common.ProjectileHelpers
 {
     public interface IProjectileNetID
     {

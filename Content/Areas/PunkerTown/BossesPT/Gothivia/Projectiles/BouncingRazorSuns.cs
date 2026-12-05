@@ -2,8 +2,8 @@
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.WeaponUpgrade.UI;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Visual.Particles;
 using System.IO;

@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Backgrounds;
+namespace Stellamod.Common.Backgrounds;
 public abstract class CustomBG : ModType
 {
     public int Type;

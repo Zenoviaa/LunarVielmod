@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.StaminaSystem;
 using Stellamod.Common.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Items;
 using Terraria;
 using Terraria.ModLoader;

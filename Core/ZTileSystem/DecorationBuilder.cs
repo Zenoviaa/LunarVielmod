@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.ZTileSystem;
+namespace Stellamod.Common.ZTileSystem;
 
 public class DecorationBuilder : ModItem
 {

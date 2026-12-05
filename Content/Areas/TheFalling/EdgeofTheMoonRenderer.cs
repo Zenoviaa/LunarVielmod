@@ -2,8 +2,8 @@
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.Graphics.Capture;

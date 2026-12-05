@@ -1,9 +1,9 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.Particles;
-using Stellamod.Core.Backgrounds;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Rendering;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Backgrounds;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Rendering;
+using Stellamod.Common.Rendering.RTs;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;

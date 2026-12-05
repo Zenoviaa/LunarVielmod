@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.Shaders;
 using Terraria;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public class TexturedQuad
 {

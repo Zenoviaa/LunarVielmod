@@ -1,6 +1,6 @@
 using Stellamod.Buffs.Minions;
 using Stellamod.Common.ArmorRework;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using Stellamod.Visual.Particles;

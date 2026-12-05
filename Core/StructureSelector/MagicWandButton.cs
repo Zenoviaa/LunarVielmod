@@ -5,7 +5,7 @@ using Terraria.GameInput;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Core.StructureSelector;
+namespace Stellamod.Common.StructureSelector;
 
 public class MagicWandButton : UIPanel
 {

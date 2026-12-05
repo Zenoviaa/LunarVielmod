@@ -6,8 +6,8 @@ using ReLogic.Content;
 using Stellamod.Common.BossBannerSystem;
 using Stellamod.Common.DevTools;
 using Stellamod.Common.ItemBrowser;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.StructureSelector;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.StructureSelector;
 using Stellamod.UI;
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,7 @@ using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Core.TriggersSystem;
+namespace Stellamod.Common.TriggersSystem;
 
 /// <summary>
 /// Setups a view that lets you look over a massive grid of items

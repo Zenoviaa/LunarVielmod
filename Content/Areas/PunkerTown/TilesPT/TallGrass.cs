@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Grass;
+﻿using Stellamod.Common.Grass;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.PunkerTown.TilesPT

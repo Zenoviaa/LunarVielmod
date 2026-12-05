@@ -1,5 +1,5 @@
-﻿using Stellamod.Core;
-using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common;
+using Stellamod.Common.Pixelation;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;

@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public struct HatDrawParameters
 {

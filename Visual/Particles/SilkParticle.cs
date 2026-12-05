@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Helpers;
 using Terraria;
 

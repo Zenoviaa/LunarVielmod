@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Rendering.RTs;
 using Stellamod.UI;
 using System.Collections.Generic;
 using Terraria;

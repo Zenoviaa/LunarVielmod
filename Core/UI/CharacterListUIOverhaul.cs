@@ -4,7 +4,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.IO;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.UI;
+namespace Stellamod.Common.UI;
 
 [Autoload(Side = ModSide.Client)]
 public class CharacterListUIOverhaul : ModSystem

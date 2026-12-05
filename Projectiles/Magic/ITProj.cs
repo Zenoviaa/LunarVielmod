@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common.Pixelation;
 using Stellamod.Projectiles.IgniterExplosions;
 using Stellamod.Visual.Particles;
 using Terraria;

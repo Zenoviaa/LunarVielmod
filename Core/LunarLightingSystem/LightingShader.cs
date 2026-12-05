@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Shaders;
 
-namespace Stellamod.Core.LunarLightingSystem
+namespace Stellamod.Common.LunarLightingSystem
 {
     public class LightingShader : CrystalShader<LightingShader>
     {

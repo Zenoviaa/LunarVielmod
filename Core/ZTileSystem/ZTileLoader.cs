@@ -3,7 +3,7 @@ using ReLogic.Content;
 using System.Linq;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.ZTileSystem;
+namespace Stellamod.Common.ZTileSystem;
 
 /// <summary>
 /// Maps the z tiles to a integer type for fast lookup

@@ -3,7 +3,7 @@ using ReLogic.Content;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.UI;
 using Stellamod.Common.WeaponUpgrade.UI;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ using Terraria.ModLoader.UI;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Core.UI;
+namespace Stellamod.Common.UI;
 
 
 /// <summary>

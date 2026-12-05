@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.LunarLightingSystem
+namespace Stellamod.Common.LunarLightingSystem
 {
     public class TileMergeEdit : ModSystem
     {

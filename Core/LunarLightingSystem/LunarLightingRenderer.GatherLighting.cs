@@ -3,7 +3,7 @@ using Stellamod.Common.Shaders;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.LunarLightingSystem;
+namespace Stellamod.Common.LunarLightingSystem;
 
 public partial class LunarLightingRenderer
 {

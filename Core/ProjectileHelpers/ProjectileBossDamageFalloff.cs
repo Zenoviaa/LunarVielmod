@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.ProjectileHelpers
+namespace Stellamod.Common.ProjectileHelpers
 {
     public class ProjectileBossDamageFalloff : GlobalNPC
     {

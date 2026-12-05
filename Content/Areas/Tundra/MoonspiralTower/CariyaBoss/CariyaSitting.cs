@@ -2,11 +2,11 @@
 using Stellamod.Common.DialogueTowning;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Dialogue;
-using Stellamod.Core;
-using Stellamod.Core.DialogueSystem;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.TriggersSystem.Triggers;
-using Stellamod.Core.Utilities;
+using Stellamod.Common;
+using Stellamod.Common.DialogueSystem;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.TriggersSystem.Triggers;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

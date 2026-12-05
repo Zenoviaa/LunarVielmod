@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.Particles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Pixelation;
 using System.IO;
 using Terraria;
 using Terraria.Audio;

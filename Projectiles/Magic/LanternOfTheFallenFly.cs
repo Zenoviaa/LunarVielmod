@@ -1,7 +1,7 @@
 ﻿using Stellamod.Content.Dusts;
 using Stellamod.Content.Rendering.Abyssal;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ID;

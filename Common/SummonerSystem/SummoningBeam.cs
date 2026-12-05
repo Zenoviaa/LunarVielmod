@@ -2,7 +2,7 @@
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.Audio;

@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Core.StructureSelector
+namespace Stellamod.Common.StructureSelector
 {
     [Autoload(Side = ModSide.Client)]
     public class StructureSelectorUISystem : ModSystem

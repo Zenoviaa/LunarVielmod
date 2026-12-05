@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.ArmorRework;
 using Stellamod.Content.Achievements;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Effects;
 using Stellamod.Helpers;
 using Stellamod.Items.Consumables;
 using Stellamod.NPCs.Town;

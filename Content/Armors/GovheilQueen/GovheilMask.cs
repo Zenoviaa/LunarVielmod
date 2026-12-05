@@ -2,7 +2,7 @@
 using Stellamod.Common.ArmorRework;
 using Stellamod.Common.MagicSystem.UI;
 using Stellamod.Content.Items.MoonlightMagic;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.UI;
 using System.Collections.Generic;
 using Terraria;

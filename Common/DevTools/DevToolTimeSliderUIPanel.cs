@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.LunarLightingSystem;
+﻿using Stellamod.Common.LunarLightingSystem;
 using Stellamod.WorldG;
 using Terraria;
 using Terraria.GameContent.UI.Elements;

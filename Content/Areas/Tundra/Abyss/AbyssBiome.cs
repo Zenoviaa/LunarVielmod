@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets.Biomes;
 using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Biomes;
-using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Common.Biomes;
+using Stellamod.Common.LunarLightingSystem;
 using Stellamod.WorldG;
 using Terraria;
 using Terraria.ID;

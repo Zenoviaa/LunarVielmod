@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.StaminaSystem;
-using Stellamod.Core.Bases;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

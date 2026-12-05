@@ -1,6 +1,6 @@
 ﻿using Terraria.ID;
 
-namespace Stellamod.Core.LunarLightingSystem
+namespace Stellamod.Common.LunarLightingSystem
 {
 
     public static class TorchLightingHelper

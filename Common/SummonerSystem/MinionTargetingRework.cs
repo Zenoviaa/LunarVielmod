@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.ArmorRework;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
-using Stellamod.Core;
+using Stellamod.Common;
 using System;
 using System.Collections.Generic;
 using Terraria;

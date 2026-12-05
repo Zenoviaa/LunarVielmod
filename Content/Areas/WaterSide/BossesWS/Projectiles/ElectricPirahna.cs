@@ -3,7 +3,7 @@ using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.WaterSide.NPCsWS;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System.IO;

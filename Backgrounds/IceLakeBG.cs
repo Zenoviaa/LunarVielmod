@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.Areas;
-using Stellamod.Core.Backgrounds;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Backgrounds;
+using Stellamod.Common.Effects;
 using Terraria;
 using Terraria.ModLoader;
 namespace Stellamod.Backgrounds

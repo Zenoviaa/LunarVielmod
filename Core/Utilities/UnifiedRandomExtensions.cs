@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Terraria.Utilities;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public static class UnifiedRandomExtensions
 {

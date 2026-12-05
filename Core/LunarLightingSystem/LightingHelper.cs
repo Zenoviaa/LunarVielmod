@@ -1,6 +1,6 @@
 ﻿using Terraria;
 
-namespace Stellamod.Core.LunarLightingSystem;
+namespace Stellamod.Common.LunarLightingSystem;
 
 public static class LightingHelper
 {

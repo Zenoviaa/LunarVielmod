@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.Particles;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Palettes;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Palettes;
+using Stellamod.Common.Pixelation;
 using System;
 using System.Collections.Generic;
 using System.IO;

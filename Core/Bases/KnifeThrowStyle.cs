@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class KnifeDashPlayer : ModPlayer
     {

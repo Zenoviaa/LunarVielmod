@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 
 
-namespace Stellamod.Core.TitleSystem
+namespace Stellamod.Common.TitleSystem
 {
     [Autoload(Side = ModSide.Client)]
     public class TitleCardUISystem : ModSystem

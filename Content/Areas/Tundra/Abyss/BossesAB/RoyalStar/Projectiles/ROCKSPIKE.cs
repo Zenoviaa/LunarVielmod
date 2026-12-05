@@ -1,10 +1,10 @@
 ﻿using Stellamod.Common.Particles;
 using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Gores;
 using Stellamod.Content.Buffs;
-using Stellamod.Core;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Visual.Particles;
 using System.IO;
 using Terraria;

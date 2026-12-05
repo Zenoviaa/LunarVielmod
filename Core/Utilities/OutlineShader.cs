@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Shaders;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public class OutlineShader : CrystalShader<OutlineShader>
 {

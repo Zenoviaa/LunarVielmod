@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core;
+namespace Stellamod.Common;
 
 public class NoSpaceLayerPlayer : ModPlayer
 {

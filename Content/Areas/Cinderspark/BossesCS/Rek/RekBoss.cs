@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common;
 using Stellamod.Common.Particles;
-using Stellamod.Core.Camera;
-using Stellamod.Core.NPCHelpers;
+using Stellamod.Common.Camera;
+using Stellamod.Common.NPCHelpers;
 using System;
 using System.Collections.Generic;
 

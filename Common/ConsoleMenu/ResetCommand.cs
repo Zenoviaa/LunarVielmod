@@ -6,7 +6,7 @@ using Stellamod.Common.WaypointSystem;
 using Stellamod.Common.XixianFlaskSystem;
 using Stellamod.Content.Areas.Collosseum.Event.Common;
 using Stellamod.Content.Items.MoonlightMagic;
-using Stellamod.Core.PlayerLevelingSystem;
+using Stellamod.Common.PlayerLevelingSystem;
 using Stellamod.Items;
 using Terraria;
 using Terraria.ModLoader;

@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Newtonsoft.Json.Linq;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Effects;
 using Stellamod.Helpers;
 using System;
 using System.Linq;
@@ -11,7 +11,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace Stellamod.Core.Foreground
+namespace Stellamod.Common.Foreground
 {
 
     /// <summary>

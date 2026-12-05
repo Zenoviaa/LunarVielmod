@@ -4,7 +4,7 @@ using Stellamod.Assets;
 using Stellamod.Buffs.Scorpion;
 using Stellamod.Common.ScorpionMountSystem;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using System.Collections.Generic;

@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.WallBackgroundSystem;
+using Stellamod.Common.WallBackgroundSystem;
 using Terraria;
 
 namespace Stellamod.Backgrounds;

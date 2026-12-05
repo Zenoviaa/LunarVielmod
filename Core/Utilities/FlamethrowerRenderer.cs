@@ -1,13 +1,13 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public class FlamethrowerDistortionShader : CrystalShader<FlamethrowerDistortionShader>
 {

@@ -4,7 +4,7 @@ using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using Stellamod.Visual.Particles;

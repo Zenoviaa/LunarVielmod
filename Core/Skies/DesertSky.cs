@@ -6,7 +6,7 @@ using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Skies
+namespace Stellamod.Common.Skies
 {
     public class DesertSky : CustomSky
     {

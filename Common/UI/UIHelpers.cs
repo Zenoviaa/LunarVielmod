@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;

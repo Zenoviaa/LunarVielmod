@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common.Particles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Pixelation;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;

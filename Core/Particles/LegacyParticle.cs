@@ -10,7 +10,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Particles
+namespace Stellamod.Common.Particles
 {
     /// <summary>
     /// To be deprecated, we need to update all particles to the new system

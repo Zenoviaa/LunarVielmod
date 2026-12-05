@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;

@@ -3,9 +3,9 @@ using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Common.Players;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Effects;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Effects;
+using Stellamod.Common.Pixelation;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Visual.Particles;
 using System;
@@ -17,7 +17,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.SwingSystem;
+namespace Stellamod.Common.SwingSystem;
 
 public struct Bloom
 {

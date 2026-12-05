@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using System;
 using System.Diagnostics;
 using Terraria;

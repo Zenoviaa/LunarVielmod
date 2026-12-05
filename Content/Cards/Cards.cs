@@ -3,7 +3,7 @@ using Stellamod.Common.IgnitersNPowders;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Items;
 using Stellamod.Projectiles.IgniterExplosions;
 using Terraria;

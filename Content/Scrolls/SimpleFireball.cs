@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using Stellamod.Visual.Particles;

@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.GameContent;

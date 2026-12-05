@@ -2,7 +2,7 @@
 using Stellamod.Common.Animations;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Core;
+using Stellamod.Common;
 using Terraria;
 using Terraria.ModLoader;
 

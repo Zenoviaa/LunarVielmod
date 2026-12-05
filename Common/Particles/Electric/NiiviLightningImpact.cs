@@ -1,6 +1,6 @@
 ﻿
 using Stellamod.Common.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Terraria;
 
 public class NiiviLightningImpact : ParticleUpdater<NiiviLightningImpact.Data>

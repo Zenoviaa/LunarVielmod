@@ -1,12 +1,12 @@
-﻿using Stellamod.Core.LunarLightingSystem;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+﻿using Stellamod.Common.LunarLightingSystem;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.PaletteShadingSystem
+namespace Stellamod.Common.PaletteShadingSystem
 {
     public enum PalettePriority : byte
     {

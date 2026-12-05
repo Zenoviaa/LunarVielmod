@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Rendering.RTs;
+﻿using Stellamod.Common.Rendering.RTs;
 
 namespace Stellamod.Common.DialogueTowning;
 

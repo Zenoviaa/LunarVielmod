@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.Meshes;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.Meshes;
 using System.Collections.Generic;
 
 namespace Stellamod.Content.Rendering.MoonMagic;

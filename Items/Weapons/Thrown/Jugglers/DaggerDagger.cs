@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Bases;
+﻿using Stellamod.Common.Bases;
 using Stellamod.Projectiles.Thrown.Jugglers;
 using Terraria;
 using Terraria.ID;

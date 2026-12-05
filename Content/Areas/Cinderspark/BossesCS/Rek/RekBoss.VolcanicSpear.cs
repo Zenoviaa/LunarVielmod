@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets.ContentReader.Aseprite;
 using Stellamod.Common.Particles;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
-using Stellamod.Core.Camera;
+using Stellamod.Common.Camera;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;

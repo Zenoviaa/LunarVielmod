@@ -1,5 +1,5 @@
 ﻿using Steamworks;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using System;
 using Terraria;
 

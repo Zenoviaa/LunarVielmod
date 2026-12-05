@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Tooltips;
+﻿using Stellamod.Common.Tooltips;
 using System;
 using Terraria;
 using Terraria.GameContent.UI.Elements;

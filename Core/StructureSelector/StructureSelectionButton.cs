@@ -7,7 +7,7 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.UI;
 
-namespace Stellamod.Core.StructureSelector
+namespace Stellamod.Common.StructureSelector
 {
     public class StructureSelectionButton : UIElement
     {

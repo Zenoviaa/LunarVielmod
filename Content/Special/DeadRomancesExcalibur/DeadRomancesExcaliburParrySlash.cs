@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Effects.Trails;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Effects.Trails;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

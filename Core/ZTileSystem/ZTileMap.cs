@@ -12,7 +12,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Core.ZTileSystem;
+namespace Stellamod.Common.ZTileSystem;
 
 public enum ZRenderLayer : byte
 {

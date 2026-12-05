@@ -6,7 +6,7 @@ using Terraria.GameInput;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Core.UI
+namespace Stellamod.Common.UI
 {
     public abstract class UIButtonIcon : UIPanel
     {

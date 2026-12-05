@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
-using Stellamod.Core.NPCHelpers;
+using Stellamod.Common;
+using Stellamod.Common.NPCHelpers;
 using System;
 using System.IO;
 using Terraria;

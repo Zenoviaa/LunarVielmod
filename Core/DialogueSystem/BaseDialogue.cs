@@ -3,7 +3,7 @@ using Stellamod.Common.DialogueTowning;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.DialogueSystem
+namespace Stellamod.Common.DialogueSystem
 {
     public class Speaking : ModBuff
     {

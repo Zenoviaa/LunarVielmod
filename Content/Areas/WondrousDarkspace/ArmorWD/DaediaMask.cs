@@ -4,7 +4,7 @@ using Stellamod.Buffs.Minions;
 using Stellamod.Common.ArmorRework;
 using Stellamod.Content.Areas.Illuria.ArmorsIL;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Effects;
 using Stellamod.Helpers;
 using Stellamod.Trailing;
 using Stellamod.Trails;

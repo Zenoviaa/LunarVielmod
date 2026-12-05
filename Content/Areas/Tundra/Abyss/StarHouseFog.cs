@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Biomes;
-using Stellamod.Core.DungeonFogSystem;
+using Stellamod.Common.DungeonFogSystem;
 using Stellamod.WorldG;
 using System.Collections.Generic;
 using Terraria;

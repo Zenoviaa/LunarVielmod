@@ -1,11 +1,11 @@
-﻿using Stellamod.Core.Camera;
+﻿using Stellamod.Common.Camera;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
-using static Stellamod.Core.LocalizationReferences.Mods.Stellamod.ArmorReforge.Zemmified;
+using static Stellamod.Common.LocalizationReferences.Mods.Stellamod.ArmorReforge.Zemmified;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 

@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
+using Stellamod.Common.Backgrounds;
 using Terraria;
 
 namespace Stellamod.Content.Areas.WondrousDarkspace;

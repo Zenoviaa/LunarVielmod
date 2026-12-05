@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Godrays;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Godrays;
 using Stellamod.WorldG;
 using System;
 using Terraria;

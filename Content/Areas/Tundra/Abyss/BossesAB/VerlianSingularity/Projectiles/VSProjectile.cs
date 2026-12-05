@@ -1,4 +1,4 @@
-﻿using Stellamod.Core;
+﻿using Stellamod.Common;
 using Terraria;
 
 namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity.Projectiles

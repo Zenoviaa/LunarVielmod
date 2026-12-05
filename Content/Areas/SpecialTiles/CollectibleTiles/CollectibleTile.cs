@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.XixianFlaskSystem;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Items.Insources;
 using Stellamod.Visual.Particles;

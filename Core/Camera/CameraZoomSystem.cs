@@ -1,7 +1,7 @@
 ﻿using Terraria.Graphics;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Camera;
+namespace Stellamod.Common.Camera;
 
 public class CameraZoomSystem : ModSystem
 {

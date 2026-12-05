@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Palettes;
+using Stellamod.Common.Palettes;
 using Terraria;
 using Terraria.ModLoader;
 

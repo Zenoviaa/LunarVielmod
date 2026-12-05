@@ -1,7 +1,7 @@
 ﻿
 using Microsoft.Xna.Framework;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Common.LunarLightingSystem;
 using Terraria;
 using Terraria.ModLoader;
 

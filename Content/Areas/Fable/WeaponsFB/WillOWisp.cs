@@ -1,10 +1,10 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using Stellamod.Items;
 using Terraria;
 using Terraria.Audio;

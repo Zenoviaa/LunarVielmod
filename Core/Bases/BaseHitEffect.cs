@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class BaseHitEffect : ModProjectile
     {

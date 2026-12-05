@@ -1,6 +1,6 @@
-﻿using Stellamod.Core.Backgrounds;
-using Stellamod.Core.Rendering;
-using Stellamod.Core.Rendering.RTs;
+﻿using Stellamod.Common.Backgrounds;
+using Stellamod.Common.Rendering;
+using Stellamod.Common.Rendering.RTs;
 using System;
 using Terraria;
 using Terraria.GameContent;

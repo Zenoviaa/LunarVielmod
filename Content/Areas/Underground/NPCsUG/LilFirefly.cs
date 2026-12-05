@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.Particles;
-using Stellamod.Core.NPCHelpers;
+using Stellamod.Common.NPCHelpers;
 using System.IO;
 using Terraria;
 using Terraria.ID;

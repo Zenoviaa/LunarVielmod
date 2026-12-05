@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Assets;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Effects.Trails;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Effects.Trails;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Trailing;
 using Terraria;

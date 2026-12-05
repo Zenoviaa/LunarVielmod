@@ -1,6 +1,6 @@
-﻿using Stellamod.Core.TriggersSystem.Triggers;
+﻿using Stellamod.Common.TriggersSystem.Triggers;
 
-namespace Stellamod.Core.TriggersSystem
+namespace Stellamod.Common.TriggersSystem
 {
     public static class TriggerFactory
     {

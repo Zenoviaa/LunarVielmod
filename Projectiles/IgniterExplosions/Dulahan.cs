@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using Terraria;

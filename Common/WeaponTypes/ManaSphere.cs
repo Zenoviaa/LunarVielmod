@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.StaminaSystem;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using System.IO;

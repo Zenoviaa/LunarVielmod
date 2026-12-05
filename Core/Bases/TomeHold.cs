@@ -4,8 +4,8 @@ using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;
@@ -13,7 +13,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     /// <summary>
     /// Projectile for a magic tomes holding animation, it doesn't do anything surrounding magic consumption and whatnot

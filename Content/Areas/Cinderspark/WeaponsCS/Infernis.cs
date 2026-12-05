@@ -2,8 +2,8 @@
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Trailers;
-using Stellamod.Core.Bases;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Terraria;

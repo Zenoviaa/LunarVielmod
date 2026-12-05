@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Graphics.PackedVector;
 using Stellamod.Assets;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using System;
 using Terraria;

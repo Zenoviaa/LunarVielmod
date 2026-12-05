@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.StaminaSystem;
-using Stellamod.Core.Bases;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.SwingSystem;
 using Terraria;
 using Terraria.ModLoader;
 

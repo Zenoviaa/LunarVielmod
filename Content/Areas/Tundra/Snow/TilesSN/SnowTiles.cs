@@ -2,8 +2,8 @@
 using Stellamod.Assets;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;

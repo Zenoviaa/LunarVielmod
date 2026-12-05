@@ -5,7 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Core.TriggersSystem
+namespace Stellamod.Common.TriggersSystem
 {
     public abstract class EditorUIState : UIState
     {

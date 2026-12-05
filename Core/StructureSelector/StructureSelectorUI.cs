@@ -8,7 +8,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI.Elements;
 
-namespace Stellamod.Core.StructureSelector
+namespace Stellamod.Common.StructureSelector
 {
     public partial class StructureSelectorUI : UIPanel
     {

@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;

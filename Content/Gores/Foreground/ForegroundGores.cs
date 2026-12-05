@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Foreground;
+﻿using Stellamod.Common.Foreground;
 
 namespace Stellamod.Content.Gores.Foreground
 {

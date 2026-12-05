@@ -1,6 +1,6 @@
 ﻿
 using Microsoft.Xna.Framework;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 
 namespace Stellamod.Visual.Particles
 {

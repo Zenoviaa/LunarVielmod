@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Helpers;
 using System;

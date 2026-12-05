@@ -3,7 +3,7 @@ using Stellamod.UI;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 
-namespace Stellamod.Core.StructureSelector
+namespace Stellamod.Common.StructureSelector
 {
     public class SaveStructureUI : UIPanel
     {

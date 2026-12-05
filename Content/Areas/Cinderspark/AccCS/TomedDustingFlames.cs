@@ -4,7 +4,7 @@ using Stellamod.Common.IgnitersNPowders;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Effects.Generic;
 using Stellamod.Items;
 using Stellamod.Projectiles.IgniterExplosions;

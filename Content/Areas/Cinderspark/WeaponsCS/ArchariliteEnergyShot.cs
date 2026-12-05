@@ -3,7 +3,7 @@ using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Items;
 using Terraria;
 using Terraria.Audio;

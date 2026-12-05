@@ -1,12 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Assets;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public interface ISwingProjectile
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Backgrounds;
-using Stellamod.Core.Biomes;
+using Stellamod.Common.Biomes;
 using Terraria;
 using Terraria.Graphics.Capture;
 using Terraria.ModLoader;

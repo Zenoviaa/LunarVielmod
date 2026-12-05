@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Common.LunarLightingSystem;
 using System;
 using Terraria;
 using Terraria.ModLoader;

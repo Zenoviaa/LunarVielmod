@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.ZTileSystem;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.ZTileSystem;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -10,7 +10,7 @@ using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Pixelation;
+namespace Stellamod.Common.Pixelation;
 
 /// <summary>
 /// Handles pixelation effects

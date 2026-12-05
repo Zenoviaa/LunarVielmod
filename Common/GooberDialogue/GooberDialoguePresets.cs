@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.ConsoleMenu;
 using Stellamod.Common.DialogueTowning;
-using Stellamod.Core;
+using Stellamod.Common;
 using System;
 
 namespace Stellamod.Common.GooberDialogue;

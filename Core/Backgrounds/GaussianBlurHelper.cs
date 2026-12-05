@@ -1,9 +1,9 @@
-﻿using Stellamod.Core.Rendering.RTs;
+﻿using Stellamod.Common.Rendering.RTs;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Backgrounds;
+namespace Stellamod.Common.Backgrounds;
 
 [Autoload(Side = ModSide.Client)]
 public class GaussianBlurHelper : ModSystem

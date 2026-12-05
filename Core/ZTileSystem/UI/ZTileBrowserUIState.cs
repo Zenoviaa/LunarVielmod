@@ -3,7 +3,7 @@ using System;
 using Terraria;
 using Terraria.UI;
 
-namespace Stellamod.Core.ZTileSystem.UI;
+namespace Stellamod.Common.ZTileSystem.UI;
 
 public class ZTileBrowserUIState : UIState
 {

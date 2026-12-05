@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.Audio;
 
-namespace Stellamod.Core.SwingSystem;
+namespace Stellamod.Common.SwingSystem;
 
 /// <summary>
 /// Defines a movement for a sword swing

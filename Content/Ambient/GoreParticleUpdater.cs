@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Terraria;
 
 namespace Stellamod.Content.Ambient;

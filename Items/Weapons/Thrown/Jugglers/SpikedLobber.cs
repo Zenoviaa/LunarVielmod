@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Items.Ores;
 using Stellamod.Projectiles.Thrown.Jugglers;
 using Terraria;

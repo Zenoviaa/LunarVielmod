@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Terraria;
 
 namespace Stellamod.Common

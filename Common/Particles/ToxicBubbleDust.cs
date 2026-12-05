@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common.Pixelation;
 using Terraria;
 
 namespace Stellamod.Common.Particles;

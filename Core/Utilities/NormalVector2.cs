@@ -1,7 +1,7 @@
 ﻿using System;
 using Terraria;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public struct NormalVector2 : IEquatable<NormalVector2>
 {

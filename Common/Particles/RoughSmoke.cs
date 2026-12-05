@@ -1,6 +1,6 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+﻿using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using Terraria;
 
 namespace Stellamod.Common.Particles;

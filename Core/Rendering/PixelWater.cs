@@ -2,7 +2,7 @@
 using Stellamod.Assets.ContentReader.Pal;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 public class PixelWater
 {

@@ -4,8 +4,8 @@ using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
 using Stellamod.Content.Areas.Terror.TilesTR;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class GrapplePlayer : ModPlayer
     {

@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.ZTileSystem;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.ZTileSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;

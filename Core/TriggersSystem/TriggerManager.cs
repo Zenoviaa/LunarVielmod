@@ -11,7 +11,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Core.TriggersSystem
+namespace Stellamod.Common.TriggersSystem
 {
     public abstract class Trigger
     {

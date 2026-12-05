@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Camera;
+﻿using Stellamod.Common.Camera;
 using Terraria;
 
 namespace Stellamod.Common.GooberDialogue;

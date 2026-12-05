@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

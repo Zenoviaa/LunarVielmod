@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Pixelation;
 using Stellamod.Effects.Generic;
 using Terraria;
 

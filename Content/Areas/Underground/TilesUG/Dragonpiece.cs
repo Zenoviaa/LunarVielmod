@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Utilities;
+﻿using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using Terraria;

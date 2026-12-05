@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 [Autoload(Side = ModSide.Client)]
 public class NoBeaches : ModSystem

@@ -1,5 +1,5 @@
-﻿using Stellamod.Core;
-using Stellamod.Core.Rendering.RTs;
+﻿using Stellamod.Common;
+using Stellamod.Common.Rendering.RTs;
 using System;
 using System.Collections.Generic;
 using Terraria;

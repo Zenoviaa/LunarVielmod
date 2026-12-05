@@ -3,7 +3,7 @@ using ReLogic.Content;
 using Stellamod.Common.RarityRendering;
 using Stellamod.Content.Items.MoonlightMagic;
 using Stellamod.Content.Quests.ZuiQuest;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

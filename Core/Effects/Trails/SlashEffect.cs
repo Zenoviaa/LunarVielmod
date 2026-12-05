@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
 using Stellamod.Helpers;
 using Terraria;
-namespace Stellamod.Core.Effects.Trails
+namespace Stellamod.Common.Effects.Trails
 {
 
     public abstract class BaseTrailing : Trailer

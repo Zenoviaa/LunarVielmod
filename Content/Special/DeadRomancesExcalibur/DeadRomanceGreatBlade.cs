@@ -2,11 +2,11 @@
 using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Effects.Trails;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.SwingSystem;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Effects.Trails;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.SwingSystem;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Projectiles.IgniterExplosions;
 using Stellamod.Visual.Explosions;

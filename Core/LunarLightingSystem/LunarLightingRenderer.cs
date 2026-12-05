@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Rendering.RTs;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,7 +10,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
-namespace Stellamod.Core.LunarLightingSystem;
+namespace Stellamod.Common.LunarLightingSystem;
 
 public interface ISunColor
 {

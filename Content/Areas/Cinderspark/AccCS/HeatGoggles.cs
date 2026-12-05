@@ -1,9 +1,9 @@
 ﻿using Stellamod.Common.Shaders;
 using Stellamod.Common.WeaponUpgrade;
-using Stellamod.Core.LunarLightingSystem;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.LunarLightingSystem;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using System;
 using System.Reflection;
 using Terraria;

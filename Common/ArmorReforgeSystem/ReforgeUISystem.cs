@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common.ArmorReforge;
 using Stellamod.Common.UI;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.UI;
 using System;

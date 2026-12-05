@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 
-namespace Stellamod.Core.Utilities
+namespace Stellamod.Common.Utilities
 {
     /// <summary>
     /// Represents a verlet point, with a position and old position

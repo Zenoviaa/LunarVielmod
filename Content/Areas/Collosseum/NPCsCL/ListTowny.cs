@@ -3,7 +3,7 @@ using Stellamod.Common.GooberDialogue;
 using Stellamod.Content.Areas.Shop.AccShop;
 using Stellamod.Content.Dialogue;
 using Stellamod.Content.Vanity.RedFeatherHat;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Items.Insources;
 using Stellamod.NPCs;
 using System;

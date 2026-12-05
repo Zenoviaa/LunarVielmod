@@ -1,7 +1,7 @@
 ﻿using Stellamod.Content.Biomes;
 using Terraria;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 /// <summary>
 /// Default pixel water that looks like the ocean

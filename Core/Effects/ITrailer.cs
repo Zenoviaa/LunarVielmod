@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace Stellamod.Core.Effects
+namespace Stellamod.Common.Effects
 {
     public interface ITrailer
     {

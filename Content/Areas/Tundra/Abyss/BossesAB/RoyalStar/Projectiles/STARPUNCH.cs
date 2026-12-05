@@ -2,8 +2,8 @@
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
+using Stellamod.Common;
+using Stellamod.Common.Particles;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;
 using System;

@@ -5,8 +5,8 @@ using Stellamod.Common.ClassReworkSystem;
 using Stellamod.Common.SummonerSystem.UI;
 using Stellamod.Common.UI;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
-using Stellamod.Core.Tooltips;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Tooltips;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -21,7 +21,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Core.ClassSelect;
+namespace Stellamod.Common.ClassSelect;
 
 
 public class ConfirmButton : UIPanel

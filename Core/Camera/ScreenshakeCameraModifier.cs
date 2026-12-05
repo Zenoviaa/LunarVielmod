@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Camera
+namespace Stellamod.Common.Camera
 {
     public class ScreenshakeCameraModifier : ICameraModifier
     {

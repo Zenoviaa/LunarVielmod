@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 
-namespace Stellamod.Core.Astar;
+namespace Stellamod.Common.Astar;
 
 public class Pathfinder
 {

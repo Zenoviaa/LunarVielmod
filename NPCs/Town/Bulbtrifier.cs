@@ -2,7 +2,7 @@
 using Stellamod.Common.GooberDialogue;
 using Stellamod.Content.Bar.Drinks;
 using Stellamod.Content.Dialogue;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Helpers;
 using Stellamod.WorldG;
 using System;

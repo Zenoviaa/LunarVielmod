@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.PlayerLevelingSystem;
+namespace Stellamod.Common.PlayerLevelingSystem;
 
 public class DebuffReduction : ModSystem
 {

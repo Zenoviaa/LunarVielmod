@@ -2,8 +2,8 @@
 using Stellamod.Common.Shaders;
 using Stellamod.Common.ShockCircleSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Pixelation;
 using System;
 using System.Diagnostics.Contracts;
 using System.IO;

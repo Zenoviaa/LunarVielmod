@@ -3,7 +3,7 @@ using Stellamod.Common.Shaders;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Particles;
+namespace Stellamod.Common.Particles;
 
 /// <summary>
 /// Base class for a particle

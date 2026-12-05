@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.ArmorRework;
 using Stellamod.Content.Armors.Velioza;
-using Stellamod.Core;
+using Stellamod.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;

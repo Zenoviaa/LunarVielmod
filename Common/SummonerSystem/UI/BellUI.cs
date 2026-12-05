@@ -1,9 +1,9 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.UI;
 using Stellamod.Content.Armors.Verlian;
-using Stellamod.Core;
-using Stellamod.Core.Tooltips;
-using Stellamod.Core.Utilities;
+using Stellamod.Common;
+using Stellamod.Common.Tooltips;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.UI;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
-using static Stellamod.Core.AssetReferences.Assets.NoiseTextures;
+using static Stellamod.Common.AssetReferences.Assets.NoiseTextures;
 
 
 namespace Stellamod.Common.SummonerSystem.UI

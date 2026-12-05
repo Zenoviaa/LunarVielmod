@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Core.TabletSystem
+namespace Stellamod.Common.TabletSystem
 {
     public class TabletUIState : UIState
     {

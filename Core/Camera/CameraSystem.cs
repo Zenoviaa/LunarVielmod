@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Camera
+namespace Stellamod.Common.Camera
 {
     [Autoload(Side = ModSide.Client)]
     public class CameraSystem : ModSystem

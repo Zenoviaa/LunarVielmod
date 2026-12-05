@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Backgrounds;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Biomes;
+using Stellamod.Common.Biomes;
 using System;
 using System.Collections.Generic;
 using System.Linq;

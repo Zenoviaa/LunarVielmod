@@ -6,7 +6,7 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.UI;
 
-namespace Stellamod.Core.TriggersSystem
+namespace Stellamod.Common.TriggersSystem
 {
     public class DraggablePointButton : UIPanel
     {

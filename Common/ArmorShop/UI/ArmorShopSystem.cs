@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.UI;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using Stellamod.UI;
 using System.Collections.Generic;
 using Terraria;

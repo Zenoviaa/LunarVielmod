@@ -1,10 +1,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Palettes;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Palettes;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

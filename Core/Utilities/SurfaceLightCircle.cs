@@ -1,12 +1,12 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 [Autoload(Side = ModSide.Client)]
 public class Test : ModSystem

@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common;
+using Stellamod.Common.Rendering.RTs;
 
 using Terraria;
 

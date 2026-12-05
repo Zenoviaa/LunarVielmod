@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering;
 using System;
 using System.Collections.Generic;
 using System.IO;

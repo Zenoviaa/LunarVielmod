@@ -1,10 +1,10 @@
-﻿using Stellamod.Core.Utilities;
+﻿using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core;
+namespace Stellamod.Common;
 
 public class DomainExpansionPlayer : ModPlayer
 {

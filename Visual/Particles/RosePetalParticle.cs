@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Particles;
+﻿using Stellamod.Common.Particles;
 using System;
 using System.Collections.Generic;
 using System.Linq;

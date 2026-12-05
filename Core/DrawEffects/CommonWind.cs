@@ -11,7 +11,7 @@ using System.Linq;
 using Terraria;
 using Terraria.ID;
 
-namespace Stellamod.Core.DrawEffects
+namespace Stellamod.Common.DrawEffects
 {
     public class CoreWind
     {

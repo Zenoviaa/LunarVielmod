@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.Graphics.CameraModifiers;
 
-namespace Stellamod.Core.Camera
+namespace Stellamod.Common.Camera
 {
     public class OffsetCameraModifier : ICameraModifier
     {

@@ -9,7 +9,7 @@ using Stellamod.Content.Areas.Tundra.Abyss.TilesAB.Aurelus;
 using Stellamod.Content.Areas.Underground;
 using Stellamod.Content.Areas.WaterSide;
 using Stellamod.Content.Areas.WondrousDarkspace;
-using Stellamod.Core.NPCHelpers;
+using Stellamod.Common.NPCHelpers;
 using Stellamod.Items.Placeable.Cathedral;
 using Stellamod.TilesNew.MothlightTiles;
 using Stellamod.WorldG;

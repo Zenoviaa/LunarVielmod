@@ -5,7 +5,7 @@ using System.Diagnostics;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Backgrounds;
+namespace Stellamod.Common.Backgrounds;
 
 public static class BackgroundHelper
 {

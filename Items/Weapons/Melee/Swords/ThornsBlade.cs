@@ -4,7 +4,7 @@ using Stellamod.Assets;
 using Stellamod.Common.Players;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;

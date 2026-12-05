@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.DialogueSystem;
+﻿using Stellamod.Common.DialogueSystem;
 using Terraria.ModLoader;
 
 namespace Stellamod.Common.DialogueTowning;

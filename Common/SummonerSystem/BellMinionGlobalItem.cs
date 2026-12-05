@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
-using Stellamod.Core;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;

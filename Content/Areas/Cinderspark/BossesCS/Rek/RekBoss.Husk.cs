@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets.ContentReader.Aseprite;
 using Stellamod.Common.Animations;
 using Stellamod.Common.Particles;
-using Stellamod.Core.Particles;
+using Stellamod.Common.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

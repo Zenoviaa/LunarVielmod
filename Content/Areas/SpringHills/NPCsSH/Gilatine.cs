@@ -2,7 +2,7 @@
 using Stellamod.Common.DialogueTowning;
 using Stellamod.Common.GooberDialogue;
 using Stellamod.Common.WeaponUpgrade.UI;
-using Stellamod.Core;
+using Stellamod.Common;
 using System;
 using System.Collections.Generic;
 using Terraria;

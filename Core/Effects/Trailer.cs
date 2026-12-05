@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;
-namespace Stellamod.Core.Effects
+namespace Stellamod.Common.Effects
 {
     public abstract class Trailer : ITrailer
     {

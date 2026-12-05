@@ -2,7 +2,7 @@
 using Stellamod.Common.GooberDialogue;
 using Stellamod.Common.QuestSystem;
 using Stellamod.Content.Quests.VeiizalQuest;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Items.Weapons.Melee.Swords;
 using Stellamod.Items.Weapons.Ranged;
 using Stellamod.Items.Weapons.Ranged.GunSwapping;

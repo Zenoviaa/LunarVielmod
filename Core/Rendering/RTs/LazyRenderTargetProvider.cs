@@ -2,7 +2,7 @@
 using System.Reflection;
 using Terraria;
 
-namespace Stellamod.Core.Rendering.RTs;
+namespace Stellamod.Common.Rendering.RTs;
 
 
 

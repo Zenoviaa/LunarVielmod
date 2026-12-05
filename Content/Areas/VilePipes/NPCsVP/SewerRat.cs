@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.Particles;
-using Stellamod.Core.Astar;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Astar;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Pixelation;
 using System;
 using System.IO;
 using Terraria;

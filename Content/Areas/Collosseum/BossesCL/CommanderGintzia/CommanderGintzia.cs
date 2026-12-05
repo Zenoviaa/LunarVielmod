@@ -2,8 +2,8 @@
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia.Hands;
 using Stellamod.Content.Areas.Collosseum.Event.Common;
-using Stellamod.Core;
-using Stellamod.Core.Camera;
+using Stellamod.Common;
+using Stellamod.Common.Camera;
 using Stellamod.Helpers;
 using Stellamod.Items.Consumables;
 using Stellamod.Items.Placeable;

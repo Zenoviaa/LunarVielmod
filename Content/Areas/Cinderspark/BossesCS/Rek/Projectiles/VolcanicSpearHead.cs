@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.ProjectileHelpers;
+﻿using Stellamod.Common.ProjectileHelpers;
 using Terraria;
 using Terraria.ModLoader;
 

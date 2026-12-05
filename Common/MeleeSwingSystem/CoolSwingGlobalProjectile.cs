@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.SwingSystem;
+﻿using Stellamod.Common.SwingSystem;
 using Terraria;
 using Terraria.ModLoader;
 

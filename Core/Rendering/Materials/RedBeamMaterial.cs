@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 
-namespace Stellamod.Core.Rendering.Materials;
+namespace Stellamod.Common.Rendering.Materials;
 
 public class RedBeamMaterial : Material<VertexPositionColorTexture, FixedRichLaserShader, RedBeamMaterial>
 {

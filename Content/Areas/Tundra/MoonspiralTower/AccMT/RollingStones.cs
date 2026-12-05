@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.PlayerLevelingSystem;
+using Stellamod.Common.PlayerLevelingSystem;
 using Stellamod.Items;
 using Terraria;
 using Terraria.ModLoader;

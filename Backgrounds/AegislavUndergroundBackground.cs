@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Backgrounds;
+using Stellamod.Common.Backgrounds;
 using Stellamod.Effects.Aegislav;
 using Terraria;
 using Terraria.ModLoader;

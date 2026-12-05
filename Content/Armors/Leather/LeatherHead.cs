@@ -1,6 +1,6 @@
 using Stellamod.Assets;
 using Stellamod.Common.ArmorRework;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

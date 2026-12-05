@@ -4,7 +4,7 @@ using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
 
-namespace Stellamod.Core.SwingSystem
+namespace Stellamod.Common.SwingSystem
 {
     public class ThrustSwing : ISwing
     {

@@ -4,7 +4,7 @@ using Stellamod.Content.Areas.PunkerTown.TilesPT;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
 using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.ZTileSystem;
+using Stellamod.Common.ZTileSystem;
 using Stellamod.TilesNew.RainforestTiles;
 using System;
 using System.Collections.Generic;

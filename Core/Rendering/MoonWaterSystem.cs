@@ -4,8 +4,8 @@ using Stellamod.Common.Metaballs;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 [Autoload(Side = ModSide.Client)]
 public class MoonWaterSystem : ModSystem

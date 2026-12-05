@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 public class PixelWaterStyleComparer : IComparer<PixelWaterStyle>
 {

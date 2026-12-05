@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common.Pixelation;
 
 namespace Stellamod.Common.Particles;
 

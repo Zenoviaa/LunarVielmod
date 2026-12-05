@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System.IO;

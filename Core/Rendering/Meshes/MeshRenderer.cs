@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Rendering.Meshes;
+namespace Stellamod.Common.Rendering.Meshes;
 
 //Renderers should be able to control when they render
 //Probably implementing the hooks in onload/unload

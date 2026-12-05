@@ -3,8 +3,8 @@ using Stellamod.Common;
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static ReLogic.Peripherals.RGB.Corsair.CorsairDeviceGroup;
-using static Stellamod.Core.AssetReferences.Assets.NoiseTextures;
+using static Stellamod.Common.AssetReferences.Assets.NoiseTextures;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 

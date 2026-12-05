@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ID;

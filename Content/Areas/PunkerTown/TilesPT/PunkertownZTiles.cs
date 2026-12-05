@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Areas.SpringHills.TilesSH;
-using Stellamod.Core.ZTileSystem;
+using Stellamod.Common.ZTileSystem;
 
 namespace Stellamod.Content.Areas.PunkerTown.TilesPT
 {

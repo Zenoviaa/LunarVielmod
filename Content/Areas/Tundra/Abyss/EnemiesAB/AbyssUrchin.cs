@@ -2,7 +2,7 @@
 using Stellamod.Assets;
 using Stellamod.Common;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
-using Stellamod.Core.NPCHelpers;
+using Stellamod.Common.NPCHelpers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -1,7 +1,7 @@
 ﻿using System;
 using Terraria;
 
-namespace Stellamod.Core.Rendering.RTs;
+namespace Stellamod.Common.Rendering.RTs;
 
 public readonly record struct RTContext : IDisposable
 {

@@ -6,8 +6,8 @@ using Stellamod.Common.ArmorRework;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Armors.Leather;
 using Stellamod.Content.Armors.Terric;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Projectiles.Swords.Altride;
 using System;
@@ -17,7 +17,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class CrossbowHold : ModProjectile
     {

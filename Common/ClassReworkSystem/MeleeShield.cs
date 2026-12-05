@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Common.StaminaSystem;
-using Stellamod.Core.NPCHelpers;
+using Stellamod.Common.NPCHelpers;
 using Stellamod.Helpers;
 using Stellamod.Projectiles.Paint;
 using Stellamod.Trails;

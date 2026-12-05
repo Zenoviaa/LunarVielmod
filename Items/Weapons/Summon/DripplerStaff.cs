@@ -1,7 +1,7 @@
 using Stellamod.Buffs.Minions;
 using Stellamod.Common.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Helpers;
 using Stellamod.Projectiles;
 using System;

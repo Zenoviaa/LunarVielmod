@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.GooberDialogue;
-using Stellamod.Core.TileOverlaySystem;
+using Stellamod.Common.TileOverlaySystem;
 using Stellamod.NPCs.Town;
 using System;
 using System.Collections.Generic;

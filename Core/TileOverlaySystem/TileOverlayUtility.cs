@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.TileOverlaySystem;
+namespace Stellamod.Common.TileOverlaySystem;
 
 public class TileOverlayUtility : ModSystem
 {

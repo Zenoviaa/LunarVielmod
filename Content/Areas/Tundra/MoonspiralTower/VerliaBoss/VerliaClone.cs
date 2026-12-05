@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.Animations;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;
-using Stellamod.Core.Palettes;
+using Stellamod.Common.Palettes;
 using Stellamod.Helpers;
 using System.IO;
 using Terraria;

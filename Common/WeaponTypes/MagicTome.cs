@@ -1,14 +1,14 @@
 ﻿using Microsoft.Xna.Framework;
 using ReLogic.Content;
 using Stellamod.Common.WeaponTypes;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public sealed class TomeExpandingTooltip : AbstractExpandingTooltip
     {

@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.Particles;
 using Stellamod.Content.Areas.Illuria.BossesIL.EStyr;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Pixelation;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ModLoader;

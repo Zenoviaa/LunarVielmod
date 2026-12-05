@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.MagicSystem.UI;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

@@ -3,14 +3,14 @@ using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
 using Stellamod.Content.Areas.WaterSide.KingJellyfishBoss;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Effects;
 using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Stellamod.Common.Shaders.PrimitiveTrailManager;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public static class PixelPrimitiveCircleFactory
 {

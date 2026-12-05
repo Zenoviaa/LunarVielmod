@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Common.Particles;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Rendering.RTs;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

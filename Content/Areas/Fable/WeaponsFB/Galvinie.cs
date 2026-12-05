@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common;
 using Stellamod.Common.Particles;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

@@ -2,8 +2,8 @@
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
 using Stellamod.Content.Armors.Leather;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System.IO;
@@ -12,7 +12,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     /// <summary>
     /// Gives crossbow arrows a bit more velocity and cool trailing

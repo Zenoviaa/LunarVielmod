@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Particles;
+﻿using Stellamod.Common.Particles;
 using Stellamod.Helpers;
 using System;
 using Terraria;

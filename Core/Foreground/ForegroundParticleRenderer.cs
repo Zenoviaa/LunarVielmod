@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using ReLogic.Threading;
 using Stellamod.Common.DungeonGeneration;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Foreground;
+namespace Stellamod.Common.Foreground;
 
 
 public class ForegroundParticles

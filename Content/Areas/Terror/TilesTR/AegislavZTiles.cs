@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Core.ZTileSystem;
+using Stellamod.Common.ZTileSystem;
 using Terraria;
 using Terraria.ModLoader;
 

@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets.Biomes;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
-using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Common.Backgrounds;
+using Stellamod.Common.LunarLightingSystem;
 using Stellamod.Visual.Particles;
 using Stellamod.WorldG;
 using Terraria;

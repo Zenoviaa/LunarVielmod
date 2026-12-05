@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.Shaders;
-using Stellamod.Core;
+using Stellamod.Common;
 using System.IO;
 using Terraria;
 using Terraria.ID;

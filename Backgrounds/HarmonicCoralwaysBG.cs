@@ -2,8 +2,8 @@
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.WaterSide.BossesWS;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
-using Stellamod.Core.Effects;
+using Stellamod.Common.Backgrounds;
+using Stellamod.Common.Effects;
 using Terraria;
 using Terraria.ModLoader;
 

@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.StructureSelector
+namespace Stellamod.Common.StructureSelector
 {
     public class StructureBackground : UIPanel
     {

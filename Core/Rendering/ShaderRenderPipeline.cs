@@ -1,8 +1,8 @@
-﻿using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common.Pixelation;
 using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 [Autoload(Side = ModSide.Client)]
 public class ShaderRenderPipeline : ModSystem

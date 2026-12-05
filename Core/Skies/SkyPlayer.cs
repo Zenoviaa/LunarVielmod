@@ -5,7 +5,7 @@ using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Skies
+namespace Stellamod.Common.Skies
 {
     public class SkyPlayer : ModPlayer
     {

@@ -1,5 +1,5 @@
 ﻿using ReLogic.Graphics;
-using Stellamod.Core;
+using Stellamod.Common;
 using Terraria;
 using Terraria.Audio;
 using Terraria.UI.Chat;

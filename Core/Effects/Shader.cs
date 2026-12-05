@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.Graphics.Shaders;
 
-namespace Stellamod.Core.Effects
+namespace Stellamod.Common.Effects
 {
     public interface IShader
     {

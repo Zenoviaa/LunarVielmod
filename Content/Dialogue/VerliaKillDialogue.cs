@@ -2,9 +2,9 @@
 using Stellamod.Common.DialogueTowning;
 using Stellamod.Common.GooberDialogue;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
-using Stellamod.Core;
-using Stellamod.Core.DialogueSystem;
-using Stellamod.Core.Utilities;
+using Stellamod.Common;
+using Stellamod.Common.DialogueSystem;
+using Stellamod.Common.Utilities;
 using Terraria;
 using Terraria.ModLoader;
 

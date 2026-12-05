@@ -20,7 +20,7 @@ using Terraria.UI.Chat;
 using Terraria.WorldBuilding;
 using TerrariaHooks;
 
-namespace Stellamod.Core.Tooltips
+namespace Stellamod.Common.Tooltips
 {
     public enum ExpandableTooltipPriority : byte
     {

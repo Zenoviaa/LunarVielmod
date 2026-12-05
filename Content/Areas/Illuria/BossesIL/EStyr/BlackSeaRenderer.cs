@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Rendering;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common;
+using Stellamod.Common.Rendering;
+using Stellamod.Common.Rendering.RTs;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;

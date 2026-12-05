@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Core.TitleSystem
+namespace Stellamod.Common.TitleSystem
 {
     public class TitleCardUI : UIPanel
     {

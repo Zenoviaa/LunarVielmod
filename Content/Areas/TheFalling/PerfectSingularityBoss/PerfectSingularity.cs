@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.TheFalling.PerfectSingularityBoss.Projectiles;
-using Stellamod.Core;
-using Stellamod.Core.Utilities;
+using Stellamod.Common;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.IO;

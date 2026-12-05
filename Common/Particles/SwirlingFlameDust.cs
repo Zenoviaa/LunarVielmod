@@ -1,6 +1,6 @@
 ﻿using ReLogic.Threading;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using System;
 using System.Runtime.CompilerServices;
 using Terraria;

@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.DungeonGeneration;
-using Stellamod.Core.StructureSelector;
-using Stellamod.Core.ZTileSystem;
+using Stellamod.Common.StructureSelector;
+using Stellamod.Common.ZTileSystem;
 using Stellamod.WorldG.StructureManager;
 using System.IO;
 using Terraria;

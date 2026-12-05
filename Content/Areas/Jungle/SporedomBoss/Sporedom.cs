@@ -2,11 +2,11 @@
 using Stellamod.Common.Particles;
 using Stellamod.Content.Areas.Jungle.SporedomBoss.Gores;
 using Stellamod.Content.Areas.Jungle.SporedomBoss.Projectiles;
-using Stellamod.Core;
-using Stellamod.Core.Camera;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Camera;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Particles;
+using Stellamod.Common.Pixelation;
 using Stellamod.Visual.Particles;
 using System.IO;
 using Terraria;

@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public static class RectangleExtenstions
 {

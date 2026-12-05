@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Assets;
-using Stellamod.Core;
-using Stellamod.Core.Effects.Trails;
+using Stellamod.Common;
+using Stellamod.Common.Effects.Trails;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.Audio;

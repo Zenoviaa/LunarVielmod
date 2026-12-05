@@ -1,4 +1,4 @@
-﻿using Stellamod.Core;
+﻿using Stellamod.Common;
 
 namespace Stellamod.Common.ScreenEffectsSystem;
 

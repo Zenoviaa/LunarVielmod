@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Core.WallBackgroundSystem
+namespace Stellamod.Common.WallBackgroundSystem
 {
     public class MaskingWall : ModWall
     {

@@ -4,7 +4,7 @@ using Stellamod.Common.StaminaSystem;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class CrossbowPlayer : ModPlayer
     {

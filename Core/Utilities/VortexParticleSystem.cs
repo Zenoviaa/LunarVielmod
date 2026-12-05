@@ -1,7 +1,7 @@
 ﻿using Stellamod.Helpers;
 using Terraria;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 /// <summary>
 /// Simulates particles in a spiral fashion while slowly moving to the center point

@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.Particles;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

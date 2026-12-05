@@ -1,7 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using Terraria;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public static class ArrayExtensions
 {

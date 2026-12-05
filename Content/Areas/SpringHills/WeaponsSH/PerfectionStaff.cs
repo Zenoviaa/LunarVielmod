@@ -2,8 +2,8 @@
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Collosseum.WeaponsCL;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;

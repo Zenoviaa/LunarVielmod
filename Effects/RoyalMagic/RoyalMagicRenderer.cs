@@ -1,16 +1,16 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
-using static Stellamod.Core.AssetReferences.Effects.Generic;
+using static Stellamod.Common.AssetReferences.Effects.Generic;
 
 namespace Stellamod.Effects.RoyalMagic;
 

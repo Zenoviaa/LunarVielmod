@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Buffs;
 using Stellamod.Common.ArmorReforge;
 using Stellamod.Common.Shaders;
-using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Common.LunarLightingSystem;
 using Stellamod.Helpers;
 using System.IO;
 using System.Reflection;
@@ -12,7 +12,7 @@ using Terraria.Graphics.Light;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     /// <summary>
     /// Base class for a lantern type projectile, which emits light and acts as a great pet!

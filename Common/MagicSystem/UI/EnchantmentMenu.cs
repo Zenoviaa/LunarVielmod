@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.UI;
 using System;

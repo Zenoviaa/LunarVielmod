@@ -2,7 +2,7 @@
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
+using Stellamod.Common.Backgrounds;
 using System;
 using System.Collections.Generic;
 using System.Linq;

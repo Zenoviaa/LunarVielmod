@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.Particles;
-using Stellamod.Core;
-using Stellamod.Core.Camera;
-using Stellamod.Core.Particles;
+using Stellamod.Common;
+using Stellamod.Common.Camera;
+using Stellamod.Common.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;

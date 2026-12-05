@@ -1,10 +1,10 @@
-﻿using Stellamod.Core.Pixelation;
+﻿using Stellamod.Common.Pixelation;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 public record struct TrailCircleDraw(VertexPositionColorTexture[] vertices, short[] indices);
 public record struct TrailCircleStep(float progressInTrail, float progressInCircle);

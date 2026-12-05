@@ -1,7 +1,7 @@
 ﻿using Stellamod.Content.Biomes;
 using Terraria;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 public class CoralwaysWaterStyle : PixelWaterStyle
 {

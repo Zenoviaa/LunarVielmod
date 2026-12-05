@@ -2,9 +2,9 @@
 using Microsoft.Xna.Framework;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Particles;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Particles;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Projectiles;
 using Stellamod.Trailing;

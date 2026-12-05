@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.ZTileSystem;
+﻿using Stellamod.Common.ZTileSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;

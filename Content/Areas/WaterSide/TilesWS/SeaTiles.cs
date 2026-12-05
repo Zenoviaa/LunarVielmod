@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Grass;
+﻿using Stellamod.Common.Grass;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

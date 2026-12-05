@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.WallBackgroundSystem;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.WallBackgroundSystem;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;

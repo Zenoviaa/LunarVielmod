@@ -3,15 +3,15 @@ using Stellamod.Common.MeleeSwingSystem;
 using Stellamod.Common.MeteorHammerSystem;
 using Stellamod.Common.StaminaSystem;
 using Stellamod.Content.Scrolls;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Tooltips;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.SwingSystem
+namespace Stellamod.Common.SwingSystem
 {
     public interface IStaminaAttack
     {

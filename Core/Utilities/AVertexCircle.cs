@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Terraria;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 
 public struct TickTimer : IDisposable

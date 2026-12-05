@@ -2,8 +2,8 @@
 using Stellamod.Common.Particles;
 using Stellamod.Common.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
-using Stellamod.Core.Bases;
+using Stellamod.Common;
+using Stellamod.Common.Bases;
 using Stellamod.Items;
 using System;
 using Terraria;

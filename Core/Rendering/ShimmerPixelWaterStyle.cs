@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Palettes;
+using Stellamod.Common.Palettes;
 using Terraria;
 
-namespace Stellamod.Core.Rendering;
+namespace Stellamod.Common.Rendering;
 
 /// <summary>
 /// Shimmer pixel water with cool little wiggles in it

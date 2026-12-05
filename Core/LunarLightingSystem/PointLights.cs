@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.ArmorReforge;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.Utilities;
 using System.Diagnostics;
 using System.Reflection;
 using Terraria;
@@ -8,7 +8,7 @@ using Terraria.Graphics.Light;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.LunarLightingSystem;
+namespace Stellamod.Common.LunarLightingSystem;
 
 public struct Light
 {

@@ -2,7 +2,7 @@
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
+using Stellamod.Common.Backgrounds;
 using Terraria;
 using Terraria.ModLoader;
 

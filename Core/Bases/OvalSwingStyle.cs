@@ -3,7 +3,7 @@ using System;
 using Terraria;
 using Terraria.ID;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public class OvalSwingStyle : BaseSwingStyle
     {

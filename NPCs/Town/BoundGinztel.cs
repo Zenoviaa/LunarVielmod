@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.TriggersSystem.Triggers;
+﻿using Stellamod.Common.TriggersSystem.Triggers;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;

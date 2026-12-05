@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.Particles;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Pixelation;
 using Terraria;
 using Terraria.Graphics.Light;
 using Terraria.ID;

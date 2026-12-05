@@ -2,8 +2,8 @@
 using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.NPCHelpers;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.NPCHelpers;
+using Stellamod.Common.Pixelation;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;

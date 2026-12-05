@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Projectiles;
-using Stellamod.Core;
+using Stellamod.Common;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;

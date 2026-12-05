@@ -1,6 +1,6 @@
 ﻿using Stellamod.Common.DialogueTowning;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
-using Stellamod.Core;
+using Stellamod.Common;
 using Terraria;
 using Terraria.ModLoader;
 

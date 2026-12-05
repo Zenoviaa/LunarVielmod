@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.DialogueSystem
+namespace Stellamod.Common.DialogueSystem
 {
     public class DialogueLoader : ModSystem
     {

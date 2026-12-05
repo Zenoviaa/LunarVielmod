@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Rendering.RTs;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Terraria;
@@ -9,7 +9,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 using System;
 
-namespace Stellamod.Core.LunarLightingSystem;
+namespace Stellamod.Common.LunarLightingSystem;
 
 [Serializable]
 [StructLayout(LayoutKind.Sequential, Pack = 1)]

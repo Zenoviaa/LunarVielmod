@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Common;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
+using Stellamod.Common.Utilities;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Helpers;
 using Stellamod.Skies;

@@ -4,7 +4,7 @@ using Stellamod.Assets;
 using Stellamod.Common.Players;
 using Stellamod.Common.Shaders;
 using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Bases;
 using Stellamod.Helpers;
 using Stellamod.Visual.Explosions;
 using Stellamod.Visual.GIFEffects;

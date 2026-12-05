@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Core.Utilities
+﻿namespace Stellamod.Common.Utilities
 {
     public class Metronome
     {

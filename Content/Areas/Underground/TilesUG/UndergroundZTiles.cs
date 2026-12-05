@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.ZTileSystem;
+﻿using Stellamod.Common.ZTileSystem;
 
 namespace Stellamod.Content.Areas.Underground.TilesUG;
 

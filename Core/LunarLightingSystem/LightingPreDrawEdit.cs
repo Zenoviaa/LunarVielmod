@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.LunarLightingSystem
+namespace Stellamod.Common.LunarLightingSystem
 {
     //TODO: Rewrite this and try implementing Radiance Cascades instead, might be really cool
     //I'll make a prototype elsewhere first though

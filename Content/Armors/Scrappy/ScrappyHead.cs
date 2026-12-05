@@ -2,8 +2,8 @@
 using Stellamod.Common.ArmorRework;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common;
+using Stellamod.Common.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

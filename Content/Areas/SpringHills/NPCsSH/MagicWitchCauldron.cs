@@ -2,8 +2,8 @@
 using Stellamod.Assets;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Achievements;
-using Stellamod.Core;
-using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Common;
+using Stellamod.Common.LunarLightingSystem;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;

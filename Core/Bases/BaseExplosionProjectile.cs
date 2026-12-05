@@ -7,7 +7,7 @@ using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Bases
+namespace Stellamod.Common.Bases
 {
     public abstract class BaseExplosionProjectile : ModProjectile
     {

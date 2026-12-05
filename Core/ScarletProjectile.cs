@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ModLoader;
 using static Stellamod.Tiles.SpecialDecorativeWall;
 
-namespace Stellamod.Core
+namespace Stellamod.Common
 {
     /// <summary>
     /// Base class for all projectiles in the mod that has a few extra variables and functions

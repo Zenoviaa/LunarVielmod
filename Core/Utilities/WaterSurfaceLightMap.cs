@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 
-namespace Stellamod.Core.Utilities;
+namespace Stellamod.Common.Utilities;
 
 //The issue is we're currently recalculating the ENTIRE MAP every half a second
 //This is really slow, 4 ms to recalculate on intensive areas is abyssmal

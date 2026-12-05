@@ -2,8 +2,8 @@
 using Stellamod.Common.MeleeSwingSystem;
 using Stellamod.Common.StaminaSystem;
 using Stellamod.Content.Scrolls;
-using Stellamod.Core.SwingSystem;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.SwingSystem;
+using Stellamod.Common.Tooltips;
 using System;
 using System.Collections.Generic;
 using System.Linq;

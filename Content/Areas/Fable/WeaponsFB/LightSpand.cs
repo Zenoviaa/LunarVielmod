@@ -2,10 +2,10 @@ using Microsoft.Xna.Framework;
 using Stellamod.Common;
 using Stellamod.Common.Particles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Effects.Trails;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.SwingSystem;
+using Stellamod.Common.Bases;
+using Stellamod.Common.Effects.Trails;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Projectiles.Magic;
@@ -17,7 +17,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using static Stellamod.Core.LocalizationReferences.Mods.Stellamod.Projectiles;
+using static Stellamod.Common.LocalizationReferences.Mods.Stellamod.Projectiles;
 
 namespace Stellamod.Content.Areas.Fable.WeaponsFB;
 

@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Core;
+using Stellamod.Common;
 using Stellamod.UI;
 using System.Collections.Generic;
 using System.Diagnostics;

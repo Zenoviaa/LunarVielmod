@@ -1,5 +1,5 @@
 ﻿using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Core.Tooltips;
+using Stellamod.Common.Tooltips;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Core.PlayerLevelingSystem;
-using Stellamod.Core.Utilities;
+using Stellamod.Common.PlayerLevelingSystem;
+using Stellamod.Common.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

@@ -3,7 +3,7 @@ using Stellamod.Common.Shaders;
 using Stellamod.Effects.Ice;
 using Terraria;
 
-namespace Stellamod.Core.Rendering.Materials;
+namespace Stellamod.Common.Rendering.Materials;
 
 public class BlizzardTrailMaterial : Material<VertexPositionColorTexture, BlizzardTrailShader, BlizzardTrailMaterial>
 {

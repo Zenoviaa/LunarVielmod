@@ -1,7 +1,7 @@
 ﻿using Stellamod.Common.QuestSystem;
-using Stellamod.Core;
-using Stellamod.Core.Camera;
-using Stellamod.Core.DialogueSystem;
+using Stellamod.Common;
+using Stellamod.Common.Camera;
+using Stellamod.Common.DialogueSystem;
 using Stellamod.UI;
 using System;
 using System.Collections.Generic;

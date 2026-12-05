@@ -1,6 +1,6 @@
 ﻿using Terraria;
 
-namespace Stellamod.Core.Astar;
+namespace Stellamod.Common.Astar;
 
 public readonly record struct SearchJob
 {

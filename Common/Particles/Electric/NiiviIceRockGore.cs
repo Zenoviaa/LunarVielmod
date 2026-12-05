@@ -1,6 +1,6 @@
 ﻿
 using Stellamod.Common.Particles;
-using Stellamod.Core.Pixelation;
+using Stellamod.Common.Pixelation;
 using System;
 using Terraria;
 

@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Grass;
+namespace Stellamod.Common.Grass;
 
 /// <summary>
 /// Contains the data for grass profiles

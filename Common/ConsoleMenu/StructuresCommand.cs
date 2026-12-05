@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.StructureSelector;
+﻿using Stellamod.Common.StructureSelector;
 using Terraria.ModLoader;
 
 namespace Stellamod.Common.ConsoleMenu;

@@ -1,8 +1,8 @@
 using Stellamod.Common;
 using Stellamod.Common.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core.Astar;
-using Stellamod.Core.Bases;
+using Stellamod.Common.Astar;
+using Stellamod.Common.Bases;
 using Stellamod.Items;
 using System;
 using System.IO;

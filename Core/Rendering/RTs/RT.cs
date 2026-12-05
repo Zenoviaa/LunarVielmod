@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Core.Rendering.RTs;
+﻿namespace Stellamod.Common.Rendering.RTs;
 
 public static class RT
 {

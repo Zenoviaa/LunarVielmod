@@ -1,8 +1,8 @@
 ﻿using Stellamod.Common.Particles;
 using Stellamod.Common.Shaders;
 using Stellamod.Content.Areas.Jungle.ZigguratraBoss.Projectiles;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Rendering.RTs;
+using Stellamod.Common.Pixelation;
+using Stellamod.Common.Rendering.RTs;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
