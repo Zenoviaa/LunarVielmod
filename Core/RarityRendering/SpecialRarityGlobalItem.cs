@@ -29,8 +29,8 @@ public class BossRewardRarity : SpecialRarity
         noHitRarityShader.NoiseTexture = AssetRegistry.Noise.PerlinBlurred;
 
         //Draw Backglow
-        var texture = AssetRegistry.GlowMasks.SimpleGlowCircle;
-        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(texture.Asset, Main.screenPosition + glowPosition);
+        var texture = AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset;
+        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(texture, Main.screenPosition + glowPosition);
         drawer.color = Color.SkyBlue * 0.2f;
         drawer.color.A = 0;
         drawer.scale = new Vector2(1.7f, 0.3f) * 0.25f;
@@ -63,11 +63,11 @@ public class MysticItemRarity : SpecialRarity
         NoHitRarityShader noHitRarityShader = NoHitRarityShader.Instance;
         noHitRarityShader.Time = Main.GlobalTimeWrappedHourly * 12;
         noHitRarityShader.Strength = 0.01f;
-        noHitRarityShader.NoiseTexture = AssetRegistry.Noise.PerlinBlurred;
+        noHitRarityShader.NoiseTexture = AssetReferences.Assets.Noise.PerlinBlurred.Asset.Value;
 
         //Draw Backglow
-        var texture = AssetRegistry.GlowMasks.SimpleGlowCircle;
-        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(texture.Asset, Main.screenPosition + glowPosition);
+        var texture = AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset;
+        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(texture, Main.screenPosition + glowPosition);
         drawer.color = Color.GhostWhite * 0.2f;
         drawer.color.A = 0;
         drawer.scale = new Vector2(1.7f, 0.3f) * 0.25f;
@@ -108,10 +108,10 @@ public class NoHitRarity : SpecialRarity
         noHitRarityShader.Time = Main.GlobalTimeWrappedHourly * 12;
         noHitRarityShader.Strength = 0.01f;
         noHitRarityShader.NoiseTexture = AssetRegistry.Noise.PerlinBlurred;
-        
+
         //Draw Backglow
-        var texture = AssetRegistry.GlowMasks.SimpleGlowCircle;
-        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(texture.Asset, Main.screenPosition + glowPosition);
+        var texture = AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset;
+        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(texture, Main.screenPosition + glowPosition);
         drawer.color = Color.Gold * 0.2f;
         drawer.color.A = 0;
         drawer.scale = new Vector2(1.7f, 0.3f) * 0.25f;

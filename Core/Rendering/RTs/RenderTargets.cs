@@ -11,6 +11,8 @@ namespace Stellamod.Core.Rendering.RTs;
 public class RenderTargets : ModSystem
 {
     public static int TargetCounts;
+    static int _oldBackBufferWidth;
+    static int _oldBackBufferHeight;
     static int DialogueBoxWidth => 1800 + 64;
     static int DialogueBoxHeight => 252 + 64;
     public static readonly RenderTargetPool DialogueBoxTarget = new RenderTargetPool(RenderTargetParameters.SizeFunc(DialogueBoxWidth, DialogueBoxHeight));
@@ -129,8 +131,6 @@ public class RenderTargets : ModSystem
             pool.OnLoad();
         }
         On_Main.Draw += Draw;
-        Main.OnRenderTargetsInitialized += InitializeTargets;
-        Main.OnRenderTargetsReleased += ReleaseTargets;
         Main.QueueMainThreadAction(() =>
         {
             FailsafeTarget = new RenderTarget2D(Main.graphics.graphicsDevice, 1, 1);
@@ -169,8 +169,6 @@ public class RenderTargets : ModSystem
     public override void Unload()
     {
         base.Unload();
-        Main.OnRenderTargetsInitialized -= InitializeTargets;
-        Main.OnRenderTargetsReleased -= ReleaseTargets;
         foreach (var pool in TargetPools)
         {
             pool.OnUnload();
@@ -191,10 +189,25 @@ public class RenderTargets : ModSystem
         });
     }
 
+    void ResizeTargets()
+    {
+
+        ReleaseTargets();
+        InitializeTargets(_oldBackBufferWidth, _oldBackBufferHeight);
+    }
+
     [StackTraceHidden]
     private void Draw(On_Main.orig_Draw orig, Main self, GameTime gameTime)
     {
         orig(self, gameTime);
+        if(_oldBackBufferHeight  != RTSizeHelper.ScreenHeight || 
+            _oldBackBufferWidth != RTSizeHelper.ScreenWidth)
+        {
+            _oldBackBufferWidth = RTSizeHelper.ScreenWidth;
+            _oldBackBufferHeight = RTSizeHelper.ScreenHeight;
+            Main.QueueMainThreadAction(ResizeTargets);
+        }
+
         RenderTargets.TargetCounts = 0;
         if (RenderTargetHandle.InUseTargets.Count > 0)
             throw new Exception("A render target was not returned to its pool, did you forget to use it?");

@@ -17,18 +17,16 @@ public class CombatToolSlot : UIElement
 
     private UIText _countText;
     private UIText _keybindText;
-    private Asset<Texture2D> _slotTextureAsset;
+    private Asset<Texture2D> _slotTextureAsset => AssetReferences.Assets.Textures.UI.WeaponTypes.CombatToolSlot.Asset;
     public CombatToolSlot(int context = ItemSlot.Context.InventoryItem, float scale = 1f)
     {
         _context = context;
         _scale = scale;
 
-        _slotTextureAsset = ModContent.Request<Texture2D>(
-            $"Stellamod/Common/WeaponTypes/CombatToolSlot", AssetRequestMode.ImmediateLoad);
         _countText = new UIText("0");
         _keybindText = new UIText("");
-        Width.Set(_slotTextureAsset.Width() * scale, 0f);
-        Height.Set(_slotTextureAsset.Height() * scale, 0f);
+        Width.Set(48, 0f);
+        Height.Set(48, 0f);
         OnLeftClick += OpenUI;
     }
 

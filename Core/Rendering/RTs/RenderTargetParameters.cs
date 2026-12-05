@@ -3,7 +3,7 @@ using Terraria;
 
 namespace Stellamod.Core.Rendering.RTs;
 
-file static class RTSizeHelper
+public static class RTSizeHelper
 {
     public static int ScreenWidth => Main.graphics.PreferredBackBufferWidth;
     public static int ScreenHeight => Main.graphics.PreferredBackBufferHeight;

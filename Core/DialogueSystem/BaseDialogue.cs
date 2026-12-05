@@ -7,7 +7,7 @@ namespace Stellamod.Core.DialogueSystem
 {
     public class Speaking : ModBuff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.UI.Dialogue.Speaking.KEY;
     }
 
     public class DialogueCutscenePlayer : ModPlayer

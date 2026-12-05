@@ -20,18 +20,15 @@ public class CommonClaimButton : UIPanel
     public CommonClaimButton(Action closeFunction) : base()
     {
         _closeFunction = closeFunction;
-        ClaimButtonTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "ClaimButton");
-        ClaimButtonCheckTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "ClaimButtonCheck");
-        ClaimButtonOutlineTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "ClaimButtonOutline");
     }
 
     public bool alreadyClaimed;
     public bool notClaimed;
     public bool canClaim;
     public bool notBeaten;
-    public readonly Asset<Texture2D> ClaimButtonCheckTextureAsset;
-    public readonly Asset<Texture2D> ClaimButtonTextureAsset;
-    public readonly Asset<Texture2D> ClaimButtonOutlineTextureAsset;
+    public Asset<Texture2D> ClaimButtonCheckTextureAsset => AssetReferences.Assets.Textures.UI.BossBanner.ClaimButtonCheck.Asset;
+    public Asset<Texture2D> ClaimButtonTextureAsset => AssetReferences.Assets.Textures.UI.BossBanner.ClaimButton.Asset;
+    public Asset<Texture2D> ClaimButtonOutlineTextureAsset => AssetReferences.Assets.Textures.UI.BossBanner.ClaimButtonOutline.Asset;
     public Color drawColor;
     public Color outlineColor;
     public string hoverText;
@@ -258,10 +255,9 @@ public class BossRewardsUI : UIPanel
         _difficultyText.Left.Pixels = -32;
         _difficultyText.SetText(GetRewardsText(rewardsToShow));
         _rewardsToShow = rewardsToShow;
-        TreasureBackgroundTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "TreasureBackground");
     }
 
-    public readonly Asset<Texture2D> TreasureBackgroundTextureAsset;
+    public Asset<Texture2D> TreasureBackgroundTextureAsset => AssetReferences.Assets.Textures.UI.BossBanner.TreasureBackground.Asset;
     public override void OnInitialize()
     {
         base.OnInitialize();
