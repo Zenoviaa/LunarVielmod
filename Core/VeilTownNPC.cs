@@ -41,7 +41,7 @@ namespace Stellamod.Core
         public bool NoSpecialInteract { get; set; }
         public bool breathe;
         public Vector2 DrawOffset { get; set; }
-        public virtual string QuestMarkTexture => "Stellamod/Common/QuestSystem/QuestMark";
+
 
         public override void SetStaticDefaults()
         {
@@ -254,7 +254,7 @@ namespace Stellamod.Core
             if (HasQuestAvailable())
             {
 
-                Texture2D questMark = ModContent.Request<Texture2D>(QuestMarkTexture).Value;
+                Texture2D questMark = AssetReferences.Assets.Textures.UI.QuestSystem.QuestMark.Asset.Value;
                 Vector2 hoverOffset = Vector2.Lerp(Vector2.Zero, -Vector2.UnitY * 8, VectorHelper.Osc(0f, 1f));
                 Vector2 drawPos = NPC.Center + hoverOffset;
                 drawPos.Y -= NPC.height;
