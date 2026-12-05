@@ -1,8 +1,5 @@
 ﻿using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Content.Areas.Tundra.Abyss;
 using Stellamod.Core.Pixelation;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,19 +9,19 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static System.Formats.Asn1.AsnWriter;
 
 namespace Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 
 public class DarkspaceShroomBouncePlayer : ModPlayer
 {
+    private readonly record struct BounceResult(bool Success, int TileX, int TileY);
     float _shroomBounceTimer;
     float BounceSpeed => 19;
     float BounceDelay => 37;
-    bool ShouldBounceOffShroom()
+    BounceResult ShouldBounceOffShroom()
     {
         if (_shroomBounceTimer > 0)
-            return false;
+            return new(false, 0, 0);
         var myRect = Player.getRect();
         var center = Player.Center.ToTileCoordinates();
         int yOffset = -8;
@@ -41,7 +38,7 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
                     var rect = DrawUtilities.CenterRectangle(point.ToWorldCoordinates(), 32, 16);
                     rect.Y += yOffset;
                     if (rect.Intersects(myRect))
-                        return true;
+                        return new(true, center.X, center.Y);
                 }
 
                 if (tile.TileType == DarkspaceStalkGlobalTile.DarkspaceStalkTopType2)
@@ -49,7 +46,7 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
                     var rect = DrawUtilities.CenterRectangle(point.ToWorldCoordinates(), 54, 24);
                     rect.Y += yOffset;
                     if (rect.Intersects(myRect))
-                        return true;
+                        return new(true, center.X, center.Y);
                 }
 
                 if (tile.TileType == DarkspaceStalkGlobalTile.DarkspaceStalkTopType3)
@@ -57,14 +54,14 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
                     var rect = DrawUtilities.CenterRectangle(point.ToWorldCoordinates(), 80, 24);
                     rect.Y += yOffset;
                     if (rect.Intersects(myRect))
-                        return true;
+                        return new(true, center.X, center.Y);
                 }
             }
         }
-        return false;
+        return new(false, 0, 0);
     }
 
-    void BounceOffShroom()
+    void BounceOffShroom(int tileX, int tileY)
     {
         _shroomBounceTimer = BounceDelay;
         Player.velocity.Y = -BounceSpeed;
@@ -87,21 +84,26 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
             TriColorPalette.Moonly,
             new Vector2(3, 10));
         ParticleUtils.CreateSwirlingDustBurst2(fac);
+        if (Main.myPlayer == Player.whoAmI)
+        {
+            DarkspaceStalkRenderer.BounceSquishEffect(tileX, tileY);
+        }
     }
 
 
     public override void PreUpdateMovement()
     {
         base.PreUpdateMovement();
-        if (ShouldBounceOffShroom())
+        var result = ShouldBounceOffShroom();
+        if (result.Success)
         {
-            BounceOffShroom();
+            BounceOffShroom(result.TileX, result.TileY);
         }
         if (_shroomBounceTimer > 0)
         {
             _shroomBounceTimer--;
             Player.fullRotation = MathHelper.Lerp(0, MathHelper.TwoPi, EasingFunction.OutSine(_shroomBounceTimer / BounceDelay));
-          
+
         }
     }
 }
@@ -162,8 +164,8 @@ public class StalkDataSerializer : TagSerializer<StalkData, TagCompound>
     {
         return new TagCompound
         {
-            ["StemX"] = (int)value.StemX,
-            ["StemY"] = (int)value.StemY,
+            ["StemX"] = value.StemX,
+            ["StemY"] = value.StemY,
             ["StalkStyle"] = (int)value.StalkStyle
         };
     }
@@ -214,7 +216,7 @@ public class DarkspaceStalks : ModSystem
         var values = tag.Get<List<StalkData>>("stalkData");
         StalkLookup = names.Zip(values, (k, v) => new { Key = k, Value = v }).ToDictionary(x => x.Key, x => x.Value);
         StalkRoots.Clear();
-        foreach(var v in values)
+        foreach (var v in values)
         {
             StalkRoots.Add(new Point(v.StemX, v.StemY));
         }
@@ -321,7 +323,7 @@ public class DarkspaceStalks : ModSystem
         for (int i = 0; i < count; i++)
         {
 
-           // var waterfall = new WaterfallPoint(new Point(xPos, yPos));
+            // var waterfall = new WaterfallPoint(new Point(xPos, yPos));
 
             /*
              * 
@@ -332,11 +334,11 @@ public class DarkspaceStalks : ModSystem
             packet.Write((byte)p.StalkData.StalkStyle);
              */
             Point p = new();
-            p.X = (int)reader.ReadUInt16();
-            p.Y = (int)reader.ReadUInt16();
+            p.X = reader.ReadUInt16();
+            p.Y = reader.ReadUInt16();
 
-            int stemX = (int)reader.ReadUInt16();
-            int stemY = (int)reader.ReadUInt16();
+            int stemX = reader.ReadUInt16();
+            int stemY = reader.ReadUInt16();
             StalkStyle stalkStyle = (StalkStyle)reader.ReadByte();
             var stalkData = new StalkData(stemX, stemY, stalkStyle);
             StalkLookup.Add(p, stalkData);
@@ -351,18 +353,40 @@ public class DarkspaceStalks : ModSystem
     }
 }
 
+
+public class ShroomBounceData(int X, int Y, float Timer)
+{
+    public int x = X;
+    public int y = Y;
+    public float timer = Timer;
+}
+
 [Autoload(Side = ModSide.Client)]
 public class DarkspaceStalkRenderer : ModSystem
 {
     public const int STALK_POINTS = 16;
     static Vector2[] _pointBuffer = new Vector2[STALK_POINTS];
-    static VertexPositionColorTexture[] _batch;
+    static VertexPositionColorTexture[] _buffer;
     public static readonly List<ShroomDrawData> DrawData = new();
+    public static List<ShroomBounceData> BounceAnimationData = new();
     public override void Load()
     {
         base.Load();
         On_Main.DrawTiles += ResetDrawData;
         On_Main.DoDraw_DrawNPCsOverTiles += DrawOverNPCs;
+    }
+
+
+    public override void PostUpdateEverything()
+    {
+        base.PostUpdateEverything();
+        if (BounceAnimationData.Count <= 0)
+            return;
+        foreach (var data in BounceAnimationData)
+        {
+            data.timer--;
+        }
+        BounceAnimationData.RemoveAll(x => x.timer <= 0);
     }
 
     private void ResetDrawData(On_Main.orig_DrawTiles orig, Main self, bool solidLayer, bool forRenderTargets, bool intoRenderTargets, int waterStyleOverride)
@@ -371,13 +395,14 @@ public class DarkspaceStalkRenderer : ModSystem
         orig(self, solidLayer, forRenderTargets, intoRenderTargets, waterStyleOverride);
         PrepareBatch();
     }
-
+    public static void BounceSquishEffect(int x, int y)
+    {
+        BounceAnimationData.Add(new(x, y, 60));
+    }
     void PrepareBatch()
     {
         if (DrawData.Count <= 0)
             return;
-
-
         var batch = new List<VertexPositionColorTexture>();
         var points = _pointBuffer;
         foreach (var data in DrawData)
@@ -411,17 +436,17 @@ public class DarkspaceStalkRenderer : ModSystem
 
                 }
             }
+            //we substract 2 here so it goes slightly into the shroom
             var div = (float)(STALK_POINTS - 2);
             for (var i = 0F; i < STALK_POINTS; i++)
             {
                 var ratio = i / div;
+                //We start from -0.1f here so it goes slightly into the tile
                 points[(int)i] = Curve(MathHelper.Lerp(-0.1f, 1f, ratio));
             }
             batch.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(points, GetTrailColor, GetTrailWidth, skipPrune: true));
         }
-        _batch = batch.ToArray();
-   
-
+        _buffer = batch.ToArray();
     }
 
     private void DrawOverNPCs(On_Main.orig_DoDraw_DrawNPCsOverTiles orig, Main self)
@@ -435,7 +460,7 @@ public class DarkspaceStalkRenderer : ModSystem
     {
         var stemTex = AssetReferences.Assets.Textures.Darkspace.Tiles.DarkspaceShroomStem.Asset;
 
-        DrawUtilities.DrawWithBasicEffect(_batch, stemTex);
+        DrawUtilities.DrawWithBasicEffect(_buffer, stemTex);
     }
 
     void DrawPixelatedStems(GraphicsDevice gDevice)
@@ -447,16 +472,16 @@ public class DarkspaceStalkRenderer : ModSystem
     {
         if (Main.gameMenu)
             return;
-        if (_batch == null)
+        if (_buffer == null)
             return;
         if (DrawData.Count <= 0)
             return;
-   
+
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedStems, DrawLayer.BehindTiles);
         var spriteBatch = Main.spriteBatch;
         var tex = AssetReferences.Assets.Textures.Darkspace.Tiles.DarkspaceShroomStalkTop.Asset;
         var beginner = SpritebatchParams.InWorldAndZoomed();
-    
+
 
         using (spriteBatch.Ctx(beginner))
         {
@@ -482,6 +507,16 @@ public class DarkspaceStalkRenderer : ModSystem
                 drawer.rotation = ExtraMath.Osc(-0.1f, 0.1f, speed: 1, offset: data.X);
                 drawer.worldPosition.Y += 10;
                 Lighting.AddLight(drawer.worldPosition, new Vector3(0.5f));
+
+
+                foreach (var bData in BounceAnimationData)
+                {
+                    if (bData.x == data.X && bData.y == data.Y)
+                    {
+                        drawer.scale = Vector2.Lerp(Vector2.One, new Vector2(1.2f, 0.9f), EasingFunction.OutQuad(bData.timer / 90F));
+                    }
+                }
+
                 spriteBatch.Draw(drawer);
 
                 drawer.color = Color.White * ExtraMath.Osc(0.25f, 0.5f, speed: 1, offset: data.X);
@@ -490,7 +525,7 @@ public class DarkspaceStalkRenderer : ModSystem
 
                 drawer.color *= 0.1f;
                 var offset = ExtraMath.Osc(4, 16);
-                foreach(var pos2 in Vector2.CardinalOffsets)
+                foreach (var pos2 in Vector2.CardinalOffsets)
                 {
                     drawer.worldPosition = pos + pos2 * offset + new Vector2(0, 10);
                     spriteBatch.Draw(drawer);
@@ -498,12 +533,6 @@ public class DarkspaceStalkRenderer : ModSystem
                 }
             }
         }
-    }
-
-    private void Reset(On_Main.orig_RenderTiles orig, Main self)
-    {
-
-        orig(self);
     }
 }
 public class DarkspaceStalkItem : ModItem
@@ -571,7 +600,7 @@ public class DarkspaceStalk : ModTile
     public override string Texture => AssetReferences.Assets.Textures.Darkspace.Tiles.DarkspaceShroomStalk.KEY;
     public override void SetStaticDefaults()
     {
-        
+
         //Main.tileFrameImportant[Type] = true;
         Main.tileLargeFrames[Type] = 2;
         TileID.Sets.ChecksForMerge[Type] = true;
@@ -591,8 +620,8 @@ public class DarkspaceStalk : ModTile
         var upTile = Framing.GetTileSafely(i, j - 1);
         var leftTile = Framing.GetTileSafely(i - 1, j);
         var rightTile = Framing.GetTileSafely(i + 1, j);
-        
-        if(upTile.HasTile && DarkspaceStalkGlobalTile.IsStalk(upTile.TileType))
+
+        if (upTile.HasTile && DarkspaceStalkGlobalTile.IsStalk(upTile.TileType))
             WorldGen.KillTile(i, j - 1);
         if (leftTile.HasTile && DarkspaceStalkGlobalTile.IsStalk(leftTile.TileType))
             WorldGen.KillTile(i - 1, j);
