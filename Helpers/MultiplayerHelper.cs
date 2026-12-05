@@ -10,8 +10,8 @@ using Stellamod.Content.Areas.Collosseum.Event.Common;
 using Stellamod.Content.Areas.Fable.WeaponsFB;
 using Stellamod.Content.Areas.Tundra.Abyss;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
+using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.Special.DeadRomancesExcalibur;
-using Stellamod.Core;
 using Stellamod.Core.PlayerLevelingSystem;
 using Stellamod.Core.RibbonSystem;
 using Stellamod.Core.TileOverlaySystem;
@@ -42,7 +42,7 @@ public static class MultiplayerHelper
 
     public static ModPacket CreatePacket(byte msg)
     {
-        var packet =  Stellamod.Instance.GetPacket();
+        var packet = Stellamod.Instance.GetPacket();
         packet.Write(msg);
         return packet;
     }
@@ -82,6 +82,12 @@ public static class MultiplayerHelper
         byte player;
         switch (id)
         {
+            case MessageType.MushroomSync:
+                DarkspaceStalks.ReceiveMushroomSync(reader, whoAmI);
+                break;
+            case MessageType.RequestMushroomData:
+                DarkspaceStalks.HandleRequestPacket(reader, whoAmI);
+                break;
             case MessageType.ClearItems:
                 WorldDevTools.HandleClearItemsPacket(reader);
                 break;
@@ -92,7 +98,7 @@ public static class MultiplayerHelper
                 WorldDevTools.HandleDisableNPCSpawnsPacket(reader);
                 break;
             case MessageType.SetFrozenTime:
-                
+
                 WorldDevTools.HandleFreezeTimePacket(reader);
                 break;
             case MessageType.CutsceneSync:

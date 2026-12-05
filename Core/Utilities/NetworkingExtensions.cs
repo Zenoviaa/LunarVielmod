@@ -19,6 +19,12 @@ public static class NetworkingExtensions
             int height = reader.ReadInt32();
             return new Rectangle(x, y, width, height);
         }
+        public Point ReadPoint()
+        {
+            int x = reader.ReadInt32();
+            int y = reader.ReadInt32();
+            return new(x, y);
+        }
     }
 
     extension(BinaryWriter writer)
@@ -29,6 +35,12 @@ public static class NetworkingExtensions
             writer.Write(rectangle.Y);
             writer.Write(rectangle.Width);
             writer.Write(rectangle.Height);
+        }
+
+        public void Write(Point point)
+        {
+            writer.Write(point.X);
+            writer.Write(point.Y);
         }
     }
 }

@@ -12433,3 +12433,23 @@ DarkLilSpiderItem: {
 	DisplayName: Dark Lil Spider
 	Tooltip: ""
 }
+
+DarkspaceStalkItem: {
+	DisplayName: Darkspace Stalk Item
+	Tooltip: ""
+}
+
+DarkspaceStalkTopItem1: {
+	DisplayName: Darkspace Stalk Top Item1
+	Tooltip: ""
+}
+
+DarkspaceStalkTopItem2: {
+	DisplayName: Darkspace Stalk Top Item2
+	Tooltip: ""
+}
+
+DarkspaceStalkTopItem3: {
+	DisplayName: Darkspace Stalk Top Item3
+	Tooltip: ""
+}

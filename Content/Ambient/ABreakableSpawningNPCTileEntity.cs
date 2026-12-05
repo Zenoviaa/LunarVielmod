@@ -14,6 +14,7 @@ public abstract class ABreakableSpawningNPCTileEntity<ModNPCType, ModTileType> :
     bool _canSpawn=true;
     float TooCloseDistance => 1024 * 1024;
     float TooFarDistance => 2000 * 2000;
+    
     public override void Update()
     {
         base.Update();

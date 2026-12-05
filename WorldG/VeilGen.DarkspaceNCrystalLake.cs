@@ -18,6 +18,136 @@ public partial class VeilGen
     public static Random _random => MoonUtils.Rand;
     public static int Width => Main.maxTilesX;
     public static int Height => Main.maxTilesY;
+
+    public static bool NearLiquid(Point center, int range)
+    {
+        for(var i = -range; i <= range; i++)
+        {
+            for(var j = -range; j <= range; j++)
+            {
+                var otherPoint = center + new Point(i, j);
+                var otherTile = Main.tile[otherPoint];
+                if (otherTile.LiquidAmount > 0)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Grows darkspace mushrooms in a given area
+    /// </summary>
+    /// <param name="operationRectangle"></param>
+    /// <param name="steps"></param>
+    public static void GrowDarkspaceMushroomsInArea(Rectangle operationRectangle, int steps)
+    {
+        var genRand = WorldGen.genRand;
+        List<Point> validPoints = new();
+        foreach(Point point in operationRectangle.Points)
+        {
+            var tile = Main.tile[point];
+            var tileBelowPoint = point + new Point(0, 1);
+            var tileBelow = Main.tile[tileBelowPoint];
+
+            //Check if adjacent to water and is a ground tile
+            if (tile.HasTile)
+                continue;
+            if (tile.LiquidAmount > 0)
+                continue;
+            if (!MoonUtils.QuickSolid(tileBelowPoint.X, tileBelowPoint.Y))
+                continue;
+            if (!NearLiquid(tileBelowPoint, 6))
+                continue;
+
+            validPoints.Add(point);
+        }
+
+        var rand = genRand.Next(3);
+        StalkStyle stalkStyle = StalkStyle.CCurve;
+        if (rand == 0)
+            stalkStyle = StalkStyle.HumpBack;
+        if (rand == 2)
+            stalkStyle = StalkStyle.Straight;
+        for(var s = 0; s < steps; s++)
+        {
+            var point = validPoints[genRand.Next(0, validPoints.Count)];
+            var shroomSteps = genRand.Next(10, 38);
+            GrowDarkspaceMushroom(point.X, point.Y, shroomSteps, new Point(0, -1), stalkStyle);
+        }
+    }
+
+    /// <summary>
+    /// Grows a singular darkspace mushroom
+    /// </summary>
+    /// <param name="x"></param>
+    /// <param name="y"></param>
+    /// <param name="steps"></param>
+    /// <param name="initialVelocity"></param>
+    public static void GrowDarkspaceMushroom(int x, int y, int steps, Point initialVelocity, StalkStyle stalkStyle)
+    {
+        var rand = WorldGen.genRand;
+        var stalkType = ModContent.TileType<DarkspaceStalk>();
+        var stalkShroomType = new int[] 
+        {
+            ModContent.TileType<DarkspaceStalkTop>(), 
+            ModContent.TileType<DarkspaceStalkTop2>(), 
+            ModContent.TileType<DarkspaceStalkTop3>() 
+        };
+
+        void PlaceStalk(int tx, int ty)
+        {
+            tx = MathHelper.Clamp(tx, 0, Main.maxTilesX - 1);
+            ty = MathHelper.Clamp(ty, 0, Main.maxTilesY - 1);
+            var tile = Main.tile[tx, ty];
+            if (tile.HasTile)
+                return;
+
+            tile.ClearTile();
+            tile.HasTile = true;
+            tile.TileFrameX = -1;
+            tile.TileFrameY = -1;
+            tile.TileType = (ushort)stalkType;
+        }
+
+        void PlaceStalkTop(int tx, int ty)
+        {
+            tx = MathHelper.Clamp(tx, 0, Main.maxTilesX - 1);
+            ty = MathHelper.Clamp(ty, 0, Main.maxTilesY - 1);
+            var tile = Main.tile[tx, ty];
+            if (tile.HasTile)
+                return;
+
+            tile.ClearTile();
+            tile.HasTile = true;
+            tile.TileFrameX = -1;
+            tile.TileFrameY = -1;
+            tile.TileType = (ushort)stalkShroomType[rand.Next(0, stalkShroomType.Length)];
+        }
+
+
+        Point currentPoint = new Point(x, y);
+        Point stemPoint = currentPoint;
+        Point currentVelocity = initialVelocity;
+        for(var s = 0; s < steps; s++)
+        {
+         //   PlaceStalk(currentPoint.X, currentPoint.Y);
+            if (rand.NextBool(7))
+            {
+                currentPoint += new Point(rand.NextBool(2) ? 1 : -1, 0);
+            }
+            else
+            {
+                currentPoint += currentVelocity;
+            }
+            var t = Main.tile[currentPoint];
+            if (t.LiquidAmount > 0)
+                s--;
+        }
+
+        PlaceStalkTop(currentPoint.X, currentPoint.Y);
+        DarkspaceStalks.PlaceStalk(currentPoint.X, currentPoint.Y, new(stemPoint.X, stemPoint.Y, stalkStyle));
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Rectangle GetCenteredArea(int x, int y, int width, int height)
     {

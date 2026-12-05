@@ -45,47 +45,6 @@ using Terraria.WorldBuilding;
 
 namespace Stellamod.WorldG;
 
-public static class SavedGenerationParameters
-{
-    public static int SnowLeft;
-    public static int SnowRight;
-    public static int SnowTop;
-    public static int SnowBottom;
-    public static int DarkspaceTop;
-    public static double RockLayerHigh;
-    public static Rectangle AbyssTempleRectangle;
-    public static Rectangle StarrHouseRectangle;
-    public static Point IlluriaTreeLocation;
-    public static Point DarkspaceBottomLeftCenter;
-    public static Point DarkspaceTopRightCenter;
-    public static Point GetDarkspaceCenterTile(float ratio)
-    {
-        return Vector2.Lerp(DarkspaceBottomLeftCenter.ToVector2(), DarkspaceTopRightCenter.ToVector2(), ratio).ToPoint();
-    }
-    public static float GetXRatio(float x)
-    {
-        var size = DarkspaceTopRightCenter.X * 16 - DarkspaceBottomLeftCenter.X * 16;
-        var left = DarkspaceBottomLeftCenter.ToWorldCoordinates();
-        var localX = x - left.X;
-        var ratio = localX / size;
-        return ratio;
-    }
-    public static Point GetDarkspaceTop(float x)
-    {
-        var ratio = GetXRatio(x);
-        var p = Vector2.Lerp(DarkspaceBottomLeftCenter.ToVector2(), DarkspaceTopRightCenter.ToVector2(), ratio).ToPoint();
-        p.Y -= 75;
-        return p;
-    }
-    public static Point GetDarkspaceBottom(float x)
-    {
-        var ratio = GetXRatio(x);
-        var p = Vector2.Lerp(DarkspaceBottomLeftCenter.ToVector2(), DarkspaceTopRightCenter.ToVector2(), ratio).ToPoint();
-        p.Y += 150;
-        return p;
-    }
-}
-
 public partial class StellaWorld : ModSystem
 {
 
@@ -1835,6 +1794,12 @@ public partial class StellaWorld : ModSystem
             crystalLakeRight);
 
         VeilGen.CreateDarkspaceWalls(DarkspaceStart, DarkspaceEnd);
+
+        var darkspaceTileRect = new Rectangle(darkspaceLeft, DarkspaceStart, darkspaceRight - darkspaceLeft, DarkspaceEnd - DarkspaceStart);
+        darkspaceTileRect = darkspaceTileRect.CenterPad(256);
+        darkspaceTileRect = TileUtilities.Clamp(darkspaceTileRect);
+        VeilGen.GrowDarkspaceMushroomsInArea(darkspaceTileRect, 150);
+
         /*
         #region Old Darkspace
         //Create a wavey blotch of granite
@@ -6207,23 +6172,6 @@ public partial class StellaWorld : ModSystem
         }
     }
 
-    private void WorldGenFlameOre(GenerationProgress progress, GameConfiguration configuration)
-    {
-        progress.Message = "Scorching Gild and Arnchar burning into the world";
-        int tileType = ModContent.TileType<VerianoreTile>();
-        for (int k = 0; k < (int)((Main.maxTilesX * Main.maxTilesY) * 6E-05); k++)
-        {
-            int x = WorldGen.genRand.Next(0, Main.maxTilesX);
-            int y = WorldGen.genRand.Next((int)GenVars.rockLayerLow, Main.maxTilesY);
-
-            Tile tile = Main.tile[x, y];
-            if (!tile.HasTile)
-                continue;
-
-            VeilGen.QuickOrePatch(x, y, tileType);
-        }
-    }
-
     private void WorldGenFrileOre(GenerationProgress progress, GameConfiguration configuration)
     {
         progress.Message = "Freezing the world with Frile";
@@ -6243,6 +6191,7 @@ public partial class StellaWorld : ModSystem
                 continue;
 
             VeilGen.QuickOrePatch(x, y, tileType);
+            progress.Set(k / (float)num);
         }
     }
 
@@ -6267,10 +6216,7 @@ public partial class StellaWorld : ModSystem
 
 
 
-
-
-
-
+    #region Save Data and Net Syncing
     public override void NetSend(BinaryWriter writer)
     {
         base.NetSend(writer);
@@ -6278,20 +6224,10 @@ public partial class StellaWorld : ModSystem
         writer.Write(MarshLocation.Y);
         writer.Write(CoralwaysLocation.X);
         writer.Write(CoralwaysLocation.Y);
-
-        writer.Write(SavedGenerationParameters.SnowLeft);
-        writer.Write(SavedGenerationParameters.SnowRight);
-        writer.Write(SavedGenerationParameters.SnowTop);
-        writer.Write(SavedGenerationParameters.SnowBottom);
-        writer.Write(SavedGenerationParameters.DarkspaceTop);
-        writer.Write(SavedGenerationParameters.RockLayerHigh);
-        writer.Write(SavedGenerationParameters.AbyssTempleRectangle);
-        writer.Write(SavedGenerationParameters.StarrHouseRectangle);
         writer.Write(DarkspaceStart);
-        writer.Write(SavedGenerationParameters.IlluriaTreeLocation.X);
-        writer.Write(SavedGenerationParameters.IlluriaTreeLocation.Y);
-
+        SavedGenerationParameters.NetSend(writer);
     }
+
     public override void NetReceive(BinaryReader reader)
     {
         base.NetReceive(reader);
@@ -6305,24 +6241,8 @@ public partial class StellaWorld : ModSystem
         coralwaysLocation.Y = reader.ReadInt32();
         CoralwaysLocation = coralwaysLocation;
 
-        SavedGenerationParameters.SnowLeft = reader.ReadInt32();
-        SavedGenerationParameters.SnowRight = reader.ReadInt32();
-        SavedGenerationParameters.SnowTop = reader.ReadInt32();
-        SavedGenerationParameters.SnowBottom = reader.ReadInt32();
-        SavedGenerationParameters.DarkspaceTop = reader.ReadInt32();
-        SavedGenerationParameters.RockLayerHigh = reader.ReadDouble();
-        SavedGenerationParameters.AbyssTempleRectangle = reader.ReadRectangle();
-        SavedGenerationParameters.StarrHouseRectangle = reader.ReadRectangle();
         DarkspaceStart = reader.ReadInt32();
-        SavedGenerationParameters.IlluriaTreeLocation.X = reader.ReadInt32();
-        SavedGenerationParameters.IlluriaTreeLocation.Y = reader.ReadInt32();
-
-
-        SavedGenerationParameters.DarkspaceBottomLeftCenter.X = reader.ReadInt32();
-        SavedGenerationParameters.DarkspaceBottomLeftCenter.Y = reader.ReadInt32();
-
-        SavedGenerationParameters.DarkspaceTopRightCenter.X = reader.ReadInt32();
-        SavedGenerationParameters.DarkspaceTopRightCenter.Y = reader.ReadInt32();
+        SavedGenerationParameters.NetReceive(reader);
     }
 
     public override void SaveWorldData(TagCompound tag)
@@ -6336,18 +6256,7 @@ public partial class StellaWorld : ModSystem
         tag["DarkspaceEnd"] = DarkspaceEnd;
         tag["HeatedDepthsStart"] = HeatedDepthsStart;
         tag["HeatedDepthsEnd"] = HeatedDepthsEnd;
-        tag["SnowLeft"] = SavedGenerationParameters.SnowLeft;
-        tag["SnowRight"] = SavedGenerationParameters.SnowRight;
-        tag["SnowTop"] = SavedGenerationParameters.SnowTop;
-        tag["SnowBottom"] = SavedGenerationParameters.SnowBottom;
-        tag["RockLayerHigh"] = SavedGenerationParameters.RockLayerHigh;
-        tag["AbyssTemple"] = SavedGenerationParameters.AbyssTempleRectangle;
-        tag["StarrHouse"] = SavedGenerationParameters.StarrHouseRectangle;
-        tag["DarkspaceTop"] = SavedGenerationParameters.DarkspaceTop;
-        tag["IlluriaTree"] = SavedGenerationParameters.IlluriaTreeLocation;
-
-        tag["DarkspaceBottomLeftCenter"] = SavedGenerationParameters.DarkspaceBottomLeftCenter;
-        tag["DarkspaceTopRightCenter"] = SavedGenerationParameters.DarkspaceTopRightCenter;
+        SavedGenerationParameters.SaveWorldData(tag);
     }
 
     public override void LoadWorldData(TagCompound tag)
@@ -6361,16 +6270,7 @@ public partial class StellaWorld : ModSystem
         DarkspaceEnd = tag.Get<int>("DarkspaceEnd");
         HeatedDepthsStart = tag.Get<int>("HeatedDepthsStart");
         HeatedDepthsEnd = tag.Get<int>("HeatedDepthsEnd");
-        SavedGenerationParameters.SnowLeft = tag.Get<int>("SnowLeft");
-        SavedGenerationParameters.SnowRight = tag.Get<int>("SnowRight");
-        SavedGenerationParameters.SnowTop = tag.Get<int>("SnowTop");
-        SavedGenerationParameters.SnowBottom = tag.Get<int>("SnowBottom");
-        SavedGenerationParameters.RockLayerHigh = tag.Get<double>("RockLayerHigh");
-        SavedGenerationParameters.AbyssTempleRectangle = tag.Get<Rectangle>("AbyssTemple");
-        SavedGenerationParameters.StarrHouseRectangle = tag.Get<Rectangle>("StarrHouse");
-        SavedGenerationParameters.DarkspaceTop = tag.Get<int>("DarkspaceTop");
-        SavedGenerationParameters.IlluriaTreeLocation = tag.Get<Point>("IlluriaTree");
-        SavedGenerationParameters.DarkspaceBottomLeftCenter = tag.Get<Point>("DarkspaceBottomLeftCenter");
-        SavedGenerationParameters.DarkspaceTopRightCenter = tag.Get<Point>("DarkspaceTopRightCenter");
+        SavedGenerationParameters.LoadWorldData(tag);
     }
+    #endregion
 }

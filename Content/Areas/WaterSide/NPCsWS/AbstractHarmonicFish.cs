@@ -132,7 +132,8 @@ public abstract class AbstractHarmonicFish : ModNPC
 
     public override bool CanHitPlayer(Player target, ref int cooldownSlot)
     {
-        return base.CanHitPlayer(target, ref cooldownSlot);
+        return false;
+//        return base.CanHitPlayer(target, ref cooldownSlot)
     }
 
     public override void AI()

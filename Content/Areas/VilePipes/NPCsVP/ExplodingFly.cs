@@ -120,7 +120,7 @@ public class ExplodingFly : ModNPC,
     float HomeRadius => 128;
     int Damage_Explode => 45;
     float MoveTime => 90;
-    float ChaseDistance => 144 * 144;
+    float ChaseDistance => 144 * 144 * 2;
     float ChaseSpeed => 5;
     float AttackDistance => 70 * 70;
     public override void SetStaticDefaults()
@@ -162,6 +162,11 @@ public class ExplodingFly : ModNPC,
         NPC.DeathSound = SoundID.NPCDeath1;
         NPC.knockBackResist = 0.65f;
         NPC.noGravity = true;
+    }
+
+    public override bool? CanFallThroughPlatforms()
+    {
+        return true;
     }
 
     public override void AI()

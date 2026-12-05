@@ -1,5 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Common.Shaders;
+using Stellamod.Core.Effects;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.Gores;
 using System;
@@ -136,6 +137,21 @@ public static class DrawUtilities
     }
 
 
+    public static void DrawWithBasicEffect(VertexPositionColorTexture[] batch, Asset<Texture2D> texture)
+    {
+        var primCount = batch.Length / 2;
+        var stemTex = AssetReferences.Assets.Textures.Darkspace.Tiles.DarkspaceShroomStem.Asset;
+        var pass = AssetReferences.Effects.CrystalShaders.SpriteDrawing.CreatePrimitivesPass();
+        pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;//TrailDrawer.SpritebatchTransformMatrix(Main.spriteBatch, Main.GameViewMatrix.TransformationMatrix);
+        pass.Parameters.spriteTexture = texture.Value;
+        pass.Parameters.spriteTex = new()
+        {
+            Texture = texture.Value,
+            Sampler = SamplerState.PointWrap
+        };
+        pass.Apply();
+        DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch, DrawUtilities.Indices, primCount, pass.Shader);
+    }
     public static short[] PrepareIndicesForDrawingAnchors(int length)
     {
         int connectIndex = 0;

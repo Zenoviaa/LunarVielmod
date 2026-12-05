@@ -100,6 +100,32 @@ public static class MoonUtils
     const float REPATH_DISTANCE = 32 * 32;
 
     public static readonly Random Rand = new Random(1337);
+    extension(Vector2)
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 TileToWorldCenter(int x, int y)
+        {
+            return new Vector2(x * 16 + 8, y * 16 + 8);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 TileToWorldTopLeft(int x, int y)
+        {
+            return new Vector2(x * 16 , y * 16 );
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 TileToWorldCenter(float x, float y)
+        {
+            return new Vector2(x * 16 + 8, y * 16 + 8);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 TileToWorldTopLeft(float x, float y)
+        {
+            return new Vector2(x * 16, y * 16);
+        }
+    }
 
     extension(Random rand)
     {

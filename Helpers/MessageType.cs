@@ -54,7 +54,10 @@
         SetDisableNPCSpawns,
         SetFrozenTime,
         SetTime,
-        ClearItems
+        ClearItems,
+
+        RequestMushroomData,
+        MushroomSync
     }
 
     public enum DialogueType : byte

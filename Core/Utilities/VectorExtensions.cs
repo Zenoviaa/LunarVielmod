@@ -26,13 +26,6 @@ public static class VectorExtensions
         return newPoint;
     }
 
-    public static void ClearForTrailing(this Vector2[] arr)
-    {
-        for (int i = 0; i < arr.Length; i++)
-        {
-            arr[i] = new Vector2(-9999);
-        }
-    }
     public static void PushAndPopOffEnd<T>(this T[] arr, T newElement)
     {
         for (int i = arr.Length - 1; i > 0; i--)

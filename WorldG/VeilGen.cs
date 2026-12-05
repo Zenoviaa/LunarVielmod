@@ -2,6 +2,7 @@
 using Stellamod.Common.DungeonGeneration;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
+using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.TilesNew.RainforestTiles;
@@ -173,10 +174,15 @@ public partial class VeilGen
 
 
     }
+
+
     public static void QuickOrePatch(int x, int y, int tileType)
     {
+        //Walker algorithm looks spiky
+        //I want it to look blobby hmm
         VeilGen.Walker(x, y, WorldGen.genRand.Next(50, 90), tileType, maxDist: 3);
     }
+
     public static void Walker(int x, int y, int steps, int tileType, int maxDist)
     {
         Point walkerPoint = new Point(x, y);
