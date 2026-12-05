@@ -31,6 +31,7 @@ namespace Stellamod.Core.BossBannerSystem
 
         public BossPage[] Pages;
         public static Asset<Texture2D> BannerTextureAsset;
+        public const string ROOT_PATH = $"Stellamod/Assets/Textures/UI/BossBanner";
         protected sealed override void Register()
         {
             ModTypeLookup<BossBanner>.Register(this);
@@ -65,8 +66,7 @@ namespace Stellamod.Core.BossBannerSystem
 
         public static Asset<Texture2D> RequestTexture(string fileName)
         {
-            Type type = typeof(BossBanner);
-            return ModContent.Request<Texture2D>(type.DirectoryHere() + "/" + fileName, AssetRequestMode.ImmediateLoad);
+            return ModContent.Request<Texture2D>(ROOT_PATH + "/" + fileName, AssetRequestMode.ImmediateLoad);
         }
 
         public static Asset<Texture2D> RequestBannerTexture()
