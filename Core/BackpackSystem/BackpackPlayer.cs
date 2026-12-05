@@ -197,7 +197,6 @@ namespace Stellamod.Core.BackpackSystem
         private readonly int _context;
         private readonly float _scale;
         public Item Item;
-        public Asset<Texture2D> SlotTextureAsset;
         public BackpackSlot(int index, int context = ItemSlot.Context.BankItem, float scale = 1f)
         {
             _context = context;
@@ -208,11 +207,8 @@ namespace Stellamod.Core.BackpackSystem
             Item.SetDefaults(ItemID.None);
             BackpackPlayer backpackPlayer = Main.LocalPlayer.GetModPlayer<BackpackPlayer>();
             Item = backpackPlayer.GetItem(_index);
-
-            string texturePath = this.GetType().DirectoryHere() + "/BackpackSlot";
-            SlotTextureAsset = ModContent.Request<Texture2D>(texturePath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Width.Set(SlotTextureAsset.Width() * scale, 0f);
-            Height.Set(SlotTextureAsset.Height() * scale, 0f);
+            Width.Set(32, 0f);
+            Height.Set(32, 0f);
         }
 
 
@@ -262,7 +258,8 @@ namespace Stellamod.Core.BackpackSystem
             //Enchantment Card
             Vector2 centerPos = pos + rectangle.Size() / 2f;
             Color color2 = Main.inventoryBack;
-            Texture2D slotTexture = SlotTextureAsset.Value;
+
+            Texture2D slotTexture = AssetReferences.Assets.Textures.UI.Backpack.BackpackSlot.Asset.Value;
             Vector2 drawOrigin = slotTexture.Size() / 2;
             Vector2 iconCenterPos = rectangle.TopLeft() + slotTexture.Size() / 2;
             spriteBatch.Draw(slotTexture, iconCenterPos, null, color2, 0f, drawOrigin, _scale, SpriteEffects.None, 0f);

@@ -1,9 +1,6 @@
-﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Core.Shaders;
-using System.Diagnostics;
 using Terraria;
-using Terraria.ModLoader;
 
 namespace Stellamod.Core.Backgrounds;
 
@@ -169,13 +166,13 @@ public static class BackgroundHelper
         Vector2 closeParallax = new Vector2();
         closeParallax.X = Main.screenPosition.X * draw.ParallaxSpeed.X * 0.0002f;
 
- 
+
         int worldSurfaceY = draw.yParallaxStartHeight;
-     
+
         worldSurfaceY -= 0;
         int diffY = (int)(worldSurfaceY - Main.screenPosition.Y);
-   
-     
+
+
         closeParallax.Y = -diffY * 0.0001f;
 
         closeParallax.Y += 0.2f;
@@ -345,7 +342,7 @@ public static class BackgroundHelper
             drawer.scale = Vector2.One * 2;
             drawer.color = drawColor;
             drawer.VerticalFrame(i, numBackgrounds);
- //           drawer.sourceRect = drawRect;
+            //           drawer.sourceRect = drawRect;
             spriteBatch.Draw(drawer);
         }
 
@@ -391,7 +388,7 @@ public static class BackgroundHelper
         Color drawColor = baseColor * alpha;
 
         //view size scales with zoom scaling, by factoring this in the texture will always wrap much more than whatever your adapter is
-        Rectangle drawRect = new Rectangle(0, 0, (int)Main.screenWidth, (int)Main.screenHeight);
+        Rectangle drawRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
 
 
         for (int i = numBackgrounds; i >= 0; i--)

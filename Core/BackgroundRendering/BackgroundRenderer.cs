@@ -36,7 +36,6 @@ public class BackgroundRenderer : ModSystem
 
     }
 
-
     public override void OnModUnload()
     {
         base.OnModUnload();
