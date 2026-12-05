@@ -73,46 +73,50 @@ namespace Stellamod.Core.WeaponUpgrade.UI
 
         public override void UpdateUI(GameTime gameTime)
         {
-            ForgeGlow = MathHelper.Lerp(ForgeGlow, 0f, (float)gameTime.ElapsedGameTime.TotalSeconds * 3);
-            if (_isClosing)
+            if(_userInterface.CurrentState != null)
             {
-                _inTimer--;
-                if (_inTimer <= 0)
+                ForgeGlow = MathHelper.Lerp(ForgeGlow, 0f, (float)gameTime.ElapsedGameTime.TotalSeconds * 3);
+                if (_isClosing)
                 {
-                    _inTimer = 0;
-                    CloseUI();
-                    _isClosing = false;
+                    _inTimer--;
+                    if (_inTimer <= 0)
+                    {
+                        _inTimer = 0;
+                        CloseUI();
+                        _isClosing = false;
+                    }
                 }
-            }
-            else if (_userInterface.CurrentState != null)
-            {
-                _inTimer++;
-
-            }
-
-            _inTimer = MathHelper.Clamp(_inTimer, 0f, easeInTime);
-            _inRatio = _inTimer / easeInTime;
-
-
-            if (!_isClosing && _userInterface.CurrentState != null)
-            {
-                float dist = Vector2.Distance(Main.LocalPlayer.position, _worldPos);
-                if (dist > 160)
+                else if (_userInterface.CurrentState != null)
                 {
-                    _isClosing = true;
+                    _inTimer++;
+
                 }
 
-                if ((!Main.playerInventory) || (Main.npcShop == 1))
+                _inTimer = MathHelper.Clamp(_inTimer, 0f, easeInTime);
+                _inRatio = _inTimer / easeInTime;
+
+
+                if (!_isClosing && _userInterface.CurrentState != null)
                 {
-                    _isClosing = true;
+                    float dist = Vector2.Distance(Main.LocalPlayer.position, _worldPos);
+                    if (dist > 160)
+                    {
+                        _isClosing = true;
+                    }
+
+                    if ((!Main.playerInventory) || (Main.npcShop == 1))
+                    {
+                        _isClosing = true;
+                    }
+                }
+
+                _lastUpdateUiGameTime = gameTime;
+                if (_userInterface?.CurrentState != null)
+                {
+                    _userInterface.Update(gameTime);
                 }
             }
-
-            _lastUpdateUiGameTime = gameTime;
-            if (_userInterface?.CurrentState != null)
-            {
-                _userInterface.Update(gameTime);
-            }
+       
         }
 
         public void ToggleUI()

@@ -12,11 +12,8 @@ public class UpgradeButton : UIPanel
 {
     public UpgradeButton()
     {
-        float scale = 1f;
-        var asset = ModContent.Request<Texture2D>(
-            $"{WeaponUpgradeUISystem.RootTexturePath}ReforgeButton", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-        Width.Set(asset.Width() * scale, 0f);
-        Height.Set(asset.Height() * scale, 0f);
+        Width.Set(46, 0f);
+        Height.Set(54, 0f);
         OnLeftClick += OnButtonClick;
     }
 
@@ -40,11 +37,11 @@ public class UpgradeButton : UIPanel
         Texture2D textureToDraw;
         if (IsMouseHovering)
         {
-            textureToDraw = ModContent.Request<Texture2D>($"{WeaponUpgradeUISystem.RootTexturePath}ReforgeButtonSelected").Value;
+            textureToDraw = AssetReferences.Assets.Textures.UI.WeaponUpgrade.ReforgeButtonSelected.Asset.Value;
         }
         else
         {
-            textureToDraw = ModContent.Request<Texture2D>($"{WeaponUpgradeUISystem.RootTexturePath}ReforgeButton").Value;
+            textureToDraw = AssetReferences.Assets.Textures.UI.WeaponUpgrade.ReforgeButton.Asset.Value;//ModContent.Request<Texture2D>($"{WeaponUpgradeUISystem.RootTexturePath}ReforgeButton").Value;
         }
         bool contains = ContainsPoint(Main.MouseScreen);
         if (contains && !PlayerInput.IgnoreMouseInterface)

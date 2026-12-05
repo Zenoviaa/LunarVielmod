@@ -19,20 +19,13 @@ namespace Stellamod.Core.WeaponUpgrade.UI
     {
         private UIText _text;
         private UIText _requiredText;
-        private readonly Asset<Texture2D> _pearlTextureAsset;
-        private readonly Asset<Texture2D> _materialBoxTextureAsset;
+        private Asset<Texture2D> _pearlTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.Pearl.Asset;
+        private Asset<Texture2D> _materialBoxTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.MaterialBox.Asset;
         public MaterialToUse()
         {
-            //Load assets
-            string pearlAssetPath = this.GetTypeDirectoryWithSlash() + "Pearl";
-            string boxAssetPath = this.GetTypeDirectoryWithSlash() + "MaterialBox";
-
-            _pearlTextureAsset = ModContent.Request<Texture2D>(pearlAssetPath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            _materialBoxTextureAsset = ModContent.Request<Texture2D>(boxAssetPath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-
             //Set width and height of the material to use
-            Width.Set(_pearlTextureAsset.Width(), 0f);
-            Height.Set(_pearlTextureAsset.Height(), 0f);
+            Width.Set(24, 0f);
+            Height.Set(24, 0f);
         }
 
         public override void OnInitialize()

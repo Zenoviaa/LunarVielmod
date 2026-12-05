@@ -47,22 +47,15 @@ public struct AnimationFramer
 }
 public class FurnaceBackground : UIPanel
 {
-    private Asset<Texture2D> _backgroundTextureAsset;
-    private Asset<Texture2D> _backgroundGlowTextureAsset;
-    private Asset<Texture2D> _furnaceTextureAsset;
-    private Asset<Texture2D> _furnaceBurningTextureAsset;
-    private Asset<Texture2D> _furnaceBurningAmbientTextureAsset;
+    private Asset<Texture2D> _backgroundTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.UpgradeBackground.Asset;
+    private Asset<Texture2D> _backgroundGlowTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.UpgradeBackground_Glow.Asset;
+    private Asset<Texture2D> _furnaceTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.Furnace.Asset;
+    private Asset<Texture2D> _furnaceBurningTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.Furnace_Burning.Asset;
+    private Asset<Texture2D> _furnaceBurningAmbientTextureAsset => AssetReferences.Assets.Textures.UI.WeaponUpgrade.Furnace_BackBurning.Asset;
 
     private AnimationFramer _burningAnimationFrame;
     private AnimationFramer _burningAmbientAnimationFrame;
-    public FurnaceBackground() : base()
-    {
-        _backgroundTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "UpgradeBackground");
-        _backgroundGlowTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "UpgradeBackground_Glow");
-        _furnaceTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "Furnace");
-        _furnaceBurningTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "Furnace_Burning");
-        _furnaceBurningAmbientTextureAsset = ModContent.Request<Texture2D>(this.GetTypeDirectoryWithSlash() + "Furnace_BackBurning");
-    }
+
 
     public override void OnInitialize()
     {

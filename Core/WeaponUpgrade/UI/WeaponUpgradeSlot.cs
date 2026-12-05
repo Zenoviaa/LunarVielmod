@@ -28,11 +28,8 @@ public class WeaponUpgradeSlot : UIElement
         Item = new Item();
         Item.SetDefaults(ItemID.None);
 
-        var asset = ModContent.Request<Texture2D>(
-            $"{WeaponUpgradeUISystem.RootTexturePath}UpgradeSlot", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-
-        Width.Set(asset.Width() * scale, 0f);
-        Height.Set(asset.Height() * scale, 0f);
+        Width.Set(124, 0f);
+        Height.Set(124, 0f);
     }
 
     /// <summary>
@@ -67,7 +64,7 @@ public class WeaponUpgradeSlot : UIElement
         Color color2 = Main.inventoryBack;
         Vector2 pos = rectangle.TopLeft();
 
-        Texture2D backingTexture = ModContent.Request<Texture2D>($"{WeaponUpgradeUISystem.RootTexturePath}UpgradeSlot").Value;
+        Texture2D backingTexture = AssetReferences.Assets.Textures.UI.WeaponUpgrade.UpgradeSlot.Asset.Value;
 
         Vector2 centerPos = pos + rectangle.Size() / 2f;
         spriteBatch.Draw(backingTexture, rectangle.TopLeft(), null, color2, 0f, default(Vector2), _scale, SpriteEffects.None, 0f);
