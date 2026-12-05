@@ -14,7 +14,7 @@ namespace Stellamod.Core.CameraHelpers
 
         public ScreenshakeCameraModifier(Vector2 position, float distance, float strength, string uniqueId = null)
         {
-            LunarVeilClientConfig config = ModContent.GetInstance<LunarVeilClientConfig>();
+            LunarVeilClientConfig config = LunarVeilClientConfig.Instance;
             if (!config.ShakeToggle)
                 return;
             _shakeAmt = strength * (1f - Main.LocalPlayer.Center.Distance(position) / distance) * 0.5f;

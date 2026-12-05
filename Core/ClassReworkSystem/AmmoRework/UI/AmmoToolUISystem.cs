@@ -15,8 +15,6 @@ public class AmmoToolUISystem : BaseUISystem
     private GameTime _lastUpdateUiGameTime;
     private UserInterface _userInterface;
     private UserInterface _hudUserInterface;
-    public static string RootTexturePath => typeof(AmmoToolUISystem).DirectoryHere() + "/";
-
     public AmmoToolMenuUIState menuUIState;
     public AmmoToolUIState slotUIState;
     public override int uiSlot => Slot_MajorUI;
