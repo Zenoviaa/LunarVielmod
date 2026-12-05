@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Godrays;
+﻿using Stellamod.Core.Godrays;
 using Stellamod.Tiles;
 using Terraria;
 using Terraria.ModLoader;

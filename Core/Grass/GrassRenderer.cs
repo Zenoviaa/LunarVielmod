@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using ReLogic.Threading;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -11,7 +11,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
-namespace Stellamod.Common.Grass;
+namespace Stellamod.Core.Grass;
 
 public class GrassGlobalTile : GlobalTile
 {

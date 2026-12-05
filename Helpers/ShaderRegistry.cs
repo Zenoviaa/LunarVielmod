@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Skies;
+using Stellamod.Core.Skies;
 using Stellamod.Skies;
 using System.Collections.Generic;
 using System.IO;

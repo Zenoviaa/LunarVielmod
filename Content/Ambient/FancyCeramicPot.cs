@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

@@ -1,10 +1,10 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.SummonerSystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Astar;
-using Stellamod.Common.Bases;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.Astar;
+using Stellamod.Core.Bases;
+using Stellamod.Core.ProjectileHelpers;
 using Stellamod.Items;
 using System.IO;
 using Terraria;

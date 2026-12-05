@@ -5,7 +5,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
 
     /// <summary>

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Bases;
+﻿using Stellamod.Core.Bases;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;

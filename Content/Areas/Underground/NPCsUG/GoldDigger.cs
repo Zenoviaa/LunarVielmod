@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Astar;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Astar;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Pixelation;
 using System.IO;
 using Terraria;
 using Terraria.Audio;

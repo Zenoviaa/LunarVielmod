@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.WeaponTypes.CombatTools;
+using Stellamod.Core.WeaponTypes.CombatTools;
 using Stellamod.Helpers;
 using System.IO;
 using Terraria;
@@ -8,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public class JugglePlayer : ModPlayer
     {

@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Platforms;
+using Stellamod.Core.Platforms;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;

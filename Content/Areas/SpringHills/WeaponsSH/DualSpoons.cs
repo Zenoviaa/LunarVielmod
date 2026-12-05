@@ -1,8 +1,8 @@
 ﻿using Stellamod.Content.CommonMaterials;
 
-using Stellamod.Common.Bases;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Items;
 using Terraria;
 using Terraria.Audio;

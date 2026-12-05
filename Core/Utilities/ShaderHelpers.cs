@@ -7,7 +7,7 @@ using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public class PetalStorm : ScreenShader
 {

@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.RibbonSystem
+namespace Stellamod.Core.RibbonSystem
 {
     public class RibbonWand : ModItem
     {

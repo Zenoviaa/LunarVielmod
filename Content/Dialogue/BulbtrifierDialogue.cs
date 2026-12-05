@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
-using Stellamod.Common;
-using Stellamod.Common.DialogueSystem;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core;
+using Stellamod.Core.DialogueSystem;
 
 namespace Stellamod.Content.Dialogue;
 

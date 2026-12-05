@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.DataStructures;

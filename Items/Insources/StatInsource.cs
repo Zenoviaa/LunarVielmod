@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.XixianFlaskSystem;
-using Stellamod.Common.PlayerLevelingSystem;
+﻿using Stellamod.Core.XixianFlaskSystem;
+using Stellamod.Core.PlayerLevelingSystem;
 using Terraria;
 using Terraria.ModLoader;
 

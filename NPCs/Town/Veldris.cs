@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.ArmorReforgeSystem;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.ArmorReforgeSystem;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Items.Weapons.Melee.Swords;
 using Stellamod.Items.Weapons.Ranged;
 using Stellamod.Items.Weapons.Ranged.GunSwapping;

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.NPCHelpers;
+﻿using Stellamod.Core.NPCHelpers;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;

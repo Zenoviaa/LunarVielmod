@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 /// <summary>
 /// A vector4 with named parameters for position and velocity

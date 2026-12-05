@@ -8,8 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 
 namespace Stellamod.Visual.Particles
 {

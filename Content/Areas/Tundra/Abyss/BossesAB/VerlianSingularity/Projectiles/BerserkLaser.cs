@@ -2,10 +2,10 @@
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

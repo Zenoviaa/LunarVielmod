@@ -1,9 +1,9 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.NPCHelpers;
+using Stellamod.Core;
+using Stellamod.Core.NPCHelpers;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;

@@ -3,8 +3,8 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using ReLogic.Threading;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Common.RibbonSystem
+namespace Stellamod.Core.RibbonSystem
 {
     public enum RibbonWandType : byte
     {

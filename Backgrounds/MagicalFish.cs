@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Foreground;
+using Stellamod.Core.Foreground;
 using Terraria;
 using Terraria.ModLoader;
 

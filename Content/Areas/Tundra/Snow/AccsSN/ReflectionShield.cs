@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.WeaponTypes;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
+using Stellamod.Core.Bases;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;

@@ -1,6 +1,6 @@
 ﻿using Terraria;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 /// <summary>
 /// Wraps around a float and represents an angle

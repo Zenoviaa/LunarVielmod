@@ -1,10 +1,10 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Particles;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

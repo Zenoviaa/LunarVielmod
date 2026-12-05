@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.UI;
+﻿using Stellamod.Core.UI;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Common.TabletSystem
+namespace Stellamod.Core.TabletSystem
 {
     public class TabletUIState : UIState
     {

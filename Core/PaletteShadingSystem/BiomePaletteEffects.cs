@@ -1,14 +1,14 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Ishtar.BossesIS.SanguineSingularity;
 using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Palettes;
+using Stellamod.Core.Palettes;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.PaletteShadingSystem
+namespace Stellamod.Core.PaletteShadingSystem
 {
     public class VilepiperPaletteEffect : PaletteEffect
     {

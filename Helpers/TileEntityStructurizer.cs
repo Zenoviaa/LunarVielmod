@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ZTileSystem;
+﻿using Stellamod.Core.ZTileSystem;
 using System.IO;
 using Terraria;
 using Terraria.DataStructures;

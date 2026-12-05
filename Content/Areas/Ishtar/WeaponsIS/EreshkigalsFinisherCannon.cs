@@ -2,13 +2,13 @@
 using ReLogic.Content;
 using ReLogic.Utilities;
 using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.Snow.WeaponsSN;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Stellamod.Effects.Ereshkigal;
 using Stellamod.Effects.Generic;
 using Stellamod.Effects.RoyalMagic;

@@ -2,9 +2,9 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Common.ItemBrowser;
-using Stellamod.Common.Tooltips;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.ItemBrowser;
+using Stellamod.Core.Tooltips;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.UI;
 using System;
@@ -16,7 +16,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
-namespace Stellamod.Common.ZTileSystem.UI;
+namespace Stellamod.Core.ZTileSystem.UI;
 
 /// <summary>
 /// The full window of the item browser

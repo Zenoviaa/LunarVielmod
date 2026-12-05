@@ -1,11 +1,11 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Tooltips;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Tooltips;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using Stellamod.Visual.Particles;

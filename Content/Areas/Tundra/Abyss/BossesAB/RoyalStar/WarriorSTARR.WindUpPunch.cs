@@ -1,6 +1,6 @@
 ﻿using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Projectiles;
-using Stellamod.Common;
-using Stellamod.Common.TriggersSystem;
+using Stellamod.Core;
+using Stellamod.Core.TriggersSystem;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

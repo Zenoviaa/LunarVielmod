@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Utilities;
 using Stellamod.Items;
 using Terraria;
 using Terraria.GameContent.UI.Elements;

@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Backgrounds;
+namespace Stellamod.Core.Backgrounds;
 
 public class CustomBGGlobalLightPlayer : ModPlayer
 {

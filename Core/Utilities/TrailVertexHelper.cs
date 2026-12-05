@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Helpers;
 using System;
 using System.Runtime.CompilerServices;
@@ -9,7 +9,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 using static System.Collections.Specialized.BitVector32;
 
-namespace Stellamod.Common.Utilities
+namespace Stellamod.Core.Utilities
 {
     public struct VertexSection
     {

@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.Particles;
 using Stellamod.Gores;
 using Stellamod.Helpers;
 using Stellamod.Trails;

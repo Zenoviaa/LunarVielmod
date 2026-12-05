@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.UI;
-using Stellamod.Common.Utilities;
+﻿using Stellamod.Core.UI;
+using Stellamod.Core.Utilities;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;

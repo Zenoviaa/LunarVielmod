@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
+using Stellamod.Core.Bases;
 using Stellamod.Items;
 using System.IO;
 using Terraria;

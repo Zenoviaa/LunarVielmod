@@ -1,11 +1,11 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Palettes;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Palettes;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

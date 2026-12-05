@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.Areas.Illuria.WeaponsIL;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

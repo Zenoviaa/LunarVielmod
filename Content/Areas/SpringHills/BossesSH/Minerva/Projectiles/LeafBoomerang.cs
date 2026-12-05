@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

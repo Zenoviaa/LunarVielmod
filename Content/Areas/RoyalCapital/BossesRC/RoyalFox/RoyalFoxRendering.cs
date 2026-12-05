@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

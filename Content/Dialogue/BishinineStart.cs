@@ -1,9 +1,9 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.Dungeon.BossesDG.Bisinine;
-using Stellamod.Common;
-using Stellamod.Common.DialogueSystem;
+using Stellamod.Core;
+using Stellamod.Core.DialogueSystem;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

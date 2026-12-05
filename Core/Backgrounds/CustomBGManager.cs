@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Effects;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Effects;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,7 +9,7 @@ using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Backgrounds;
+namespace Stellamod.Core.Backgrounds;
 
 public class CustomBGGlobalWall : GlobalWall
 {

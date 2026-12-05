@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Particles;
-using Stellamod.Common.ProjectileHelpers;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Particles;
+using Stellamod.Core.ProjectileHelpers;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

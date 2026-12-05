@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common.Effects;
+using Stellamod.Core.Effects;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Backgrounds
+namespace Stellamod.Core.Backgrounds
 {
     public class CustomBGLayer
     {

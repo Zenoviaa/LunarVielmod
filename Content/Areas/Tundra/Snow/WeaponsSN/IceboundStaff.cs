@@ -2,15 +2,15 @@
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Common.SummonerSystem;
+using Stellamod.Core;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.Astar;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Astar;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Projectiles.Bow;

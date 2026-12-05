@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Dialogue;
-using Stellamod.Common;
-using Stellamod.Common.TriggersSystem.Triggers;
+using Stellamod.Core;
+using Stellamod.Core.TriggersSystem.Triggers;
 using Stellamod.NPCs;
 using System;
 using System.Collections.Generic;

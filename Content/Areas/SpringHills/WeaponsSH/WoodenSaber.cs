@@ -1,10 +1,10 @@
 ﻿
 using Microsoft.Xna.Framework;
-using Stellamod.Common.Players;
+using Stellamod.Core.Players;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Terraria;

@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.LunarLightingSystem
+namespace Stellamod.Core.LunarLightingSystem
 {
     public class TorchAmbientParticles : GlobalTile
     {

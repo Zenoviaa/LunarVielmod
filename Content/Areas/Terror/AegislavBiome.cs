@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets.Biomes;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Biomes;
+using Stellamod.Core.Biomes;
 using Terraria;
 using Terraria.Graphics.Capture;
 using Terraria.Graphics.Effects;

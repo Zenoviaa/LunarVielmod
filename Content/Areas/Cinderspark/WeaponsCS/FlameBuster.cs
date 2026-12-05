@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Players;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Players;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Helpers;
 using Stellamod.Items;

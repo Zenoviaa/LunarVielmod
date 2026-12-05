@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;

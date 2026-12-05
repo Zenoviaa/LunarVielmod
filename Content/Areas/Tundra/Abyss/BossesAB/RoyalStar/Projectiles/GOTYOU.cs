@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Buffs;
 using Stellamod.Content.Rendering.GenericEffects;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Stellamod.Visual.Particles;
 using System;
 using System.IO;

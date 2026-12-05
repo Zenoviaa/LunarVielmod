@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Items.Accessories;
 using Stellamod.Visual.Particles;
 using System;

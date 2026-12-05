@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
-using Stellamod.Common;
-using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
+using Stellamod.Core;
+using Stellamod.Core.Pixelation;
 using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.GameContent;

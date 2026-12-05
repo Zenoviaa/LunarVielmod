@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Content.Areas.Fable.WeaponsFB;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using System.IO;
 using Terraria;

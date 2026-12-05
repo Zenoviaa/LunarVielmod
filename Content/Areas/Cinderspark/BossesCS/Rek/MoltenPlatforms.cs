@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Platforms;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Platforms;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ID;

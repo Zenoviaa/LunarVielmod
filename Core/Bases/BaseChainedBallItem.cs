@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public abstract class BaseChainedBallItem : ModItem
     {

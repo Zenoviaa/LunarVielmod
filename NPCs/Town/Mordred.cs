@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.SpringHills.AccSH;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using System;

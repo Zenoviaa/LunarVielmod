@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using System;
 using System.Threading;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.LunarLightingSystem;
+namespace Stellamod.Core.LunarLightingSystem;
 
 public static class LightingGlobals
 {

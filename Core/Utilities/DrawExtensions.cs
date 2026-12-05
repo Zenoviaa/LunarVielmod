@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace Stellamod.Common.Utilities
+namespace Stellamod.Core.Utilities
 {
     public static class DrawExtensions
     {

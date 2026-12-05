@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Pixelation;
 using Stellamod.Gores;
 using Stellamod.Helpers;
 using Stellamod.Items;

@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core;
 using System;
 using Terraria;
 using Terraria.Audio;

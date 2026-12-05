@@ -1,16 +1,13 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering.RTs;
-using Stellamod.Common.Utilities;
-using Stellamod.Helpers;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
-using static Stellamod.Common.AssetReferences.Effects.Generic;
 
 namespace Stellamod.Effects.RoyalMagic;
 
@@ -121,7 +118,7 @@ public class PerfectWingShader : CrystalShader<PerfectWingShader>
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.PointWrap;
         }
     }
-    
+
     public Texture2D StarTexture
     {
         set
@@ -422,10 +419,10 @@ public class RoyalMagicRenderer : ModSystem
     private Vector2 _oldMouseWorld;
     private readonly Particles _smearParticles = new Particles(512);
 
-  //  private RenderTargetProvider _directionRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
-  //  private RenderTargetProvider _swirlRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
-   // private RenderTargetProvider _maskRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
-  //  private RenderTargetProvider _outlineRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
+    //  private RenderTargetProvider _directionRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
+    //  private RenderTargetProvider _swirlRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
+    // private RenderTargetProvider _maskRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
+    //  private RenderTargetProvider _outlineRT = new RenderTargetProvider(RenderTargetParameters.DefaultScreenTargetCreationFunc);
 
     private Queue<PrimitiveDrawAction> _primitiveDrawActions;// = new Queue<PrimitiveDrawAction>();
 

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.StaminaSystem;
+﻿using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Items;
 using System;

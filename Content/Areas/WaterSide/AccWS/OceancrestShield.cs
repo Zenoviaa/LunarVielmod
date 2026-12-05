@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Items;
 using Terraria;
 using Terraria.Audio;

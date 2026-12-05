@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Utilities;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Utilities;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;

@@ -2,9 +2,9 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Threading;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.LunarLightingSystem;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ using Terraria;
 using Terraria.ModLoader;
 using static Stellamod.Content.Areas.Illuria.BossesIL.EStyr.BlackStarParticleManager;
 
-namespace Stellamod.Common.Godrays
+namespace Stellamod.Core.Godrays
 {
     /// <summary>
     /// Contains a position and two colors and a texture coordinate

@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 
-namespace Stellamod.Common.Rendering.Materials;
+namespace Stellamod.Core.Rendering.Materials;
 
 public class BlackFireMaterial : Material<VertexPositionColorTexture, BlackFireShader, BlackFireMaterial>
 {

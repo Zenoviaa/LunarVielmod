@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Dusts;
-using Stellamod.Common;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;

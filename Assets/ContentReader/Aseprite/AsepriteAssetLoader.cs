@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.ProjectileHelpers;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;

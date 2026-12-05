@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Common.Rendering;
+﻿namespace Stellamod.Core.Rendering;
 
 /// <summary>
 /// Default pixel water that looks like the ocean

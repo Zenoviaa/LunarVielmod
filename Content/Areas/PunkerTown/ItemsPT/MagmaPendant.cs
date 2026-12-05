@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.StaminaSystem;
+﻿using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.Areas.PunkerTown.BossesPT.Gothivia;
 using Terraria;
 using Terraria.ModLoader;

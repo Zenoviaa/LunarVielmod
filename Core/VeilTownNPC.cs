@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.QuestSystem;
-using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.QuestSystem;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dialogue;
-using Stellamod.Common.DialogueSystem;
-using Stellamod.Common.NPCHelpers;
+using Stellamod.Core.DialogueSystem;
+using Stellamod.Core.NPCHelpers;
 using Stellamod.Helpers;
 using Stellamod.NPCs;
 using System;
@@ -14,7 +14,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common
+namespace Stellamod.Core
 {
     public class VeilTownGlobalNPC : GlobalNPC
     {

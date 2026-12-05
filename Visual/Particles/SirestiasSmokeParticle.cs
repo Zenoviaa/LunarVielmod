@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Particles;
 using System;
 using System.Collections.Generic;
 using System.Linq;

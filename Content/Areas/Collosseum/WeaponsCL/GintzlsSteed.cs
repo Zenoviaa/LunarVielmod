@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
+using Stellamod.Core.Bases;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Items.Ores;

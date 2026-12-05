@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Common.Foreground;
+namespace Stellamod.Core.Foreground;
 
 public abstract class ForegroundGore : ModTexturedType
 {

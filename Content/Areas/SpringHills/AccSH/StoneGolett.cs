@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.RarityRendering;
+﻿using Stellamod.Core.RarityRendering;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

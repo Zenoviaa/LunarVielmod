@@ -1,4 +1,4 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Core;
 using Stellamod.Helpers;
 using System.Collections.Generic;
 using Terraria;

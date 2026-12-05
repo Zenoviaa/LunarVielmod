@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.TitleSystem;
+using Stellamod.Core.TitleSystem;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Biomes
+namespace Stellamod.Core.Biomes
 {
    
     public abstract class BaseUrdveilBiome : ModBiome

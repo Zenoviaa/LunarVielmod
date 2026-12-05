@@ -4,7 +4,7 @@ using System.Diagnostics;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Rendering.RTs;
+namespace Stellamod.Core.Rendering.RTs;
 
 
 [Autoload(Side = ModSide.Client)]

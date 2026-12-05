@@ -1,11 +1,11 @@
 ﻿using Newtonsoft.Json.Linq;
 using ReLogic.Peripherals.RGB;
 using Stellamod.Assets;
-using Stellamod.Common.ConsoleMenu;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.ConsoleMenu;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Effects;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core.Effects;
+using Stellamod.Core.Rendering.RTs;
 using Stellamod.Effects.RoyalMagic;
 using System;
 using Terraria;

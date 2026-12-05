@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Content.Areas.Collosseum.WeaponsCL;
 using Stellamod.Content.Scrolls.Projectiles;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

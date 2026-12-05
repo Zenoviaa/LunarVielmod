@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
 using Stellamod.Helpers;
 
-namespace Stellamod.Common.Effects.Trails
+namespace Stellamod.Core.Effects.Trails
 {
     public class MoonIceTrailer : Trailer
     {

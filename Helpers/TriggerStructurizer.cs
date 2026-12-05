@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.TriggersSystem;
+﻿using Stellamod.Core.TriggersSystem;
 using System.IO;
 using Terraria;
 using Terraria.ModLoader;

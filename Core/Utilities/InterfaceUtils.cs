@@ -2,7 +2,7 @@
 using Terraria.GameInput;
 using Terraria.UI;
 
-namespace Stellamod.Common.Utilities
+namespace Stellamod.Core.Utilities
 {
     public static class InterfaceUtils
     {

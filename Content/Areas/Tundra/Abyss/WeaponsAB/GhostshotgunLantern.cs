@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.GunSystem;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core.GunSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;

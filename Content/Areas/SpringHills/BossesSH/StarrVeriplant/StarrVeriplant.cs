@@ -2,10 +2,10 @@
 using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia.Hands;
 using Stellamod.Content.Areas.Collosseum.BossesCL.EliteCommander.Projectiles;
 using Stellamod.Content.Areas.SpringHills.BossesSH.StarrVeriplant.Projectiles;
-using Stellamod.Common;
-using Stellamod.Common.Camera;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Utilities;
+using Stellamod.Core;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

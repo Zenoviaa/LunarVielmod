@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.DungeonGeneration;
+﻿using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Tiles;
 using Stellamod.Tiles.Veil;
 using Stellamod.TilesNew.MothlightTiles;

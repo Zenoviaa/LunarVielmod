@@ -2,11 +2,11 @@
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Items.Materials;

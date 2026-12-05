@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Pixelation;
 using System;
 using System.Collections.Generic;
 using System.Linq;

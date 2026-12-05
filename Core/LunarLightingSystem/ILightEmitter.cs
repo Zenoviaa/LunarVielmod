@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 
-namespace Stellamod.Common.LunarLightingSystem
+namespace Stellamod.Core.LunarLightingSystem
 {
     public interface ILightEmitter
     {

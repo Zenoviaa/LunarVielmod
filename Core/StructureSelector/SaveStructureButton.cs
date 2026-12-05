@@ -9,7 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Common.StructureSelector
+namespace Stellamod.Core.StructureSelector
 {
     public class SaveStructureButton : UIPanel
     {

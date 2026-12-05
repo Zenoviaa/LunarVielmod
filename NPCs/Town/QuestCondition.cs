@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.QuestSystem;
 using Stellamod.Content.Quests.OldManQuest;
 using Terraria;
 using Terraria.ModLoader;

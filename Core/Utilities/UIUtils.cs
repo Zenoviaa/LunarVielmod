@@ -1,11 +1,11 @@
-﻿using Stellamod.Common.StaminaSystem;
+﻿using Stellamod.Core.StaminaSystem;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public static class UIUtils
 {

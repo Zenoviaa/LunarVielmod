@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
-using Stellamod.Common.WeaponUpgrade.UI;
-using Stellamod.Common;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core.WeaponUpgrade.UI;
+using Stellamod.Core;
 using System;
 using System.Collections.Generic;
 using Terraria;

@@ -1,10 +1,10 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Items.Ores;

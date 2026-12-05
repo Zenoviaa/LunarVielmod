@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common;
-using Stellamod.Common.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Astar;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Astar;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

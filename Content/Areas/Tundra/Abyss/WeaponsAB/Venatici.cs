@@ -1,11 +1,11 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Particles;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Dusts;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

@@ -1,11 +1,11 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
 using Stellamod.Content.Biomes;
-using Stellamod.Common;
-using Stellamod.Common.Backgrounds;
-using Stellamod.Common.LunarLightingSystem;
-using Stellamod.Common.Palettes;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core;
+using Stellamod.Core.Backgrounds;
+using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Core.Palettes;
+using Stellamod.Core.Rendering.RTs;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;

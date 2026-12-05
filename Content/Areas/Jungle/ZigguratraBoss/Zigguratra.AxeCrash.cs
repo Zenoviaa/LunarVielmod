@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Jungle.ZigguratraBoss.Projectiles;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Camera;
-using Stellamod.Common.Particles;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

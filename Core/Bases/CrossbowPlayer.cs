@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using ReLogic.Content;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.StaminaSystem;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public class CrossbowPlayer : ModPlayer
     {

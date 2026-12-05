@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Particles;
-using Stellamod.Common.SwingSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Particles;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

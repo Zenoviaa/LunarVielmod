@@ -1,5 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.Areas;
+using Stellamod.Core;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;

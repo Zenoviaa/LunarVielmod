@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Fable;
 using Stellamod.Content.Areas.SpringHills;
 using Stellamod.Content.Gores.Foreground;
-using Stellamod.Common.Foreground;
+using Stellamod.Core.Foreground;
 using Stellamod.Visual.Particles;
 using Stellamod.WorldG;
 using System;

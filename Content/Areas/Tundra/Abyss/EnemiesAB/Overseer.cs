@@ -1,10 +1,10 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Animations;
-using Stellamod.Common.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.Animations;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.WondrousDarkspace.WeaponsWD;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

@@ -1,7 +1,7 @@
 ﻿using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public class EndCaptureEdit : ModSystem
 {

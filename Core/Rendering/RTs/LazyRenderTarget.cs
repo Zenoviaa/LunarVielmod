@@ -1,7 +1,7 @@
 ﻿using System;
 using Terraria;
 
-namespace Stellamod.Common.Rendering.RTs;
+namespace Stellamod.Core.Rendering.RTs;
 
 /// <summary>
 /// Provides a lazyly loaded render target that will not be reused, useful for things that don't render every frame or need to persist between frames

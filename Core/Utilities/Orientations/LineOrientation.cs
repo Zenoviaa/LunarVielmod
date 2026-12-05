@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 /// <summary>
 /// Allows for iterating over points on a straight line

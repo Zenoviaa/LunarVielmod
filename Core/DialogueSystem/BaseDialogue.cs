@@ -1,9 +1,9 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.DialogueTowning;
+using Stellamod.Core.DialogueTowning;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.DialogueSystem
+namespace Stellamod.Core.DialogueSystem
 {
     public class Speaking : ModBuff
     {

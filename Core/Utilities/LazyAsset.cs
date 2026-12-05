@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public class LazyAsset<T>
     where T : class 

@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.Effects;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.SwingSystem;
+﻿using Stellamod.Core.Effects;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.SwingSystem;
 using System;
 using System.IO;
 using Terraria;
@@ -10,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public abstract class BaseSafunaiProjectile : ModProjectile
     {

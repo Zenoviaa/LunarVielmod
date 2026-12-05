@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Terraria;
 
 namespace Stellamod.Effects.GothinFlames;

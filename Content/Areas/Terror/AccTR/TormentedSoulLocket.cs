@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.SummonerSystem;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Items;
 using Stellamod.Projectiles;

@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.ModLoader.UI.Elements;
 
-namespace Stellamod.Common.TriggersSystem.Triggers
+namespace Stellamod.Core.TriggersSystem.Triggers
 {
     public class BossSpawnTrigger :
         Trigger,

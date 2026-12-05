@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;

@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core;
 using System;
 
 namespace Stellamod.Content.Rendering;

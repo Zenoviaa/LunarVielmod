@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.HealthbarSystem;
+using Stellamod.Core.HealthbarSystem;
 using Stellamod.Content.Areas.SpecialTiles.EffectTiles;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.TitleSystem;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.TitleSystem;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common;
+namespace Stellamod.Core;
 
 public enum BossLevel : byte
 {

@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.SwingSystem;
+﻿using Stellamod.Core.SwingSystem;
 using System;
 using Terraria;
 
-namespace Stellamod.Common.Bases;
+namespace Stellamod.Core.Bases;
 
 /// <summary>
 /// A collection of functions to help build sword swings

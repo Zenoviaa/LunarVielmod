@@ -1,5 +1,5 @@
 using Microsoft.Xna.Framework;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 
 using Stellamod.Helpers;
 using Terraria;

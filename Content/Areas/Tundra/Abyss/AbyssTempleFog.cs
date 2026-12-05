@@ -1,11 +1,11 @@
-﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Stellamod.Content.Biomes;
-using Stellamod.Common.DungeonFogSystem;
+﻿using Stellamod.Content.Biomes;
+using Stellamod.Core.DungeonFogSystem;
 using Stellamod.WorldG;
 using System.Collections.Generic;
 using Terraria;
 
 namespace Stellamod.Content.Areas.Tundra.Abyss;
+
 public class AbyssTempleFog : DungeonFogType
 {
     private float _alpha;

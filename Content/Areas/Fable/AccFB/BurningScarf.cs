@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Assets;
-using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.CommonMaterials;
 using Terraria;
 using Terraria.Audio;

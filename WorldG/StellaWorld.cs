@@ -1,5 +1,5 @@
 ﻿using ReLogic.Utilities;
-using Stellamod.Common.DungeonGeneration;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.Areas.Collosseum.TilesCL;
 using Stellamod.Content.Areas.Fable.TilesFB;
@@ -11,8 +11,8 @@ using Stellamod.Content.Areas.Underground.TilesUG;
 using Stellamod.Content.Areas.WaterSide.TilesWS;
 using Stellamod.Content.Areas.WorldsEnd.TilesWE;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.RibbonSystem;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.RibbonSystem;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Items.Accessories.AlcadChests;
 using Stellamod.Items.Armors.Windmillion;
 using Stellamod.Items.Consumables;

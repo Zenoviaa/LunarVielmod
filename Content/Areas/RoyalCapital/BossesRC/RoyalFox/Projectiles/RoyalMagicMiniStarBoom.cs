@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;

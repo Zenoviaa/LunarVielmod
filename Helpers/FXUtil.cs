@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.ScreenEffectsSystem;
+﻿using Stellamod.Core.ScreenEffectsSystem;
 using Stellamod.Content.Areas.PunkerTown.BossesPT.Steamroller;
-using Stellamod.Common.Camera;
-using Stellamod.Common.Palettes;
-using Stellamod.Common.Particles;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.Palettes;
+using Stellamod.Core.Particles;
 using Stellamod.Effects.ScreenRipples;
 using Stellamod.Visual.Particles;
 using Terraria;

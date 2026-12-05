@@ -1,15 +1,15 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering.RTs;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.WallBackgroundSystem
+namespace Stellamod.Core.WallBackgroundSystem
 {
     public class MaskedWallDrawLayer
     {

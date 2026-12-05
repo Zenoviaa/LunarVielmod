@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Biomes;
+using Stellamod.Core.Biomes;
 using System;
 using System.Collections.Generic;
 using System.Linq;

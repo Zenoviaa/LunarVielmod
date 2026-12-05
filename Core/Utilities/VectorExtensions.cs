@@ -2,7 +2,7 @@
 using Terraria;
 using static Terraria.NPC.NPCNameFakeLanguageCategoryPassthrough;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public static class VectorExtensions
 {

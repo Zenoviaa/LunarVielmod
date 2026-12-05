@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.LunarLightingSystem;
+using Stellamod.Core.LunarLightingSystem;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common
+namespace Stellamod.Core
 {
     public interface IPostProcessingPass
     {

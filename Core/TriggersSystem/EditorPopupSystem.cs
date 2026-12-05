@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Common.TriggersSystem
+namespace Stellamod.Core.TriggersSystem
 {
     [Autoload(Side = ModSide.Client)]
     public class EditorPopupSystem : BaseUISystem

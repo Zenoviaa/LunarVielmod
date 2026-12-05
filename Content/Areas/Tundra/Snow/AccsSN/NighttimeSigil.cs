@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.PlayerLevelingSystem;
+﻿using Stellamod.Core.PlayerLevelingSystem;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

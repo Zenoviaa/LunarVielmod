@@ -1,8 +1,8 @@
-using Stellamod.Common.ArmorReforge;
-using Stellamod.Common.BossBannerSystem;
-using Stellamod.Common.QuestSystem;
-using Stellamod.Common.DialogueSystem;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ArmorReforge;
+using Stellamod.Core.BossBannerSystem;
+using Stellamod.Core.QuestSystem;
+using Stellamod.Core.DialogueSystem;
+using Stellamod.Core.ZTileSystem;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Localization;

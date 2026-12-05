@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
-using Stellamod.Common;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core;
 using Stellamod.Helpers;
 
 using System;

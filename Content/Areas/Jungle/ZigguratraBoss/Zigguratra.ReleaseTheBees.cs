@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.Jungle.ZigguratraBoss.Projectiles;
-using Stellamod.Common;
+using Stellamod.Core;
 using System;
 using System.Collections.Generic;
 using Terraria;

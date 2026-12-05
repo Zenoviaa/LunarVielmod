@@ -1,7 +1,7 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Astar;
-using Stellamod.Common.InverseKinematics;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Astar;
+using Stellamod.Core.InverseKinematics;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.Items.MoonlightMagic.Elements;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

@@ -1,7 +1,7 @@
 ﻿using Terraria.UI;
 
 
-namespace Stellamod.Common.TitleSystem
+namespace Stellamod.Core.TitleSystem
 {
     public class TitleCardUIState : UIState
     {

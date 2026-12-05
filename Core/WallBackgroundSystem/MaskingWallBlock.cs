@@ -3,7 +3,7 @@ using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.WallBackgroundSystem
+namespace Stellamod.Core.WallBackgroundSystem
 {
     public class MaskingWallBlock : ModItem
     {

@@ -1,16 +1,16 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Areas.WaterSide.KingJellyfishBoss;
-using Stellamod.Common.Effects;
+using Stellamod.Core.Effects;
 using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Stellamod.Common.Shaders.PrimitiveTrailManager;
+using static Stellamod.Core.Shaders.PrimitiveTrailManager;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public static class PixelPrimitiveCircleFactory
 {

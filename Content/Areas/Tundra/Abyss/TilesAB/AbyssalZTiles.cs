@@ -1,6 +1,6 @@
 ﻿using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ZTileSystem;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

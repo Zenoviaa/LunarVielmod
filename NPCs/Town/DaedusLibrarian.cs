@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.Fable.BossesFB.DaedusTheDevoted;
 using Stellamod.Content.Areas.Shop.ItemsShop;
 using Stellamod.Content.Areas.Tundra.Snow.WeaponsSN;
-using Stellamod.Common;
-using Stellamod.Common.Utilities;
+using Stellamod.Core;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Items.Weapons.Mage.Tomes;
 using System;

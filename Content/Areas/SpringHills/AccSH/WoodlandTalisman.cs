@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Items.Accessories;
 using Terraria;
 using Terraria.Audio;

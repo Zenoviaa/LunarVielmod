@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.MagicSystem.UI;
+﻿using Stellamod.Core;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.MagicSystem.UI;
 using Stellamod.Content.Items.MoonlightMagic.Elements;
 using System.Collections.Generic;
 using System.IO;

@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia.Hands;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;

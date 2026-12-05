@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.Players;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.Players;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Visual.Explosions;
@@ -9,7 +9,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public enum MeleeWeaponType
     {

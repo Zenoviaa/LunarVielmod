@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
 using System;
 using Terraria;
 using Terraria.ID;

@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace Stellamod.Common.Effects
+namespace Stellamod.Core.Effects
 {
     public class MistShader : Shader
     {

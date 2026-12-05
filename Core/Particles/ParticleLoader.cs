@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Stellamod.Common.Particles
+namespace Stellamod.Core.Particles
 {
     public class ParticleLoader
     {

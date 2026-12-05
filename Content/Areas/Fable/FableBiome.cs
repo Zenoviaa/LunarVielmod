@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Ishtar;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Biomes;
-using Stellamod.Common.LunarLightingSystem;
+using Stellamod.Core.Biomes;
+using Stellamod.Core.LunarLightingSystem;
 using Terraria;
 using Terraria.Graphics.Capture;
 using Terraria.Graphics.Effects;

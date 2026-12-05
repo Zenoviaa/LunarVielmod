@@ -1,7 +1,7 @@
 ﻿using Stellamod.Helpers;
 using Terraria;
 
-namespace Stellamod.Common.LunarLightingSystem
+namespace Stellamod.Core.LunarLightingSystem
 {
     public class ShadowMap
     {

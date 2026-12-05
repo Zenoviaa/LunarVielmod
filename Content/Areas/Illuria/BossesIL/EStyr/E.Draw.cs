@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Animations;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
-using Stellamod.Common;
+using Stellamod.Core.Animations;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
+using Stellamod.Core;
 using Terraria;
 using Terraria.ModLoader;
 

@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
-using Stellamod.Common.Camera;
+using Stellamod.Core.CameraHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;

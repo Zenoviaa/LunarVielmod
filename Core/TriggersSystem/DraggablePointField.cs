@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace Stellamod.Common.TriggersSystem
+namespace Stellamod.Core.TriggersSystem
 {
     public class DraggablePointField
     {

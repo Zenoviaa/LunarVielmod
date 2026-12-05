@@ -3,7 +3,7 @@ using Stellamod.Items;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common;
+namespace Stellamod.Core;
 
 public class VanillaCauldronEditions : ModSystem
 {

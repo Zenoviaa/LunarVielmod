@@ -1,6 +1,6 @@
 ﻿using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.Bases;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Projectiles.Paint;
 using Stellamod.Trailing;

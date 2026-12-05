@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.Particles;
-using Stellamod.Common.XixianFlaskSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.CommonMaterials;
 
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Items.Materials;
 using Stellamod.Items.Ores;
 using Stellamod.Visual.Particles;

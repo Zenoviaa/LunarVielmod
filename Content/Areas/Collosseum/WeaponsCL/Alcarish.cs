@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Effects.Trails;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Items.Ores;

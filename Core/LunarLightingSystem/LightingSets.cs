@@ -3,7 +3,7 @@ using Stellamod.Content.Areas.SpecialTiles.EffectTiles;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.LunarLightingSystem
+namespace Stellamod.Core.LunarLightingSystem
 {
     public class LightingSets : ModSystem 
     {

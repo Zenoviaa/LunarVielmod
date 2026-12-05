@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.Foreground;
+using Stellamod.Core.Foreground;
 using Terraria;
 
 namespace Stellamod.Backgrounds

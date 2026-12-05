@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Effects;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Effects;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

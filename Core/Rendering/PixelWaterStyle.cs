@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public abstract class PixelWaterStyle : ModType
 {

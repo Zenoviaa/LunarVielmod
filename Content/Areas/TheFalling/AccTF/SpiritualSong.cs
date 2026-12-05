@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Items;
 using Terraria;
 using Terraria.ModLoader;

@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 
-namespace Stellamod.Common.InverseKinematics
+namespace Stellamod.Core.InverseKinematics
 {
     public class ArmatureV2
     {

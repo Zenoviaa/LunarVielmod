@@ -1,18 +1,11 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
-using Stellamod.Helpers;
+﻿using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using Terraria;
 using Terraria.ModLoader;
-using static ReLogic.Peripherals.RGB.Corsair.CorsairDeviceGroup;
-using static Stellamod.Common.AssetReferences.Assets.NoiseTextures;
 
-namespace Stellamod.Common.WindLineSystem
+namespace Stellamod.Core.WindLineSystem
 {
     public class WindLine
     {
@@ -28,7 +21,7 @@ namespace Stellamod.Common.WindLineSystem
         }
     }
 
-    [Autoload(Side =ModSide.Client)]
+    [Autoload(Side = ModSide.Client)]
     public class WindLineRenderer : ModSystem
     {
         private WindLine[] _windLines;

@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.Audio;
 
-namespace Stellamod.Common.SwingSystem;
+namespace Stellamod.Core.SwingSystem;
 
 public class OvalSwing : ISwing
 {

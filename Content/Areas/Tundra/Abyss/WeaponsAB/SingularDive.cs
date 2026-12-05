@@ -1,10 +1,10 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System;

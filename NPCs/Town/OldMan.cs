@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
-using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Content.Quests.OldManQuest;
 using Stellamod.Items.Weapons.Melee.Swords;
 using Stellamod.Items.Weapons.Ranged;

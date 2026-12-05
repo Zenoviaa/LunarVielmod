@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.DungeonFogSystem;
+namespace Stellamod.Core.DungeonFogSystem;
 
 
 public record struct DungeonFog(Rectangle rectangle, float alpha);

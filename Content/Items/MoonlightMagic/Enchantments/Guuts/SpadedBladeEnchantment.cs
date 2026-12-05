@@ -11,9 +11,9 @@ using Terraria;
 using Microsoft.Xna.Framework;
 using Stellamod.Projectiles.Paint;
 using Stellamod.Trails;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.ProjectileHelpers;
 using Terraria.Audio;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using Stellamod.Content.Dusts;
 
 namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Guuts

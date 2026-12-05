@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common;
+using Stellamod.Core;
 using Terraria;
 using Terraria.ModLoader;
 namespace Stellamod.Content.Dusts

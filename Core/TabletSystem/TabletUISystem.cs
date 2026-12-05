@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core.Rendering.RTs;
 using Stellamod.UI;
 using System.Collections.Generic;
 using Terraria;
@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Common.TabletSystem;
+namespace Stellamod.Core.TabletSystem;
 
 [Autoload(Side = ModSide.Client)]
 public class TabletUISystem : BaseUISystem

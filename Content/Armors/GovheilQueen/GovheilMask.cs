@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.MagicSystem.UI;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.MagicSystem.UI;
 using Stellamod.Content.Items.MoonlightMagic;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using Stellamod.UI;
 using System.Collections.Generic;
 using Terraria;

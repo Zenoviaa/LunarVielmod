@@ -2,11 +2,11 @@
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common;
-using Stellamod.Common.Camera;
-using Stellamod.Common.Rendering.RTs;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Trails;
 using System;

@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
-using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Content.Areas.Tundra.Snow.AccsSN;
 using Stellamod.Content.Dialogue;

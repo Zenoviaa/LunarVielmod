@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Pixelation;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;
@@ -75,7 +75,7 @@ public class Sparklemist : ModProjectile
         if (Main.rand.NextBool(3))
         {
             Color randomColor = DrawUtilities.InterpolateColorArray(Main.rand.NextFloat(0f, 1f), Color.SkyBlue, Color.DarkBlue, Color.Violet, Color.White);
-            PS.Sparklemist.Spawn(Common.Particles.Sparklemist.Data.Default with
+            PS.Sparklemist.Spawn(Core.Particles.Sparklemist.Data.Default with
             {
                 position = Projectile.Center + Main.rand.NextVector2Circular(64, 64),
                 velocity = Main.rand.NextVector2Circular(3, 3),

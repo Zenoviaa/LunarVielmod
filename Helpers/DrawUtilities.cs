@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Effects;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Effects;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Gores;
 using System;
 using System.Collections.Generic;

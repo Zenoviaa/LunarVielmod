@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Buffs.Minions;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Areas.Illuria.ArmorsIL;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Effects;
+using Stellamod.Core.Effects;
 using Stellamod.Helpers;
 using Stellamod.Trailing;
 using Stellamod.Trails;

@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.MagicSystem.UI;
+using Stellamod.Core.MagicSystem.UI;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI.Elements;
 
-namespace Stellamod.Common.ZTileSystem.UI;
+namespace Stellamod.Core.ZTileSystem.UI;
 
 /// <summary>
 /// Creates a menu of all the items in the mod

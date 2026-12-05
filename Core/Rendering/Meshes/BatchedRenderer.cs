@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Rendering.Meshes;
+namespace Stellamod.Core.Rendering.Meshes;
 
 /// <summary>
 /// Allows for more control over rendering, for projectiles that are spammed this provides easy batching between projectiles for example

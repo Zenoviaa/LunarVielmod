@@ -1,5 +1,5 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.TileOverlaySystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.TileOverlaySystem;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;

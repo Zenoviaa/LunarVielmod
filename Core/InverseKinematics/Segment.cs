@@ -5,7 +5,7 @@ using System;
 using System.Diagnostics;
 using Terraria;
 
-namespace Stellamod.Common.InverseKinematics
+namespace Stellamod.Core.InverseKinematics
 {
     public class Segment
     {

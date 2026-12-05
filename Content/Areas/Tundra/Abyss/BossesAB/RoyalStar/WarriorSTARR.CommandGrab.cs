@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Projectiles;
-using Stellamod.Common;
-using Stellamod.Common.Camera;
+using Stellamod.Core;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

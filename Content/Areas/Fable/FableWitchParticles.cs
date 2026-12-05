@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.Backgrounds;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.Backgrounds;
 using System;
 using Terraria;
 using Terraria.Graphics.Effects;

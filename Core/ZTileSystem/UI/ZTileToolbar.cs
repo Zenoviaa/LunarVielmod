@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Text;
@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 
-namespace Stellamod.Common.ZTileSystem.UI
+namespace Stellamod.Core.ZTileSystem.UI
 {
     public class ZTileSlider : UIPanel
     {

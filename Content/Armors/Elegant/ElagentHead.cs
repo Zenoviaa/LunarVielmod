@@ -1,10 +1,10 @@
 using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.XixianFlaskSystem;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.Areas.SpringHills.AccSH;
 using Stellamod.Content.Special.DeadRomancesExcalibur;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

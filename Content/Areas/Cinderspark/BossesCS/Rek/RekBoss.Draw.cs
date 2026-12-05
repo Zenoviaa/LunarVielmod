@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
-using Stellamod.Common.InverseKinematics;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core.InverseKinematics;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Effects.RoyalMagic;

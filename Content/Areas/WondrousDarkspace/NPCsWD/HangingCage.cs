@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Biomes;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Pixelation;
 using System;
 using System.Collections.Generic;
 using Terraria;

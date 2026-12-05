@@ -1,12 +1,12 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Biomes;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Utilities;
 using Stellamod.Effects.Darkspace;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;

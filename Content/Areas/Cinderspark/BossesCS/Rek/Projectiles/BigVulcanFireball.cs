@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.ProjectileHelpers;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;

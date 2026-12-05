@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.ProjectileHelpers;
+namespace Stellamod.Core.ProjectileHelpers;
 
 [Flags]
 public enum DebuffFlags

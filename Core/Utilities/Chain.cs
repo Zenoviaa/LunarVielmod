@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 /// <summary>
 /// Simulates very basic verlet integration for a set of points, it resolves from back to front

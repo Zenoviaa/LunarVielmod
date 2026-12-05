@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace Stellamod.Common.Utilities
+namespace Stellamod.Core.Utilities
 {
     public static class RegexHelper
     {

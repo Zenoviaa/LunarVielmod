@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;

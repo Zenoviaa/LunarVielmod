@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Biomes;
-using Stellamod.Common.Backgrounds;
+using Stellamod.Core.Backgrounds;
 using Terraria;
 
 namespace Stellamod.Backgrounds;

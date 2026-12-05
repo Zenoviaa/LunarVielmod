@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core.Pixelation;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public interface IDrawBatch
 {

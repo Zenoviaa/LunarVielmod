@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
 using ReLogic.Content;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using System.Diagnostics;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Backgrounds;
+namespace Stellamod.Core.Backgrounds;
 
 public static class BackgroundHelper
 {

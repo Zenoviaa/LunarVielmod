@@ -1,10 +1,9 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -13,8 +12,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static ReLogic.Peripherals.RGB.Corsair.CorsairDeviceGroup;
-using static Stellamod.Common.AssetReferences.Assets.NoiseTextures;
 
 namespace Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 
@@ -46,7 +43,7 @@ public class HarpisEggTrailRenderer : ModSystem
     {
 
         orig();
-  
+
         //throw new NotImplementedException();
     }
     public float WidthFunction(float completionRatio)
@@ -81,19 +78,17 @@ public class HarpisEggTrailRenderer : ModSystem
         for (var i = 0; i < Projectiles.Count; i++)
         {
             var proj = Main.projectile[Projectiles[i]];
-           // batch.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, ColorFunction, WidthFunction, proj.Size * 0.5F));
+            // batch.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, ColorFunction, WidthFunction, proj.Size * 0.5F));
             batch2.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, DashTrailColorFunction, DashTrailWidthFunction, proj.Size * 0.5F));
         }
 
         int primCount = batch.Count / 2;
 
         var shader = BasicLaserAlphaShader.Instance;
-        //float alpha = MathHelper.Lerp(0.15F, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
-        float alpha = 0f;
         shader.InnerColor = Color.LightGray;
         shader.OuterColor = Color.DarkGray;
         shader.LaserTexture = AssetReferences.Assets.LaserTextures.Aura.Asset;
-      //  DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, shader);
+        //  DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, shader);
 
 
         BasicLaserShader laserShader = BasicLaserShader.Instance;
@@ -101,7 +96,7 @@ public class HarpisEggTrailRenderer : ModSystem
         laserShader.InnerColor = Color.White;
         laserShader.OuterColor = Color.DarkGray;
         DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch2.ToArray(), DrawUtilities.Indices, primCount, laserShader);
-      //  Projectiles.Clear();
+        //  Projectiles.Clear();
     }
     void DrawPixelTrails(GraphicsDevice gDevice)
     {
@@ -111,25 +106,23 @@ public class HarpisEggTrailRenderer : ModSystem
         {
             var proj = Main.projectile[Projectiles[i]];
             batch.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, ColorFunction, WidthFunction, proj.Size * 0.5F));
-     //       batch2.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, DashTrailColorFunction, DashTrailWidthFunction, proj.Size * 0.5F));
+            //       batch2.AddRange(DrawUtilities.PrepareSimpleTrailingNoSmoothing(proj.oldPos, DashTrailColorFunction, DashTrailWidthFunction, proj.Size * 0.5F));
         }
 
         int primCount = batch.Count / 2;
 
         var shader = BasicLaserAlphaShader.Instance;
-        //float alpha = MathHelper.Lerp(0.15F, 0f, EasingFunction.InOutSine((float)Projectile.timeLeft / 60f));
-        float alpha = 0f;
         shader.InnerColor = Color.LightGray;
         shader.OuterColor = Color.DarkGray;
         shader.LaserTexture = AssetReferences.Assets.LaserTextures.Aura.Asset;
-         DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, shader);
+        DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, shader);
 
 
         BasicLaserShader laserShader = BasicLaserShader.Instance;
         laserShader.LaserTexture = AssetManager.LaserTextures.SplittingTrail;
         laserShader.InnerColor = Color.White;
         laserShader.OuterColor = Color.DarkGray;
-   //     DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch2.ToArray(), DrawUtilities.Indices, primCount, laserShader);
+        //     DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch2.ToArray(), DrawUtilities.Indices, primCount, laserShader);
         Projectiles.Clear();
     }
 
@@ -184,16 +177,16 @@ public class InstantLightningStrike : ModProjectile
         {
             _lightningPower = 30;
         }
-  
+
         BeamLength = Projectile.velocity.Y;
         if (Timer == 2)
         {
             _lightningPower = 0.9f;
             _lightningTime = 0;
             //Sound Effect Goooo
-          //  SoundStyle lightningSoundStyle = new SoundStyle("Stellamod/Assets/Sounds/StormDragon_LightingZap");
-        //    lightningSoundStyle.PitchVariance = 0.1f;
-      //      SoundEngine.PlaySound(lightningSoundStyle, Projectile.position);
+            //  SoundStyle lightningSoundStyle = new SoundStyle("Stellamod/Assets/Sounds/StormDragon_LightingZap");
+            //    lightningSoundStyle.PitchVariance = 0.1f;
+            //      SoundEngine.PlaySound(lightningSoundStyle, Projectile.position);
 
 
             Vector2 direction = Projectile.velocity.SafeNormalize(Vector2.Zero);
@@ -511,11 +504,11 @@ public class HarpisEggBird : ModProjectile,
     {
         base.AI();
         Timer++;
-        if(Timer % 15 == 0)
+        if (Timer % 15 == 0)
         {
             HarpisCommon.MakeFeatherParticle(Projectile.Center, MRand.NextVector2Circular(2, 2));
         }
- 
+
         if (Timer < 60)
         {
             Projectile.velocity *= 0.96F;
@@ -714,11 +707,11 @@ public class HarpisEgg : ModProjectile,
 
 
         var ratio = Timer / ArcTime;
-        if(ratio > 0.25f)
+        if (ratio > 0.25f)
         {
             Projectile.hostile = true;
         }
-        if(ratio >= 0.5f)
+        if (ratio >= 0.5f)
         {
             Projectile.tileCollide = true;
         }
@@ -729,9 +722,9 @@ public class HarpisEgg : ModProjectile,
         pos.Y += arcUp;
         Projectile.Center = pos;
         var t = pos.ToTileCoordinates();
-        
-    
-        if(Timer >= ArcTime)
+
+
+        if (Timer >= ArcTime)
         {
             Projectile.velocity = (Projectile.position - Projectile.oldPosition);
             _freeFall = true;
@@ -739,7 +732,7 @@ public class HarpisEgg : ModProjectile,
         if ((Timer >= ArcTime && IsFake) || MoonUtils.QuickSolid(t.X, t.Y))
             Projectile.Kill();
     }
-    
+
     void AI_NormalVelocity()
     {
         Timer++;
@@ -757,7 +750,7 @@ public class HarpisEgg : ModProjectile,
     void BurstIntoBirds()
     {
         SoundEngine.PlaySound(SoundID.DD2_WyvernHurt, Projectile.Center);
-        for(var i= 0; i < 16; i++)
+        for (var i = 0; i < 16; i++)
         {
             var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
             var vel = (pos - Projectile.Center) * 0.04f;
@@ -803,7 +796,7 @@ public class HarpisEgg : ModProjectile,
             fac.speedRange *= 2;
             FXUtil.ShakeCamera(Projectile.Center, 1024, 8);
         }
- 
+
         fac.scaleRange *= 0.4F;
         ParticleUtils.CreateSwirlingDustCircle(fac);
     }

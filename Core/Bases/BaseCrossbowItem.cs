@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases;
+namespace Stellamod.Core.Bases;
 
 public struct MagicCircle
 {

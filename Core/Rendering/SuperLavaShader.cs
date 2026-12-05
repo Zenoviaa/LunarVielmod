@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Terraria;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public class SuperLavaShader : CrystalShader<SuperLavaShader>
 {

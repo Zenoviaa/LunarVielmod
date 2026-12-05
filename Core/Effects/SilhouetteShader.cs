@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Common.Effects
+﻿namespace Stellamod.Core.Effects
 {
     public class SilhouetteShader : Shader
     {

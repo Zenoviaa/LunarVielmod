@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public abstract class AbstractMaterial : IDrawBatch
 {

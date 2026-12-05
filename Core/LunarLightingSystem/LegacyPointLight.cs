@@ -2,12 +2,12 @@
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.LunarLightingSystem
+namespace Stellamod.Core.LunarLightingSystem
 {
 
     public class LegacyPointLight

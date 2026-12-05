@@ -1,8 +1,8 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.WondrousDarkspace.PrismadolphBoss.Projectiles;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
 using System;
 using System.IO;
 using Terraria;

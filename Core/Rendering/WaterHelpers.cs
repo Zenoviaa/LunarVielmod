@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.GameContent.Drawing;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public static class WaterHelpers
 {

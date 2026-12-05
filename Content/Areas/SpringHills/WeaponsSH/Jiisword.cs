@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.RarityRendering;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Effects;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.SwingSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.RarityRendering;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Effects;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Trailing;
 using Terraria;
 using Terraria.Audio;

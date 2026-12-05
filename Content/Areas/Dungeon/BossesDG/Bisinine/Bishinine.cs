@@ -1,11 +1,11 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Animations;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Animations;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Dungeon.BossesDG.Bisinine.Projectiles;
 using Stellamod.Content.Dusts;
-using Stellamod.Common;
-using Stellamod.Common.Camera;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using System.IO;

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.NPCHelpers;
+﻿using Stellamod.Core.NPCHelpers;
 using System;
 using Terraria;
 using Terraria.ID;

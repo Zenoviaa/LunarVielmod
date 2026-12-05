@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.ZTileSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.ZTileSystem;
 using Terraria;
 using Terraria.ID;
 

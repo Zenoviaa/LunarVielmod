@@ -1,6 +1,6 @@
 ﻿using Terraria;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public static partial class CombatUtil
 {

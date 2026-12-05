@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Buffs;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.Audio;

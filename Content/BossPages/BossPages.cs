@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.BossBannerSystem;
+﻿using Stellamod.Core.BossBannerSystem;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Skullrunner;
 using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia;
 using Stellamod.Content.Areas.Collosseum.BossesCL.EliteCommander;

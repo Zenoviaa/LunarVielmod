@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ArmorRework;
+﻿using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Achievements;
 using Stellamod.Content.Items.MoonlightMagic;
 using System.IO;
@@ -7,7 +7,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Common.PlayerLevelingSystem;
+namespace Stellamod.Core.PlayerLevelingSystem;
 
 
 

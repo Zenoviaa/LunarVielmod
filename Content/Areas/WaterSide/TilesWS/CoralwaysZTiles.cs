@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ZTileSystem;
+﻿using Stellamod.Core.ZTileSystem;
 
 namespace Stellamod.Content.Areas.WaterSide.TilesWS;
 

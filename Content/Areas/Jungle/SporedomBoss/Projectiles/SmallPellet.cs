@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core.Pixelation;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

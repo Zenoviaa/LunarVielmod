@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common;
-using Stellamod.Common.TabletSystem;
+using Stellamod.Core;
+using Stellamod.Core.TabletSystem;
 using Stellamod.Tiles;
 using Terraria;
 using Terraria.GameContent.Creative;

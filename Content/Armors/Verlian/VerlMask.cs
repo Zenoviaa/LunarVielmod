@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.ArmorRework;
-using Stellamod.Common.WeaponTypes;
+﻿using Stellamod.Core.ArmorRework;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

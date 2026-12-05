@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.TriggersSystem
+namespace Stellamod.Core.TriggersSystem
 {
     public class DraggablePoint : ModProjectile
     {

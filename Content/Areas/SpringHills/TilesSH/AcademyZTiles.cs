@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;

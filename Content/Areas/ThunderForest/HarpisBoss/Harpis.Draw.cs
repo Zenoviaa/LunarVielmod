@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;

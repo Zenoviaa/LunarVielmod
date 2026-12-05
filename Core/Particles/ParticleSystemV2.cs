@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Terraria;
@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.Common.Particles
+namespace Stellamod.Core.Particles
 {
     /// <summary>
     /// Manages drawing all particles to the screen

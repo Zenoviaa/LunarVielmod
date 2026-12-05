@@ -1,14 +1,14 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Text;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.ZTileSystem;
+namespace Stellamod.Core.ZTileSystem;
 
 public struct ZTileDrawParams
 {

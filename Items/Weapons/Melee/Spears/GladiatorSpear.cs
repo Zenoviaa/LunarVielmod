@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.Bases;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Items.Ores;
 using Stellamod.Projectiles.Spears;

@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Rendering.GenericEffects;
-using Stellamod.Common;
-using Stellamod.Common.Camera;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Pixelation;
 using System.IO;
 using Terraria;
 using Terraria.Audio;

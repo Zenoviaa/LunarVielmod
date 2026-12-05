@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 
-namespace Stellamod.Common.InverseKinematics
+namespace Stellamod.Core.InverseKinematics
 {
     public class Armature
     {

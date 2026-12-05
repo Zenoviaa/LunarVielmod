@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Particles;
+namespace Stellamod.Core.Particles;
 
 public static class LegacyParticleUtils
 {

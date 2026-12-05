@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 
 namespace Stellamod.Content.Areas.WaterSide.BossesWS;
 

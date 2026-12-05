@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.Fable.BossesFB.DaedusTheDevoted;
 using Stellamod.Content.Areas.Fable.BossesFB.JackTheScholar;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;

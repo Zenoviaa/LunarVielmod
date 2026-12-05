@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Backgrounds;
+using Stellamod.Core.Backgrounds;
 using System;
 using System.Collections.Generic;
 using System.Linq;

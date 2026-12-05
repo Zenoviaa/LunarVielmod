@@ -1,14 +1,11 @@
-using Microsoft.Xna.Framework;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Effects.Trails;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.SwingSystem;
-using Stellamod.Helpers;
+using Stellamod.Core;
 using Stellamod.Items;
-using Stellamod.Projectiles.Magic;
 using Stellamod.Trailing;
 using System;
 using System.Collections.Generic;
@@ -17,7 +14,6 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using static Stellamod.Common.LocalizationReferences.Mods.Stellamod.Projectiles;
 
 namespace Stellamod.Content.Areas.Fable.WeaponsFB;
 
@@ -81,7 +77,7 @@ public class LightSpandConstellation : ModProjectile
     Vector2[] GetPointsToConnectTo()
     {
         var points = new List<Vector2>();
-        foreach(var proj in ConstellationProjectiles)
+        foreach (var proj in ConstellationProjectiles)
         {
             points.Add(proj.Center);
         }
@@ -91,7 +87,7 @@ public class LightSpandConstellation : ModProjectile
     ref float Timer => ref Projectile.ai[0];
     ref float TimeToUse => ref Projectile.ai[1];
     ref float Seed => ref Projectile.ai[2];
-    float Easing => EasingFunction.InOutSine(Timer / (TimeToUse * 0.25f)) * EasingFunction.InOutSine((float)Projectile.timeLeft / (TimeToUse * 0.25f));
+    float Easing => EasingFunction.InOutSine(Timer / (TimeToUse * 0.25f)) * EasingFunction.InOutSine(Projectile.timeLeft / (TimeToUse * 0.25f));
     public override string Texture => AssetReferences.Assets.Textures.Fable.Items.LightSpandStarLine.KEY;
     public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
     {
@@ -116,25 +112,25 @@ public class LightSpandConstellation : ModProjectile
     public override void AI()
     {
         base.AI();
-        if(this.OwnedByLocalClient() && Seed == 0)
+        if (this.OwnedByLocalClient() && Seed == 0)
         {
             Seed = Main.rand.Next(0, 2140);
         }
-        if(Projectile.timeLeft > (int)TimeToUse)
+        if (Projectile.timeLeft > (int)TimeToUse)
         {
             Projectile.timeLeft = (int)TimeToUse;
         }
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             var summonSound = AssetReferences.Assets.Sounds.STARR.StarSummon.Asset with { PitchVariance = 0.5f, Volume = 0.125f };
             SoundEngine.PlaySound(summonSound, Projectile.position);
         }
-        foreach(var constellationProj in ConstellationProjectiles)
+        foreach (var constellationProj in ConstellationProjectiles)
         {
             constellationProj.ai[1] = 5;
         }
-        if(Timer >= TimeToUse)
+        if (Timer >= TimeToUse)
         {
             Projectile.Kill();
         }
@@ -163,7 +159,7 @@ public class LightSpandConstellation : ModProjectile
                 drawer.worldPosition = last;
                 drawer.rotation = rotation;
                 drawer.LeftCenterOrigin();
-                var scale = Vector2.Distance(last, current) / (float)drawer.Width;
+                var scale = Vector2.Distance(last, current) / drawer.Width;
                 drawer.scale.X = scale;
                 drawer.scale.Y = 0.72f;
                 drawer.scale.Y *= Easing;
@@ -184,7 +180,7 @@ public class LightSpandConstellation : ModProjectile
 
         PixelationManager.QueueSpritebatchDrawAction(DrawPixelated);
         return false;
-    //    return base.PreDraw(ref lightColor);
+        //    return base.PreDraw(ref lightColor);
     }
 }
 public class LightSpandStar : ModProjectile
@@ -200,7 +196,7 @@ public class LightSpandStar : ModProjectile
     {
         base.SetStaticDefaults();
         Projectile.SetTrailCacheLength(16);
-        
+
     }
 
     public override void SetDefaults()
@@ -218,18 +214,18 @@ public class LightSpandStar : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer % 16 == 0)
+        if (Timer % 16 == 0)
         {
             var pos = Projectile.Center + Main.rand.NextVector2Circular(32, 32);
             var vel = Main.rand.NextVector2Circular(1, 1);
             var d = Dust.NewDustPerfect(pos, DustID.GoldCoin, vel);
             d.noGravity = true;
         }
-        if(Glow > 0)
+        if (Glow > 0)
         {
             _glowing++;
             Glow--;
-          if(Glow <= 0)
+            if (Glow <= 0)
             {
                 Projectile.Kill();
             }
@@ -238,7 +234,7 @@ public class LightSpandStar : ModProjectile
         Projectile.velocity *= 0.92f;
         Projectile.velocity = Projectile.velocity.RotatedBy(0.02f);
         Projectile.rotation += Projectile.velocity.X * 0.05f;
-     
+
     }
 
     void DrawPixelated(SpriteBatch sb, Vector2 sp)
@@ -273,7 +269,7 @@ public class LightSpandStar : ModProjectile
     public override void OnKill(int timeLeft)
     {
         base.OnKill(timeLeft);
-        if(GlowTimer < 1)
+        if (GlowTimer < 1)
         {
             foreach (PositionVelocity posVel in new CircleOrientation(Projectile.Center, 8, 8))
             {
@@ -288,7 +284,7 @@ public class LightSpandStar : ModProjectile
             }
             return;
         }
-        foreach(PositionVelocity posVel in new CircleOrientation(Projectile.Center, 16, 8))
+        foreach (PositionVelocity posVel in new CircleOrientation(Projectile.Center, 16, 8))
         {
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -416,29 +412,29 @@ public class LightSpandSlash : BaseSwingProjectileV2
     {
         base.AI();
         outlineColor = Color.Lerp(Color.LightGoldenrodYellow, Color.Transparent, ExtraMath.Osc(0f, 0.5f, speed: 32));
-   
+
         //Every a swing, a tiny star expands outward from you and expands slightly
         //and sits there
         //Once you finally do the finishing move, you hold the sword up and connect a line between all of them which hits multiple times for a bit and destroys the stars
         if (this.OwnedByLocalClient() && ComboIndex == 4)
         {
-            if( Interpolant > 0.4f && !_projSpawned)
+            if (Interpolant > 0.4f && !_projSpawned)
             {
-                foreach(PositionVelocity posVel in new CircleOrientation(Owner.Center, 64, 8))
+                foreach (PositionVelocity posVel in new CircleOrientation(Owner.Center, 64, 8))
                 {
                     var firer = ProjFirer.From<LightSpandStar>(Projectile);
-        
+
                     firer.velocity = posVel.velocity.SafeNormalize(Vector2.Zero) * 32;
                     firer.position = Owner.Center;
                     firer.New();
                 }
-         
+
                 _projSpawned = true;
             }
 
         }
 
-        if(IsFinishingSwing())
+        if (IsFinishingSwing())
         {
             Projectile.velocity = -Vector2.UnitY;
             if (this.OwnedByLocalClient() && !_projSpawned && Interpolant > 0.3f)
@@ -526,9 +522,9 @@ public class LightSpandStaminaSlash : BaseSwingProjectileV2
     public override void AI()
     {
         base.AI();
-        if(ComboIndex == 0 && !_firedProj && this.OwnedByLocalClient() && Interpolant > 0.3f)
+        if (ComboIndex == 0 && !_firedProj && this.OwnedByLocalClient() && Interpolant > 0.3f)
         {
-            for(var i = 0; i < 14; i++)
+            for (var i = 0; i < 14; i++)
             {
                 var firer = ProjFirer.From<LightSpandStar>(Projectile);
                 firer.position = Owner.Center;

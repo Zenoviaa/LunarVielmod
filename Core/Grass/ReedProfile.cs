@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
-namespace Stellamod.Common.Grass
+namespace Stellamod.Core.Grass
 {
     public abstract class ReedProfile : ModTexturedType
     {

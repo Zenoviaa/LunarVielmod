@@ -1,4 +1,4 @@
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Items.MoonlightMagic;
 using Stellamod.Helpers;
 using System;

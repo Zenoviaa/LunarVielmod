@@ -1,11 +1,11 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Pixelation;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 [Autoload(Side = ModSide.Client)]
 public abstract class BasePixelPrimitiveRenderer : ModSystem

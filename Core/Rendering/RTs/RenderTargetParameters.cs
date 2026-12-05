@@ -1,7 +1,7 @@
 ﻿using System;
 using Terraria;
 
-namespace Stellamod.Common.Rendering.RTs;
+namespace Stellamod.Core.Rendering.RTs;
 
 file static class RTSizeHelper
 {

@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

@@ -3,7 +3,7 @@ using Stellamod.Assets.ContentReader.Pal;
 using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Palettes;
+namespace Stellamod.Core.Palettes;
 
 [Autoload(Side = ModSide.Client)]
 public class PaletteAssets : ModSystem

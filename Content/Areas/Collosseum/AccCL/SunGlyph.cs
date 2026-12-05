@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Palettes;
+using Stellamod.Core.Palettes;
 using Stellamod.Items;
 using Stellamod.Items.Ores;
 using Terraria;

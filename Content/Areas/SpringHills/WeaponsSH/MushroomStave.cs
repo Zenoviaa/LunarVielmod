@@ -1,12 +1,12 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.SummonerSystem;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
 
-using Stellamod.Common.Bases;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using System;

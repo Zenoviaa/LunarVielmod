@@ -1,11 +1,11 @@
 ﻿using MonoMod.Cil;
 using Stellamod.Assets;
-using Stellamod.Common.Metaballs;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Metaballs;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Rendering.RTs;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 [Autoload(Side = ModSide.Client)]
 public class MoonWaterSystem : ModSystem

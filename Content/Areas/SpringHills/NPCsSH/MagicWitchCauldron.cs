@@ -1,9 +1,9 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Achievements;
-using Stellamod.Common;
-using Stellamod.Common.LunarLightingSystem;
+using Stellamod.Core;
+using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Terraria;
 
-namespace Stellamod.Common.Astar;
+namespace Stellamod.Core.Astar;
 
 
 public struct Cell

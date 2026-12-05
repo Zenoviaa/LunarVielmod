@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.IgnitersNPowders;
+﻿using Stellamod.Core.IgnitersNPowders;
 using Stellamod.Projectiles;
 using Terraria.Audio;
 using Terraria.ModLoader;

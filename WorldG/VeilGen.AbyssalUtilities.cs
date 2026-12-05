@@ -4,7 +4,7 @@ using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
 using Stellamod.Content.Areas.Tundra.Abyss.WeaponsAB;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Items.Ores;
 using Stellamod.Items.Special.MinerLogs;
 using Stellamod.Items.Weapons.Ranged;

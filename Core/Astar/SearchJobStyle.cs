@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Common.Astar;
+﻿namespace Stellamod.Core.Astar;
 
 public enum SearchJobStyle
 {

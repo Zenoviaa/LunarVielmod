@@ -3,7 +3,7 @@ using System;
 using Terraria;
 using Terraria.ID;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public class SpearSwingStyle : BaseSwingStyle
     {

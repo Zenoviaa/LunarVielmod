@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Godrays;
-using Stellamod.Common.LunarLightingSystem;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Godrays;
+using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Gores;
 using System;
 using System.Collections.Generic;

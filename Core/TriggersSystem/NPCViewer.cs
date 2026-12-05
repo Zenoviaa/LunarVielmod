@@ -3,11 +3,11 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Common.BossBannerSystem;
-using Stellamod.Common.DevTools;
-using Stellamod.Common.ItemBrowser;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.StructureSelector;
+using Stellamod.Core.BossBannerSystem;
+using Stellamod.Core.DevTools;
+using Stellamod.Core.ItemBrowser;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.StructureSelector;
 using Stellamod.UI;
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,7 @@ using Terraria.ModLoader.UI.Elements;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Common.TriggersSystem;
+namespace Stellamod.Core.TriggersSystem;
 
 /// <summary>
 /// Setups a view that lets you look over a massive grid of items
@@ -203,7 +203,7 @@ public class NPCBrowserView : UIPanel
                 color = Color.Yellow;
             }
 
-            if(DevTools.spawnNPCType == item.type)
+            if(DevTools.DevTools.spawnNPCType == item.type)
             {
                 scale = 1.2f;
                 color = Color.Yellow;

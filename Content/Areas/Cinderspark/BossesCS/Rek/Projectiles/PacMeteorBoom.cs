@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ProjectileHelpers;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;
 using Terraria;

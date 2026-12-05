@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Bases;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Bases;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;

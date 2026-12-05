@@ -1,4 +1,4 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Core;
 using Terraria;
 using Terraria.Graphics.Effects;
 

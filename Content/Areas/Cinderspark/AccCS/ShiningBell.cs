@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ArmorReforge;
+﻿using Stellamod.Core.ArmorReforge;
 using Terraria;
 using Terraria.ModLoader;
 

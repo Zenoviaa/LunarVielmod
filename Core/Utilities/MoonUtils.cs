@@ -1,7 +1,7 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.MeteorHammerSystem;
-using Stellamod.Common.Astar;
-using Stellamod.Common.SwingSystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.MeteorHammerSystem;
+using Stellamod.Core.Astar;
+using Stellamod.Core.SwingSystem;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,7 +11,7 @@ using Terraria.Utilities;
 using Terraria.WorldBuilding;
 
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public struct SteinUppercutParameters
 {

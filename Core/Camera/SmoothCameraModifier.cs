@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Camera
+namespace Stellamod.Core.CameraHelpers
 {
     public class SmoothCameraModifier : ICameraModifier
     {

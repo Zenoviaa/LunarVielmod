@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets.ContentReader.Aseprite;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
-using Stellamod.Common.Camera;
-using Stellamod.Common.InverseKinematics;
-using Stellamod.Common.Particles;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.InverseKinematics;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

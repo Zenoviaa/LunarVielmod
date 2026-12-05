@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Pixelation;
 using System;
 using System.Diagnostics.Contracts;
 using System.IO;

@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Buffs;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.PunkerTown.BossesPT.Gothivia.Projectiles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Pixelation;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Helpers;
 using System;

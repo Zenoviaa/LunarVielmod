@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.TornadoRendering;
+﻿using Stellamod.Core.TornadoRendering;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public class DebugWand : ModItem
 {

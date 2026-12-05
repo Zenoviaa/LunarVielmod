@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Content.Dusts;
 using Stellamod.Helpers;
 

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.SwingSystem;
+﻿using Stellamod.Core.SwingSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;

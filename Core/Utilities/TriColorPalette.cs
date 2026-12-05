@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Common.Utilities;
+﻿namespace Stellamod.Core.Utilities;
 
 public readonly partial record struct TriColorPalette(Color primaryColor, Color secondaryColor, Color accent)
 {

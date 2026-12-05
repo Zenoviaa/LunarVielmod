@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.NPCHelpers;
-using Stellamod.Common.Particles;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Particles;
+using Stellamod.Core.ProjectileHelpers;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;

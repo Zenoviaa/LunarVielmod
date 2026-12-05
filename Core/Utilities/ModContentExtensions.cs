@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.ZTileSystem;
+﻿using Stellamod.Core.ZTileSystem;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 public static class ModContentExtensions
 {

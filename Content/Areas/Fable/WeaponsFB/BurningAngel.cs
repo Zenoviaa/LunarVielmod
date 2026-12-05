@@ -1,11 +1,11 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Common.Bases;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core.Bases;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Items;
 using System;
 using System.Collections.Generic;

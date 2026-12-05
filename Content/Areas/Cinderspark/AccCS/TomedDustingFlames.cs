@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Assets;
-using Stellamod.Common.IgnitersNPowders;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.IgnitersNPowders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Pixelation;
 using Stellamod.Effects.Generic;
 using Stellamod.Items;
 using Stellamod.Projectiles.IgniterExplosions;

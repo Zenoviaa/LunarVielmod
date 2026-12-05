@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common;
-using Stellamod.Common.Godrays;
-using Stellamod.Common.LunarLightingSystem;
-using Stellamod.Common.NPCHelpers;
+using Stellamod.Core.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Godrays;
+using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Core.NPCHelpers;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;

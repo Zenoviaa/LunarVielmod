@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
 using Terraria;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 /// <summary>
 /// Ice-y pixel water with little crystals in it

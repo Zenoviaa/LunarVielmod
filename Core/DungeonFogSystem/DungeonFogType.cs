@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.DungeonFogSystem;
+namespace Stellamod.Core.DungeonFogSystem;
 
 /// <summary>
 /// Implement this type to create a rectangle with fog around a certain area

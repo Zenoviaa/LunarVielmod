@@ -1,8 +1,8 @@
 using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.XixianFlaskSystem;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.XixianFlaskSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

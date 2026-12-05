@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Dialogue;
-using Stellamod.Common;
-using Stellamod.Common.DialogueSystem;
-using Stellamod.Common.TriggersSystem.Triggers;
+using Stellamod.Core;
+using Stellamod.Core.DialogueSystem;
+using Stellamod.Core.TriggersSystem.Triggers;
 using System;
 using System.Collections.Generic;
 using Terraria;

@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.BackgroundRendering;
+using Stellamod.Core.BackgroundRendering;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Backgrounds;
-using Stellamod.Common.Effects;
+using Stellamod.Core.Backgrounds;
+using Stellamod.Core.Effects;
 using System;
 using Terraria;
 using Terraria.ModLoader;

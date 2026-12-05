@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.UI;
-using Stellamod.Common.WeaponUpgrade.UI;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.UI;
+using Stellamod.Core.WeaponUpgrade.UI;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ using Terraria.ModLoader.UI;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Common.UI;
+namespace Stellamod.Core.UI;
 
 
 /// <summary>

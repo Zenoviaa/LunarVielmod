@@ -1,4 +1,4 @@
-﻿namespace Stellamod.Common.Utilities;
+﻿namespace Stellamod.Core.Utilities;
 
 public struct Outliner
 {

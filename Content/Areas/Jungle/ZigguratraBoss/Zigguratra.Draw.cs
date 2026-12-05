@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Animations;
-using Stellamod.Common;
+﻿using Stellamod.Core.Animations;
+using Stellamod.Core;
 using Terraria;
 
 namespace Stellamod.Content.Areas.Jungle.ZigguratraBoss;

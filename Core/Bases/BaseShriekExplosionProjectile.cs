@@ -3,7 +3,7 @@ using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Bases
+namespace Stellamod.Core.Bases
 {
     public abstract class BaseShriekExplosionProjectile : ModProjectile
     {

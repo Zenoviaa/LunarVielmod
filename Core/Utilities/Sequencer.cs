@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
-using Stellamod.Common.BlackSystem;
+using Stellamod.Core.BlackSystem;
 using Stellamod.Content.Areas.Illuria.BossesIL.EStyr;
 using Stellamod.Content.Dialogue;
-using Stellamod.Common.Camera;
-using Stellamod.Common.DialogueSystem;
-using Stellamod.Common.Particles;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.DialogueSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using Stellamod.NPCs.Town;
 using Stellamod.Visual.Particles;
@@ -16,7 +16,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities
+namespace Stellamod.Core.Utilities
 {
     public class SequenceAction
     {

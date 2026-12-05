@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Stellamod.Common.SwingSystem
+namespace Stellamod.Core.SwingSystem
 {
     public class SwingPlayerV2 : ModPlayer
     {

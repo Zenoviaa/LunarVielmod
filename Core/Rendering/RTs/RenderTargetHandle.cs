@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Stellamod.Common.Rendering.RTs;
+namespace Stellamod.Core.Rendering.RTs;
 
 public class RenderTargetHandle
 {

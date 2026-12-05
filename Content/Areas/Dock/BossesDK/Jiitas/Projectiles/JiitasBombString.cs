@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common;
-using Stellamod.Common.Effects;
+using Stellamod.Core;
+using Stellamod.Core.Effects;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;

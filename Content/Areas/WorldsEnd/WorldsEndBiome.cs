@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Assets.Biomes;
 using Stellamod.Backgrounds;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Biomes;
+using Stellamod.Core.Biomes;
 using Stellamod.Helpers;
 using System;
 using Terraria;

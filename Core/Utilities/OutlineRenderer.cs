@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.Rendering.RTs;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Rendering.RTs;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Utilities;
+namespace Stellamod.Core.Utilities;
 
 /// <summary>
 /// Renders an outline behind NPCs

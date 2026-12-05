@@ -1,8 +1,8 @@
 ﻿using Stellamod.Content.Biomes;
-using Stellamod.Common.Palettes;
+using Stellamod.Core.Palettes;
 using Terraria;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 public class AbyssPixelWaterStyle : PixelWaterStyle
 {

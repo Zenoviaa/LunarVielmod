@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.XixianFlaskSystem;
+﻿using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.CommonMaterials;
 
 namespace Stellamod.Items.Insources

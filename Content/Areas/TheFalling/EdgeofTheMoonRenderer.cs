@@ -1,9 +1,9 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
-using Stellamod.Common.Rendering.RTs;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.Graphics.Capture;

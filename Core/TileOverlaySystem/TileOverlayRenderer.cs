@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Input;
-using Stellamod.Common.ConsoleMenu;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ConsoleMenu;
+using Stellamod.Core.ZTileSystem;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -17,7 +17,7 @@ using Terraria.ModLoader.Core;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 
-namespace Stellamod.Common.TileOverlaySystem;
+namespace Stellamod.Core.TileOverlaySystem;
 
 
 public struct TileOverlayPlacer

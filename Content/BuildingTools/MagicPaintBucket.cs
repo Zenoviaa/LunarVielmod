@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.DevTools;
-using Stellamod.Common.ZTileSystem;
+﻿using Stellamod.Core.DevTools;
+using Stellamod.Core.ZTileSystem;
 using System;
 using System.Collections.Generic;
 using Terraria;

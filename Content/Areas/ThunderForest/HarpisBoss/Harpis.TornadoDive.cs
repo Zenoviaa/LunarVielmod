@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 using System;
 using System.Collections.Generic;

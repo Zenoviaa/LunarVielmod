@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.Common.TabletSystem;
+namespace Stellamod.Core.TabletSystem;
 
 public class TabletUI : UIPanel
 {

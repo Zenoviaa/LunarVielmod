@@ -1,12 +1,12 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.BossBannerSystem;
+using Stellamod.Core.BossBannerSystem;
 using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia;
 using Stellamod.Content.Areas.SpringHills.BossesSH.Ravager;
 using Stellamod.Content.BossPages;
-using Stellamod.Common.Camera;
-using Stellamod.Common.Pixelation;
-using Stellamod.Common.Utilities;
+using Stellamod.Core.CameraHelpers;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

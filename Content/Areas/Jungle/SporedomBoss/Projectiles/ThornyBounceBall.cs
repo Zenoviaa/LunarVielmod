@@ -1,7 +1,7 @@
 ﻿using Stellamod.Content.Areas.Jungle.SporedomBoss.Gores;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;

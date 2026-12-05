@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Common.TileOverlaySystem;
+namespace Stellamod.Core.TileOverlaySystem;
 
 public abstract class TileOverlayType : ModType
 {

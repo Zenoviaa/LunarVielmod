@@ -2,7 +2,7 @@
 using Stellamod.Content.Biomes;
 using Terraria;
 
-namespace Stellamod.Common.Rendering;
+namespace Stellamod.Core.Rendering;
 
 /// <summary>
 /// Pixel water style for the jungle, with greens, yellows, and leaves in the water!

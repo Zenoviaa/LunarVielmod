@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Palettes;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Palettes;
+using Stellamod.Core.Pixelation;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Helpers;
 using System.Collections.Generic;

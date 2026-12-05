@@ -1,9 +1,9 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.Shop.AccShop;
 using Stellamod.Content.Dialogue;
 using Stellamod.Content.Vanity.RedFeatherHat;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Items.Insources;
 using Stellamod.NPCs;
 using System;

@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.Particles;
+namespace Stellamod.Core.Particles;
 
 /// <summary>
 /// Base class for a particle, the generic parameter should just be the type of the particle, since it will automatically pre-initialize a pool for you

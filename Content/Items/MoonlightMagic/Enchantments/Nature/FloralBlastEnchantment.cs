@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Items.MoonlightMagic.Elements;
-using Stellamod.Common.Bases;
-using Stellamod.Common.ProjectileHelpers;
+using Stellamod.Core.Bases;
+using Stellamod.Core.ProjectileHelpers;
 using Terraria;
 using Terraria.ModLoader;
 

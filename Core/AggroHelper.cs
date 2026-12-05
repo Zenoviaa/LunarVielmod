@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Areas.WondrousDarkspace.WeaponsWD;
-using Stellamod.Common.ZTileSystem;
+using Stellamod.Core.ZTileSystem;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -9,7 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
-namespace Stellamod.Common
+namespace Stellamod.Core
 {
     public class NPCAggroRework : ModSystem
     {

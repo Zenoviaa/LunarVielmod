@@ -1,9 +1,9 @@
 ﻿using ReLogic.Threading;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Common.LunarLightingSystem;
+namespace Stellamod.Core.LunarLightingSystem;
 
 public partial class LunarLightingRenderer
 {

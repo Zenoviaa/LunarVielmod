@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.WeaponUpgrade;
+﻿using Stellamod.Core.WeaponUpgrade;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.IgnitersNPowders;
-using Stellamod.Common.Pixelation;
+using Stellamod.Core.IgnitersNPowders;
+using Stellamod.Core.Pixelation;
 using Stellamod.Visual.Particles;
 using System.IO;
 using Terraria;

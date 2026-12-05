@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.XixianFlaskSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Rendering;
-using Stellamod.Common;
-using Stellamod.Common.Bases;
-using Stellamod.Common.SwingSystem;
+using Stellamod.Core;
+using Stellamod.Core.Bases;
+using Stellamod.Core.SwingSystem;
 using Stellamod.Items;
 using Terraria;
 using Terraria.Audio;

@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Vanity.Witchen;
 using Stellamod.Helpers;

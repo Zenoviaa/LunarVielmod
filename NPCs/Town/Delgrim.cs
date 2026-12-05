@@ -1,10 +1,10 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
-using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Content.Areas.Junkyard.WeaponsJY;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Quests.DelgrimQuest;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Helpers;
 using Stellamod.Items.Weapons.Melee.Greatswords;
 using Stellamod.Items.Weapons.Ranged;

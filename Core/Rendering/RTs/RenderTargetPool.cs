@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Terraria;
 
-namespace Stellamod.Common.Rendering.RTs;
+namespace Stellamod.Core.Rendering.RTs;
 
 public class RenderTargetPool
 {

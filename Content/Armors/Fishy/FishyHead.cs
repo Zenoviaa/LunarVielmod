@@ -1,5 +1,5 @@
 using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Areas.WaterSide;
 using Stellamod.Content.Areas.WaterSide.AccWS;
 using Stellamod.Helpers;

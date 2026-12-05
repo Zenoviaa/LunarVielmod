@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.SpringHills.BossesSH.Minerva;
-using Stellamod.Common.DialogueSystem;
+using Stellamod.Core.DialogueSystem;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
