@@ -28,12 +28,12 @@ namespace Stellamod.Core.TitleSystem
         public int RelativeTop => 0 + 32;
 
         public bool IsFinished => _timer >= _duration;
-        public Asset<Texture2D> LineTexture;
+        public Asset<Texture2D> LineTexture => AssetReferences.Assets.Textures.UI.TitleCard.Underline.Asset;
 
         public override void OnInitialize()
         {
             base.OnInitialize();
-            LineTexture = ModContent.Request<Texture2D>(TitleCardUISystem.RootTexturePath + "Underline");
+
             Width.Pixels = 48 * 5f;
             Height.Pixels = 48 * 16;
 

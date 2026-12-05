@@ -14,7 +14,6 @@ namespace Stellamod.Core.TitleSystem
         private GameTime _lastUpdateUiGameTime;
         private UserInterface _userInterface;
         public TitleCardUIState titleUIState;
-        public static string RootTexturePath => "Stellamod/Core/TitleSystem/";
 
         public override void OnModLoad()
         {
@@ -25,17 +24,16 @@ namespace Stellamod.Core.TitleSystem
 
         public override void UpdateUI(GameTime gameTime)
         {
-            _lastUpdateUiGameTime = gameTime;
-            if (_userInterface?.CurrentState != null)
+            if(_userInterface.CurrentState != null)
             {
-                if (titleUIState.titleCardUI.IsFinished)
+                _lastUpdateUiGameTime = gameTime;
+                if (_userInterface?.CurrentState != null)
                 {
-                    CloseUI();
+                    if (titleUIState.titleCardUI.IsFinished)
+                    {
+                        CloseUI();
+                    }
                 }
-            }
-
-            if (_userInterface?.CurrentState != null)
-            {
                 _userInterface.Update(gameTime);
             }
         }

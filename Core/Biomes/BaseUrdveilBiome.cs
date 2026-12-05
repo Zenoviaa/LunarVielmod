@@ -26,7 +26,7 @@ namespace Stellamod.Core.Biomes
             _lastCard = DisplayName.Value;
             TitleCardUISystem uiSystem = ModContent.GetInstance<TitleCardUISystem>();
             uiSystem.OpenUI(DisplayName.Value, 7);
-            uiSystem.titleUIState.titleCardUI.LineTexture = ModContent.Request<Texture2D>(TitleCardUISystem.RootTexturePath + "UnderlineBiome");
+            uiSystem.titleUIState.titleCardUI.LineTexture = AssetReferences.Assets.Textures.UI.TitleCard.UnderlineBiome.Asset;// ModContent.Request<Texture2D>(TitleCardUISystem.RootTexturePath + "UnderlineBiome");
         }
         public virtual bool ShowTitleCard() => true;
     }
