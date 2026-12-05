@@ -38,7 +38,7 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
                     var rect = DrawUtilities.CenterRectangle(point.ToWorldCoordinates(), 32, 16);
                     rect.Y += yOffset;
                     if (rect.Intersects(myRect))
-                        return new(true, center.X, center.Y);
+                        return new(true, point.X, point.Y);
                 }
 
                 if (tile.TileType == DarkspaceStalkGlobalTile.DarkspaceStalkTopType2)
@@ -46,7 +46,7 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
                     var rect = DrawUtilities.CenterRectangle(point.ToWorldCoordinates(), 54, 24);
                     rect.Y += yOffset;
                     if (rect.Intersects(myRect))
-                        return new(true, center.X, center.Y);
+                        return new(true, point.X, point.Y);
                 }
 
                 if (tile.TileType == DarkspaceStalkGlobalTile.DarkspaceStalkTopType3)
@@ -54,7 +54,7 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
                     var rect = DrawUtilities.CenterRectangle(point.ToWorldCoordinates(), 80, 24);
                     rect.Y += yOffset;
                     if (rect.Intersects(myRect))
-                        return new(true, center.X, center.Y);
+                        return new(true, point.X, point.Y);
                 }
             }
         }
@@ -397,7 +397,7 @@ public class DarkspaceStalkRenderer : ModSystem
     }
     public static void BounceSquishEffect(int x, int y)
     {
-        BounceAnimationData.Add(new(x, y, 60));
+        BounceAnimationData.Add(new(x, y, 90));
     }
     void PrepareBatch()
     {
@@ -437,7 +437,7 @@ public class DarkspaceStalkRenderer : ModSystem
                 }
             }
             //we substract 2 here so it goes slightly into the shroom
-            var div = (float)(STALK_POINTS - 2);
+            var div = (float)(STALK_POINTS - 1);
             for (var i = 0F; i < STALK_POINTS; i++)
             {
                 var ratio = i / div;
@@ -511,9 +511,12 @@ public class DarkspaceStalkRenderer : ModSystem
 
                 foreach (var bData in BounceAnimationData)
                 {
-                    if (bData.x == data.X && bData.y == data.Y)
+                 //   Main.NewText($"{data.X}, {data.Y}");
+                    if (bData.x == data.X &&
+                        bData.y == data.Y)
                     {
-                        drawer.scale = Vector2.Lerp(Vector2.One, new Vector2(1.2f, 0.9f), EasingFunction.OutQuad(bData.timer / 90F));
+                   
+                        drawer.scale = Vector2.Lerp(Vector2.One, new Vector2(1.4f, 0.8f), EasingFunction.OutQuad(bData.timer / 90F));
                     }
                 }
 
