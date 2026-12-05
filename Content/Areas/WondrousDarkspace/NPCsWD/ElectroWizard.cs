@@ -556,7 +556,7 @@ public class ElectroWizard : ModNPC,
         _afAlpha = MathHelper.Lerp(_afAlpha, _targetAfAlpha, 0.1f);
         NPC.DrawOrigin = new Vector2(60, 98);
         NPC.VectorScale = _squishScale;
-        Lighting.AddLight(NPC.Center, new Vector3(0.8F));
+        Lighting.AddLight(NPC.Center, new Vector3(0.4F));
     }
     void AI_Idle()
     {
@@ -736,9 +736,7 @@ public class ElectroWizard : ModNPC,
         Timer++;
         if (Timer == 1)
         {
-            SoundStyle bellHit = AssetRegistry.Sounds.Magic.AutomationHit1;
-            bellHit.PitchVariance = 0.2f;
-            SoundEngine.PlaySound(bellHit, NPC.position);
+
 
             var p2 = LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Bottom, Vector2.UnitY * 4);
             p2.fadeToColor = Color.Black;
@@ -827,7 +825,7 @@ public class ElectroWizard : ModNPC,
         var glow = AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset;
         var drawer = SpritebatchDrawer.FromTextureWhite(glow);
         drawer.worldPosition = NPC.Center;
-        drawer.color = new Color(5, 25, 75, 0);
+        drawer.color = new Color(5, 25, 75, 0) * 0.15f;
         drawer.scale = new Vector2(0.4f);
         spriteBatch.Draw(drawer);
         return false;

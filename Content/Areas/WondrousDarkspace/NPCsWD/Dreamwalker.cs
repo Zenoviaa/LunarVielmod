@@ -645,7 +645,8 @@ public class Dreamwalker : ModNPC
 
     void DrawEntireSpider(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor, bool glowLayer)
     {
-        DrawBehindLegs(spriteBatch, screenPos, drawColor, glowLayer);
+        if (!glowLayer)
+            DrawBehindLegs(spriteBatch, screenPos, drawColor, glowLayer);
         var drawer = SpritebatchDrawer.FromTextureGetLightingColor(TextureAssets.Npc[Type], NPC.Center);
         drawer.sourceRect = glowLayer ? FrameButtGlow : FrameButt;
         drawer.drawOrigin = FrameButtOrigin;
@@ -673,7 +674,8 @@ public class Dreamwalker : ModNPC
             drawer.color.A = 0;
         }
         spriteBatch.Draw(drawer);
-        DrawFrontLegs(spriteBatch, screenPos, drawColor, glowLayer);
+        if(!glowLayer)
+            DrawFrontLegs(spriteBatch, screenPos, drawColor, glowLayer);
     }
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {

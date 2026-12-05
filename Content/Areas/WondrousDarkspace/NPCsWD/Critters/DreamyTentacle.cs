@@ -59,7 +59,7 @@ public class DreamyTentacle : ModNPC
         NPC.StaticDefaultToCritter();
         NPC.StaticDefaults_SpawnStyle = SpawnStyle.PreferLand;
         NPCSets.Heavy[Type] = true;
-        this.AddToDarkspaceCritter();
+ //       this.AddToDarkspaceCritter();
     }
 
     public override void SetDefaults()

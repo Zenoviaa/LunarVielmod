@@ -53,10 +53,8 @@ public class SpawnSets : ModSystem
         StarrTempleEnemy = new();
         HiveKingdomEnemy = new();
         DarkspaceEnemy = new();
-        DarkspaceCritter = new();
     }
     public static List<int> DarkspaceEnemy;
-    public static List<int> DarkspaceCritter;
     public static List<int> VilePipesEnemy;
     public static List<int> UndergroundEnemy;
     public static List<int> SpringEnemy;
@@ -153,7 +151,7 @@ public static class NPCSpawnExtensions
     }
     public static void AddToDarkspaceCritter(this ModNPC npc)
     {
-        SpawnSets.DarkspaceCritter.Add(npc.Type);
+        SpawnSets.DarkspaceEnemy.Add(npc.Type);
     }
     public static void AddToAbyssTemple(this ModNPC npc)
     {
@@ -262,6 +260,17 @@ public class NPCSpawnHelper : GlobalNPC
             ms *= 1.4f;
             //maxSpawns = (int)ms;
         }
+        if (player.InModBiome<WonderousDarkspaceBiome>())
+        {
+            float sp = spawnRate;
+            sp *= 0.6f;
+            //     spawnRate = (int)sp;
+
+
+            float ms = maxSpawns;
+            ms *= 1.4f;
+            //maxSpawns = (int)ms;
+        }
     }
 
     public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
@@ -324,7 +333,6 @@ public class NPCSpawnHelper : GlobalNPC
         if (spawnInfo.Player.InModBiome<WonderousDarkspaceBiome>())
         {
             AddEnemiesFromSpawnSet(SpawnSets.DarkspaceEnemy, pool, spawnInfo);
-            AddEnemiesFromSpawnSet(SpawnSets.DarkspaceCritter, pool, spawnInfo);
         }
 
         //No enemies can spawn on this tile

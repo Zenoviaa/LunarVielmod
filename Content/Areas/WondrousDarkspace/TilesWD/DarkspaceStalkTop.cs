@@ -16,8 +16,9 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
 {
     private readonly record struct BounceResult(bool Success, int TileX, int TileY);
     float _shroomBounceTimer;
+    float _bounceDelay;
     float BounceSpeed => 19;
-    float BounceDelay => 37;
+    float BounceDelay => _bounceDelay;
     BounceResult ShouldBounceOffShroom()
     {
         if (_shroomBounceTimer > 0)
@@ -63,8 +64,21 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
 
     void BounceOffShroom(int tileX, int tileY)
     {
-        _shroomBounceTimer = BounceDelay;
-        Player.velocity.Y = -BounceSpeed;
+    
+        var bounceHeight = BounceSpeed;
+        var tile = Main.tile[tileX, tileY];
+        if(tile.TileType == DarkspaceStalkGlobalTile.DarkspaceStalkTopType1)
+        {
+            bounceHeight *= 0.6f;
+        }
+
+        if (tile.TileType == DarkspaceStalkGlobalTile.DarkspaceStalkTopType2)
+        {
+            bounceHeight *= 0.8f;
+        }
+        _bounceDelay = MathHelper.Lerp(64, 37, bounceHeight / BounceSpeed);
+        _shroomBounceTimer = _bounceDelay;
+        Player.velocity.Y = -bounceHeight;
         var rand = MRand.NextBool(2) ? 0 : 1;
         SoundStyle s;
         if (rand == 0)
@@ -102,8 +116,8 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
         if (_shroomBounceTimer > 0)
         {
             _shroomBounceTimer--;
-            Player.fullRotation = MathHelper.Lerp(0, MathHelper.TwoPi, EasingFunction.OutSine(_shroomBounceTimer / BounceDelay));
-
+            Player.fullRotation = MathHelper.Lerp(0, MathHelper.TwoPi, EasingFunction.OutSine(_shroomBounceTimer / _bounceDelay));
+            Player.fullRotationOrigin = Player.Size * 0.5f;
         }
     }
 }
@@ -418,6 +432,11 @@ public class DarkspaceStalkRenderer : ModSystem
             }
             float GetTrailWidth(float ratio)
             {
+                if (data.Type == DarkspaceStalkGlobalTile.DarkspaceStalkTopType2)
+                    return 7;
+                if (data.Type == DarkspaceStalkGlobalTile.DarkspaceStalkTopType3)
+                    return 10;
+
                 return 5;
             }
 
@@ -428,11 +447,19 @@ public class DarkspaceStalkRenderer : ModSystem
                     default:
                     case StalkStyle.Straight:
                         {
-                            var pos = Vector2.Lerp(stemStart, shroomStart, ratio);
-
+                            var pos = Vector2.Lerp(stemStart + new Vector2(0, 0), shroomStart, ratio);
+                            pos.X += MathHelper.Lerp(-32, 0, EasingFunction.InSine(ratio));
                             //   pos = Vector2.Lerp(pos, mid, EasingFunction.QuadraticBump(ratio));
                             return pos;
                         }
+                    case StalkStyle.HumpBack:
+                        {
+                            var pos = Vector2.Lerp(stemStart + new Vector2(0, 0), shroomStart, ratio);
+                            pos.X += MathHelper.Lerp(32, 0, EasingFunction.InSine(ratio));
+                            //   pos = Vector2.Lerp(pos, mid, EasingFunction.QuadraticBump(ratio));
+                            return pos;
+                        }
+
 
                 }
             }
