@@ -1,10 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
-using Stellamod.Content.Areas.Collosseum.AccCL;
-using Stellamod.Core.MaskingShaderSystem;
-using Stellamod.Helpers;
-using Stellamod.Trails;
+﻿using Stellamod.Content.Areas.Collosseum.AccCL;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -31,9 +25,7 @@ namespace Stellamod.Projectiles.Magic
         public float randScale;
     }
 
-    public class AlcadBombProj : ModProjectile,
-          IPreDrawMaskShader,
-          IDrawMaskShader
+    public class AlcadBombProj : ModProjectile
     {
         private float _drawScale;
         private float _scaleOutMult;
@@ -222,86 +214,6 @@ namespace Stellamod.Projectiles.Magic
             }
         }
 
-        public MiscShaderData GetMaskDrawShader()
-        {
-            //Use the defaults
-            var shaderData = GameShaders.Misc["LunarVeil:SimpleDistortion"];
-            shaderData.Shader.Parameters["time"].SetValue(Main.GlobalTimeWrappedHourly * 15);
-            shaderData.Shader.Parameters["distortion"].SetValue(0.2f);
-            shaderData.Shader.Parameters["distortingNoiseTexture"].SetValue(TextureRegistry.CloudNoise2.Value);
-            return shaderData;
-        }
-
-        public void PreDrawMask(SpriteBatch spriteBatch)
-        {
-            var shaderData = GameShaders.Misc["LunarVeil:SimpleDistortion"];
-            shaderData.Shader.Parameters["time"].SetValue(Main.GlobalTimeWrappedHourly * 15);
-            shaderData.Shader.Parameters["distortion"].SetValue(0.2f);
-            shaderData.Shader.Parameters["distortingNoiseTexture"].SetValue(TextureRegistry.CloudNoise2.Value);
-            shaderData.Apply();
-
-            Texture2D texture = ModContent.Request<Texture2D>(Texture + "_Outline").Value;
-            Vector2 drawPos = Projectile.Center - Main.screenPosition;
-            Color drawColor = Color.White;
-            Vector2 drawOrigin = texture.Size() / 2f;
-            spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer,
-                   shaderData.Shader, Main.GameViewMatrix.TransformationMatrix);
-
-            for (int i = 0; i < _suckDraws.Count; i++)
-            {
-                AlcadBombSuckDraw suckDraw = _suckDraws[i];
-                DrawSuckParticle2(spriteBatch, suckDraw);
-            }
-
-            //spriteBatch.Draw(texture, drawPos, null, drawColor, Projectile.rotation, drawOrigin, _drawScale * _scaleOutMult, SpriteEffects.None, 0f);
-            spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        }
-
-        private void DrawSuckParticle(SpriteBatch spriteBatch, AlcadBombSuckDraw draw)
-        {
-            //PrimDrawer ??= new PrimDrawer(null, null, GameShaders.Misc["VampKnives:SuperSimpleTrail"]);
-            //draw.DrawPrims(PrimDrawer);
-
-            Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
-            Vector2 drawPos = draw.position - Main.screenPosition;
-            Color drawColor = Color.White;
-            Vector2 drawOrigin = texture.Size() / 2f;
-            Vector2 drawScale = new Vector2(4f, 0.25f) * draw.randScale;
-            drawScale *= Easing.SpikeOutCirc(draw.timer / 60f);
-            float drawRot = draw.rotation;
-            spriteBatch.Draw(texture, drawPos, null, drawColor, drawRot, drawOrigin, drawScale * _drawScale * _scaleOutMult, SpriteEffects.None, 0f);
-        }
-
-        private void DrawSuckParticle2(SpriteBatch spriteBatch, AlcadBombSuckDraw draw)
-        {
-            Texture2D texture = ModContent.Request<Texture2D>(Texture + "_Outline").Value;
-            Vector2 drawPos = draw.position - Main.screenPosition;
-            Color drawColor = Color.White;
-            Vector2 drawOrigin = texture.Size() / 2f;
-            Vector2 drawScale = new Vector2(4f, 0.25f) * draw.randScale;
-            drawScale *= Easing.SpikeOutCirc(draw.timer / 60f);
-            float drawRot = draw.rotation;
-            spriteBatch.Draw(texture, drawPos, null, drawColor, drawRot, drawOrigin, drawScale * _drawScale * _scaleOutMult, SpriteEffects.None, 0f);
-        }
-
-        public void DrawMask(SpriteBatch spriteBatch)
-        {
-            Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
-            Vector2 drawPos = Projectile.Center - Main.screenPosition;
-            Color drawColor = Color.White;
-            Vector2 drawOrigin = texture.Size() / 2f;
-
-            for (int i = 0; i < _suckDraws.Count; i++)
-            {
-                AlcadBombSuckDraw suckDraw = _suckDraws[i];
-                DrawSuckParticle(spriteBatch, suckDraw);
-            }
-
-            //Draw Main Texture
-            //  spriteBatch.Draw(texture, drawPos, null, drawColor, Projectile.rotation, drawOrigin, _drawScale * _scaleOutMult, SpriteEffects.None, 0f);
-        }
         public override bool PreDraw(ref Color lightColor)
         {
             return false;

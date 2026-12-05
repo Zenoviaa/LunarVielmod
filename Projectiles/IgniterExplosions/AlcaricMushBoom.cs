@@ -1,17 +1,11 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Core.MaskingShaderSystem;
-using Stellamod.Helpers;
-using Stellamod.Trails;
-using Terraria;
+﻿using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
 namespace Stellamod.Projectiles.IgniterExplosions
 {
-    public class AlcaricMushBoom : ModProjectile,
-          IDrawMaskShader
+    public class AlcaricMushBoom : ModProjectile
     {
         public override void SetStaticDefaults()
         {
@@ -56,22 +50,6 @@ namespace Stellamod.Projectiles.IgniterExplosions
             }
             return true;
         }
-
-        public MiscShaderData GetMaskDrawShader()
-        {
-            var shaderData = GameShaders.Misc["LunarVeil:SimpleDistortion"];
-            shaderData.Shader.Parameters["time"].SetValue(Main.GlobalTimeWrappedHourly * 15);
-            shaderData.Shader.Parameters["distortion"].SetValue(0f);
-            shaderData.Shader.Parameters["distortingNoiseTexture"].SetValue(TextureRegistry.CloudNoise2.Value);
-            return shaderData;
-        }
-
-        public void DrawMask(SpriteBatch spriteBatch)
-        {
-            Texture2D texture = TextureAssets.Projectile[Type].Value;
-            spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, Projectile.Frame(), Color.White, Projectile.rotation, Projectile.Frame().Size() / 2f, Projectile.scale, SpriteEffects.None, 0f);
-        }
-
         public override bool PreDraw(ref Color lightColor)
         {
             return false;
