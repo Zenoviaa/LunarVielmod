@@ -175,7 +175,7 @@ public class MiracleSilkTile : ModTile
         float rot = (endWorld - startWorld).ToRotation();
 
         float w = 128;
-        float scaleX = Vector2.DistanceSquared(endWorld, startWorld) / (w * w);
+        float scaleX = (900 * 900) / (w * w);
 
         void DrawStringInner(Vector2 pos, float rotOffset, float scale)
         {
