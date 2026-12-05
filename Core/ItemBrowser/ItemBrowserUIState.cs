@@ -1,33 +1,20 @@
-﻿using Microsoft.Xna.Framework;
-using System;
-using Terraria;
-using Terraria.UI;
+﻿using Terraria.UI;
 
-namespace Stellamod.Core.ItemBrowser
+namespace Stellamod.Core.ItemBrowser;
+
+public class ItemBrowserUIState : UIState
 {
-    public class ItemBrowserUIState : UIState
+    public ItemBrowserWindow browser;
+    public ItemBrowserUIState() : base() { }
+    public override void OnInitialize()
     {
-        public ItemBrowserWindow browser;
-        public ItemBrowserUIState() : base()
-        {
+        browser = new ItemBrowserWindow();
+        Append(browser);
+    }
 
-        }
-
-        public override void OnInitialize()
-        {
-            browser = new ItemBrowserWindow();
-            Append(browser);
-        }
-
-        public override void Recalculate()
-        {
-            base.Recalculate();
-
-        }
-        public override void Update(GameTime gameTime)
-        {
-            base.Update(gameTime);
-            Recalculate();
-        }
+    public override void Update(GameTime gameTime)
+    {
+        base.Update(gameTime);
+        Recalculate();
     }
 }
