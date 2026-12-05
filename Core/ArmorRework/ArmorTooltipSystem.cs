@@ -41,23 +41,30 @@ namespace Stellamod.Core.ArmorRework
         public override void UpdateUI(GameTime gameTime)
         {
             base.UpdateUI(gameTime);
-            _timer += (float)(gameTime.ElapsedGameTime.TotalSeconds * (_active ? 1 : -1));
-            if(_timer >= EaseTime)
+            if(_userInterface.CurrentState != null)
             {
-                _timer = EaseTime;
+                _timer += (float)(gameTime.ElapsedGameTime.TotalSeconds * (_active ? 1 : -1));
+                if (_timer >= EaseTime)
+                {
+                    _timer = EaseTime;
+                }
+                if (_timer <= 0f)
+                {
+                    _timer = 0f;
+                    CloseUI();
+                }
+             
+                _active = false;
+                _alpha = EasingFunction.InOutSine(_timer / EaseTime);
+
+
+                _uiState.inspectorUI.alpha = _alpha;
+                _uiState.inspectorUI.previewUI.alpha = _alpha;
+                _uiState.inspectorUI.loreUI.alpha = _alpha;
+                _uiState.inspectorUI.summaryUI.alpha = _alpha;
+                _userInterface?.Update(gameTime);
+                _lastUpdateUiGameTime = gameTime;
             }
-            if (_timer <= 0f)
-                _timer = 0f;
-            _active = false;
-            _alpha = EasingFunction.InOutSine(_timer / EaseTime);
-
-
-            _uiState.inspectorUI.alpha = _alpha;
-            _uiState.inspectorUI.previewUI.alpha = _alpha;
-            _uiState.inspectorUI.loreUI.alpha = _alpha;
-            _uiState.inspectorUI.summaryUI.alpha = _alpha;
-            _userInterface?.Update(gameTime);
-            _lastUpdateUiGameTime = gameTime;
         }
 
         public void InspectArmor(Item item, string lore, string setBonus, List<TooltipLine> stats)

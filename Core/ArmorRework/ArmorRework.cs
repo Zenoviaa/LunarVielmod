@@ -535,6 +535,7 @@ namespace Stellamod.Core.ArmorRework
 
         public bool isComparison;
 
+        public const string ICON_ROOT_DIRECTORY = $"Stellamod/Assets/Textures/UI/ArmorRework";
 
         public override void Unload()
         {
@@ -550,7 +551,7 @@ namespace Stellamod.Core.ArmorRework
             if (_iconAssets.ContainsKey(name))
                 return _iconAssets[name];
 
-            string path = this.GetType().DirectoryHere() + $"/{name}";
+            string path = $"{ICON_ROOT_DIRECTORY}/{name}";
             bool exists = ModContent.RequestIfExists<Texture2D>(path, out Asset<Texture2D> asset);
             if (exists)
             {
