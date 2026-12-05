@@ -15,13 +15,11 @@ namespace Stellamod.Core.MagicSystem.UI
         {
             _scale = scale;
 
-            string texturePath = GetType().DirectoryHere() + "/InventoryPanel";
-            BackgroundAsset = ModContent.Request<Texture2D>(texturePath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Width.Set(BackgroundAsset.Width() * scale, 0f);
-            Height.Set(BackgroundAsset.Height() * scale, 0f);
+            Width.Set(428, 0f);
+            Height.Set(236, 0f);
             drawColor = Color.White;
         }
-        public Asset<Texture2D> BackgroundAsset { get; private set; }
+        public Asset<Texture2D> BackgroundAsset => AssetReferences.Assets.Textures.UI.MagicSystem.InventoryPanel.Asset;
         public Color drawColor;
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {

@@ -25,20 +25,11 @@ namespace Stellamod.Core.MagicSystem.UI
             Item.SetDefaults(ItemID.None);
 
 
-            string texturePath = GetEnchantmentCardTexturePath();
-            EnchantmentCardAsset = ModContent.Request<Texture2D>(texturePath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Width.Set(EnchantmentCardAsset.Width() * scale, 0f);
-            Height.Set(EnchantmentCardAsset.Height() * scale, 0f);
+            Width.Set(144, 0f);
+            Height.Set(150, 0f);
         }
 
-        public Asset<Texture2D> EnchantmentCardAsset { get; private set; }
-
-        public string GetEnchantmentCardTexturePath()
-        {
-            string texturePath = GetType().DirectoryHere() + "/StaffSlot";
-            return texturePath;
-        }
-
+        public Asset<Texture2D> EnchantmentCardAsset => AssetReferences.Assets.Textures.UI.MagicSystem.StaffSlot.Asset;
         /// <summary>
         /// Returns true if this item can be placed into the slot (either empty or a pet item)
         /// </summary>

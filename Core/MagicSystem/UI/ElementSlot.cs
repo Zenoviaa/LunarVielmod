@@ -30,13 +30,12 @@ namespace Stellamod.Core.MagicSystem.UI
             Item = new Item();
             Item.SetDefaults(ItemID.None);
 
-            string texturePath = GetType().DirectoryHere() + "/ElementSlot";
-            ElementSlotAsset = ModContent.Request<Texture2D>(texturePath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Width.Set(ElementSlotAsset.Width() * scale, 0f);
-            Height.Set(ElementSlotAsset.Height() * scale, 0f);
+            
+            Width.Set(72, 0f);
+            Height.Set(72, 0f);
         }
 
-        public Asset<Texture2D> ElementSlotAsset { get; private set; }
+        public Asset<Texture2D> ElementSlotAsset => AssetReferences.Assets.Textures.UI.MagicSystem.ElementSlot.Asset;
         public void SetContext(StaffEditingContext ctx)
         {
        

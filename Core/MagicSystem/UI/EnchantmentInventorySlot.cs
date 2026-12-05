@@ -29,10 +29,8 @@ namespace Stellamod.Core.MagicSystem.UI
             Item = new Item();
             Item.SetDefaults(ItemID.None);
 
-            string texturePath = GetType().DirectoryHere() + "/EnchantmentSlot";
-            BackgroundTexture = ModContent.Request<Texture2D>(texturePath, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Width.Set(BackgroundTexture.Width() * 0.5f, 0f);
-            Height.Set(BackgroundTexture.Height() * 0.5f, 0f);
+            Width.Set(72 * 0.5f, 0f);
+            Height.Set(72 * 0.5f, 0f);
         }
 
         public EnchantmentInventorySlot(Item item) : this()
@@ -42,7 +40,7 @@ namespace Stellamod.Core.MagicSystem.UI
             this.Item = item.Clone();
         }
 
-        public Asset<Texture2D> BackgroundTexture;
+        public Asset<Texture2D> BackgroundTexture => AssetReferences.Assets.Textures.UI.MagicSystem.EnchantmentSlot.Asset;
         public Item Item;
 
 

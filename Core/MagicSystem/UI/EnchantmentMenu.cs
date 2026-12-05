@@ -27,11 +27,9 @@ namespace Stellamod.Core.MagicSystem.UI
         private StaffSlot _staffSlot;
         private ElementSlot _elementSlot;
 
-        private readonly Asset<Texture2D> BackgroundSquareTexture;
+        private Asset<Texture2D> BackgroundSquareTexture => AssetReferences.Assets.Textures.UI.MagicSystem.EnchantingMenu.Asset;
         public EnchantmentMenu() : base()
         {
-            string texturePath = typeof(EnchantmentMenu).DirectoryHere() + "/EnchantingMenu";
-            BackgroundSquareTexture = ModContent.Request<Texture2D>(texturePath);
 
             _grid = new UIGrid();
             _timedGrid = new UIGrid();
