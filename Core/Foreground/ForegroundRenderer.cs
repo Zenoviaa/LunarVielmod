@@ -136,7 +136,7 @@ namespace Stellamod.Core.Foreground
             if (!_drawForeground)
                 return;
 
-            if (ModContent.GetInstance<LunarVeilClientConfig>().Foreground <= 0)
+            if (LunarVeilClientConfig.Instance.Foreground <= 0)
                 return;
 
             void Draw(SpriteBatch spriteBatch, ForegroundLayer layer)
@@ -248,31 +248,6 @@ namespace Stellamod.Core.Foreground
 
             spriteBatch.Draw(foregroundTexture, drawRectangle, null, drawColor, 0, Vector2.Zero, SpriteEffects.None, 0);
 
-            /*
-            Vector2 cameraCenterWorld = Main.Camera.Center;
-            Vector2 cameraTopLeft = cameraCenterWorld - new Vector2(Main.screenWidth, Main.screenHeight) / 2;
-            Vector2 cameraBottomRight = cameraCenterWorld + new Vector2(Main.screenWidth, Main.screenHeight) / 2;
-
-            int repeats = 50;
-
-            //Offset the draw position so we have a bit of breathing room
-            drawPosition -= new Vector2(drawWidth, drawHeight) * repeats / 2;
-            Rectangle scissorRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
-            for (int x = 0; x < repeats; x++)
-            {
-                for (int y = 0; y < repeats; y++)
-                {
-                    Vector2 foregroundPosition = drawPosition;
-                    foregroundPosition.X += x * drawWidth;
-                    foregroundPosition.Y += y * drawHeight;
-                    Rectangle drawRectangle = new Rectangle((int)foregroundPosition.X, (int)foregroundPosition.Y, (int)drawWidth, (int)drawHeight);
-                    if (scissorRectangle.Contains(drawRectangle) || scissorRectangle.Intersects(drawRectangle))
-                    {
-                        spriteBatch.Draw(foregroundTexture, foregroundPosition, null, Color.White * 0.6f * layer.fade, 0, Vector2.Zero, scale, SpriteEffects.None, 0);
-                    }
-
-                }
-            }*/
         }
 
         /// <summary>
@@ -300,53 +275,6 @@ namespace Stellamod.Core.Foreground
             foregroundAlpha /= 100f;
             spriteBatch.Draw(foregroundTexture, new Vector2(0, Main.screenHeight), targetRectangle, drawColor * 0.62f * layer.fade * layer.drawAlpha * foregroundAlpha, 0, 
                 new Vector2(0, foregroundTexture.Height), scale, SpriteEffects.None, 0);
-           
-            /*
-            Vector2 drawOrigin = Vector2.Zero;
-            Color drawColor = Color.White * layer.fade;
-
-            float drawWidth = foregroundTexture.Width;
-            float drawHeight = foregroundTexture.Height * scale;
-
-
-            Vector2 parallax = Vector2.Zero;
-            float zLayer = 0f;
-            layer.SetLayering(ref zLayer, ref parallax);
-            float y = layer.GetFloorY() - Main.screenPosition.Y;
-        //    Console.WriteLine(new Vector2(0, layer.GetFloorY()).ToTileCoordinates());
-            //y = (Main.screenHeight - drawHeight);
-            Vector2 oldScreenPosition = Main.screenLastPosition;
-            Vector2 screenPosition = Main.screenPosition;
-            Vector2 cameraMovement = screenPosition - oldScreenPosition;
-            Vector2 parallaxAdd = cameraMovement * parallax;
-            layer.totalParallax += parallaxAdd;
-
-            Vector2 drawPosition = Vector2.Zero;
-            drawPosition.Y += y;
-        //    drawPosition.Y -= layer.totalParallax.Y ;
-            drawPosition.X -= layer.totalParallax.X;
-            drawPosition.X -= 5000;
-            drawPosition += layer.drawOffset;
-
-
-
-            Vector2 cameraCenterWorld = Main.Camera.Center;
-            Vector2 cameraTopLeft = cameraCenterWorld - new Vector2(Main.screenWidth, Main.screenHeight) / 2;
-            Vector2 cameraBottomRight = cameraCenterWorld + new Vector2(Main.screenWidth, Main.screenHeight) / 2;
-
-            float width = drawWidth * scale;
-            float height = drawHeight;
-
-            //Set the scissor rectangle so sprites outside don't get drawn
-            Rectangle scissorRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
-
-            for (int i = 0; i < 20; i++)
-            {
-                Vector2 leftPosition = drawPosition;
-                leftPosition.X += i * width;
-
-                spriteBatch.Draw(foregroundTexture, leftPosition, null, drawColor * 0.62f, 0, Vector2.Zero, scale, SpriteEffects.None, 0);
-            }*/
         }
 
         public void RenderToScreen()
