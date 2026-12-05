@@ -21,7 +21,6 @@ namespace Stellamod.Core.WeaponUpgrade.UI
         private GameTime _lastUpdateUiGameTime;
         private UserInterface _userInterface;
         public WeaponUpgradeUIState reforgeUIState;
-        public static string RootTexturePath => typeof(WeaponUpgradeUISystem).DirectoryHere() + "/";
         public int RequiredAmount
         {
             get
@@ -51,7 +50,7 @@ namespace Stellamod.Core.WeaponUpgrade.UI
             {
                 if (ItemToUpgrade == null || ItemToUpgrade.IsAir)
                 {
-                    return ModContent.Request<Texture2D>(RootTexturePath + "NoMaterial");
+                    return AssetReferences.Assets.Textures.UI.WeaponUpgrade.NoMaterial.Asset; // ModContent.Request<Texture2D>(RootTexturePath + "NoMaterial");
                 }
                 else
                 {
