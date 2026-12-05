@@ -28,7 +28,7 @@ namespace Stellamod.Core.TitleSystem
         public int RelativeTop => 0 + 32;
 
         public bool IsFinished => _timer >= _duration;
-        public Asset<Texture2D> LineTexture => AssetReferences.Assets.Textures.UI.TitleCard.Underline.Asset;
+        public Asset<Texture2D> LineTexture { get; set; }
 
         public override void OnInitialize()
         {

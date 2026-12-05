@@ -140,6 +140,7 @@ namespace Stellamod.Content.Areas.Collosseum.Event.Common
             {
                 TitleCardUISystem uiSystem = ModContent.GetInstance<TitleCardUISystem>();
                 uiSystem.OpenUI($"Wave {_waveIndex}", duration: 3);
+                uiSystem.titleUIState.titleCardUI.LineTexture = AssetReferences.Assets.Textures.UI.TitleCard.Underline.Asset;
                 _broadcastWave = false;
             }
 
