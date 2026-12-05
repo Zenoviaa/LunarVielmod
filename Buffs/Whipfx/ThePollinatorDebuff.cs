@@ -1,4 +1,0 @@
-﻿namespace Stellamod.Buffs.Whipfx
-{
-
-}

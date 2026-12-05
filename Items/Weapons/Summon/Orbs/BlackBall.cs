@@ -1,7 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Stellamod.Buffs.Whipfx;
-using Stellamod.Helpers;
-using Stellamod.Projectiles.Summons.Orbs;
+﻿using Stellamod.Projectiles.Summons.Orbs;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
@@ -21,7 +18,6 @@ namespace Stellamod.Items.Weapons.Summon.Orbs
             Item.damage = 20;
             Item.mana = 0;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(BlackballDebuff.TagDamage);
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
 

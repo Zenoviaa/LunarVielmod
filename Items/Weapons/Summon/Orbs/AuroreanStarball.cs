@@ -1,9 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Stellamod.Buffs.Whipfx;
-using Stellamod.Content.CommonMaterials;
-using Stellamod.Helpers;
-using Stellamod.Items.Materials;
-using Stellamod.Projectiles.Summons.Orbs;
+﻿using Stellamod.Projectiles.Summons.Orbs;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
@@ -23,7 +18,6 @@ namespace Stellamod.Items.Weapons.Summon.Orbs
             Item.damage = 10;
             Item.mana = 0;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(AuroreanStarballDebuff.TagDamage);
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
 
@@ -82,7 +76,7 @@ namespace Stellamod.Items.Weapons.Summon.Orbs
         public override void AddRecipes()
         {
             base.AddRecipes();
-      //      this.RegisterBrew(mold: ModContent.ItemType<BlankOrb>(), material: ModContent.ItemType<AuroreanStarI>());
+            //      this.RegisterBrew(mold: ModContent.ItemType<BlankOrb>(), material: ModContent.ItemType<AuroreanStarI>());
         }
     }
 }

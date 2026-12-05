@@ -1,11 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Buffs;
-using Stellamod.Buffs.Whipfx;
+﻿using Stellamod.Buffs;
 using Stellamod.Content.Dusts;
-using Stellamod.Helpers;
 using Stellamod.Projectiles.IgniterExplosions;
-using Stellamod.Trails;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -290,7 +285,6 @@ namespace Stellamod.Projectiles.Summons.Orbs
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             base.OnHitNPC(target, hit, damageDone);
-            target.AddBuff(ModContent.BuffType<AuroreanStarballDebuff>(), 240);
 
             Main.LocalPlayer.GetModPlayer<MyPlayer>().ShakeAtPosition(Projectile.Center, 1024f, 32f);
             for (int i = 0; i < 14; i++)

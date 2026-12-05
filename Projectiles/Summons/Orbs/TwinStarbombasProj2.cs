@@ -1,11 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-
-using Stellamod.Buffs;
-using Stellamod.Buffs.Whipfx;
+﻿using Stellamod.Buffs;
 using Stellamod.Content.Dusts;
 using Stellamod.Projectiles.IgniterExplosions;
-using Stellamod.Trails;
 using System;
 using System.IO;
 using Terraria;
@@ -283,7 +278,6 @@ namespace Stellamod.Projectiles.Summons.Orbs
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             base.OnHitNPC(target, hit, damageDone);
-            target.AddBuff(ModContent.BuffType<TwinStarbombasDebuff>(), 240);
             switch (State)
             {
                 case ActionState.Swing_1:
