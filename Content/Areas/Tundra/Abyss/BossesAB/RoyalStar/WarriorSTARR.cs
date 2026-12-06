@@ -484,7 +484,7 @@ public partial class WarriorSTARR : ScarletBoss, IDrawToRenderTarget
     {
         if (_afterImageAlpha > 0.03f)
         {
-            var whitePass = AssetReferences.Effects.CrystalShaders.SpriteWhite.CreatePixelPass();
+            var whitePass = AssetReferences.Assets.Effects.CrystalShaders.SpriteWhite.CreatePixelPass();
             whitePass.Apply();
             using (new SpritebatchContext(spriteBatch, spriteBatch.Parameters with { effect = whitePass.Shader }))
             {

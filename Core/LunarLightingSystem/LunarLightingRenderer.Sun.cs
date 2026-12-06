@@ -136,7 +136,7 @@ public class InstancedSunShadows
         _instanceBuffer.SetIndices(new ushort[] { 0, 1,3, 0, 2, 3 });
         _instanceBuffer.SetVertices(16, 53, sunDirection.ToRotation() - MathHelper.PiOver2);
         _instanceBuffer.PrepareForDrawing(Main.graphics.GraphicsDevice);
-        var instancedSunShadows = AssetReferences.Effects.CrystalShaders.InstancedSunShadows.CreatePixelPass();
+        var instancedSunShadows = AssetReferences.Assets.Effects.CrystalShaders.InstancedSunShadows.CreatePixelPass();
         instancedSunShadows.Parameters.projection = TrailDrawer.WorldViewPoint2;
         instancedSunShadows.Parameters.shadowColor = (Color.Black * 0.4f * LightingHelper.DayLightEase).ToVector4();
         instancedSunShadows.Apply();

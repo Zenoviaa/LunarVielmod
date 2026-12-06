@@ -204,7 +204,7 @@ public class StarFlowerAura : ModProjectile
     public override bool PreDraw(ref Color lightColor)
     {
         var sb = Main.spriteBatch;
-        var pass = AssetReferences.Effects.Fable.FableStarAura.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Fable.FableStarAura.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         var stars = AssetReferences.Assets.NoiseTextures.StarNoise2.Asset.Value;
         pass.Parameters.starSampler = new()

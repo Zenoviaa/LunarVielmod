@@ -52,7 +52,7 @@ file static class HeartbreakScytheCommon
 
     public static Effect PrepareHackShader(Texture2D texture)
     {
-        var pass = AssetReferences.Effects.Darkspace.HeartbreakNoise.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.HeartbreakNoise.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.texelSize = texture.GetTexelSize() * 2;
         pass.Parameters.outlineColor = Color.DeepPink.ToVector4();
@@ -1015,7 +1015,7 @@ public class HeartbreakSwing : ModProjectile
     {
         var trail = CoolSwingHandler.TrailCacheBuffer;
         SwingHandler.CalculateTrailingPoints(Projectile, ref trail);
-        var pass = AssetReferences.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.outlineColor = Color.DeepPink.ToVector4();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * -0.3f;
@@ -1040,7 +1040,7 @@ public class HeartbreakSwing : ModProjectile
     {
         var trail = CoolSwingHandler.TrailCacheBuffer;
         SwingHandler.CalculateTrailingPoints(Projectile, ref trail);
-        var pass = AssetReferences.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.outlineColor = Color.DeepPink.ToVector4();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * -0.3f;
@@ -1065,7 +1065,7 @@ public class HeartbreakSwing : ModProjectile
     {
         var trail = CoolSwingHandler.TrailCacheBuffer;
         SwingHandler.CalculateTrailingPoints(Projectile, ref trail, 2f);
-        var pass = AssetReferences.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.outlineColor = Color.DeepPink.ToVector4();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * -0.3f;

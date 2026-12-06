@@ -598,7 +598,7 @@ public class TheWhisperer : ModNPC,
 
     private void DrawVortexGlow(SpriteBatch spriteBatch, Vector2 sp)
     {
-        var pass = AssetReferences.Effects.Generic.SpiralAura.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.SpiralAura.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * 0.1f;
         pass.Parameters.bloomColor = Color.Blue.ToVector4();
         var sampler = new HlslSampler();
@@ -663,7 +663,7 @@ public class TheWhisperer : ModNPC,
 
 
         float a = (float)BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers;
-        var pass = AssetReferences.Effects.Abyss.WhispererAura.CreateSpritePass();
+        var pass = AssetReferences.Assets.Effects.Abyss.WhispererAura.CreateSpritePass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * 0.5f;
 
      
@@ -780,7 +780,7 @@ public class TheWhisperer : ModNPC,
 
     private void DrawSuck(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Abyss.WhisperingSuck.CreatePass0();
+        var pass = AssetReferences.Assets.Effects.Abyss.WhisperingSuck.CreatePass0();
         pass.Parameters.Time = Main.GlobalTimeWrappedHourly * -0.9f;
         pass.Parameters.bloomColor = Color.Cyan.ToVector4();
         pass.Apply();

@@ -56,7 +56,7 @@ public static class RuneCommon
             return Color.White;
         }
 
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.White.ToVector3();
         var c2 = Color.Lerp(bloomColor, Color.White, 0.1f);

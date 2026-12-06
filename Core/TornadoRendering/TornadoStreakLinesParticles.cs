@@ -216,7 +216,7 @@ public class TornadoStreakLinesParticles : ParticleUpdater<TornadoStreakLinesPar
 
 
 
-        var pass = AssetReferences.Effects.Weather.TornadoStreak.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Weather.TornadoStreak.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPointCullFarAway;
         pass.Apply();
         gDevice.RasterizerState = RasterizerState.CullNone;

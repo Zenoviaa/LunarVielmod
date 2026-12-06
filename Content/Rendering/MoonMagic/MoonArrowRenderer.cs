@@ -35,7 +35,7 @@ public sealed class MoonArrowRenderer : BatchedRenderer<MoonArrowRenderer.Data>
 
     private void Render(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Abyss.GravityCircle.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.GravityCircle.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * 1.2f;
         pass.Apply();
         using (new SpritebatchContext(spriteBatch, spriteBatch.Parameters with { effect = pass.Shader }))

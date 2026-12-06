@@ -508,7 +508,7 @@ public class HarpisTornadoDive : ModProjectile
             gDevice.BlendState = BlendState.AlphaBlend;
             gDevice.SamplerStates[0] = SamplerState.LinearWrap;
 
-            var pass = AssetReferences.Effects.Weather.ThunderingTornado.CreatePrimitivesPass();
+            var pass = AssetReferences.Assets.Effects.Weather.ThunderingTornado.CreatePrimitivesPass();
             var ditherTexture = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset;
 
             var warpOffsets = CalculateBandWarpOffsets();

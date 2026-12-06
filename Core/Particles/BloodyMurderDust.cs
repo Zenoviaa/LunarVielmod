@@ -41,7 +41,7 @@ public class BloodyMurderDust : ParticleUpdater<RoarDustData>
 
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Generic.BloodyRoar.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.BloodyRoar.CreatePixelPass();
 
   
       

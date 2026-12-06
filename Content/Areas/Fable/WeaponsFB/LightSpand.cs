@@ -142,7 +142,7 @@ public class LightSpandConstellation : ModProjectile
 
     void DrawPixelated(SpriteBatch sb, Vector2 sp)
     {
-        var pass = AssetReferences.Effects.Fable.FableConstellation.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Fable.FableConstellation.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         var spriteBatch = Main.spriteBatch;

@@ -263,7 +263,7 @@ public class NiiviPingPongBall : ModProjectile
     public override bool PreDraw(ref Color lightColor)
     {
         //Draw ball with shader
-        var pass = AssetReferences.Effects.Niivi.PrismLightningOrb.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismLightningOrb.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.bounceTime = _bounceTimer / SquishTime;
         pass.Apply();

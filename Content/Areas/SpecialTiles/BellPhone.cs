@@ -282,7 +282,7 @@ public class BellPhone : ModNPC
     {
         if (State != AIState.Ring)
             return;
-        var goldenPulsePass = AssetReferences.Effects.Generic.GoldenPulse.CreatePixelPass();
+        var goldenPulsePass = AssetReferences.Assets.Effects.Generic.GoldenPulse.CreatePixelPass();
         goldenPulsePass.Parameters.time = PulseInterp * 3;
         goldenPulsePass.Apply();
         using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = goldenPulsePass.Shader, blendState = BlendState.Additive }))

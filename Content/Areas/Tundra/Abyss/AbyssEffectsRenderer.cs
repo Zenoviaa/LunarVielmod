@@ -68,7 +68,7 @@ public class AbyssEffectsRenderer : ModSystem
                 //Render fog in front of walls
                 var noiseSprite = AssetReferences.Assets.NoiseTextures.Clouds.Asset.Value;
                 var ditherSprite = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset.Value;
-                var pass = AssetReferences.Effects.Abyss.AbyssFog.CreateBlackPass();
+                var pass = AssetReferences.Assets.Effects.Abyss.AbyssFog.CreateBlackPass();
                 HlslSampler sampler = new HlslSampler();
                 sampler.Sampler = SamplerState.PointWrap;
                 sampler.Texture = noiseSprite;
@@ -126,7 +126,7 @@ public class AbyssEffectsRenderer : ModSystem
             return;
         var noiseSprite = AssetReferences.Assets.NoiseTextures.Clouds.Asset.Value;
         var ditherSprite = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset.Value;
-        var pass = AssetReferences.Effects.Abyss.AbyssFog.CreateBlackPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.AbyssFog.CreateBlackPass();
         HlslSampler sampler = new HlslSampler();
         sampler.Sampler = SamplerState.PointWrap;
         sampler.Texture = noiseSprite;
@@ -184,7 +184,7 @@ public class AbyssEffectsRenderer : ModSystem
     private void PrepareWaterfallTargetContent()
     {
         //Waterfall shading
-        var pass = AssetReferences.Effects.Abyss.Waterfall.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.Waterfall.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * 0.75f;
 
         var noiseSampler = new HlslSampler();
@@ -275,7 +275,7 @@ public class AbyssEffectsRenderer : ModSystem
         if (BellFlowerSystem.WhisperingAlpha < 0.01f)
             return;
 
-        var pass = AssetReferences.Effects.Generic.Outliner.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
         pass.Parameters.texelSize = Main.instance.tileTarget.GetTexelSize() * 2;
         pass.Apply();
         SpriteBatch spriteBatch = Main.spriteBatch;
@@ -393,7 +393,7 @@ public class AbyssEffectsRenderer : ModSystem
             {
                 var noiseSprite = AssetReferences.Assets.NoiseTextures.Clouds.Asset.Value;
                 var ditherSprite = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset.Value;
-                var pass = AssetReferences.Effects.Abyss.AbyssFog.CreateBlackPass();
+                var pass = AssetReferences.Assets.Effects.Abyss.AbyssFog.CreateBlackPass();
                 HlslSampler sampler = new HlslSampler();
                 sampler.Sampler = SamplerState.PointWrap;
                 sampler.Texture = noiseSprite;
@@ -474,7 +474,7 @@ public class AbyssEffectsRenderer : ModSystem
 
             {
                 //Render waterfall render target to screen
-                var pass = AssetReferences.Effects.Abyss.WaterfallOutline.CreatePixelPass();
+                var pass = AssetReferences.Assets.Effects.Abyss.WaterfallOutline.CreatePixelPass();
                 pass.Parameters.texelSize = Vector2.One / new Vector2(Main.screenWidth, Main.screenHeight);
                 pass.Apply();
                 using (new SpritebatchContext(spriteBatch, oldParameters with

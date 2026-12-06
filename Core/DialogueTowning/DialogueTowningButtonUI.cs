@@ -111,7 +111,7 @@ namespace Stellamod.Core.DialogueTowning
 
 
 
-            var gradientPass = AssetReferences.Effects.CrystalShaders.SimpleGradient.CreatePixelPass();
+            var gradientPass = AssetReferences.Assets.Effects.CrystalShaders.SimpleGradient.CreatePixelPass();
             Color startColor = Color.Lerp(talkingParameters.profile.startGradientColor, Color.Black, 0.25f);
             Color endColor = Color.Lerp(talkingParameters.profile.endGradientColor, Color.Black, 0.25f);
             gradientPass.Parameters.startGradientColor = startColor.ToVector4();

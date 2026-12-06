@@ -69,7 +69,7 @@ public class LightningBoltBig : ParticleUpdater<LightningBoltBig.Data>
 
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Electric.SparkyBolt.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Electric.SparkyBolt.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, blendState = BlendState.Additive }))
@@ -174,7 +174,7 @@ public class LightningBolt : ParticleUpdater<LightningBolt.Data>
 
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Electric.SparkyBolt.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Electric.SparkyBolt.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, blendState = BlendState.Additive }))

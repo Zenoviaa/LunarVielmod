@@ -106,7 +106,7 @@ public struct ZuiDialogueStyle : IBoxStyle
         }
         using (RT.Clear(pixelTarget,Color.Transparent))
         {
-            var zuiWaves = AssetReferences.Effects.Dialogue.ZuiWaves.CreatePixelPass();
+            var zuiWaves = AssetReferences.Assets.Effects.Dialogue.ZuiWaves.CreatePixelPass();
             zuiWaves.Parameters.time = Main.GlobalTimeWrappedHourly;
             zuiWaves.Parameters.texelSize = target1.Target.GetTexelSize() * 4;
             zuiWaves.Apply();
@@ -130,7 +130,7 @@ public struct ZuiDialogueStyle : IBoxStyle
         using (RT.Clear(target2, Color.Transparent))
         {
 
-            var sunpass = AssetReferences.Effects.Dialogue.ZuiSun.CreatePixelPass();
+            var sunpass = AssetReferences.Assets.Effects.Dialogue.ZuiSun.CreatePixelPass();
             sunpass.Parameters.time = Main.GlobalTimeWrappedHourly;
             sunpass.Apply();
             using (new SpritebatchContext(spriteBatch, 
@@ -207,7 +207,7 @@ public struct ZuiDialogueStyle : IBoxStyle
         {
 
 
-            var zuiSwirlPass = AssetReferences.Effects.Dialogue.ZuiSunSwirl.CreatePixelPass();
+            var zuiSwirlPass = AssetReferences.Assets.Effects.Dialogue.ZuiSunSwirl.CreatePixelPass();
             zuiSwirlPass.Parameters.time = Main.GlobalTimeWrappedHourly * 2f;
             zuiSwirlPass.Parameters.texelSize = AssetReferences.Assets.Textures.UI.Dialogue.ZuiSunLineLong.Asset.Value.GetTexelSize();
             zuiSwirlPass.Apply();
@@ -247,7 +247,7 @@ public struct ZuiDialogueStyle : IBoxStyle
                 DrawUtilities.DrawOutlinedRectangle(spriteBatch, rect, sunOutlineColor, 16);
             }
             
-            var outlineOnly = AssetReferences.Effects.Generic.OutlineOnly.CreatePixelPass();
+            var outlineOnly = AssetReferences.Assets.Effects.Generic.OutlineOnly.CreatePixelPass();
             outlineOnly.Parameters.texelSize = target1.Target.GetTexelSize() * 6;
             outlineOnly.Apply();
             using (new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with {
@@ -329,7 +329,7 @@ public struct ZuiDialogueStyle : IBoxStyle
 
         using (RT.Clear(pixelTarget, Color.Transparent))
         {
-            var zuiWaves = AssetReferences.Effects.Dialogue.ZuiWaves.CreatePixelPass();
+            var zuiWaves = AssetReferences.Assets.Effects.Dialogue.ZuiWaves.CreatePixelPass();
             zuiWaves.Parameters.time = Main.GlobalTimeWrappedHourly;
             zuiWaves.Parameters.texelSize = target1.Target.GetTexelSize() * 4;
             zuiWaves.Apply();
@@ -350,7 +350,7 @@ public struct ZuiDialogueStyle : IBoxStyle
 
         using (RT.Clear(target2, Color.Transparent))
         {
-            var sunpass = AssetReferences.Effects.Dialogue.ZuiSun.CreatePixelPass();
+            var sunpass = AssetReferences.Assets.Effects.Dialogue.ZuiSun.CreatePixelPass();
             sunpass.Parameters.time = Main.GlobalTimeWrappedHourly;
             sunpass.Apply();
             using (new SpritebatchContext(spriteBatch,
@@ -424,7 +424,7 @@ public struct ZuiDialogueStyle : IBoxStyle
 
         using (RT.Clear(output))
         {
-            var zuiSwirlPass = AssetReferences.Effects.Dialogue.ZuiSunSwirl.CreatePixelPass();
+            var zuiSwirlPass = AssetReferences.Assets.Effects.Dialogue.ZuiSunSwirl.CreatePixelPass();
             zuiSwirlPass.Parameters.time = Main.GlobalTimeWrappedHourly * 2f;
             zuiSwirlPass.Parameters.texelSize = AssetReferences.Assets.Textures.UI.Dialogue.ZuiSunLineLong.Asset.Value.GetTexelSize();
             zuiSwirlPass.Apply();
@@ -456,7 +456,7 @@ public struct ZuiDialogueStyle : IBoxStyle
                 }
             }
 
-            var outlineOnly = AssetReferences.Effects.Generic.OutlineOnly.CreatePixelPass();
+            var outlineOnly = AssetReferences.Assets.Effects.Generic.OutlineOnly.CreatePixelPass();
             outlineOnly.Parameters.texelSize = target1.Target.GetTexelSize() * 6;
             outlineOnly.Apply();
             using (new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with

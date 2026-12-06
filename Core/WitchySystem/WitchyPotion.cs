@@ -295,7 +295,7 @@ public class WitchyPotion : ModResourceDisplaySet
             {
                 //Draw glow masks
 
-                var hueShift = AssetReferences.Effects.Generic.LiquidHealth.HueShift.CreatePixelPass();
+                var hueShift = AssetReferences.Assets.Effects.Generic.LiquidHealth.HueShift.CreatePixelPass();
                 var hs = Main.LocalPlayer.GetModPlayer<PotionHealthPlayer>().hueShift;
                 if(hs != 0)
                 {
@@ -327,7 +327,7 @@ public class WitchyPotion : ModResourceDisplaySet
             }
 
 
-            var liquidCombine = AssetReferences.Effects.Generic.LiquidHealth.LiquidCombine.CreatePixelPass();
+            var liquidCombine = AssetReferences.Assets.Effects.Generic.LiquidHealth.LiquidCombine.CreatePixelPass();
             liquidCombine.Parameters.mixSampler = new()
             {
                 Texture = glowMaskOcclusionTarget,

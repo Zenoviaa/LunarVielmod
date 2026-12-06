@@ -110,7 +110,7 @@ public partial class LunarLightingRenderer : ModSystem,
        using var tileTarget = RT.Context(RenderTargets.TileTarget);
         using(RT.Clear(tileTarget, Color.Transparent))
         {
-            var ssaoPass = AssetReferences.Effects.Lighting.SSAO.CreateBlackPass();
+            var ssaoPass = AssetReferences.Assets.Effects.Lighting.SSAO.CreateBlackPass();
             ssaoPass.Parameters.stepSize = Vector2.One / new Vector2(Main.instance.tileTarget.Width, Main.instance.tileTarget.Height) * 16;
             ssaoPass.Parameters.offsets = Offsets;
             ssaoPass.Apply();

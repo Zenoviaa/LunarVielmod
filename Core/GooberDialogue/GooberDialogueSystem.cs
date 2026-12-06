@@ -98,7 +98,7 @@ public class GooberDialogueSystem : ModSystem
                 {
 
                     var nameTagDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Content.GooberPortraits.NameTag.Asset, Vector2.Zero);
-                    var gradientPass = AssetReferences.Effects.CrystalShaders.SimpleGradient.CreatePixelPass();
+                    var gradientPass = AssetReferences.Assets.Effects.CrystalShaders.SimpleGradient.CreatePixelPass();
                     gradientPass.Parameters.startGradientColor = bubble.speaker.profile.startGradientColor.ToVector4();
                     gradientPass.Parameters.endGradientColor = bubble.speaker.profile.endGradientColor.ToVector4();
                     gradientPass.Apply();
@@ -149,7 +149,7 @@ public class GooberDialogueSystem : ModSystem
 
 
 
-            var invertedMask = AssetReferences.Effects.Generic.InvertedMask.CreatePixelPass();
+            var invertedMask = AssetReferences.Assets.Effects.Generic.InvertedMask.CreatePixelPass();
             invertedMask.Parameters.maskSampler = new()
             {
                 Texture = boxRenderTarget,
@@ -358,7 +358,7 @@ public class GooberDialogueSystem : ModSystem
             noiseSpriteSampler.Texture = AssetReferences.Assets.Noise.PerlinBlurred.Asset.Value;
             noiseSpriteSampler.Sampler = SamplerState.PointClamp;
 
-            var pass = AssetReferences.Effects.Generic.Square.CreatePrimitivesPass();
+            var pass = AssetReferences.Assets.Effects.Generic.Square.CreatePrimitivesPass();
             pass.Parameters.transformMatrix = TrailDrawer.UIViewProjection;
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.spriteSampler = noiseSpriteSampler;
@@ -408,7 +408,7 @@ public class GooberDialogueSystem : ModSystem
         spriteSampler.Sampler = SamplerState.PointClamp;
 
         Vector2 texelSize = Vector2.One / new Vector2(Main.screenWidth, Main.screenHeight) * 2;
-        var outlinerPass = AssetReferences.Effects.Generic.OutlinerNoTransparency.CreatePixelPass();
+        var outlinerPass = AssetReferences.Assets.Effects.Generic.OutlinerNoTransparency.CreatePixelPass();
 
         outlinerPass.Parameters.spriteSampler = spriteSampler;
         outlinerPass.Parameters.texelSize = texelSize;
@@ -435,7 +435,7 @@ public class GooberDialogueSystem : ModSystem
             spriteBatch.End();       
             
             //now draw using mask combine
-            var maskCombine = AssetReferences.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
+            var maskCombine = AssetReferences.Assets.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
             maskCombine.Parameters.mixTexture = boxRenderTarget;
             maskCombine.Apply();
             spriteBatch.Begin(

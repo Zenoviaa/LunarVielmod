@@ -88,7 +88,7 @@ public class PotionLiquidRenderer
             color = Color.Lerp(DarkBloodColor, Color.Black, 0.3f)
         };
 
-        var noMaskPass = AssetReferences.Effects.Generic.LiquidHealth.NoMaskPotionLiquid.CreateNoMaskPass();
+        var noMaskPass = AssetReferences.Assets.Effects.Generic.LiquidHealth.NoMaskPotionLiquid.CreateNoMaskPass();
         noMaskPass.Parameters.time = Main.GlobalTimeWrappedHourly + BackLiquidTimeOffset;
         noMaskPass.Parameters.outsideColor = Color.White.ToVector4();
         noMaskPass.Parameters.insideColor = Color.Lerp(DarkBloodColor, Color.Black, 0.25f).ToVector4();
@@ -118,7 +118,7 @@ public class PotionLiquidRenderer
         spriteBatch.Draw(drawer);
         spriteBatch.End();
 
-        var pass = AssetReferences.Effects.Generic.LiquidHealth.PotionLiquid.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.LiquidHealth.PotionLiquid.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly + BackLiquidTimeOffset;
         pass.Parameters.outsideColor = Color.White.ToVector4();
         pass.Parameters.insideColor = Color.Lerp(DarkBloodColor, Color.Black, 0.25f).ToVector4();

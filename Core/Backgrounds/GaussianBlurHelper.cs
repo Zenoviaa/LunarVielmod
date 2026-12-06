@@ -71,7 +71,7 @@ public class GaussianBlurHelper : ModSystem
     public static void ScreenBlur(Texture2D originalTexture, RenderTargetHandle output, int samples = 2)
     {
         //Now we blur it
-        var gaussianPass = AssetReferences.Effects.Generic.GaussianBlur.CreatePixelPass();
+        var gaussianPass = AssetReferences.Assets.Effects.Generic.GaussianBlur.CreatePixelPass();
         gaussianPass.Parameters.texelSize = originalTexture.GetTexelSize();
         gaussianPass.Apply();
         using var srcT = RT.Context(RenderTargets.ScreenTarget);
@@ -113,7 +113,7 @@ public class GaussianBlurHelper : ModSystem
     public static void UncachedBlur(RenderTargetHandle src, RenderTargetHandle dst, int samples = 2)
     {
         //Now we blur it
-        var gaussianPass = AssetReferences.Effects.Generic.GaussianBlur.CreatePixelPass();
+        var gaussianPass = AssetReferences.Assets.Effects.Generic.GaussianBlur.CreatePixelPass();
         gaussianPass.Parameters.texelSize = src.Target.GetTexelSize();
         gaussianPass.Apply();
 
@@ -158,7 +158,7 @@ public class GaussianBlurHelper : ModSystem
     public static void UncachedBlur(RenderTargetHandle src, RenderTargetHandle dst)
     {
         //Now we blur it
-        var gaussianPass = AssetReferences.Effects.Generic.GaussianBlur.CreatePixelPass();
+        var gaussianPass = AssetReferences.Assets.Effects.Generic.GaussianBlur.CreatePixelPass();
         gaussianPass.Parameters.texelSize = src.Target.GetTexelSize();
         gaussianPass.Apply();
 
@@ -217,7 +217,7 @@ public class GaussianBlurHelper : ModSystem
             if (!gb.HasBlurred)
             {
                 //Now we blur it
-                var gaussianPass = AssetReferences.Effects.Generic.GaussianBlur.CreatePixelPass();
+                var gaussianPass = AssetReferences.Assets.Effects.Generic.GaussianBlur.CreatePixelPass();
                 gaussianPass.Parameters.texelSize = originalTexture.GetTexelSize();
                 gaussianPass.Apply();
 

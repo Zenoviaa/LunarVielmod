@@ -290,7 +290,7 @@ public class MoonEnchantAura : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-        var pass = AssetReferences.Effects.Abyss.MoonEnchantedAura.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.MoonEnchantedAura.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (new SpritebatchContext(Main.spriteBatch, Main.spriteBatch.Parameters with { effect = pass.Shader, samplerState = SamplerState.LinearWrap }))

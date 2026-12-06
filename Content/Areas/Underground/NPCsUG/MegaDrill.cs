@@ -494,7 +494,7 @@ public class MegaDrill : ModNPC,
 
     void DrawFlame(SpriteBatch spriteBatch, Vector2 sp)
     {
-        var pass = AssetReferences.Effects.Generic.RocketFire.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.RocketFire.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.noiseSampler = new()
         {

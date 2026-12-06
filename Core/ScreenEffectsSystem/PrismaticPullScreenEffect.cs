@@ -10,7 +10,7 @@ public class PrismaticPullScreenEffect : AScreenEffect
     public override ScreenEffectPriority Priority => ScreenEffectPriority.Very_Late;
     public override void Apply(SpriteBatch spriteBatch, RenderTarget2D src, RenderTarget2D dst)
     {
-        var pass = AssetReferences.Effects.PrismaticPull.CreateScreenPass();
+        var pass = AssetReferences.Assets.Effects.PrismaticPull.CreateScreenPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.texelSize = src.GetTexelSize();
         pass.Parameters.strength = strength;

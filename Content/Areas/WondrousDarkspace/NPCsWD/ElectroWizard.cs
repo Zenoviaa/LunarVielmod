@@ -397,7 +397,7 @@ public class ElectroWizardZap : ModProjectile,
         }
         //Main.NewText(_branches.Length);
         _indices ??= DrawUtilities.PrepareIndicesForDrawing(batch.Count / 4);
-        var pass = AssetReferences.Effects.Darkspace.WondrousLightningStrike.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.WondrousLightningStrike.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.distortionStrength = 0.05f;

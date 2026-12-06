@@ -84,7 +84,7 @@ namespace Stellamod.Content.LostItems
                 }
 
 
-                var pixelattePass = AssetReferences.Effects.CrystalShaders.Pixelate.CreatePixelPass();
+                var pixelattePass = AssetReferences.Assets.Effects.CrystalShaders.Pixelate.CreatePixelPass();
                 pixelattePass.Parameters.width = screenTarget.Width / 2;
                 pixelattePass.Parameters.height = screenTarget.Height / 2;
                 pixelattePass.Apply();

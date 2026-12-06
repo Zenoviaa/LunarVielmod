@@ -294,7 +294,7 @@ public class FallingMoonKnife : ModProjectile
     }
     public override bool PreDraw(ref Color lightColor)
     {
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.DarkBlue.ToVector3();
         pass.Parameters.bloomColor = Color.White.ToVector3();

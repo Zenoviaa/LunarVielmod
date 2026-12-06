@@ -739,7 +739,7 @@ public class VeattipillarQuickZap : ModProjectile,
             }
         }
 
-        var pass = AssetReferences.Effects.Darkspace.WondrousLightningStrike.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.WondrousLightningStrike.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.distortionStrength = 0.05f;
@@ -1099,7 +1099,7 @@ public class VeattipillarTailZap : ModProjectile,
             batch.AddRange(DrawUtilities.FillTrailVertices(trailPreparation));
         }
 
-        var pass = AssetReferences.Effects.Darkspace.WondrousLightningStrike.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Darkspace.WondrousLightningStrike.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.distortionStrength = 0.05f;

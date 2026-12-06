@@ -141,7 +141,7 @@ public static class DrawUtilities
     {
         var primCount = batch.Length / 2;
         var stemTex = AssetReferences.Assets.Textures.Darkspace.Tiles.DarkspaceShroomStem.Asset;
-        var pass = AssetReferences.Effects.CrystalShaders.SpriteDrawing.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.CrystalShaders.SpriteDrawing.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;//TrailDrawer.SpritebatchTransformMatrix(Main.spriteBatch, Main.GameViewMatrix.TransformationMatrix);
         pass.Parameters.spriteTexture = texture.Value;
         pass.Parameters.spriteTex = new()
@@ -239,7 +239,7 @@ public static class DrawUtilities
         Func<float, float> getTrailWidth, 
         Func<float, Color> getTrailColor)
     {
-        var pass = AssetReferences.Effects.Generic.CoolSlashTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Generic.CoolSlashTrail.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.spriteSampler = new()

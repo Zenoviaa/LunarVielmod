@@ -166,7 +166,7 @@ public class BarrierFog : ModSystem
                 spriteSampler.Texture = AssetReferences.Assets.NoiseTextures.Clouds.Asset.Value;
                 spriteSampler.Sampler = SamplerState.LinearWrap;
 
-                var pass = AssetReferences.Effects.Generic.BigFog.CreatePixelPass();
+                var pass = AssetReferences.Assets.Effects.Generic.BigFog.CreatePixelPass();
                 pass.Parameters.spriteSampler = spriteSampler;
                 pass.Parameters.time = Main.GlobalTimeWrappedHourly * 1.5f;
                 pass.Apply();

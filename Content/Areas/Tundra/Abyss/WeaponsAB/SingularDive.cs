@@ -294,7 +294,7 @@ public class SingularDiveSlash : BaseSwingProjectileV2
     public override void DrawSwingTrail(ref Color lightColor, Vector2[] swingTrailCache)
     {
         base.DrawSwingTrail(ref lightColor, swingTrailCache);   
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.DarkBlue.ToVector3();
         pass.Parameters.bloomColor = Color.SkyBlue.ToVector3();

@@ -61,7 +61,7 @@ public class StarDancersRenderer : ModSystem
 
     private void DrawGoldenAurora()
     {
-        var pass = AssetReferences.Effects.Niivi.StarDancerScroll.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.StarDancerScroll.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         var drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.Illuria.NPCs.NiiviStarDancer.Asset, Main.screenPosition);

@@ -38,7 +38,7 @@ public class BurningBubbleRenderer : ModSystem
 
     void DrawFlames(SpriteBatch sb, Vector2 sp)
     {
-        var pass = AssetReferences.Effects.Fable.BubbleFlame.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Fable.BubbleFlame.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         var noise = AssetReferences.Assets.NoiseTextures.PerlinNoise.Asset.Value;
         pass.Parameters.noiseSampler = new()

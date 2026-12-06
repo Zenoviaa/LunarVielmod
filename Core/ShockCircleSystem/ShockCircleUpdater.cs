@@ -48,7 +48,7 @@ public class ShockCircleUpdater : ModSystem
 
     private void DrawPixelatedCircles(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var circlePass = AssetReferences.Effects.Generic.ShockCircle.CreatePixelPass();
+        var circlePass = AssetReferences.Assets.Effects.Generic.ShockCircle.CreatePixelPass();
         circlePass.Parameters.time = Main.GlobalTimeWrappedHourly;
         circlePass.Apply();
         using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = circlePass.Shader }))

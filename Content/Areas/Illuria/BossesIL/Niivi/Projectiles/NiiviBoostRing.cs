@@ -560,7 +560,7 @@ public class NiiviSillyStar : ModProjectile
         TrailDrawer.PreparePrimitives(Projectile.oldPos, GetTrailColor2, GetTrailWidth2, Projectile.Size * 0.5f);
         TrailDrawer.DrawCached(bloomTrailShader);
 
-        var pass = AssetReferences.Effects.Niivi.StarBombTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.StarBombTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.distortionStrength = 0.03f;
@@ -897,7 +897,7 @@ public class NiiviBoostRing : ModProjectile
 
 
 
-        var pass = AssetReferences.Effects.Niivi.StarBombTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.StarBombTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.distortionStrength = 0.03f;

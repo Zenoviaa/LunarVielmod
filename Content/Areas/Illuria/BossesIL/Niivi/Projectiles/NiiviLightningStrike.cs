@@ -425,7 +425,7 @@ public class NiiviLightningStrike : ModProjectile
         drawer.drawOrigin = new Vector2(0, 63);
 
         var halfTime = TelegraphTime * 0.5f;
-        var pass = AssetReferences.Effects.Niivi.PrismLightningStrike.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismLightningStrike.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (sb.Ctx(sb.Parameters with { blendState = BlendState.Additive, effect = pass.Shader }))

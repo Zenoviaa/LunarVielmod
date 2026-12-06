@@ -44,7 +44,7 @@ public class RoyalCapitalSky : CustomSky
     private void DrawSky(SpriteBatch spriteBatch)
     {
         var texture = AssetReferences.Assets.NoiseTextures.CloudNoise2.Asset;
-        var pass = AssetReferences.Effects.RoyalCapitalSky.CreateScreenPass();
+        var pass = AssetReferences.Assets.Effects.RoyalCapitalSky.CreateScreenPass();
 
         var noiseSampler = new HlslSampler();
         noiseSampler.Sampler = SamplerState.LinearWrap;

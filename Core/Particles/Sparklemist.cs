@@ -85,7 +85,7 @@ public class Sparklemist : ParticleUpdater<Sparklemist.Data>
                 }
             }
         }
-        var outlinerPass = AssetReferences.Effects.Generic.Outliner.CreatePixelPass();
+        var outlinerPass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
         outlinerPass.Parameters.texelSize = cloudTarget.Target.GetTexelSize();
         outlinerPass.Apply();
         spriteBatch.Begin(oldParameters with { effect = outlinerPass.Shader, blendState = CustomBlendStates.Max });

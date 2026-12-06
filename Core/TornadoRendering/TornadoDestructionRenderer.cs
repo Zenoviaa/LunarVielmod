@@ -56,7 +56,7 @@ public class TornadoDestructionRenderer : ModSystem
             using(RT.Clear(destructionMask, Color.Transparent))
             {
                 var texAsset = AssetReferences.Assets.Textures.Particle.TornadoDestructionParticle.Asset;
-                var pass = AssetReferences.Effects.Weather.TornadoDestructionMaskWrite.CreatePixelPass();
+                var pass = AssetReferences.Assets.Effects.Weather.TornadoDestructionMaskWrite.CreatePixelPass();
                 pass.Parameters.spriteSize = texAsset.Value.Size();
                 pass.Parameters.texelSize = texAsset.GetTexelSize();
                 
@@ -80,7 +80,7 @@ public class TornadoDestructionRenderer : ModSystem
                 }
             }
 
-            var maskPass = AssetReferences.Effects.Weather.TornadoDestructionMaskMerge.CreatePixelPass();
+            var maskPass = AssetReferences.Assets.Effects.Weather.TornadoDestructionMaskMerge.CreatePixelPass();
             maskPass.Parameters.spriteSize = tileMask.Size();
             maskPass.Parameters.texelSize = Vector2.One / tileMask.Size();
             maskPass.Parameters.tileSampler = new()

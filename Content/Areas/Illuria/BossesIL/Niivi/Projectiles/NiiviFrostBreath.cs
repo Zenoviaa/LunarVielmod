@@ -442,7 +442,7 @@ public class NiiviFrostBreath : ModProjectile
 
     void DrawPixelatedFrostBreath(GraphicsDevice gDevice)
     {
-        var pass = AssetReferences.Effects.Niivi.NiiviFrostBreath.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.NiiviFrostBreath.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.spriteSize = AssetReferences.Assets.LaserTextures.TexturedLaser.Asset.Value.Size();

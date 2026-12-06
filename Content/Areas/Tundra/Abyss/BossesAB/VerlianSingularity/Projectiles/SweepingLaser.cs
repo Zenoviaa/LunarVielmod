@@ -181,7 +181,7 @@ public class SweepingLaser : VSProjectile
         shader.Speed = -4;
         shader.Repeats = 1f;
 
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.DarkBlue.ToVector3();
         pass.Parameters.bloomColor = Color.SkyBlue.ToVector3();

@@ -65,7 +65,7 @@ public class SpectralSummonDrawSystem : ModSystem
             Main.spriteBatch.End();
         }
 
-        var pass = AssetReferences.Effects.CrystalShaders.Spectral.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.CrystalShaders.Spectral.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.distortionStrength = 0.002f;
         var noiseTex = AssetReferences.Assets.Noise.PerlinBlurred.Asset.Value;

@@ -72,7 +72,7 @@ public class PearlbornSlimeRenderer : ModSystem
     {
         sb.EndOut(out var oldParameters);
         //May need to render this to a render target first so we can outline it, will see how it looks first.
-        var pass = AssetReferences.Effects.Generic.WhiteTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Generic.WhiteTrail.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.spriteSampler = new()
         {
@@ -113,7 +113,7 @@ public class PearlbornSlimeRenderer : ModSystem
                 }
             }
 
-            var pixelattePass = AssetReferences.Effects.CrystalShaders.Pixelate.CreatePixelPass();
+            var pixelattePass = AssetReferences.Assets.Effects.CrystalShaders.Pixelate.CreatePixelPass();
             pixelattePass.Parameters.width = pixelSlimeTarget.Width / 2;
             pixelattePass.Parameters.height = pixelSlimeTarget.Height / 2;
             pixelattePass.Apply();
@@ -154,7 +154,7 @@ public class PearlbornSlimeRenderer : ModSystem
         using (RT.Clear(pixelSlimeTarget, Color.Transparent))
         {
             //May need to render this to a render target first so we can outline it, will see how it looks first.
-            var pass = AssetReferences.Effects.Generic.WhiteTrail.CreatePrimitivesPass();
+            var pass = AssetReferences.Assets.Effects.Generic.WhiteTrail.CreatePrimitivesPass();
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.spriteSampler = new()
             {
@@ -184,7 +184,7 @@ public class PearlbornSlimeRenderer : ModSystem
                 }
             }
 
-            var pixelattePass = AssetReferences.Effects.CrystalShaders.Pixelate.CreatePixelPass();
+            var pixelattePass = AssetReferences.Assets.Effects.CrystalShaders.Pixelate.CreatePixelPass();
             pixelattePass.Parameters.width = pixelSlimeTarget.Width / 2;
             pixelattePass.Parameters.height = pixelSlimeTarget.Height / 2;
             pixelattePass.Apply();
@@ -226,7 +226,7 @@ public class PearlbornSlimeRenderer : ModSystem
         using (RT.Clear(pixelSlimeTarget, Color.Transparent))
         {
             //May need to render this to a render target first so we can outline it, will see how it looks first.
-            var pass = AssetReferences.Effects.Generic.SlimeTrail.CreatePrimitivesPass();
+            var pass = AssetReferences.Assets.Effects.Generic.SlimeTrail.CreatePrimitivesPass();
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.spriteSampler = new()
             {
@@ -254,7 +254,7 @@ public class PearlbornSlimeRenderer : ModSystem
             }
             sb.End();
 
-            var pixelattePass = AssetReferences.Effects.CrystalShaders.Pixelate.CreatePixelPass();
+            var pixelattePass = AssetReferences.Assets.Effects.CrystalShaders.Pixelate.CreatePixelPass();
             pixelattePass.Parameters.width = pixelSlimeTarget.Width / 2;
             pixelattePass.Parameters.height = pixelSlimeTarget.Height / 2;
             pixelattePass.Apply();
@@ -271,7 +271,7 @@ public class PearlbornSlimeRenderer : ModSystem
         }
 
         var color = new Color(21, 4, 206);
-        var outliner = AssetReferences.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
+        var outliner = AssetReferences.Assets.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
         outliner.Parameters.texelSize = slimeTarget.Target.GetTexelSize() * 2f;
         outliner.Parameters.threshold = 0;
         outliner.Apply();

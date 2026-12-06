@@ -36,7 +36,7 @@ public static class DialogueTownRenderer
         var dstRect = new Rectangle(8, 8, (int)parameters.size.X, (int)parameters.size.Y - 16);
         using (RT.Clear(boxRenderTarget, Color.Transparent))
         {
-            var pass = AssetReferences.Effects.Generic.GradientSquare.CreatePixelPass();
+            var pass = AssetReferences.Assets.Effects.Generic.GradientSquare.CreatePixelPass();
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.noiseSampler = new() { Texture = AssetReferences.Assets.Noise.PerlinBlurred.Asset.Value, Sampler = SamplerState.PointClamp };
             pass.Parameters.startGradientColor = (parameters.profile.startGradientColor * 0.8f).ToVector4();
@@ -57,7 +57,7 @@ public static class DialogueTownRenderer
             noiseSpriteSampler.Texture = AssetReferences.Assets.Noise.PerlinBlurred.Asset.Value;
             noiseSpriteSampler.Sampler = SamplerState.PointClamp;
 
-            var pass = AssetReferences.Effects.Generic.Square.CreatePrimitivesPass();
+            var pass = AssetReferences.Assets.Effects.Generic.Square.CreatePrimitivesPass();
             pass.Parameters.transformMatrix = TrailDrawer.UIViewProjection;
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.spriteSampler = noiseSpriteSampler;
@@ -72,7 +72,7 @@ public static class DialogueTownRenderer
         spriteSampler.Sampler = SamplerState.PointClamp;
 
         var texelSize = Vector2.One / new Vector2(boxRenderTarget.Width, boxRenderTarget.Height) * 2;
-        var outlinerPass = AssetReferences.Effects.Generic.Outliner.CreatePixelPass();
+        var outlinerPass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
 
         outlinerPass.Parameters.spriteSampler = spriteSampler;
         outlinerPass.Parameters.texelSize = texelSize;
@@ -82,7 +82,7 @@ public static class DialogueTownRenderer
         DrawOutline(boxRenderTarget, boxRenderTargetSwap, spriteBatch, outlinerPass.Shader, parameters.profile.outlineColor);
         DrawOutline(boxRenderTargetSwap, boxRenderTarget, spriteBatch, outlinerPass.Shader, parameters.profile.outlineColor);
 
-        var noisePass = AssetReferences.Effects.Generic.Scroll.CreatePixelPass();
+        var noisePass = AssetReferences.Assets.Effects.Generic.Scroll.CreatePixelPass();
         noisePass.Parameters.time = Main.GlobalTimeWrappedHourly * 4;
         if (parameters.profile.boxStyle != null)
         {
@@ -102,7 +102,7 @@ public static class DialogueTownRenderer
             spriteBatch.End();
      
             //now draw using mask combine
-            var maskCombine = AssetReferences.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
+            var maskCombine = AssetReferences.Assets.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
             maskCombine.Parameters.mixTexture = boxRenderTargetSwap;
             maskCombine.Apply();
             spriteBatch.Begin(

@@ -100,7 +100,7 @@ public class FableBackgroundReal : ABackground
 
         var noiseSprite = AssetReferences.Assets.NoiseTextures.Clouds.Asset.Value;
         var ditherSprite = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset.Value;
-        var pass = AssetReferences.Effects.Abyss.AbyssFog.CreateBlackPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.AbyssFog.CreateBlackPass();
         HlslSampler sampler = new HlslSampler();
         sampler.Sampler = SamplerState.PointWrap;
         sampler.Texture = noiseSprite;

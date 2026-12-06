@@ -94,7 +94,7 @@ public class SplatDust : ParticleUpdater<SplatDust.Data>
         }
 
 
-        var maskPass = AssetReferences.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
+        var maskPass = AssetReferences.Assets.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
         maskPass.Parameters.mixTexture = crackMask;
         maskPass.Apply();
         using (new SpritebatchContext(spriteBatch, oldParameters with { effect = maskPass.Shader, blendState = BlendState.Additive}))

@@ -69,7 +69,7 @@ public class LightningArcCrawl : ParticleUpdater<LightningArcCrawl.Data>
 
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Electric.Sparking.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Electric.Sparking.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, blendState = BlendState.Additive }))

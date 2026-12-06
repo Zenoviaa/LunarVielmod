@@ -1335,7 +1335,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             using(RT.Clear(maskTarget, Color.Transparent))
             {
                 //Draw a circle
-                var circlePass = AssetReferences.Effects.Abyss.VerliaAuraFilled.CreatePixelPass();
+                var circlePass = AssetReferences.Assets.Effects.Abyss.VerliaAuraFilled.CreatePixelPass();
                 circlePass.Parameters.time = Main.GlobalTimeWrappedHourly;
                 circlePass.Apply();
                 using (new SpritebatchContext(spriteBatch, spriteBatch.Parameters with { effect = circlePass.Shader, matrix = Matrix.identity }))
@@ -1349,7 +1349,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 }
             }
 
-            var mistPass = AssetReferences.Effects.Abyss.VerlianMist.CreatePixelPass();
+            var mistPass = AssetReferences.Assets.Effects.Abyss.VerlianMist.CreatePixelPass();
             var cloudSampler = new HlslSampler();
             cloudSampler.Sampler = SamplerState.LinearWrap;
             cloudSampler.Texture = AssetReferences.Assets.NoiseTextures.Clouds6.Asset.Value;
@@ -1361,7 +1361,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 spriteBatch.Draw(maskTarget, Vector2.Zero, Color.White);
             }
 
-            var pass = AssetReferences.Effects.Abyss.VerlianAura.CreatePixelPass();
+            var pass = AssetReferences.Assets.Effects.Abyss.VerlianAura.CreatePixelPass();
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Apply();
             using(new SpritebatchContext(spriteBatch, oldParameters with { effect = pass.Shader }))

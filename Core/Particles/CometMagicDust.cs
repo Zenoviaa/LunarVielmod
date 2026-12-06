@@ -73,7 +73,7 @@ public class CometMagicDust : ParticleUpdater<CometMagicDustData>
         using var temp = RT.Context(RenderTargets.ScreenTarget);
         using(RT.Clear(temp, Color.Transparent))
         {
-            var pass = AssetReferences.Effects.Generic.BasicBloom.CreatePixelPass();
+            var pass = AssetReferences.Assets.Effects.Generic.BasicBloom.CreatePixelPass();
             pass.Apply();
             spriteBatch.Begin(oldParameters with { blendState = BlendState.AlphaBlend, effect = pass.Shader, samplerState = SamplerState.AnisotropicClamp });
             for (int i = 0; i < _length; i++)
