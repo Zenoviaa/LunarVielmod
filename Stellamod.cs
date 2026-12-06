@@ -12,7 +12,6 @@ using Stellamod.Content.Areas.WorldsEnd;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Currencies;
 using Stellamod.Core.UI;
-using Stellamod.Skies;
 using System;
 using System.IO;
 using System.Reflection;

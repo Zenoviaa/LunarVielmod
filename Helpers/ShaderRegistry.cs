@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
+using Stellamod.Content.Areas.RoyalCapital;
 using Stellamod.Core.Skies;
-using Stellamod.Skies;
 using System.Collections.Generic;
 using System.IO;
 using Terraria.Graphics.Effects;
@@ -111,7 +111,7 @@ namespace Stellamod.Helpers
             RegisterMiscShader("LunarVeil:MoonWaters", "Effects/MoonWaters", "P0");
             RegisterMiscShader("LunarVeil:SingularReflection", "Effects/SingularReflection", "P0");
 
- 
+
             //Sil Shader
             RegisterMiscShader(SilShaderName, "Effects/SilShader", "PixelPass");
 

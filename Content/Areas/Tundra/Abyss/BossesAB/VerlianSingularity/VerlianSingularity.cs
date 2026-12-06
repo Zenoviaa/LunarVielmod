@@ -11,7 +11,6 @@ using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Helpers;
 using Stellamod.Projectiles.Wings;
-using Stellamod.Skies;
 using Stellamod.Visual.Particles;
 using System;
 using System.IO;
@@ -20,6 +19,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Content.Areas.RoyalCapital;
 
 namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
 {

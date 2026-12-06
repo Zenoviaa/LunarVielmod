@@ -2,7 +2,7 @@
 using Terraria;
 using Terraria.Graphics.Effects;
 
-namespace Stellamod.Skies;
+namespace Stellamod.Content.Areas.RoyalCapital;
 
 
 public class RoyalCapitalSky : CustomSky

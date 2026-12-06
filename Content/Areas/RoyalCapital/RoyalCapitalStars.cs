@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
-namespace Stellamod.Skies;
+namespace Stellamod.Content.Areas.RoyalCapital;
 
 public class RoyalCapitalStars : ModSystem
 {

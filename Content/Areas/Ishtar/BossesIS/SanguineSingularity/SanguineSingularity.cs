@@ -1,25 +1,15 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Ishtar.BossesIS.SanguineSingularity.Projectiles;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
-using Stellamod.Core;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
-using Stellamod.Skies;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
-using System.Threading;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -91,13 +81,13 @@ public class HeadlessSingularity : ModNPC
         base.AI();
         NPC.realLife = Parent.whoAmI;
         NoiseTimer++;
-        if(MultiplayerHelper.IsHost && Main.rand.NextBool(180))
+        if (MultiplayerHelper.IsHost && Main.rand.NextBool(180))
         {
             _direction = Main.rand.NextVector2Circular(1, 1);
         }
         NPC.velocity = Vector2.Lerp(NPC.velocity, _direction, 0.02f);
         CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, 0.25f));
-        if(TakenDamage >= MaxDamage || NoiseTimer >= 600)
+        if (TakenDamage >= MaxDamage || NoiseTimer >= 600)
         {
             //I think setting active false won't kill the other npc?
             //I hope not
@@ -391,7 +381,7 @@ public partial class SanguineSingularity : ScarletBoss,
     {
         get
         {
-            if(_goreManagerBacking == null)
+            if (_goreManagerBacking == null)
             {
                 _goreManagerBacking = new SanguineGoreManager(ModContent.Request<Texture2D>(Texture + "_HeadGore", AssetRequestMode.ImmediateLoad).Value, 5);
             }
@@ -416,10 +406,10 @@ public partial class SanguineSingularity : ScarletBoss,
 
 
     private int BloodyBurstDamage => 26;
-    private int BloodyChargeBoomDamage => 30;  
-    private int BloodRainDamage => 18; 
+    private int BloodyChargeBoomDamage => 30;
+    private int BloodRainDamage => 18;
     private int BloodGeyserDamage => 26;
- 
+
     private int BloodHallucinationDamage => 20;
 
 
@@ -469,7 +459,7 @@ public partial class SanguineSingularity : ScarletBoss,
         writer.Write(_arenaY);
         writer.Write(_takenDamage);
     }
-    
+
     public override void ReceiveExtraAI(BinaryReader reader)
     {
         base.ReceiveExtraAI(reader);
@@ -616,25 +606,25 @@ public partial class SanguineSingularity : ScarletBoss,
             if (_hallucinationSpawnTimer >= 150)
             {
                 List<Player> possiblePlayers = new List<Player>();
-                foreach(var player in Main.ActivePlayers)
+                foreach (var player in Main.ActivePlayers)
                 {
                     possiblePlayers.Add(player);
                 }
 
-                if(possiblePlayers.Count > 0)
+                if (possiblePlayers.Count > 0)
                 {
                     Player playerToTraumatize = possiblePlayers[Main.rand.Next(0, possiblePlayers.Count)];
                     Vector2 spawnPoint = playerToTraumatize.Center;
                     spawnPoint += Main.rand.NextVector2CircularEdge(800, 800);
 
-         
-                    NPC.NewNPC(NPC.GetSource_FromThis(), (int)spawnPoint.X, (int)spawnPoint.Y, 
+
+                    NPC.NewNPC(NPC.GetSource_FromThis(), (int)spawnPoint.X, (int)spawnPoint.Y,
                         ModContent.NPCType<BloodyHallucination>());
                 }
                 _hallucinationSpawnTimer = 0;
             }
         }
-        if(State != AIState.Eviling)
+        if (State != AIState.Eviling)
         {
             NPC.boss = true;
         }
@@ -785,7 +775,7 @@ public partial class SanguineSingularity : ScarletBoss,
         TargetOutlineColor = Color.Yellow;
 
 
-        if(Timer % 5 == 0)
+        if (Timer % 5 == 0)
         {
             Vector2 spawnPos = NPC.Center + Main.rand.NextVector2CircularEdge(164, 164);
             Vector2 velocity = (NPC.Center - spawnPos);
@@ -797,7 +787,7 @@ public partial class SanguineSingularity : ScarletBoss,
             stretch.OuterGlowColor = Color.Red;
         }
 
-        if(Timer >= expandingTime)
+        if (Timer >= expandingTime)
         {
             SwitchState(AIState.Special_Loop);
         }
@@ -837,13 +827,13 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_SpecialLoop()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.TargetClosest();
         }
 
 
-        if(Timer % 100 == 0)
+        if (Timer % 100 == 0)
         {
             _draw.singularityScale *= 0.5f;
             CreateRedFlash();
@@ -886,7 +876,7 @@ public partial class SanguineSingularity : ScarletBoss,
 
         NPC.velocity = Vector2.Lerp(NPC.velocity, velocityToTarget, 0.1f);
         NPC.direction = NPC.velocity.X < 0 ? -1 : 1;
-        if(Timer >= attackTime)
+        if (Timer >= attackTime)
         {
             SwitchState(AIState.Special_End);
         }
@@ -894,7 +884,7 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_SpecialEnd()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _startVector = _singularityDrawOverridePosition;
         }
@@ -908,7 +898,7 @@ public partial class SanguineSingularity : ScarletBoss,
         TargetOutlineColor = Color.Transparent;
 
         NPC.velocity *= 0.9f;
-        if(NPC.velocity.Length() < 0.1f)
+        if (NPC.velocity.Length() < 0.1f)
         {
             _animation = AnimationState.Idle;
         }
@@ -916,9 +906,9 @@ public partial class SanguineSingularity : ScarletBoss,
         {
             _animation = AnimationState.Walk;
         }
-          
+
         NPC.rotation = 0;
-        if(Timer >= endTime)
+        if (Timer >= endTime)
         {
             _singularityDrawOverridePosition = Vector2.Zero;
             SwitchState(AIState.Idle);
@@ -933,14 +923,14 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_BloodyMegaCharge_Start()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.TargetClosest();
             SoundStyle laughSound = AssetRegistry.Sounds.SanguineSingularity.SanguineLaugh;
             SoundEngine.PlaySound(laughSound, NPC.position);
         }
 
-        if(AttackNumber == 0)
+        if (AttackNumber == 0)
         {
             AI_BloodyMegaChargeFirstStart();
         }
@@ -985,18 +975,18 @@ public partial class SanguineSingularity : ScarletBoss,
         Vector2 vectorToTarget = positionToRaget - NPC.Center;
         NPC.velocity = vectorToTarget;
         NPC.rotation = NPC.velocity.ToRotation();
-        if(Timer == windupTime)
+        if (Timer == windupTime)
         {
             NPC.velocity = (MyTarget.Center - NPC.Center).SafeNormalize(Vector2.Zero) * NPC.velocity.Length();
         }
-        if(Timer >= windupTime)
+        if (Timer >= windupTime)
         {
             SwitchState(AIState.BloodyMegaCharge_Rush);
         }
     }
 
     private void AI_BloodyMegaChargeFirstStart()
-    {            
+    {
         //Get our cool trailing effects back
         _draw.afterImageAlpha = MathHelper.Lerp(_draw.afterImageAlpha, 1f, 0.1f);
         _draw.flamingTrailAlpha = MathHelper.Lerp(_draw.flamingTrailAlpha, 1f, 0.1f);
@@ -1023,10 +1013,11 @@ public partial class SanguineSingularity : ScarletBoss,
             float speed = MathHelper.Lerp(0f, 45f, completionRatio / 0.5f);
             Vector2 targetVelocity = Vector2.Lerp(-targetNormal * speed, targetNormal * speed / 2f, anticipating);
             NPC.velocity = Vector2.Lerp(NPC.velocity, targetVelocity, 0.75f);
-        } else
+        }
+        else
         {
             _animation = AnimationState.Prepare;
-           
+
             NPC.velocity = Vector2.Lerp(NPC.velocity, targetNormal, 0.1f);
 
 
@@ -1050,7 +1041,7 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_BloodyMegaCharge_Rush()
     {
         _rotatingWalk = true;
-        if(NPC.velocity.Length() < 50)
+        if (NPC.velocity.Length() < 50)
         {
             NPC.velocity *= 1.8f;
         }
@@ -1059,21 +1050,21 @@ public partial class SanguineSingularity : ScarletBoss,
         {
             NPC.TargetClosest();
             float num = 4;
-            for(int d = 0; d < num; d++)
+            for (int d = 0; d < num; d++)
             {
                 float f = d;
                 float completionRatio = f / num;
-                var donut = LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, (-NPC.velocity.SafeNormalize(Vector2.Zero) + -NPC.velocity.SafeNormalize(Vector2.Zero) * completionRatio) *7, Color.Red);
+                var donut = LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, (-NPC.velocity.SafeNormalize(Vector2.Zero) + -NPC.velocity.SafeNormalize(Vector2.Zero) * completionRatio) * 7, Color.Red);
                 donut.Scale *= 2 + completionRatio * 1;
             }
             SoundStyle dashSound = AssetRegistry.Sounds.SanguineSingularity.SanguineDash;
             dashSound.PitchVariance = 0.3f;
             SoundEngine.PlaySound(dashSound, NPC.position);
             CreateGoreBurst(NPC.Center, NPC.velocity.SafeNormalize(Vector2.Zero) * 8);
-            
+
             var screenShaderSystem = ModContent.GetInstance<ScreenShaderSystem>();
             screenShaderSystem.TintScreen(Color.Red * 0.3f, 1f, 15f);
-           
+
             if (AttackNumber == 3)
             {
                 ShakeScreenPosition.Shake = 24;
@@ -1095,7 +1086,7 @@ public partial class SanguineSingularity : ScarletBoss,
         _contactDamage = true;
         TargetOutlineColor = Color.Red;
         NPC.rotation = NPC.velocity.ToRotation();
-        if(Timer >= time)
+        if (Timer >= time)
         {
             SwitchState(AIState.BloodyMegaCharge_End);
         }
@@ -1144,7 +1135,7 @@ public partial class SanguineSingularity : ScarletBoss,
         //Tired state, we're going to make this guy do a thing like daedus where he quickly cycles 3 attacks and then goes into a tired phase, giving you a chance to hit him
         //Alright so
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             if (MultiplayerHelper.IsHost)
             {
@@ -1160,7 +1151,7 @@ public partial class SanguineSingularity : ScarletBoss,
                 var d = Dust.NewDustPerfect(NPC.Center, DustID.Blood, dustVelocity, Scale: Main.rand.NextFloat(0.5f, 1.2f));
                 d.noGravity = false;
             }
-                        CreateRedFlash();
+            CreateRedFlash();
             ShakeScreenPosition.Shake = 12;
             FXUtil.ShakeCamera(NPC.Center, 1024, 8);
 
@@ -1170,7 +1161,7 @@ public partial class SanguineSingularity : ScarletBoss,
         }
 
         _draw.singularityScale = Vector2.Lerp(Vector2.One, Vector2.Zero, EasingFunction.OutExpo(Timer / 30f));
-        if(Timer < 120)
+        if (Timer < 120)
         {
             ShakeScreenPosition.Shake = 8;
             if (Timer % 9 == 0)
@@ -1179,12 +1170,12 @@ public partial class SanguineSingularity : ScarletBoss,
             }
         }
 
-        if(MultiplayerHelper.IsHost && Main.rand.NextBool(120))
+        if (MultiplayerHelper.IsHost && Main.rand.NextBool(120))
         {
             _iniitalRushVector = Main.rand.NextVector2Circular(1, 1);
             Vector2 headSpot = HeadSpot();
             float dist = Vector2.Distance(NPC.Center, headSpot);
-            if(dist > 384)
+            if (dist > 384)
             {
                 _iniitalRushVector = (headSpot - NPC.Center).SafeNormalize(Vector2.Zero);
             }
@@ -1203,7 +1194,7 @@ public partial class SanguineSingularity : ScarletBoss,
         //We don't want him to be tired for too long
         //Anyways we need to keep a variable of how many attacks he's done
         //His idle states are also going to be very quick
-        if (Timer >= 60 && !MyHeadAlive()) 
+        if (Timer >= 60 && !MyHeadAlive())
         {
             SwitchState(AIState.Idle);
         }
@@ -1220,7 +1211,7 @@ public partial class SanguineSingularity : ScarletBoss,
     }
     private bool MyHeadAlive()
     {
-        foreach(var npc in Main.ActiveNPCs)
+        foreach (var npc in Main.ActiveNPCs)
         {
             if (npc.ai[0] == NPC.whoAmI && npc.type == ModContent.NPCType<HeadlessSingularity>())
                 return true;
@@ -1231,19 +1222,19 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_Eviling()
     {
         //  AudioHelper.Mute(Music);
-        if(_blackTimer < 30)
+        if (_blackTimer < 30)
         {
             ScreenShaderSystem screneShaderSystem = ModContent.GetInstance<ScreenShaderSystem>();
             screneShaderSystem.TintScreen(Color.Black, 1, 30);
         }
 
         NPC.boss = false;
-        for(int i =0; i < Main.musicFade.Length; i++)
+        for (int i = 0; i < Main.musicFade.Length; i++)
         {
             Main.musicFade[i] = 0;
         }
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.TargetClosest();
         }
@@ -1262,24 +1253,26 @@ public partial class SanguineSingularity : ScarletBoss,
         NPC.noGravity = true;
         NPC.noTileCollide = true;
         NPC.Center = MyTarget.Center + -NPC.spriteDirection * new Vector2(1500, 0);
-        if(Timer >= 500)
+        if (Timer >= 500)
         {
             SwitchState(AIState.Spawn);
         }
     }
-    
+
     private void CreateRoar()
     {
         PS.BloodyMurderDust.Spawn(RoarDustData.Default with { position = NPC.Center, timeLeft = 24 });
-        for(int i = 0; i < 4; i++)
+        for (int i = 0; i < 4; i++)
         {
-            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with {
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
                 position = NPC.Center,
                 timeLeft = Main.rand.Next(60, 120),
                 velocity = Main.rand.NextVector2Circular(64, 64),
-            innerColor = Color.Red.ToVector4(),
-            outerColor = Color.DarkRed.ToVector4(),
-            scale = Vector2.One * 0.6f });
+                innerColor = Color.Red.ToVector4(),
+                outerColor = Color.DarkRed.ToVector4(),
+                scale = Vector2.One * 0.6f
+            });
         }
         var c = LegacyParticle.NewParticle<ShockParticle>(NPC.Center, Vector2.Zero, Color.White);
         c.alpha = 0.75f;
@@ -1291,7 +1284,7 @@ public partial class SanguineSingularity : ScarletBoss,
         if (Timer == 1)
         {
             NPC.TargetClosest();
- 
+
         }
 
         _draw.scale = Vector2.One;
@@ -1312,10 +1305,10 @@ public partial class SanguineSingularity : ScarletBoss,
 
         NPC.velocity.X = MathHelper.Lerp(NPC.spriteDirection * 15, 0, EasingFunction.InOutSine(Timer / 200f));
         NPC.velocity.Y = MathHelper.Lerp(-1f, 1f, MathF.Sin(Timer * 0.02f) * 0.5f + 0.5f);
-      
-        if(Timer < 200)
+
+        if (Timer < 200)
         {
-            if(Main.netMode != NetmodeID.Server)
+            if (Main.netMode != NetmodeID.Server)
             {
                 SanguineBloodRenderManager bloodRenderManager = ModContent.GetInstance<SanguineBloodRenderManager>();
                 bloodRenderManager.ResetMetronome();
@@ -1326,7 +1319,7 @@ public partial class SanguineSingularity : ScarletBoss,
                 Main.musicFade[i] = 0;
             }
         }
-        if(Timer >= 140)
+        if (Timer >= 140)
         {
             CameraTargetSystem.AddTarget(NPC.Center);
         }
@@ -1337,12 +1330,12 @@ public partial class SanguineSingularity : ScarletBoss,
             if (MultiplayerHelper.IsHost)
             {
                 float numProjectiles = 4;
-                for(float f = 0f; f < numProjectiles; f++)
+                for (float f = 0f; f < numProjectiles; f++)
                 {
                     Vector2 velocity = -Vector2.UnitY;
                     velocity = velocity.RotatedByRandom(0.5f);
                     velocity *= Main.rand.NextFloat(5f, 12f);
-                    Projectile.NewProjectile(SourceFromThis, NPC.Center, velocity, 
+                    Projectile.NewProjectile(SourceFromThis, NPC.Center, velocity,
                         ModContent.ProjectileType<BloodyBurst>(), BloodyBurstDamage, 1, Main.myPlayer);
                 }
 
@@ -1350,7 +1343,7 @@ public partial class SanguineSingularity : ScarletBoss,
 
             CreateGoreBurst(NPC.Center, -Vector2.UnitY * 8);
             float numDust = 24;
-            for(float f = 0; f < numDust; f++)
+            for (float f = 0; f < numDust; f++)
             {
                 Vector2 dustVelocity = Main.rand.NextVector2Circular(20, 20);
                 var d = Dust.NewDustPerfect(NPC.Center, DustID.Blood, dustVelocity, Scale: Main.rand.NextFloat(0.5f, 1.2f));
@@ -1378,7 +1371,7 @@ public partial class SanguineSingularity : ScarletBoss,
             if (Timer % 9 == 0)
             {
                 CreateRoar();
-               // 
+                // 
             }
         }
         else if (Timer < 200)
@@ -1441,7 +1434,7 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_RepositioningIdle()
     {
         //Just to force a target closest
-        if(Timer < 1)
+        if (Timer < 1)
         {
             Timer++;
         }
@@ -1475,7 +1468,7 @@ public partial class SanguineSingularity : ScarletBoss,
             NPC.velocity *= 0.95f;
 
             Timer++;
-            if(Timer >= 30)
+            if (Timer >= 30)
             {
                 ChooseAttack();
             }
@@ -1498,7 +1491,7 @@ public partial class SanguineSingularity : ScarletBoss,
     {
         base.HitEffect(hit);
         _takenDamage += hit.Damage;
-        if(_takenDamage >= NPC.lifeMax / 6)
+        if (_takenDamage >= NPC.lifeMax / 6)
         {
             _takenDamage = 0;
             SwitchState(AIState.Tired);
@@ -1560,12 +1553,12 @@ public partial class SanguineSingularity : ScarletBoss,
         Vector2 shake = Main.rand.NextVector2Circular(shakeAmount, shakeAmount);
         _draw.shake = shake;
 
-        if(Timer == 100)
+        if (Timer == 100)
         {
             SoundEngine.PlaySound(AssetRegistry.Sounds.SanguineSingularity.SanguineCry, NPC.position);
         }
 
-        if(Timer >= 100 && Timer % 10 == 0)
+        if (Timer >= 100 && Timer % 10 == 0)
         {
             CreateRoar();
             ShakeScreenPosition.Shake = 8;
@@ -1656,7 +1649,7 @@ public partial class SanguineSingularity : ScarletBoss,
     private void SetBloodyBurstVelocity()
     {
         _bloodyBurstTimer += MathHelper.Lerp(0.5f, 1f, AttackNumber / 6f);
-   
+
         float radians = _bloodyBurstTimer * 0.1f;
         Vector2 ovalOffset = new Vector2();
         ovalOffset.X = MathF.Cos(radians) * MathF.Max(_circleRadius, 512);
@@ -1672,27 +1665,27 @@ public partial class SanguineSingularity : ScarletBoss,
         Timer++;
         if (Timer == 1)
         {
-        
+
             NPC.TargetClosest();
 
-            if(AttackNumber == 0)
+            if (AttackNumber == 0)
             {
                 _bloodyBurstTimer = 0f;
             }
-            if(AttackNumber == 3)
+            if (AttackNumber == 3)
             {
                 SoundStyle telegraphSound = AssetRegistry.Sounds.SanguineSingularity.SanguineCry2;
                 telegraphSound.PitchVariance = 0.2f;
                 SoundEngine.PlaySound(telegraphSound, NPC.position);
             }
-         
+
         }
 
         //- Opens the fight with several exploding blood magic projectiles
         //- That loosely track the player
 
 
-        if(Timer == 1)
+        if (Timer == 1)
         {
             Vector2 velocityToPlayer = (MyTarget.Center - NPC.Center);
             velocityToPlayer = velocityToPlayer.SafeNormalize(Vector2.Zero);
@@ -1710,7 +1703,7 @@ public partial class SanguineSingularity : ScarletBoss,
         NPC.noGravity = true;
         SetBloodyBurstVelocity();
         _contactDamage = false;
-     
+
         _draw.headless = true;
         _draw.scale = Vector2.Lerp(new Vector2(1.2f, 1.2f), Vector2.One, ease);
         if (Timer < time / 2f && AttackNumber == 0)
@@ -1773,13 +1766,13 @@ public partial class SanguineSingularity : ScarletBoss,
                 NPC.netUpdate = true;
                 int bloodyBurstProjectile = ModContent.ProjectileType<BloodyBurst>();
                 float num = 2f;
-                for(float f = 0; f < num; f++)
+                for (float f = 0; f < num; f++)
                 {
                     float completionRatio = f / num;
                     Vector2 upVelocity = -Vector2.UnitX * NPC.direction * 17;
                     upVelocity = upVelocity.RotatedBy(MathHelper.ToRadians(35 * NPC.direction * completionRatio));
                     upVelocity = upVelocity.RotatedBy(MathHelper.ToRadians(65 * NPC.direction));
-                  
+
                     Projectile.NewProjectile(SourceFromThis, NPC.Center, upVelocity, bloodyBurstProjectile, BloodyBurstDamage, 1, Main.myPlayer);
                 }
             }
@@ -1868,7 +1861,7 @@ public partial class SanguineSingularity : ScarletBoss,
         Timer++;
         if (Timer == 1)
         {
-       
+
             CreateRedFlash();
             NPC.TargetClosest();
 
@@ -1880,7 +1873,7 @@ public partial class SanguineSingularity : ScarletBoss,
             NPC.direction = TargetDirection;
         }
 
-    
+
         _draw.afterImageAlpha *= 0.5f;
         _draw.flamingTrailAlpha *= 0.5f;
         _animation = AnimationState.Run;
@@ -1924,7 +1917,7 @@ public partial class SanguineSingularity : ScarletBoss,
                 Projectile.NewProjectile(SourceFromThis, NPC.Center, Vector2.Zero,
                     ModContent.ProjectileType<BloodyChargeBoom>(), BloodyChargeBoomDamage, 1, Main.myPlayer);
                 float num = 4f;
-                for(float f = 0f;f < num; f++)
+                for (float f = 0f; f < num; f++)
                 {
                     float completionRatio = f / num;
                     Vector2 upVelocity = -Vector2.UnitY * NPC.direction * 8;
@@ -1937,7 +1930,7 @@ public partial class SanguineSingularity : ScarletBoss,
             }
 
             float numDust = 24f;
-            for(float f = 0; f < numDust; f++)
+            for (float f = 0; f < numDust; f++)
             {
                 Vector2 upVel = -Vector2.UnitY;
                 upVel *= 8;
@@ -1965,7 +1958,7 @@ public partial class SanguineSingularity : ScarletBoss,
         _animation = AnimationState.Walk;
         _contactDamage = false;
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.TargetClosest();
         }
@@ -2036,10 +2029,10 @@ public partial class SanguineSingularity : ScarletBoss,
         }
         OffsetCameraModifier.FocusTargetOffset = new Vector2(0, -100);
 
-        if(AttackNumber >= 7)
+        if (AttackNumber >= 7)
         {
             Timer2++;
-            if(Timer2 == 1)
+            if (Timer2 == 1)
             {
                 if (MultiplayerHelper.IsHost)
                 {
@@ -2049,17 +2042,17 @@ public partial class SanguineSingularity : ScarletBoss,
                     _teleportPosition = targetCenter - new Vector2(1100 * direction, 0);
                     _runDirection = (targetCenter - _teleportPosition);
                     _runDirection = _runDirection.SafeNormalize(Vector2.Zero);
-     
+
                     NPC.netUpdate = true;
                 }
-        
+
             }
             _animation = AnimationState.Run;
-            NPC.direction = _runDirection.X > 0 ? 1 : -1; 
+            NPC.direction = _runDirection.X > 0 ? 1 : -1;
             _draw.alpha = MathHelper.Lerp(_draw.alpha, 1f, 0.2f);
             _draw.afterImageAlpha = MathHelper.Lerp(_draw.afterImageAlpha, 1f, 0.2f);
-    
-       
+
+
             _contactDamage = true;
             TargetOutlineColor = Color.Red;
 
@@ -2068,8 +2061,8 @@ public partial class SanguineSingularity : ScarletBoss,
             float ease = EasingFunction.Anticipation(lerp);
             _draw.scale = Vector2.Lerp(Vector2.One * 0.5f, Vector2.One, ease);
             NPC.velocity = Vector2.Lerp(-_runDirection, _runDirection * 13, ease);
-        
-            if(Timer2 == 30)
+
+            if (Timer2 == 30)
             {
                 CreateRedFlash();
                 _draw.headless = false;
@@ -2078,7 +2071,7 @@ public partial class SanguineSingularity : ScarletBoss,
                 laughSound.Pitch = 0.8f;
                 SoundEngine.PlaySound(laughSound, NPC.position);
             }
-            if(Timer2 == 70f)
+            if (Timer2 == 70f)
             {
                 var screenShaderSystem = ModContent.GetInstance<ScreenShaderSystem>();
                 screenShaderSystem.TintScreen(Color.Red * 0.3f, 0.5f, 30);
@@ -2100,7 +2093,7 @@ public partial class SanguineSingularity : ScarletBoss,
                     {
                         float completionRatio = f / num;
                         Vector2 upVelocity = Vector2.UnitX * NPC.direction * 15;
-                        upVelocity = upVelocity.RotatedBy(MathHelper.ToRadians(135  * completionRatio * -NPC.direction));
+                        upVelocity = upVelocity.RotatedBy(MathHelper.ToRadians(135 * completionRatio * -NPC.direction));
                         int bloodyBurstProjectile = ModContent.ProjectileType<BloodyBurst>();
                         Projectile.NewProjectile(SourceFromThis, NPC.Center, upVelocity, bloodyBurstProjectile, BloodyBurstDamage, 1, Main.myPlayer);
                     }
@@ -2125,7 +2118,7 @@ public partial class SanguineSingularity : ScarletBoss,
                 Vector2 spawnPoint = MyTarget.Center + new Vector2(0, -1000);
                 spawnPoint.X += Main.rand.NextFloat(-800, 800);
 
-                if(AttackNumber % 2 == 0)
+                if (AttackNumber % 2 == 0)
                 {
                     spawnPoint.X = MyTarget.Center.X + 138;
                 }
@@ -2189,7 +2182,7 @@ public partial class SanguineSingularity : ScarletBoss,
         TargetOutlineColor = Color.Yellow;
         NPC.velocity = Vector2.Zero;
         NPC.rotation = 0;
-        if(Timer % 5 == 0)
+        if (Timer % 5 == 0)
         {
             var d = Dust.NewDustPerfect(NPC.Center, DustID.Blood, Main.rand.NextVector2Circular(4, 4));
             d.noGravity = false;
@@ -2217,7 +2210,7 @@ public partial class SanguineSingularity : ScarletBoss,
 
         _animation = AnimationState.Idle;
         TargetOutlineColor = Color.Red;
-        if(Timer == time)
+        if (Timer == time)
         {
             var screenShaderSystem = ModContent.GetInstance<ScreenShaderSystem>();
             screenShaderSystem.TintScreen(Color.Red * 0.3f, 0.5f, 30);
@@ -2249,7 +2242,7 @@ public partial class SanguineSingularity : ScarletBoss,
             }
         }
 
-        if(Timer >= time)
+        if (Timer >= time)
         {
             SwitchState(AIState.BloodBoil_End);
         }
@@ -2297,10 +2290,10 @@ public partial class SanguineSingularity : ScarletBoss,
         velocity = velocity.SafeNormalize(Vector2.Zero);
         NPC.velocity = Vector2.Lerp(NPC.velocity, velocity, 0.1f);
         NPC.rotation = 0;
-   
-        if(Timer % 5 == 0)
+
+        if (Timer % 5 == 0)
         {
-            var d =  Dust.NewDustPerfect(NPC.Center, DustID.Blood, Main.rand.NextVector2Circular(8, 8), Scale: Main.rand.NextFloat(0.5f, 2.5f));
+            var d = Dust.NewDustPerfect(NPC.Center, DustID.Blood, Main.rand.NextVector2Circular(8, 8), Scale: Main.rand.NextFloat(0.5f, 2.5f));
             d.noGravity = false;
         }
         if (Timer >= time)
@@ -2341,7 +2334,7 @@ public partial class SanguineSingularity : ScarletBoss,
         _animation = AnimationState.Idle;
         TargetOutlineColor = Color.Red;
 
-        if(Timer < 100 && Timer % 10 == 0)
+        if (Timer < 100 && Timer % 10 == 0)
         {
             CreateRoar();
         }
@@ -2351,9 +2344,9 @@ public partial class SanguineSingularity : ScarletBoss,
         if (Timer % 20 == 0 && AttackNumber < 9)
         {
             _draw.scale = new Vector2(1.5f, 0.9f);
-   
+
             AttackNumber++;
-            if(AttackNumber % 2 == 0)
+            if (AttackNumber % 2 == 0)
             {
                 CreateAimedGeyser();
             }
@@ -2361,11 +2354,11 @@ public partial class SanguineSingularity : ScarletBoss,
             {
                 CreateGeyser();
             }
-        
+
             CreateGoreBurst(NPC.Center, -Vector2.UnitY * 4);
         }
 
-    
+
 
         _draw.scale = Vector2.Lerp(_draw.scale, Vector2.One, 0.1f);
         if (Timer >= 300)
@@ -2385,7 +2378,7 @@ public partial class SanguineSingularity : ScarletBoss,
     private void AI_GhastlyBloodDash_Start()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.TargetClosest();
             CreateGoreBurst(NPC.Center, -Vector2.UnitY * 2);
@@ -2405,7 +2398,7 @@ public partial class SanguineSingularity : ScarletBoss,
         _contactDamage = false;
         TargetOutlineColor = Color.Yellow;
 
-        if(Timer >= time)
+        if (Timer >= time)
         {
             SwitchState(AIState.GhastlyBloodDash_Run);
         }
@@ -2421,7 +2414,7 @@ public partial class SanguineSingularity : ScarletBoss,
         }
 
         _animation = AnimationState.Run;
-        if(Timer == 5)
+        if (Timer == 5)
         {
             CreateGoreBurst(NPC.Center, Vector2.UnitX * 2);
             SoundStyle burstSound = AssetRegistry.Sounds.SanguineSingularity.BloodyExplosion;
@@ -2430,12 +2423,12 @@ public partial class SanguineSingularity : ScarletBoss,
         }
 
 
-        if(Timer % 5 == 0)
+        if (Timer % 5 == 0)
         {
             Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Lava);
         }
 
-        if(Timer == 15)
+        if (Timer == 15)
         {
             SoundStyle burstSound2 = AssetRegistry.Sounds.SanguineSingularity.SanguineDash;
             burstSound2.PitchVariance = 0.3f;
@@ -2445,9 +2438,9 @@ public partial class SanguineSingularity : ScarletBoss,
             screenShaderSystem.TintScreen(Color.Red * 0.5f, 1f, 15);
         }
 
-        if(Timer < 60)
+        if (Timer < 60)
         {
-            if(Timer % 5 == 0)
+            if (Timer % 5 == 0)
             {
                 var p = LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, -Vector2.UnitX * 2, newColor: Color.Red);
                 p.Scale *= 0.33f;
@@ -2455,11 +2448,11 @@ public partial class SanguineSingularity : ScarletBoss,
         }
         _draw.flamingTrailAlpha = MathHelper.Lerp(_draw.flamingTrailAlpha, 1f, 0.1f);
         _draw.afterImageAlpha = MathHelper.Lerp(_draw.afterImageAlpha, 1f, 0.1f);
-        if(AttackNumber > 0)
+        if (AttackNumber > 0)
         {
             _contactDamage = true;
         }
- 
+
         TargetOutlineColor = Color.Red;
         OffsetCameraModifier.FocusTargetOffset = new Vector2(-300, 0);
         Vector2 rightVelocity = Vector2.UnitX;
@@ -2468,19 +2461,19 @@ public partial class SanguineSingularity : ScarletBoss,
         rightVelocity *= speed;
         NPC.velocity = Vector2.Lerp(NPC.velocity, rightVelocity, 0.3f);
         NPC.direction = 1;
-        if(Timer >= 5)
+        if (Timer >= 5)
         {
             float distTraveled = Vector2.Distance(NPC.position, NPC.oldPosition);
             _traveledDistance += distTraveled;
         }
 
-        if(_traveledDistance >= 2500f)
+        if (_traveledDistance >= 2500f)
         {
             _traveledDistance = 0;
             AttackNumber++;
 
             float numDashes = 32;
-            if(AttackNumber >= numDashes)
+            if (AttackNumber >= numDashes)
             {
                 SwitchState(AIState.GhastlyBloodDash_End);
             }
@@ -2503,7 +2496,7 @@ public partial class SanguineSingularity : ScarletBoss,
         TargetOutlineColor = Color.Transparent;
 
         float time = 15;
-        if(Timer >= time)
+        if (Timer >= time)
         {
             SwitchState(AIState.Idle);
         }
