@@ -157,7 +157,7 @@ public class HeartbreakScythe : ModItem
             HeartbreakSwing,
             HeartbreakBreak>(MeleeWeaponType.Scythe);
         Item.damage = 67;
-        Item.StaminaDamageMultiplier = 1.5f;
+        Item.StaminaDamageMultiplier = 0.9F;
         Item.useAnimation = Item.useTime = 19;
         if (Item.TryGetGlobalItem<CoolSwingGlobalItem>(out var cs))
         {
