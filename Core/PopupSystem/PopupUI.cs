@@ -6,7 +6,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.ModLoader;
 
-namespace Stellamod.UI.PopupSystem
+namespace Stellamod.Core.PopupSystem
 {
     public class PopupUI : UIPanel
     {
@@ -74,7 +74,7 @@ namespace Stellamod.UI.PopupSystem
             Vector2 pos = rectangle.TopLeft();
             Vector2 centerPos = pos + rectangle.Size() / 2f;
 
-            Texture2D backgroundTexture = ModContent.Request<Texture2D>($"{PopupUISystem.RootTexturePath}PopupBackground").Value;
+            Texture2D backgroundTexture = AssetReferences.Assets.Textures.UI.PopupSystem.PopupBackground.Asset.Value;//ModContent.Request<Texture2D>($"{PopupUISystem.RootTexturePath}PopupBackground").Value;
 
             //Draw the background thingy
 

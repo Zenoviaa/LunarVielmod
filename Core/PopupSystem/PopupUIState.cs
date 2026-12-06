@@ -1,6 +1,6 @@
 ﻿using Terraria.UI;
 
-namespace Stellamod.UI.PopupSystem
+namespace Stellamod.Core.PopupSystem
 {
     public class PopupUIState : UIState
     {
