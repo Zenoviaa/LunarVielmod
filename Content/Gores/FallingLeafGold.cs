@@ -1,11 +1,10 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Stellamod.Gores
+namespace Stellamod.Content.Gores
 {
-    public class FallingLeafPurple : ModGore
+    public class FallingLeafGold : ModGore
     {
         public override void OnSpawn(Gore gore, IEntitySource source)
         {

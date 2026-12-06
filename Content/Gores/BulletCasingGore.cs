@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Gores
+namespace Stellamod.Content.Gores
 {
     public abstract class BulletCasingGore : ModGore { }
 

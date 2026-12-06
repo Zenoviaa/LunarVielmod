@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Gores.NKR
+namespace Stellamod.Content.Gores.NKR
 {
     public abstract class NKRGore : ModGore
     {

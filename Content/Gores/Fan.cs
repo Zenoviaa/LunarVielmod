@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Gores
+namespace Stellamod.Content.Gores
 {
     public abstract class FanGore : ModGore { }
     public class Fan1 : FanGore { }

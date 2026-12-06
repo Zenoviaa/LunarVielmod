@@ -2,7 +2,7 @@
 using Stellamod.Helpers;
 using Terraria.ModLoader;
 
-namespace Stellamod.Gores
+namespace Stellamod.Content.Gores
 {
 
     public abstract class GustbeakGore : ModGore

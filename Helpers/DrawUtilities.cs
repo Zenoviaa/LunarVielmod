@@ -2,7 +2,7 @@
 using Stellamod.Core.Shaders;
 using Stellamod.Core.Effects;
 using Stellamod.Core.ZTileSystem;
-using Stellamod.Gores;
+using Stellamod.Content.Gores;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;

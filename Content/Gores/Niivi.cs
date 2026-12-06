@@ -1,6 +1,6 @@
 ﻿using Terraria.ModLoader;
 
-namespace Stellamod.Gores
+namespace Stellamod.Content.Gores
 {
     public abstract class NiiviGore : ModGore { }
     public class Niivi1 : NiiviGore { }
