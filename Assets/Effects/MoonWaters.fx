@@ -222,7 +222,7 @@ HeightPixelShaderOutput HeightPS(VertexShaderOutput input)
 {
     float2 coords = input.TextureCoordinates;
     float4 color = input.Color;
-    
+   
     //Calculate how many tiles down we are
     //Step 1. Calculate the depth that we would be fading to
     float heightGradient = color.a;
@@ -238,7 +238,7 @@ HeightPixelShaderOutput HeightPS(VertexShaderOutput input)
     
 
     HeightPixelShaderOutput output;
-    output.Height = newAlpha;
+    output.Height = 0.5;
     output.Light = float4(color.r, color.g, color.b, 1.0);
     return output;
 }

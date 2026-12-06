@@ -15,6 +15,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 using ReLogic.Content;
+using Terraria.Graphics;
 
 namespace Stellamod.Core.Rendering;
 
@@ -1176,6 +1177,7 @@ outliner.Shader, Main.Transform);
     private void RenderIntoHeightMapTarget()
     {
         SpriteBatch spriteBatch = Main.spriteBatch;
+        TileBatch tileBatch = Main.tileBatch;
         GraphicsDevice graphicsDevice = spriteBatch.GraphicsDevice;
         RenderTargetBinding[] binding = new RenderTargetBinding[]
         {
@@ -1189,23 +1191,54 @@ outliner.Shader, Main.Transform);
 
             _waterEffect.CurrentTechnique = _waterEffect.Techniques["HeightDrawing"];
             _waterEffect.Parameters["maxDepth"].SetValue(_pixelWater.maxHeight);
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
-                SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
-            foreach (HeightDraw heightDraw in _heightsToDraw)
+
+            void OldDraw()
             {
-                Point lightTilePoint = heightDraw.tilePoint.ToTileCoordinates();
-                Vector2 drawPosition = heightDraw.tilePoint - Main.screenPosition;
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
+                    SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
+                foreach (HeightDraw heightDraw in _heightsToDraw)
+                {
+                    Point lightTilePoint = heightDraw.tilePoint.ToTileCoordinates();
+                    Vector2 drawPosition = heightDraw.tilePoint - Main.screenPosition;
 
 
-                Vector3 lightColor = Lighting.GetColor(lightTilePoint).ToVector3();
-                if (_pixelWater.noLighting)
-                    lightColor = Vector3.One;
-                Color drawColor = new Color(lightColor.X, lightColor.Y, lightColor.Z, heightDraw.height);
+                    Vector3 lightColor = Lighting.GetColor(lightTilePoint).ToVector3();
+                    if (_pixelWater.noLighting)
+                        lightColor = Vector3.One;
+                    Color drawColor = new Color(lightColor.X, lightColor.Y, lightColor.Z, heightDraw.height);
 
-                spriteBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), drawColor);
+                    spriteBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), drawColor);
+                }
+
+                spriteBatch.End();
             }
+        
+            void NewDraw()
+            {
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
+                    SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
+                tileBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
+    SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
+                foreach (HeightDraw heightDraw in _heightsToDraw)
+                {
+                    Point lightTilePoint = heightDraw.tilePoint.ToTileCoordinates();
+                    Vector2 drawPosition = heightDraw.tilePoint - Main.screenPosition;
 
-            spriteBatch.End();
+
+                    Vector3 lightColor = Lighting.GetColor(lightTilePoint).ToVector3();
+                    Lighting.GetCornerColors(lightTilePoint.X, lightTilePoint.Y, out var vertices);
+                    if (_pixelWater.noLighting)
+                        lightColor = Vector3.One;
+                    Color drawColor = new Color(lightColor.X, lightColor.Y, lightColor.Z, heightDraw.height);
+
+         
+                    tileBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), vertices);
+                }
+
+                tileBatch.End();
+                spriteBatch.End();
+            }
+            OldDraw();
 
         }
 
