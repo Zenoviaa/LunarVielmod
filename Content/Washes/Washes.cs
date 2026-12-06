@@ -39,7 +39,7 @@ public abstract class AbstractWash : ModItem
     }
     private void RegisterShader()
     {
-        Asset<Effect> washShader = Mod.Assets.Request<Effect>("Effects/Palettes/Wash");
+        Asset<Effect> washShader = Mod.Assets.Request<Effect>("Assets/Effects/Palettes/Wash");
         WashShaderData shaderData = new WashShaderData(washShader, "PixelPass");
 
         Texture2D washTexture = ModContent.Request<Texture2D>(Texture + "_Palette", AssetRequestMode.ImmediateLoad).Value;

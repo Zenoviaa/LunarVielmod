@@ -98,7 +98,7 @@ public class Stellamod : Mod
             Filters.Scene["Stellamod:Aegislav"] = new Filter(new ScreenShaderData("FilterMiniTower").UseColor(0.6f, 0f, 0f).UseOpacity(0.35f), EffectPriority.Medium);
             Filters.Scene["Stellamod:HeatedDepths"] = new Filter(new ScreenShaderData("FilterMiniTower").UseColor(0.3f, 0f, 0f).UseOpacity(0.35f), EffectPriority.Medium);
 
-            Asset<Effect> screenRef = ModContent.Request<Effect>("Stellamod/Effects/Shockwave"); // The path to the compiled shader file.
+            Asset<Effect> screenRef = ModContent.Request<Effect>("Stellamod/Assets/Effects/Shockwave"); // The path to the compiled shader file.
             Filters.Scene["Shockwave"] = new Filter(new ScreenShaderData(screenRef, "Shockwave"), EffectPriority.VeryHigh);
             Filters.Scene["Shockwave"].Load();
 
@@ -114,7 +114,7 @@ public class Stellamod : Mod
             SkyManager.Instance["Stellamod:EdgeofTheMoonSky"] = new EdgeofTheMoonSky();
             SkyManager.Instance["Stellamod:EdgeofTheMoonSky"].Load();
 
-            Asset<Effect> GenericLaserShader = Assets.Request<Effect>("Effects/LaserShader");
+            Asset<Effect> GenericLaserShader = Assets.Request<Effect>("Assets/Effects/LaserShader");
             GameShaders.Misc["Stellamod:LaserShader"] = new MiscShaderData(GenericLaserShader, "TrailPass");
         }
 

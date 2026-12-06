@@ -38,7 +38,7 @@ namespace Stellamod.Helpers
         }
         private static void RegisterMiscCrystalShader(string name, string pass)
         {
-            string assetPath = $"Effects/CrystalShaders/{name}";
+            string assetPath = $"Assets/Effects/CrystalShaders/{name}";
             Asset<Effect> miscShader = Assets.Request<Effect>(assetPath);
             GameShaders.Misc[$"CrystalMoon:{name}"] = new MiscShaderData(miscShader, pass);
         }
@@ -56,39 +56,39 @@ namespace Stellamod.Helpers
         {
             ScreenShaders = new List<string>();
 
-            Asset<Effect> DaedusRobeRef = Assets.Request<Effect>("Effects/DaedusRobe");
+            Asset<Effect> DaedusRobeRef = Assets.Request<Effect>("Assets/Effects/DaedusRobe");
             GameShaders.Misc["LunarVeil:DaedusRobe"] = new MiscShaderData(DaedusRobeRef, "PixelPass");
 
-            Asset<Effect> lightningBoltRef = Assets.Request<Effect>("Effects/LightningBolt");
+            Asset<Effect> lightningBoltRef = Assets.Request<Effect>("Assets/Effects/LightningBolt");
             GameShaders.Misc["LunarVeil:LightningBolt"] = new MiscShaderData(lightningBoltRef, "PrimitivesPass");
 
-            Asset<Effect> blackShader = Assets.Request<Effect>("Effects/Black");
+            Asset<Effect> blackShader = Assets.Request<Effect>("Assets/Effects/Black");
             Filters.Scene[ShaderRegistry.Screen_Black] = new Filter(new ScreenShaderData(blackShader, "BlackPass"), EffectPriority.Medium);
 
-            Asset<Effect> tintShader = Assets.Request<Effect>("Effects/Tint");
+            Asset<Effect> tintShader = Assets.Request<Effect>("Assets/Effects/Tint");
             Filters.Scene[ShaderRegistry.Screen_Tint] = new Filter(new ScreenShaderData(tintShader, "ScreenPass"), EffectPriority.Medium);
 
-            Asset<Effect> distortionShader = Assets.Request<Effect>("Effects/NormalDistortion");
+            Asset<Effect> distortionShader = Assets.Request<Effect>("Assets/Effects/NormalDistortion");
             Filters.Scene[ShaderRegistry.Screen_NormalDistortion] = new Filter(new ScreenShaderData(distortionShader, "ScreenPass"), EffectPriority.Medium);
 
-            Asset<Effect> vignetteShader = Assets.Request<Effect>("Effects/Vignette");
+            Asset<Effect> vignetteShader = Assets.Request<Effect>("Assets/Effects/Vignette");
             Filters.Scene[ShaderRegistry.Screen_Vignette] = new Filter(new ScreenShaderData(vignetteShader, "ScreenPass"), EffectPriority.Medium);
 
             //Palette Shaders
 
-            RegisterScreenShader("LunarVeil:DarknessVignette", "Effects/DarknessVignette");
-            RegisterScreenShader("LunarVeil:DarknessCurve", "Effects/DarknessCurve", EffectPriority.High);
-            RegisterScreenShader("LunarVeil:Blur", "Effects/Blur", EffectPriority.High);
-            RegisterScreenShader("LunarVeil:BlackWhite", "Effects/BlackWhite");
-            RegisterScreenShader("LunarVeil:BlackSea", "Effects/BlackSea");
-            RegisterScreenShader("LunarVeil:DomainExpansion", "Effects/DomainExpansion");
-            RegisterScreenShader("LunarVeil:Invert", "Effects/Invert");
-            RegisterScreenShader("LunarVeil:DarkSmear", "Effects/DarkSmear");
-            RegisterScreenShader("LunarVeil:PetalStorm", "Effects/PetalStorm");
-            RegisterScreenShader("LunarVeil:SuperShockwave", "Effects/SuperShockwave");
-            RegisterScreenShader("LunarVeil:WorldDepthGradient", "Effects/WorldDepthGradient");
-            RegisterScreenShader("LunarVeil:Rippler", "Effects/Rippler");
-            RegisterScreenShader("LunarVeil:FlameWinds", "Effects/GothinFlames/FlameWinds");
+            RegisterScreenShader("LunarVeil:DarknessVignette", "Assets/Effects/DarknessVignette");
+            RegisterScreenShader("LunarVeil:DarknessCurve", "Assets/Effects/DarknessCurve", EffectPriority.High);
+            RegisterScreenShader("LunarVeil:Blur", "Assets/Effects/Blur", EffectPriority.High);
+            RegisterScreenShader("LunarVeil:BlackWhite", "Assets/Effects/BlackWhite");
+            RegisterScreenShader("LunarVeil:BlackSea", "Assets/Effects/BlackSea");
+            RegisterScreenShader("LunarVeil:DomainExpansion", "Assets/Effects/DomainExpansion");
+            RegisterScreenShader("LunarVeil:Invert", "Assets/Effects/Invert");
+            RegisterScreenShader("LunarVeil:DarkSmear", "Assets/Effects/DarkSmear");
+            RegisterScreenShader("LunarVeil:PetalStorm", "Assets/Effects/PetalStorm");
+            RegisterScreenShader("LunarVeil:SuperShockwave", "Assets/Effects/SuperShockwave");
+            RegisterScreenShader("LunarVeil:WorldDepthGradient", "Assets/Effects/WorldDepthGradient");
+            RegisterScreenShader("LunarVeil:Rippler", "Assets/Effects/Rippler");
+            RegisterScreenShader("LunarVeil:FlameWinds", "Assets/Effects/GothinFlames/FlameWinds");
 
             Mod mod = Stellamod.Instance;
             foreach (var file in mod.GetFileNames())
@@ -96,30 +96,30 @@ namespace Stellamod.Helpers
                 if (file.Contains(".pal"))
                 {
                     string fileName = new FileInfo(file).Name;
-                    RegisterScreenShader($"LunarVeil:{fileName}", $"Effects/Palettes/{fileName.Replace(".pal", "")}", EffectPriority.Low);
+                    RegisterScreenShader($"LunarVeil:{fileName}", $"Assets/Effects/Palettes/{fileName.Replace(".pal", "")}", EffectPriority.Low);
                 }
             }
 
-            Asset<Effect> skyRef = Assets.Request<Effect>("Effects/RoyalCapitalSky");
+            Asset<Effect> skyRef = Assets.Request<Effect>("Assets/Effects/RoyalCapitalSky");
             GameShaders.Misc["LunarVeil:RoyalCapitalSky"] = new MiscShaderData(skyRef, "ScreenPass");
 
-            Asset<Effect> starsRef = Assets.Request<Effect>("Effects/RoyalCapitalStars");
+            Asset<Effect> starsRef = Assets.Request<Effect>("Assets/Effects/RoyalCapitalStars");
             GameShaders.Misc["LunarVeil:RoyalCapitalStars"] = new MiscShaderData(starsRef, "ScreenPass");
 
-            RegisterMiscShader("LunarVeil:SunShadow", "Effects/SunShadow", "ScreenPass");
-            RegisterMiscShader("LunarVeil:SunBlur", "Effects/SunBlur", "ScreenPass");
-            RegisterMiscShader("LunarVeil:MoonWaters", "Effects/MoonWaters", "P0");
-            RegisterMiscShader("LunarVeil:SingularReflection", "Effects/SingularReflection", "P0");
+            RegisterMiscShader("LunarVeil:SunShadow", "Assets/Effects/SunShadow", "ScreenPass");
+            RegisterMiscShader("LunarVeil:SunBlur", "Assets/Effects/SunBlur", "ScreenPass");
+            RegisterMiscShader("LunarVeil:MoonWaters", "Assets/Effects/MoonWaters", "P0");
+            RegisterMiscShader("LunarVeil:SingularReflection", "Assets/Effects/SingularReflection", "P0");
 
 
             //Sil Shader
-            RegisterMiscShader(SilShaderName, "Effects/SilShader", "PixelPass");
+            RegisterMiscShader(SilShaderName, "Assets/Effects/SilShader", "PixelPass");
 
             //Distortion Shader
-            RegisterMiscShader(DistortionShaderName, "Effects/NormalDistortion", "ScreenPass");
+            RegisterMiscShader(DistortionShaderName, "Assets/Effects/NormalDistortion", "ScreenPass");
 
-            RegisterMiscShader("LunarVeil:SimpleDistortion", "Effects/SimpleDistortion", "PixelPass");
-            RegisterMiscShader("LunarVeil:SimpleMasking", "Effects/SimpleMasking", "PixelPass");
+            RegisterMiscShader("LunarVeil:SimpleDistortion", "Assets/Effects/SimpleDistortion", "PixelPass");
+            RegisterMiscShader("LunarVeil:SimpleMasking", "Assets/Effects/SimpleMasking", "PixelPass");
 
             //Skies
             SkyManager.Instance["LunarVeil:RoyalCapitalSky"] = new RoyalCapitalSky();

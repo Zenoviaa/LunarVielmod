@@ -431,7 +431,7 @@ public class RoyalMagicRenderer : ModSystem
     {
         base.Load();
         _primitiveDrawActions = new Queue<PrimitiveDrawAction>();
-        _royalSmokeMaskTextureAsset = ModContent.Request<Texture2D>("Stellamod/Effects/RoyalMagic/RoyalSmokeMask");
+        _royalSmokeMaskTextureAsset = ModContent.Request<Texture2D>("Stellamod/Assets/Effects/RoyalMagic/RoyalSmokeMask");
         PrepareRenderTargetDrawsSystem.OnRenderTargetDrawsReady += RenderSwirls;
     }
     public override void Unload()

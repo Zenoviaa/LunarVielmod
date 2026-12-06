@@ -14,6 +14,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
+using ReLogic.Content;
 
 namespace Stellamod.Core.Rendering;
 
@@ -64,10 +65,10 @@ public class MoonWaterSystem : ModSystem
     private List<Rectangle> _gradientRects = new();
 
     private float _time;
-    private Effect _waterEffect;
+    Effect _waterEffect => AssetReferences.Assets.Effects.MoonWaters.Asset.Value;
     private Rectangle _drawLocation;
-    private Texture2D _perlinNoise;
-    private Texture2D _waterNoise1;
+    private Texture2D _perlinNoise => AssetReferences.Assets.NoiseTextures.PerlinNoise.Asset.Value;
+    private Texture2D _waterNoise1 => AssetReferences.Assets.NoiseTextures.WaterNoise1.Asset.Value;
     //This will give us a cool pixelation effect
     public int DownSamples => 2;
     public Vector2 Tiling => new Vector2(1.5f, 1.5f) * 0.75f;
@@ -500,7 +501,6 @@ outliner.Shader, Main.Transform);
     public override void OnModLoad()
     {
         base.OnModLoad();
-        LoadAssets();
         //Get all of our available pixel water styles and sort them
         _pixelWater = new PixelWater();
         _pixelWaterStyles = ModContent.GetContent<PixelWaterStyle>().ToArray();
@@ -628,26 +628,7 @@ outliner.Shader, Main.Transform);
         graphicsDevice.SetRenderTarget(null);
     }
 
-    private void CopyScreenTargetToSwap()
-    {
-        SpriteBatch spriteBatch = Main.spriteBatch;
-        spriteBatch.GraphicsDevice.SetRenderTarget(Main.screenTargetSwap);
-        spriteBatch.GraphicsDevice.Clear(Color.Transparent);
-        spriteBatch.Begin();
-        spriteBatch.Draw(Main.screenTarget, Vector2.Zero, Color.White);
-        spriteBatch.End();
 
-    }
-    private void CopySwapToScreenTarget()
-    {
-        SpriteBatch spriteBatch = Main.spriteBatch;
-        spriteBatch.GraphicsDevice.SetRenderTarget(Main.screenTarget);
-        spriteBatch.GraphicsDevice.Clear(Color.Transparent);
-        spriteBatch.Begin();
-        spriteBatch.Draw(Main.screenTargetSwap, Vector2.Zero, Color.White);
-        spriteBatch.End();
-
-    }
     public override void PostUpdateTime()
     {
         base.PostUpdateTime();
@@ -660,19 +641,6 @@ outliner.Shader, Main.Transform);
         waterAlpha = MathHelper.Lerp(waterAlpha, targetWaterAlpha, 0.1f);
     }
 
-    private Texture2D LoadTexture(string fileName)
-    {
-        return ModContent.Request<Texture2D>($"Stellamod/Assets/NoiseTextures/{fileName}").Value;
-    }
-
-    private void LoadAssets()
-    {
-        if (Main.gameMenu)
-            return;
-
-        _waterNoise1 = LoadTexture("WaterNoise1");
-        _perlinNoise = LoadTexture("PerlinNoise");
-    }
 
     int _renderCountdown;
     int _renderEdgeCountdown;
@@ -681,9 +649,6 @@ outliner.Shader, Main.Transform);
         if (!LunarVeilClientConfig.Instance.LiquidsToggle)
             return;
         if (Main.gameMenu)
-            return;
-        _waterEffect = ModContent.Request<Effect>("Stellamod/Effects/MoonWaters").Value;
-        if (_waterEffect == null)
             return;
         if (!Lighting.UsingNewLighting)
             return;
@@ -975,7 +940,6 @@ outliner.Shader, Main.Transform);
 
     private void RenderIntoWaterTextureTarget()
     {
-        LoadAssets();
         _drawLocation = new Rectangle(0, 0, _waterTextureRTSwap.Width, _waterTextureRTSwap.Height);
         SpriteBatch spriteBatch = Main.spriteBatch;
 
@@ -1208,12 +1172,9 @@ outliner.Shader, Main.Transform);
         }
     }
 
+
     private void RenderIntoHeightMapTarget()
     {
-        var _waterEffect = ModContent.Request<Effect>("Stellamod/Effects/MoonWaters").Value;
-        if (_waterEffect == null)
-            return;
-
         SpriteBatch spriteBatch = Main.spriteBatch;
         GraphicsDevice graphicsDevice = spriteBatch.GraphicsDevice;
         RenderTargetBinding[] binding = new RenderTargetBinding[]
