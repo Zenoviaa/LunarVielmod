@@ -34,7 +34,26 @@ public class CoolSwingGlobalProjectile : GlobalProjectile
             projectile.Center + rotationVec * swordLength,
             projectile.Center + rotationVec * edgeLength / 1.6f);
     }
+    SwordLine CalculateHitboxStart(Projectile projectile, float overrideRotation)
+    {
+        float swordLength = projectile.width;
+        float edgeLength = swordLength;
+        edgeLength *= 1.6f;
+        edgeLength += projectile.height;
+        //edgeLength += extraLength;
+        /*
+        if (MeleeEffectsPlayer.superExtender)
+            edgeLength += 152;
+        */
+        float rotation = overrideRotation;
+        rotation -= MathHelper.PiOver4;
 
+        Vector2 rotationVec = rotation.ToRotationVector2();
+        return new(
+            projectile.Center - rotationVec * swordLength,
+            projectile.Center + rotationVec * swordLength,
+            projectile.Center + rotationVec * edgeLength / 1.6f);
+    }
     public override bool PreAI(Projectile projectile)
     {
         if (isMeleeSwing)
@@ -62,11 +81,17 @@ public class CoolSwingGlobalProjectile : GlobalProjectile
             //Since fast swings could overshoot their targets and simple not hit
             //However, this made it annoying to add additional effects onto melee weapons, so we will be banned the use of extra updates in this instance
             //To fix collisions intead, we will be creating a hitbox that takes into the account the projectiles old position
-            float collisionPoint = 0f;
-            var _hitboxStart = CalculateHitboxStart(projectile);
-            bool check = Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(),
-                _hitboxStart.Start, _hitboxStart.End, 36, ref collisionPoint);
-            return check;
+            for(var i = 0; i < projectile.oldRot.Length; i++)
+            {
+                float collisionPoint = 0f;
+                var _hitboxStart = CalculateHitboxStart(projectile, projectile.oldRot[i]);
+                bool check = Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(),
+                    _hitboxStart.Start, _hitboxStart.ProjectionEnd, 36, ref collisionPoint);
+                if (check)
+                    return true;
+            }
+
+            return false;
         }
         else
         {

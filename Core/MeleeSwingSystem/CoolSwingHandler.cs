@@ -138,6 +138,54 @@ public class CoolSwingHandler
             trailCache[t] = offset;
         }
     }
+    public void CalculateTrailingPoints(Projectile swingProjectile, ref Vector2[] trailCache, ref float[] rotationCache, float trailOffset = 1.25f)
+    {
+        float time = GetInterpolant(swingProjectile);
+        Vector2 velocity = swingProjectile.velocity;
+
+        //Alright, calculating trail points
+        //The points will be offset by the position matrix
+        //So we just calculate the local points here
+        float length = (float)trailCache.Length;
+        var swingTime = GetTime(swingProjectile);
+        for (int t = trailCache.Length - 1; t >= 0; t--)
+        {
+            var timer = swingProjectile.CoolSwingTimer;
+            timer -= t * 0.2f;
+            timer = MathHelper.Clamp(timer, 0, swingTime);
+            var targetRotation = velocity.ToRotation();
+            var interpolant = timer / swingTime;
+
+            var combo = swingProjectile.CoolSwingComboIndex;
+            if (combo >= Movements.Count)
+                combo = 0;
+
+            var swordMovement = this[combo].movement.CalculateSwordMovement(new()
+            {
+                dir = this[combo].direction == 0 ? combo % 2 == 0 ? 1 : -1 : this[combo].direction,
+                uneasedLerpValue = (timer / swingTime)
+            });
+
+
+
+
+            var o = swordMovement.Offset;
+
+            if (Movements[(int)swingProjectile.CoolSwingComboIndex].fixRot)
+            {
+                if (swingProjectile.PlayerOwner.direction == -1)
+                {
+                    o = o.RotatedBy(MathHelper.Pi);
+                    o *= new Vector2(-1, 1);
+                }
+            }
+
+
+            Vector2 offset = new Vector2(o.X * trailOffset, o.Y * trailOffset).RotatedBy(targetRotation);
+            trailCache[t] = offset;
+            rotationCache[t] = offset.ToRotation();
+        }
+    }
     public Swinger this[int i]
     {
         get => Movements[i];
