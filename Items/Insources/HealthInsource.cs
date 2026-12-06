@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.XixianFlaskSystem;
+﻿using Stellamod.Core.XixianFlaskSystem;
 using Terraria;
 
 namespace Stellamod.Items.Insources

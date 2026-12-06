@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.BossBannerSystem;
+﻿using Stellamod.Core.BossBannerSystem;
 using Stellamod.Core;
 using Terraria;
 using Terraria.GameInput;

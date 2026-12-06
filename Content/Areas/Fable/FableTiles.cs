@@ -1,7 +1,7 @@
 ﻿using Humanizer;
 using ReLogic.Content;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.ZTileSystem;
 using Terraria;

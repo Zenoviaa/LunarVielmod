@@ -1,4 +1,4 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Core;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Pixelation;
 using System;

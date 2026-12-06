@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.MagicCauldron;
-using Stellamod.Common.SummonerSystem;
-using Stellamod.Common.WeaponTypes;
-using Stellamod.Common.WeaponTypes.CombatTools;
+﻿using Stellamod.Core.MagicCauldron;
+using Stellamod.Core.SummonerSystem;
+using Stellamod.Core.WeaponTypes;
+using Stellamod.Core.WeaponTypes.CombatTools;
 using Stellamod.Content.Bar.Drinks;
 using Terraria;
 using Terraria.ID;

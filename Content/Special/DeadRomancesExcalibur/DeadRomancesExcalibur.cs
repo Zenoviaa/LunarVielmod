@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Core.Bases;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;

@@ -1,5 +1,5 @@
 ﻿using ReLogic.Threading;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Terraria;
 using Terraria.ModLoader;
 

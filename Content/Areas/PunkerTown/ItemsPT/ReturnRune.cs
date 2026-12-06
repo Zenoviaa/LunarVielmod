@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.SummonerSystem;
-using Stellamod.Common.WeaponTypes;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.SummonerSystem;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Pixelation;

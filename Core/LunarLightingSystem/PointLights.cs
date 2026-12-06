@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ArmorReforge;
+﻿using Stellamod.Core.ArmorReforge;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
 using Stellamod.Core.Utilities;
 using System.Diagnostics;

@@ -1,5 +1,5 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;
 using Terraria;

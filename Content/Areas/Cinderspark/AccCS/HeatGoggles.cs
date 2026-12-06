@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Shaders;
-using Stellamod.Common.WeaponUpgrade;
+﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.WeaponUpgrade;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;

@@ -1,7 +1,7 @@
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;

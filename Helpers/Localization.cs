@@ -1,6 +1,6 @@
-using Stellamod.Common.ArmorReforge;
-using Stellamod.Common.BossBannerSystem;
-using Stellamod.Common.QuestSystem;
+using Stellamod.Core.ArmorReforge;
+using Stellamod.Core.BossBannerSystem;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Core.DialogueSystem;
 using Stellamod.Core.ZTileSystem;
 using System.Collections.Generic;

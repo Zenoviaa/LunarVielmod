@@ -1,5 +1,5 @@
 ﻿using Stellamod.Content.Areas.Illuria.BossesIL.Niivi.Projectiles;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using System;
 using Terraria;
 

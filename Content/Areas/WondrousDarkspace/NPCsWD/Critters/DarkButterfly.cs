@@ -1,7 +1,7 @@
 ﻿
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Core.NPCHelpers;
 using System;
 using System.IO;
@@ -172,14 +172,14 @@ public class DarkButterfly : ModNPC
         }
         //this.AseAnimator.PlayAnimation("Idle", AnimationParams.Default);
         NPC.PlayAnimationLooped(ANIM_IDLE);
-        Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
+        Lighting.AddLight(NPC.Center, Vector3.One * 0.15f);
     }
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         NPC.DrawAnimator(spriteBatch, drawColor * _alpha);
 
-        Color glowColor = Color.White * Glow;
+        Color glowColor = Color.White * Glow * 0.3F;
         glowColor.A = 0;
         NPC.DrawAnimator(spriteBatch, glowColor * _alpha);
         return false;

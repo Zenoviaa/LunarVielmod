@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Armors.Leather;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;

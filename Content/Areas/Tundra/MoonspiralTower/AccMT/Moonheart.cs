@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.WitchySystem;
+using Stellamod.Core.WitchySystem;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;

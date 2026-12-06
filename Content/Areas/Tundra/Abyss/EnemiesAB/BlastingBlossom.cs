@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core;

@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Effects.Trails;

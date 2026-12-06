@@ -1,7 +1,7 @@
 using Stellamod.Assets;
 using Stellamod.Buffs;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Armors.Scrappy;
 using Stellamod.Content.Dusts;
 using Stellamod.Core;

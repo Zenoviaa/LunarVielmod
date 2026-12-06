@@ -2,8 +2,8 @@
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Items.MoonlightMagic.Elements;
 using Stellamod.Core.Particles;

@@ -72,6 +72,7 @@ public class SpecialEffectsPlayer : ModPlayer
         if (Main.myPlayer != Player.whoAmI)
             return;
 
+        //TODO: move this to the screen shader system, this kinda bleh
         LunarVeilClientConfig clientConfig = LunarVeilClientConfig.Instance;
         ScreenShaderData screenShaderData;
 

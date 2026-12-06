@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Buffs;
-using Stellamod.Common.ArmorReforge;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.ArmorReforge;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Helpers;
 using System.IO;

@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;

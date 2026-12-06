@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Core;
 using Stellamod.Core.Godrays;
 using Stellamod.Core.LunarLightingSystem;

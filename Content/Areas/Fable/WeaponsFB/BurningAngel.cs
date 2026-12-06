@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;

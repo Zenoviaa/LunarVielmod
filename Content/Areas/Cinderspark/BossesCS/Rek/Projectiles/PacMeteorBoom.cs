@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.ProjectileHelpers;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.Players;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.Players;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Visual.Explosions;

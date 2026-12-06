@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Particles;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Dusts;
 using Stellamod.Core;
 using Stellamod.Core.Bases;

@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Content.Areas.Shop.AccShop;
 using Stellamod.Content.Areas.Tundra.Abyss.AccAB;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;

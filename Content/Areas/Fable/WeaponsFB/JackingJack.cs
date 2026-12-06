@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.SummonerSystem;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.Areas.Fable.BossesFB.JackTheScholar;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Core;
 using Stellamod.Content.Items.MoonlightMagic.Elements;
 using Terraria;
 using Terraria.ModLoader;

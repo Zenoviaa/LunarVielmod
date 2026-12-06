@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.TornadoRendering;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.TornadoRendering;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using System;

@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Biomes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Particles;
@@ -175,7 +175,7 @@ public class MiracleSilkTile : ModTile
         float rot = (endWorld - startWorld).ToRotation();
 
         float w = 128;
-        float scaleX = Vector2.DistanceSquared(endWorld, startWorld) / (w * w);
+        float scaleX = (900 * 900) / (w * w);
 
         void DrawStringInner(Vector2 pos, float rotOffset, float scale)
         {

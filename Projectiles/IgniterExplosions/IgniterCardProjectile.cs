@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.IgnitersNPowders;
+using Stellamod.Core.IgnitersNPowders;
 using Stellamod.Core.Pixelation;
 using Stellamod.Visual.Particles;
 using System.IO;

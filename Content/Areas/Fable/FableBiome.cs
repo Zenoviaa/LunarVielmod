@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Ishtar;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Biomes;

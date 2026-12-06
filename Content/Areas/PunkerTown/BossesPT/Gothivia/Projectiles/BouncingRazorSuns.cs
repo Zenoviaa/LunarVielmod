@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.WeaponUpgrade.UI;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.WeaponUpgrade.UI;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Effects.GothinFlames;

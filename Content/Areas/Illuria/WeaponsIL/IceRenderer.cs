@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using System.Collections.Generic;

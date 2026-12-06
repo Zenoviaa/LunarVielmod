@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Players;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Players;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Effects;
 using Stellamod.Core.Pixelation;

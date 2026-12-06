@@ -9,6 +9,7 @@ namespace Stellamod.Core.Palettes;
 public class PaletteAssets : ModSystem
 {
     private readonly static Dictionary<string, Asset<Palette>> _paletteAssetLookup = new();
+    public const string HEARTBREAK = "Heartbreak";
     public const string ABYSSWATER = "AbyssWater";
     public const string ABYSSWATERFALL = "AbyssWaterfall";
     public const string ABYSS = "Abyss";
@@ -32,6 +33,7 @@ public class PaletteAssets : ModSystem
     public const string WITCHTOWN = "Witchtown";
     public const string ZUISUN = "ZuiSun";
     public const string FIREBREATH = "FireBreath";
+    public const string ROOT_PATH = "Stellamod/Assets/Palettes";
     public override void Unload()
     {
         base.Unload();
@@ -42,7 +44,7 @@ public class PaletteAssets : ModSystem
     {
         if (_paletteAssetLookup.ContainsKey(paletteName))
             return _paletteAssetLookup[paletteName];
-        _paletteAssetLookup.Add(paletteName, ModContent.Request<Palette>(typeof(PaletteAssets).DirectoryHere() + $"/{paletteName}"));
+        _paletteAssetLookup.Add(paletteName, ModContent.Request<Palette>(ROOT_PATH + $"/{paletteName}"));
         return _paletteAssetLookup[paletteName];
     }
 }

@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Common.ItemBrowser;
+using Stellamod.Core.ItemBrowser;
 using Stellamod.Core.Tooltips;
 using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
@@ -120,7 +120,7 @@ public class ZTileBrowserWindow : UIPanel
 
 
         this.QuickMouseInteraction();
-        var config = ModContent.GetInstance<LunarVeilClientConfig>();
+        var config = LunarVeilClientConfig.Instance;
         Vector2 ratioPos = new Vector2(config.EnchantmentMenuX, config.EnchantmentMenuY);
         if (ratioPos.X < 0f || ratioPos.X > 100f)
         {

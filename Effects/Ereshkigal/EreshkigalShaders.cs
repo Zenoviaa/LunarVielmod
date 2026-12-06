@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using System;
 using System.Collections.Generic;
 using System.Linq;

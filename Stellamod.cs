@@ -4,7 +4,7 @@ using ReLogic.Content;
 using ReLogic.Content.Sources;
 using Stellamod.Assets.ContentReader.Pal;
 using Stellamod.Assets.Videos;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Fable;
 using Stellamod.Content.Areas.Terror;
 using Stellamod.Content.Areas.TheFalling;

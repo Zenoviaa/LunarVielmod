@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.ShockCircleSystem;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ShockCircleSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core;
 using Stellamod.Core.Bases;
@@ -415,7 +415,7 @@ public class CurlistineStaminaSwing : BaseSwingProjectileV2
         base.OnHitNPC(target, hit, damageDone);
         SoundStyle spearHit2 = SoundRegistry.NSwordHit1;
         spearHit2.PitchVariance = 0.2f;
-        spearHit2.Volume = 0.6f;
+        spearHit2.Volume = 0.2f;
         SoundEngine.PlaySound(spearHit2, Projectile.position);
         if (!_hit)
         {

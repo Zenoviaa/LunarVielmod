@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.HealthbarSystem;
+using Stellamod.Core.HealthbarSystem;
 using Stellamod.Content.Areas.SpecialTiles.EffectTiles;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.TitleSystem;
@@ -243,6 +243,6 @@ public abstract class ScarletBoss : ModNPC
 
         TitleCardUISystem uiSystem = ModContent.GetInstance<TitleCardUISystem>();
         uiSystem.OpenUI(DisplayName.Value, 7);
-        uiSystem.titleUIState.titleCardUI.LineTexture = ModContent.Request<Texture2D>(TitleCardUISystem.RootTexturePath + "UnderlineBiome");
+        uiSystem.titleUIState.titleCardUI.LineTexture = AssetReferences.Assets.Textures.UI.TitleCard.UnderlineBiome.Asset;
     }
 }

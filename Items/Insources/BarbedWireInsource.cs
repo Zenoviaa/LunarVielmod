@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.XixianFlaskSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Content.CommonMaterials;
 using Terraria;

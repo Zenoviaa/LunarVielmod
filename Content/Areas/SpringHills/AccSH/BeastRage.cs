@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.XixianFlaskSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.XixianFlaskSystem;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;

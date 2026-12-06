@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Areas.Illuria.BossesIL.EStyr;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Pixelation;

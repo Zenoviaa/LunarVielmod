@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.SummonerSystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core;
 using Stellamod.Core.Bases;

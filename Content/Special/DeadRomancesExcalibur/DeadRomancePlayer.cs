@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.StaminaSystem;
+﻿using Stellamod.Core.StaminaSystem;
 using Stellamod.Visual.Particles;
 using System.IO;
 using Terraria;

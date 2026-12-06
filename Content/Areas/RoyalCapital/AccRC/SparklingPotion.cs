@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;

@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Core;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Particles;

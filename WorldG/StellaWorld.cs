@@ -1,5 +1,5 @@
 ﻿using ReLogic.Utilities;
-using Stellamod.Common.DungeonGeneration;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.Areas.Collosseum.TilesCL;
 using Stellamod.Content.Areas.Fable.TilesFB;

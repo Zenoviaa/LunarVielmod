@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Platforms;
+using Stellamod.Core.Platforms;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;

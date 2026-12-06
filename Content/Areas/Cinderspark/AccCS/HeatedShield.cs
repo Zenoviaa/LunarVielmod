@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Common.WeaponTypes;
+﻿using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Core.NPCHelpers;

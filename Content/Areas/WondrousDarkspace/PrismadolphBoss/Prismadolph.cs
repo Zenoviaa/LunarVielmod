@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Backgrounds;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Rendering;

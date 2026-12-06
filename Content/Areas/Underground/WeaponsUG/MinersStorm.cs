@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Animations;
-using Stellamod.Common.SummonerSystem;
+﻿using Stellamod.Core.Animations;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.Areas.Fable.WeaponsFB;
 using Stellamod.Core.Bases;
 using Stellamod.Helpers;

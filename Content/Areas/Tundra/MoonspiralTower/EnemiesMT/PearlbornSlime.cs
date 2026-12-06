@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Animations;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Animations;
+using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core;
 using Stellamod.Core.NPCHelpers;

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.WeaponTypes;
+﻿using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Items;

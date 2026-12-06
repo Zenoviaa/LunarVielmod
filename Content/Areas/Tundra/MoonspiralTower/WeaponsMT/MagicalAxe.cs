@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.ShockCircleSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.PunkerTown.ItemsPT;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;

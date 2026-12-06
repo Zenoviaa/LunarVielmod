@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Collosseum.Event.Common;
 using Terraria;
 using Terraria.Audio;

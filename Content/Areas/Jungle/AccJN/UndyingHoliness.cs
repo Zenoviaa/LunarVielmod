@@ -1,6 +1,6 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
-using Stellamod.Common.WeaponTypes;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;

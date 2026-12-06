@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Jungle.SporedomBoss.Gores;
 using Stellamod.Core;
 using Stellamod.Visual.Particles;

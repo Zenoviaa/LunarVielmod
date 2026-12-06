@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.Snow.WeaponsSN;
 using Stellamod.Content.Armors.Artisan;
 using Stellamod.Content.CommonMaterials;

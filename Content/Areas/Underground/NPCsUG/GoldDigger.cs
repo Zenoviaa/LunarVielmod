@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Astar;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Pixelation;

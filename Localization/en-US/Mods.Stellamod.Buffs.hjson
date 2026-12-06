@@ -1292,3 +1292,8 @@ NiiviSnatched: {
 	DisplayName: Niivi Snatched
 	Description: Mods.Stellamod.Buffs.NiiviSnatched.Description
 }
+
+HackedAway: {
+	DisplayName: Hacked Away
+	Description: Mods.Stellamod.Buffs.HackedAway.Description
+}

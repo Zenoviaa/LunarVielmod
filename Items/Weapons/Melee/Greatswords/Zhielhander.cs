@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Assets;
-using Stellamod.Common.Players;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Players;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Core.Bases;
 using Stellamod.Helpers;
 using System.Collections.Generic;

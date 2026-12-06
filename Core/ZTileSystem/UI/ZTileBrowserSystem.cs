@@ -17,8 +17,14 @@ public class ZTileBrowserSystem : BaseUISystem
     private UserInterface _userInterface;
     private GameTime _lastUpdateUiGameTime;
     public ZTileBrowserUIState browserUIState;
+    public int DecorationBuilderType;
     public override int uiSlot => Slot_MajorUI;
 
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        DecorationBuilderType = ModContent.ItemType<DecorationBuilder>();
+    }
     public override void OnModLoad()
     {
         base.OnModLoad();
@@ -41,9 +47,8 @@ public class ZTileBrowserSystem : BaseUISystem
 
     public override void UpdateUI(GameTime gameTime)
     {
-        if(Main.LocalPlayer.HeldItem.type == ModContent.ItemType<DecorationBuilder>())
+        if(Main.LocalPlayer.HeldItem.type == DecorationBuilderType)
         {
-            DecorationBuilder paintbrush = ModContent.GetInstance<DecorationBuilder>();
             if(_userInterface.CurrentState == null)
             {
                 OpenUI();
@@ -53,7 +58,8 @@ public class ZTileBrowserSystem : BaseUISystem
         {
             CloseUI();
         }
-            _lastUpdateUiGameTime = gameTime;
+           
+        _lastUpdateUiGameTime = gameTime;
         if (_userInterface?.CurrentState != null)
         {
             _userInterface.Update(gameTime);

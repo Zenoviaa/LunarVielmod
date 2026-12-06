@@ -2,7 +2,7 @@
 using Stellamod.Assets;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;
 using Stellamod.Content.Dialogue;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.DialogueSystem;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Pixelation;

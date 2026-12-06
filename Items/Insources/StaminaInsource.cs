@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.XixianFlaskSystem;
+﻿using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.CommonMaterials;
 
 namespace Stellamod.Items.Insources;

@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Illuria.BossesIL.Niivi.Projectiles;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using System;
 using Terraria;
 using Terraria.Audio;

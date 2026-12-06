@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
 using Stellamod.Core;
 using Stellamod.Core.Bases;

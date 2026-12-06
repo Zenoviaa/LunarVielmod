@@ -1,6 +1,6 @@
 ﻿using MonoMod.Cil;
 using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
 using System;
 using Terraria;

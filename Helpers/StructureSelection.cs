@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.DungeonGeneration;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Core.StructureSelector;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.WorldG.StructureManager;

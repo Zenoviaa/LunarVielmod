@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using System.Collections.Generic;
 using Terraria;

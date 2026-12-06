@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dialogue;
 using Stellamod.Core;
 using Stellamod.Core.DialogueSystem;

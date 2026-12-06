@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Effects;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.Gores;

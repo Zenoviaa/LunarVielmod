@@ -1,7 +1,7 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+﻿using Stellamod.Core;
+using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Astar;
 using Stellamod.Core.Effects;

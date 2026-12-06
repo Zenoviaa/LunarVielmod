@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Ambient;
 using Stellamod.Content.Dusts;
 using Terraria;

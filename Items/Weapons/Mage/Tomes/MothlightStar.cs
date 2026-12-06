@@ -1,12 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.Shaders.MagicTrails;
+﻿using Stellamod.Assets;
 using Stellamod.Core.Bases;
-using Stellamod.Core.MaskingShaderSystem;
 using Stellamod.Core.Particles;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
@@ -73,9 +69,7 @@ namespace Stellamod.Items.Weapons.Mage.Tomes
         }
     }
 
-    public class MothlightStarBall : ModProjectile,
-        IPreDrawMaskShader,
-        IDrawMaskShader
+    public class MothlightStarBall : ModProjectile
     {
         private Vector2 _drawScale;
         private float _scale;

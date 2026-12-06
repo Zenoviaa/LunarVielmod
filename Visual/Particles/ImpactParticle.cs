@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Stellamod.Core.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 
 namespace Stellamod.Visual.Particles
 {

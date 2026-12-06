@@ -1,7 +1,7 @@
 using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Players;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Players;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Pixelation;
 using Stellamod.Effects.Generic;

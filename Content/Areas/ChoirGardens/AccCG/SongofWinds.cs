@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.BackpackSystem;
+﻿using Stellamod.Core.BackpackSystem;
 using Terraria;
 using Terraria.ModLoader;
 

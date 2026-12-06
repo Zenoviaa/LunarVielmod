@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Camera
+namespace Stellamod.Core.CameraHelpers
 {
     public class SmoothCameraModifier : ICameraModifier
     {
@@ -15,7 +15,7 @@ namespace Stellamod.Core.Camera
         {
             _oldCameraPosition ??= cameraPosition.OriginalCameraPosition;
             float maxSmoothValue = 0.03f;
-            var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            var config = LunarVeilClientConfig.Instance;
             float smoothValue = MathHelper.Lerp(1f, maxSmoothValue, config.CameraSmoothness / 100f);
             float distance = Vector2.Distance(_oldCameraPosition.Value, cameraPosition.CameraPosition);
             if (distance >= Main.screenWidth)

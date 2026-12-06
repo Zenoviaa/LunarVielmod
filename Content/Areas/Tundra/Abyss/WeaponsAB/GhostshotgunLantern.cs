@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.GunSystem;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core.GunSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core;
 using Stellamod.Core.Bases;

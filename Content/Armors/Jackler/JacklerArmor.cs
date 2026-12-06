@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ArmorRework;
+﻿using Stellamod.Core.ArmorRework;
 using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;

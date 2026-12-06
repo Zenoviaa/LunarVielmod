@@ -1,5 +1,5 @@
 ﻿using Stellamod.Buffs;
-using Stellamod.Common.QuestSystem;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Quests.ZuiQuest;
 using Stellamod.Helpers;

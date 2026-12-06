@@ -1,9 +1,9 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
 using Stellamod.Core;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;

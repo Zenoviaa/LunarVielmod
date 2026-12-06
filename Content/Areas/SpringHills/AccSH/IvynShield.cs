@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Assets;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.WeaponTypes;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Helpers;

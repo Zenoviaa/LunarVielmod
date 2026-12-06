@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.IgnitersNPowders;
+using Stellamod.Core.IgnitersNPowders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Items;
 using System.Collections.Generic;

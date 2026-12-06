@@ -1,12 +1,12 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Animations;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Animations;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.PunkerTown.BossesPT.Steamroller.Projectiles;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
 using Stellamod.Core;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Utilities;

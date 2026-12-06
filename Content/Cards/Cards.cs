@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.IgnitersNPowders;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.IgnitersNPowders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Pixelation;

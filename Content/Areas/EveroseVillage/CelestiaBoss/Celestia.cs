@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Animations;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Animations;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.EveroseVillage.CelestiaBoss.Projectiles;
 using Stellamod.Core;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Utilities;
 using Stellamod.Helpers;

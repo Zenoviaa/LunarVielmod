@@ -1,9 +1,9 @@
 ﻿using Microsoft.Build.Framework;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Armors.Veldrin;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Pixelation;

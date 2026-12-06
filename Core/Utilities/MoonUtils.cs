@@ -1,5 +1,5 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.MeteorHammerSystem;
+﻿using Stellamod.Core;
+using Stellamod.Core.MeteorHammerSystem;
 using Stellamod.Core.Astar;
 using Stellamod.Core.SwingSystem;
 using System;

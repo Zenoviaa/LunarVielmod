@@ -1,10 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
-using Stellamod.Common.RarityRendering;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.WeaponTypes;
+using Stellamod.Core.Particles;
+using Stellamod.Core.RarityRendering;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.Areas.PunkerTown.BossesPT.Gothivia;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;

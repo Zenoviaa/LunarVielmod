@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
 using ReLogic.Content;
-using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Common.SummonerSystem.UI;
-using Stellamod.Common.UI;
+using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.SummonerSystem.UI;
+using Stellamod.Core.UI;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Core.Tooltips;
 using Stellamod.Core.Utilities;
@@ -223,11 +223,11 @@ public class ClassPanel : UIPanel
 
 
 
-        Asset<Texture2D> categoryTexture = ModContent.Request<Texture2D>($"{this.GetTypeDirectoryWithSlash()}CategoryPanel", AssetRequestMode.ImmediateLoad);
-        Asset<Texture2D> categoryTextureHighlight = ModContent.Request<Texture2D>($"{this.GetTypeDirectoryWithSlash()}CategoryPanelBorder", AssetRequestMode.ImmediateLoad);
+        Asset<Texture2D> categoryTexture = ModContent.Request<Texture2D>($"{ClassSystem.ROOT_PATH}CategoryPanel", AssetRequestMode.ImmediateLoad);
+        Asset<Texture2D> categoryTextureHighlight = ModContent.Request<Texture2D>($"{ClassSystem.ROOT_PATH}CategoryPanelBorder", AssetRequestMode.ImmediateLoad);
         for (int i = 0; i < 5; i++)
         {
-            Asset<Texture2D> btnTexture = ModContent.Request<Texture2D>($"{this.GetTypeDirectoryWithSlash()}Classes_{i}");
+            Asset<Texture2D> btnTexture = ModContent.Request<Texture2D>($"{ClassSystem.ROOT_PATH}Classes_{i}");
             ClassCategoryButton btn = new ClassCategoryButton(categoryTexture, categoryTextureHighlight, i);
             btn.Top.Pixels = i * 52;
             btn.Left.Pixels = 8;
@@ -446,6 +446,7 @@ public class ClassSystem : ModSystem
     public int selectedClass;
     public ClassUIState classUIState;
     public bool refresh;
+    public const string ROOT_PATH = "Stellamod/Assets/Textures/UI/ClassSelect/";
     public override void Load()
     {
         base.Load();
@@ -465,7 +466,7 @@ public class ClassSystem : ModSystem
         int index = (int)classReworkPalyer.playerClass;
         if (index >= 5)
             return;
-        Asset<Texture2D> btnTexture = ModContent.Request<Texture2D>($"{this.GetTypeDirectoryWithSlash()}Classes_{index}");
+        Asset<Texture2D> btnTexture = ModContent.Request<Texture2D>($"{ROOT_PATH}Classes_{index}");
         spriteBatch.Draw(btnTexture.Value, self.GetDimensions().ToRectangle().TopLeft() + new Vector2(540, 0), Color.White);
     }
 

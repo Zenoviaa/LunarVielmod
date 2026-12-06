@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.WeaponTypes;
+using Stellamod.Core;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Rendering.RTs;
 using System;

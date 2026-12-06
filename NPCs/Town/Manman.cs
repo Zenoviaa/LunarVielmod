@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.ArmorShop.UI;
-using Stellamod.Common.DialogueTowning;
-using Stellamod.Common.GooberDialogue;
+﻿using Stellamod.Core.ArmorShop.UI;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using System;
 using System.Collections.Generic;
 using Terraria;

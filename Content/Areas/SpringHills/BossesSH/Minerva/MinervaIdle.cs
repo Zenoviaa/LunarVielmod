@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.DialogueTowning;
+﻿using Stellamod.Core.DialogueTowning;
 using Stellamod.Content.Dialogue;
 using Stellamod.Core;
 using Stellamod.Core.DialogueSystem;

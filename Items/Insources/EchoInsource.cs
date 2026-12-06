@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Common.XixianFlaskSystem;
+using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.XixianFlaskSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Particles;
 using Stellamod.Helpers;

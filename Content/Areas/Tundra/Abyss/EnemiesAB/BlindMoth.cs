@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.NPCHelpers;

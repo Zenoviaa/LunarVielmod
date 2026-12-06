@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Terraria;

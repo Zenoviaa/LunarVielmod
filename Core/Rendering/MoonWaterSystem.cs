@@ -1,8 +1,8 @@
 ﻿using MonoMod.Cil;
 using Stellamod.Assets;
-using Stellamod.Common.Metaballs;
-using Stellamod.Common.Particles;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Metaballs;
+using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;

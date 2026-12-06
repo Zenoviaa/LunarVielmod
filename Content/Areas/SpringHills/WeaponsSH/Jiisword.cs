@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.RarityRendering;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.RarityRendering;
 using Stellamod.Core;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Effects;

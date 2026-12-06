@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core;
 using Stellamod.Core.NPCHelpers;

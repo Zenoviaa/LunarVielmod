@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using ReLogic.Threading;
-using Stellamod.Common.DungeonGeneration;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using System;
@@ -173,6 +173,8 @@ public class ForegroundParticleRenderer : ModSystem
 
     public static void NewParticle<T>(Vector2 position) where T : ForegroundGore
     {
+        //TODO: wth is this?
+        //optimize the spawning, use techniques similar to the other particle thing
         //Clutters the screen tbh
         DomainExpansionManager domainExpansionManager = ModContent.GetInstance<DomainExpansionManager>();
         if (domainExpansionManager.inSpace)

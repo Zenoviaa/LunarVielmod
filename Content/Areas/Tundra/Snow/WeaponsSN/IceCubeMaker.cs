@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Particles;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Helpers;
 using Stellamod.Items;

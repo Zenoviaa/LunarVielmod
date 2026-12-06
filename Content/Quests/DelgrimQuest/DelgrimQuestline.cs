@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.QuestSystem;
 using Stellamod.Content.Biomes;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Items.Accessories;

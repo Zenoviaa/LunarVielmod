@@ -71,8 +71,8 @@ public partial class VeilGen
         for(var s = 0; s < steps; s++)
         {
             var point = validPoints[genRand.Next(0, validPoints.Count)];
-            var shroomSteps = genRand.Next(10, 38);
-            GrowDarkspaceMushroom(point.X, point.Y, shroomSteps, new Point(0, -1), stalkStyle);
+    
+            GrowDarkspaceMushroom(point.X, point.Y, 12, new Point(0, -1), stalkStyle);
         }
     }
 
@@ -90,9 +90,14 @@ public partial class VeilGen
         var stalkShroomType = new int[] 
         {
             ModContent.TileType<DarkspaceStalkTop>(), 
-            ModContent.TileType<DarkspaceStalkTop2>(), 
             ModContent.TileType<DarkspaceStalkTop3>() 
         };
+
+        var topType = stalkShroomType[rand.Next(0, stalkShroomType.Length)];
+
+        var shroomSteps = rand.Next(9, 16);
+        if (topType == stalkShroomType[0])
+            shroomSteps = (int)(shroomSteps * 0.5F);
 
         void PlaceStalk(int tx, int ty)
         {
@@ -121,14 +126,14 @@ public partial class VeilGen
             tile.HasTile = true;
             tile.TileFrameX = -1;
             tile.TileFrameY = -1;
-            tile.TileType = (ushort)stalkShroomType[rand.Next(0, stalkShroomType.Length)];
+            tile.TileType = (ushort)topType;
         }
 
 
         Point currentPoint = new Point(x, y);
         Point stemPoint = currentPoint;
         Point currentVelocity = initialVelocity;
-        for(var s = 0; s < steps; s++)
+        for(var s = 0; s < shroomSteps; s++)
         {
          //   PlaceStalk(currentPoint.X, currentPoint.Y);
             if (rand.NextBool(7))

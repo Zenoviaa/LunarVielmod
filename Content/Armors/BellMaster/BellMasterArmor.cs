@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Armors.Jackler;
 using Stellamod.Core.Particles;
 using Stellamod.Helpers;

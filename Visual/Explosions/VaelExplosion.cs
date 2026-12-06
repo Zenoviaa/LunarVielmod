@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Common.Shaders.MagicTrails;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Core.Bases;
 using Stellamod.Helpers;
 using System.Collections.Generic;

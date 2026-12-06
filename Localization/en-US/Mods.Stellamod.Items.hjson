@@ -12453,3 +12453,10 @@ DarkspaceStalkTopItem3: {
 	DisplayName: Darkspace Stalk Top Item3
 	Tooltip: ""
 }
+
+HeartbreakScythe: {
+	DisplayName: Heartbreak Scythe
+	Tooltip: I'll break your heart
+	BasicSlash: Inflicts heart bleed
+	StaminaSlash: Break and attack to unleash a fury of dragon claws!
+}

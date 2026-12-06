@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.GunSystem;
-using Stellamod.Common.MeleeSwingSystem;
-using Stellamod.Common.MeteorHammerSystem;
-using Stellamod.Common.StaminaSystem;
+﻿using Stellamod.Core.GunSystem;
+using Stellamod.Core.MeleeSwingSystem;
+using Stellamod.Core.MeteorHammerSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.Scrolls;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Tooltips;

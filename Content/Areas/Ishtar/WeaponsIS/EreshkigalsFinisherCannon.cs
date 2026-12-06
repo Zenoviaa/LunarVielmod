@@ -2,8 +2,8 @@
 using ReLogic.Content;
 using ReLogic.Utilities;
 using Stellamod.Assets;
-using Stellamod.Common.GunSystem;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.GunSystem;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.Snow.WeaponsSN;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;

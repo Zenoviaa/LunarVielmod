@@ -1,5 +1,5 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Metaballs;
+﻿using Stellamod.Core;
+using Stellamod.Core.Metaballs;
 using System;
 using System.Collections.Generic;
 using System.Linq;

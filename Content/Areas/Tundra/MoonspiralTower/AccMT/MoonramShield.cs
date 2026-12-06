@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.StaminaSystem;
-using Stellamod.Common.WeaponTypes;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.WeaponTypes;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;

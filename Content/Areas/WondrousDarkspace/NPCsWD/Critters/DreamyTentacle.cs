@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Core.NPCHelpers;
 using Terraria;
 using Terraria.GameContent;
@@ -59,7 +59,7 @@ public class DreamyTentacle : ModNPC
         NPC.StaticDefaultToCritter();
         NPC.StaticDefaults_SpawnStyle = SpawnStyle.PreferLand;
         NPCSets.Heavy[Type] = true;
-        this.AddToDarkspaceCritter();
+ //       this.AddToDarkspaceCritter();
     }
 
     public override void SetDefaults()

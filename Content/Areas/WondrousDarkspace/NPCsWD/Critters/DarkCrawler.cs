@@ -1,7 +1,7 @@
 ﻿
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Core.NPCHelpers;
 using System;
 using System.IO;
@@ -154,14 +154,14 @@ public class DarkCrawler : ModNPC
         var down = MoonUtils.GetDownVector(NPC.Center, 64);
         NPC.rotation = Utils.AngleLerp(NPC.rotation, down.ToRotation() - MathHelper.PiOver2, 0.1f);
         NPC.DrawOrigin = new Vector2(44, 34);
-        Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
+        Lighting.AddLight(NPC.Center, Vector3.One * 0.3f);
     }
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         NPC.DrawAnimator(spriteBatch, drawColor * _alpha);
 
-        Color glowColor = Color.SkyBlue * Glow;
+        Color glowColor = Color.SkyBlue * Glow * 0.4F;
         glowColor.A = 0;
         NPC.DrawAnimator(spriteBatch, glowColor * _alpha);
         return false;
@@ -173,7 +173,7 @@ public class DarkCrawler : ModNPC
         Texture2D glowCircle = AssetManager.GlowMask.SimpleGlowCircle.Value;
         SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureWhite(glowCircle);
         drawer.worldPosition = NPC.Center;
-        drawer.color = Color.Blue * Glow * 0.3f * _alpha;
+        drawer.color = Color.Blue * Glow * 0.1f * _alpha;
         drawer.color.A = 0;
         drawer.scale *= 0.5f;
         spriteBatch.Draw(drawer);

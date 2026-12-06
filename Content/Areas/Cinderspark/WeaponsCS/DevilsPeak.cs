@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Cards;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;

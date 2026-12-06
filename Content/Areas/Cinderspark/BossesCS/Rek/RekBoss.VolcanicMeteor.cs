@@ -1,4 +1,4 @@
-﻿using Stellamod.Core.Camera;
+﻿using Stellamod.Core.CameraHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;

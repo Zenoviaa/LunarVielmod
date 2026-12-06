@@ -2,8 +2,8 @@
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Shaders;
+using Stellamod.Core;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;

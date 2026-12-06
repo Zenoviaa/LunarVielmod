@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Armors.Velioza;
 using Stellamod.Core;
 using System;

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ScreenEffectsSystem;
+﻿using Stellamod.Core.ScreenEffectsSystem;
 using Stellamod.Core;
 using Stellamod.Core.Rendering.RTs;
 using System;

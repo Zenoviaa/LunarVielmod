@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ArmorRework;
+﻿using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Armors.Veldrin;
 using Stellamod.Helpers;
 using Stellamod.Items.Accessories.PicturePerfect;

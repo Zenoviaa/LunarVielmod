@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.ArmorRework;
+﻿using Stellamod.Core.ArmorRework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;

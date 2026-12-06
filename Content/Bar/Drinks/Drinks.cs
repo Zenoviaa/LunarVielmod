@@ -1,5 +1,5 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.ArmorRework;
+﻿using Stellamod.Core;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Content.Achievements;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Effects;

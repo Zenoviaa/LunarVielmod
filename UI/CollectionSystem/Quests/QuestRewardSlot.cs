@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.QuestSystem;
+﻿using Stellamod.Core.QuestSystem;
 using Terraria;
 using Terraria.GameInput;
 using Terraria.ID;

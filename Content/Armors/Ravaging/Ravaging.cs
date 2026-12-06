@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.ArmorRework;
-using Stellamod.Common.StaminaSystem;
+﻿using Stellamod.Core.ArmorRework;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Content.Gores;
 using Stellamod.Visual.Particles;
 using Terraria;

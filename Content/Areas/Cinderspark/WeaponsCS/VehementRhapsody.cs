@@ -1,9 +1,9 @@
 ﻿
 using Microsoft.Xna.Framework;
 using Stellamod.Buffs.Minions;
-using Stellamod.Common;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.SummonerSystem;
+using Stellamod.Core;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.SummonerSystem;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
 using Stellamod.Core;

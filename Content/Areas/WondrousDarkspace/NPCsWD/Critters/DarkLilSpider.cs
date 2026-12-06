@@ -1,5 +1,5 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Core.NPCHelpers;
 using System;
 using System.IO;
@@ -164,7 +164,7 @@ public class DarkLilSpider : ModNPC
         NPC.noGravity = IsNearTile();
 
         NPC.DrawOrigin = new Vector2(15, 9);
-        Lighting.AddLight(NPC.Center, Vector3.One * 0.4f);
+        Lighting.AddLight(NPC.Center, Vector3.One * 0.25f);
     }
 
     void SwitchState(AIState state)
@@ -346,7 +346,7 @@ public class DarkLilSpider : ModNPC
     {
         NPC.DrawAnimator(spriteBatch, drawColor * _alpha);
 
-        Color glowColor = Color.SkyBlue * Glow;
+        Color glowColor = Color.SkyBlue * Glow * 0.4f;
         glowColor.A = 0;
         NPC.DrawAnimator(spriteBatch, glowColor * _alpha);
         return false;

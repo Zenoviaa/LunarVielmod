@@ -30,9 +30,6 @@ public class ZTileBrowserView : UIPanel
         Items = items;
         OnLeftClick += SpawnItem;
 
-        //Setup drawing
-        string texturePath = this.GetType().DirectoryHere() + "/TileBrowserSlot";
-        SlotTextureAsset = ModContent.Request<Texture2D>(texturePath, AssetRequestMode.AsyncLoad);
         Width.Set(32, 0f);
         Height.Set(32, 0f);
     }
@@ -40,7 +37,7 @@ public class ZTileBrowserView : UIPanel
     public ZTile[] Items;
     public ZTile[] SearchFilterItems;
     public ZTile HoveringItem;
-    public Asset<Texture2D> SlotTextureAsset;
+    public Asset<Texture2D> SlotTextureAsset => AssetReferences.Assets.Textures.UI.DecorationBuilder.TileBrowserSlot.Asset;
     public string SearchFilter;
     public float ViewPosition;
     public int ElementsPerRow;

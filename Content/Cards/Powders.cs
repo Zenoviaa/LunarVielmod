@@ -1,7 +1,7 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Common.IgnitersNPowders;
-using Stellamod.Common.Shaders;
-using Stellamod.Common.WeaponUpgrade.UI;
+using Stellamod.Core.IgnitersNPowders;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.WeaponUpgrade.UI;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Palettes;
 using Stellamod.Items;

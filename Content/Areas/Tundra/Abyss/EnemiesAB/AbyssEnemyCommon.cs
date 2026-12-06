@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
 using Stellamod.Core;
 using Stellamod.Core.Particles;

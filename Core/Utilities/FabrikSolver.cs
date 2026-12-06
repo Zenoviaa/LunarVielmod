@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.DungeonGeneration;
+﻿using Stellamod.Core.DungeonGeneration;
 using System;
 using System.Collections.Generic;
 using System.Linq;

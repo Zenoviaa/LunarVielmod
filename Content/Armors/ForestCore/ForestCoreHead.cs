@@ -1,8 +1,8 @@
 using ReLogic.Content;
 using Stellamod.Buffs.Minions;
-using Stellamod.Common.ArmorRework;
-using Stellamod.Common.ClassReworkSystem;
-using Stellamod.Common.Particles;
+using Stellamod.Core.ArmorRework;
+using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using System;
 using System.IO;

@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.Camera
+namespace Stellamod.Core.CameraHelpers
 {
     public class CameraTargetSystem : ModSystem
     {

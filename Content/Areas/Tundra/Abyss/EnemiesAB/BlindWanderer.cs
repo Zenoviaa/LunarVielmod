@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.NPCHelpers;

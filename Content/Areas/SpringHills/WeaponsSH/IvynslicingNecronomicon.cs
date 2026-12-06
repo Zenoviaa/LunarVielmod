@@ -1,5 +1,5 @@
-﻿using Stellamod.Common;
-using Stellamod.Common.Particles;
+﻿using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Items;

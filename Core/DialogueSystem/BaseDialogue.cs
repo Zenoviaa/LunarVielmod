@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.DialogueTowning;
+using Stellamod.Core.DialogueTowning;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,7 +7,7 @@ namespace Stellamod.Core.DialogueSystem
 {
     public class Speaking : ModBuff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.UI.Dialogue.Speaking.KEY;
     }
 
     public class DialogueCutscenePlayer : ModPlayer

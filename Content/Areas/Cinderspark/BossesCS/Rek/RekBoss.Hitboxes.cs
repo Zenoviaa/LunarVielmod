@@ -1,4 +1,4 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Core;
 
 namespace Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 

@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.SummonerSystem;
+﻿using Stellamod.Core.SummonerSystem;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;

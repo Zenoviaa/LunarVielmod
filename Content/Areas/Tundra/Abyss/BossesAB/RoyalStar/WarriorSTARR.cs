@@ -1,7 +1,7 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Rendering.GenericEffects;
 using Stellamod.Core;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Pixelation;
 using System.IO;

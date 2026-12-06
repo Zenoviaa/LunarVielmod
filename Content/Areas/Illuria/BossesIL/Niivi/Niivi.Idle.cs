@@ -1,11 +1,6 @@
-﻿using Stellamod.Core.Camera;
+﻿using Stellamod.Core.CameraHelpers;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using static Stellamod.Core.LocalizationReferences.Mods.Stellamod.ArmorReforge.Zemmified;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
@@ -73,7 +68,7 @@ public partial class Niivi
                     var oscillatedPositionToMoveTo = positionAboutPlayToMoveTo;
                     oscillatedPositionToMoveTo.Y += MathF.Sin(Timer * 0.04f) * 32;
                     var velToTarget = (oscillatedPositionToMoveTo - NPC.Center).SafeNormalize(Vector2.Zero);
-                    var chaseVelocity = velToTarget * MathHelper.Lerp(Idle_HoverTowardSpeed, Idle_HoverTowardSpeed *2, Vector2.Distance(NPC.Center, MyTarget.Center) / 256F);
+                    var chaseVelocity = velToTarget * MathHelper.Lerp(Idle_HoverTowardSpeed, Idle_HoverTowardSpeed * 2, Vector2.Distance(NPC.Center, MyTarget.Center) / 256F);
                     NPC.velocity = Vector2.Lerp(NPC.velocity, chaseVelocity, 0.045f);
 
                     var lookRotation = (MyTarget.Center - NPC.Center).ToRotation();
@@ -106,13 +101,13 @@ public partial class Niivi
 
                     //Easing between forms should not be handled in this logic, we'll do that elsewhere
                     //The same goes for flipping
-                    
+
                     _simpleChainRendering = true;
                     LimpIKTarget();
 
                     //Once close go back to hovering
                     //We have padding here to prevent flickering
-                    if(sqrDistToTarget < (Idle_HoverTowardSpeedDownDistance))
+                    if (sqrDistToTarget < (Idle_HoverTowardSpeedDownDistance))
                     {
                         AttackCycle = 0;
                     }
@@ -121,7 +116,7 @@ public partial class Niivi
         }
 
         //Once of the few idle states that has a bit more movement lol
-        if(Timer >= IdleTime)
+        if (Timer >= IdleTime)
         {
             ChooseAttack();
         }

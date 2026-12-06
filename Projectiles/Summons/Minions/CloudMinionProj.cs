@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 
 using Stellamod.Buffs.Minions;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
 using Stellamod.Helpers;
 using Terraria;

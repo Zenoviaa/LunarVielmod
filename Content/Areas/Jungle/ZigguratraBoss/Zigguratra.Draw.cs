@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Animations;
+﻿using Stellamod.Core.Animations;
 using Stellamod.Core;
 using Terraria;
 

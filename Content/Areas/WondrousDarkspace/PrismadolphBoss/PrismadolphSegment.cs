@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.WondrousDarkspace.PrismadolphBoss.Projectiles;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Pixelation;

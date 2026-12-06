@@ -1,4 +1,4 @@
-﻿using Stellamod.Common.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Illuria.BossesIL.Niivi.Projectiles;
 using Stellamod.Visual.Particles;
 using System;

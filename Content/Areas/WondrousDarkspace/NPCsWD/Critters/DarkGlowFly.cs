@@ -1,7 +1,7 @@
 ﻿
 using Stellamod.Assets;
-using Stellamod.Common;
-using Stellamod.Common.Particles;
+using Stellamod.Core;
+using Stellamod.Core.Particles;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.WorldG;
 using System;

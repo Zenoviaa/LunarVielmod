@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets.ContentReader.Aseprite;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.InverseKinematics;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;

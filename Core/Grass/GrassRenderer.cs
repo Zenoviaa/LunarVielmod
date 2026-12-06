@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using ReLogic.Threading;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using System;
 using System.Collections.Generic;

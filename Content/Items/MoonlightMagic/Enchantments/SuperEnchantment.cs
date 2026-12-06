@@ -1,4 +1,4 @@
-﻿using Stellamod.Common;
+﻿using Stellamod.Core;
 
 namespace Stellamod.Content.Items.MoonlightMagic.Enchantments
 {

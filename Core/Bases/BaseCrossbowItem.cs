@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using Stellamod.Common.StaminaSystem;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using System;

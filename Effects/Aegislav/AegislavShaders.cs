@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json.Linq;
 using ReLogic.Peripherals.RGB;
 using Stellamod.Assets;
-using Stellamod.Common.ConsoleMenu;
-using Stellamod.Common.Shaders;
+using Stellamod.Core.ConsoleMenu;
+using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Effects;
 using Stellamod.Core.Rendering.RTs;

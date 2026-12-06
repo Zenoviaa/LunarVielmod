@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Input;
-using Stellamod.Common.ConsoleMenu;
+using Stellamod.Core.ConsoleMenu;
 using Stellamod.Core.ZTileSystem;
 using System;
 using System.Collections.Generic;

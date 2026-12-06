@@ -1,7 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using System;
-using Terraria;
-using Terraria.UI;
+﻿using Terraria.UI;
 
 namespace Stellamod.Core.ZTileSystem.UI;
 

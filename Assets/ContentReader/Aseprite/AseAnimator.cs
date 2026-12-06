@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.Animations;
+using Stellamod.Core.Animations;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.ProjectileHelpers;
 using Terraria;

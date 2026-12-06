@@ -2,11 +2,11 @@
 using ReLogic.Content;
 using Steamworks;
 using Stellamod.Assets;
-using Stellamod.Common;
+using Stellamod.Core;
 using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox.Projectiles;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;
 using Stellamod.Core;
-using Stellamod.Core.Camera;
+using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.InverseKinematics;
 using Stellamod.Core.Palettes;
 using Stellamod.Core.Particles;

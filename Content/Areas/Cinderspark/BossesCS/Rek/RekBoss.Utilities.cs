@@ -1,6 +1,6 @@
 ﻿using ReLogic.Utilities;
 using Stellamod.Assets;
-using Stellamod.Common.Particles;
+using Stellamod.Core.Particles;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
 using Stellamod.Visual.Particles;
 using Terraria;

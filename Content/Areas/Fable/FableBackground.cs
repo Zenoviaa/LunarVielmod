@@ -1,5 +1,5 @@
 ﻿using ReLogic.Content;
-using Stellamod.Common.BackgroundRendering;
+using Stellamod.Core.BackgroundRendering;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Backgrounds;
 using Stellamod.Core.Effects;

@@ -1,5 +1,5 @@
-﻿using Stellamod.Common.Particles;
-using Stellamod.Common.ShockCircleSystem;
+﻿using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
 using Terraria;
 

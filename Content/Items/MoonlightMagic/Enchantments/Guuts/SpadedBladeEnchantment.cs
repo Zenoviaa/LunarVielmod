@@ -40,7 +40,7 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Guuts
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero,
                     ModContent.ProjectileType<SpadedSawblade>(), (int)(Projectile.damage * 0.25f), 0, Projectile.owner, 
-                    ai0: MagicProj.GetNetID());
+                    ai0: MagicProj.Projectile.identity);
                 _hasFired = true;
             }
         }
@@ -55,9 +55,10 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Guuts
 
         public Projectile GetParent()
         {
-            if (ProjectileNetIDHelper.TryFindProjectile(ParentIndex, Projectile.owner, out Projectile parent))
+            foreach(var proj in Main.ActiveProjectiles)
             {
-                return parent;
+                if (proj.identity == ParentIndex)
+                    return proj;
             }
             return Projectile;
         }

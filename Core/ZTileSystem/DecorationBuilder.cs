@@ -6,6 +6,7 @@ namespace Stellamod.Core.ZTileSystem;
 
 public class DecorationBuilder : ModItem
 {
+    public override string Texture => AssetReferences.Assets.Textures.UI.DecorationBuilder.DecorationBuilder_UI.KEY;
     public static int z = 5;
     public static ZRenderLayer renderLayer = ZRenderLayer.InFrontOfWalls;
     public static ZTileInstanceData templateData;

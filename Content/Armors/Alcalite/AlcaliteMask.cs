@@ -1,6 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Buffs;
-using Stellamod.Common.ArmorRework;
+using Stellamod.Core.ArmorRework;
 using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
 using Terraria;

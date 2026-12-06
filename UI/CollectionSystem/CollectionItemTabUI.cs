@@ -1,6 +1,6 @@
-﻿using Stellamod.Common.ArmorRework;
-using Stellamod.Common.ArmorShop;
-using Stellamod.Common.Shaders;
+﻿using Stellamod.Core.ArmorRework;
+using Stellamod.Core.ArmorShop;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.Tooltips;
 using Stellamod.Core.Utilities;
 using Stellamod.Helpers;
