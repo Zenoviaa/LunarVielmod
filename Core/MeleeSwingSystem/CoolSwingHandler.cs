@@ -186,6 +186,7 @@ public class CoolSwingHandler
             rotationCache[t] = offset.ToRotation();
         }
     }
+
     public Swinger this[int i]
     {
         get => Movements[i];
