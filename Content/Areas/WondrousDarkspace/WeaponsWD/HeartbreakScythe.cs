@@ -7,6 +7,7 @@ using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
+using Stellamod.Core.StaminaSystem;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System;
@@ -404,6 +405,7 @@ public class HeartbreakDragonClawAttack : ModProjectile
         base.SendExtraAI(writer);
         writer.WriteVector2(_initialPosition);
     }
+
     public override void ReceiveExtraAI(BinaryReader reader)
     {
         base.ReceiveExtraAI(reader);
@@ -612,6 +614,11 @@ public class HeartbreakDragonClaw : ModProjectile
         if (IsQuickStrike)
         {
             Projectile.PlayerOwner.itemAnimation = Projectile.PlayerOwner.itemTime = 2;
+        }
+
+        if (!IsQuickStrike)
+        {
+            Owner.GetModPlayer<StaminaNDashPlayer>().noRecharge = true;
         }
 
         if (ShouldStrike)
