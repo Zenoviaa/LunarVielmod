@@ -415,7 +415,7 @@ public class CurlistineStaminaSwing : BaseSwingProjectileV2
         base.OnHitNPC(target, hit, damageDone);
         SoundStyle spearHit2 = SoundRegistry.NSwordHit1;
         spearHit2.PitchVariance = 0.2f;
-        spearHit2.Volume = 0.6f;
+        spearHit2.Volume = 0.2f;
         SoundEngine.PlaySound(spearHit2, Projectile.position);
         if (!_hit)
         {
