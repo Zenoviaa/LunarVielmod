@@ -9,7 +9,7 @@ using Stellamod.Helpers;
 using Stellamod.Items.Weapons.Melee.Greatswords;
 using Stellamod.Items.Weapons.Ranged;
 using Stellamod.Items.Weapons.Ranged.GunSwapping;
-using Stellamod.UI.CellConverterSystem;
+using Stellamod.Core.CellConverterSystem;
 using System;
 using System.Collections.Generic;
 using Terraria;

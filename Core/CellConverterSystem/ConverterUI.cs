@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Terraria.GameContent.UI.Elements;
 
-namespace Stellamod.UI.CellConverterSystem
+namespace Stellamod.Core.CellConverterSystem
 {
     public class ConverterUI : UIPanel
     {

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Items;
+using Stellamod.UI;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -7,15 +8,13 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.UI.CellConverterSystem
+namespace Stellamod.Core.CellConverterSystem
 {
     [Autoload(Side = ModSide.Client)]
     public class CellConverterUISystem : BaseUISystem
     {
         private GameTime _lastUpdateUiGameTime;
         private UserInterface _userInterface;
-        public static string RootTexturePath => "Stellamod/UI/CellConverterSystem/";
-
         public ConverterUIState converterUIState;
         public int CellConverterX;
         public int CellConverterY;

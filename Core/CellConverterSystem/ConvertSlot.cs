@@ -7,7 +7,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
-namespace Stellamod.UI.CellConverterSystem;
+namespace Stellamod.Core.CellConverterSystem;
 
 public class ConvertSlot : UIElement
 {
@@ -22,11 +22,8 @@ public class ConvertSlot : UIElement
         Item = new Item();
         Item.SetDefaults(ItemID.None);
 
-        var asset = ModContent.Request<Texture2D>(
-            $"{CellConverterUISystem.RootTexturePath}ConvertSlot", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-
-        Width.Set(asset.Width() * scale, 0f);
-        Height.Set(asset.Height() * scale, 0f);
+        Width.Set(36, 0f);
+        Height.Set(34, 0f);
     }
 
     /// <summary>
@@ -62,7 +59,7 @@ public class ConvertSlot : UIElement
         Color color2 = Main.inventoryBack;
         Vector2 pos = rectangle.TopLeft();
 
-        Texture2D backingTexture = ModContent.Request<Texture2D>($"{CellConverterUISystem.RootTexturePath}ConvertSlot").Value;
+        Texture2D backingTexture = AssetReferences.Assets.Textures.UI.CellConverter.ConvertSlot.Asset.Value;//ModContent.Request<Texture2D>($"{CellConverterUISystem.RootTexturePath}ConvertSlot").Value;
         int offset = (int)(backingTexture.Size().Y / 2);
         Vector2 centerPos = pos + rectangle.Size() / 2f;
         spriteBatch.Draw(backingTexture, rectangle.TopLeft(), null, color2, 0f, default(Vector2), _scale, SpriteEffects.None, 0f);

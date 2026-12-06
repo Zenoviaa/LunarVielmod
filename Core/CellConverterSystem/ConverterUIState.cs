@@ -1,6 +1,6 @@
 ﻿using Terraria.UI;
 
-namespace Stellamod.UI.CellConverterSystem
+namespace Stellamod.Core.CellConverterSystem
 {
     public class ConverterUIState : UIState
     {

@@ -4,19 +4,15 @@ using Terraria.GameInput;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace Stellamod.UI.CellConverterSystem
+namespace Stellamod.Core.CellConverterSystem
 {
     public class ConverterCrystal : UIPanel
     {
         public ConverterCrystal()
         {
-            float scale = 1f;
-            var asset = ModContent.Request<Texture2D>(
-                $"{CellConverterUISystem.RootTexturePath}Crystal", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Width.Set(asset.Width() * scale, 0f);
-            Height.Set(asset.Height() * scale, 0f);
+            Width.Set(62, 0f);
+            Height.Set(70, 0f);
             OnLeftClick += OnButtonClick;
-            OnMouseOver += OnMouseHover;
         }
 
         private void OnButtonClick(UIMouseEvent evt, UIElement listeningElement)
@@ -29,11 +25,6 @@ namespace Stellamod.UI.CellConverterSystem
             // We can do stuff in here!
         }
 
-        private void OnMouseHover(UIMouseEvent evt, UIElement listeningElement)
-        {
-
-        }
-
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             CalculatedStyle dimensions = GetDimensions();
@@ -41,11 +32,11 @@ namespace Stellamod.UI.CellConverterSystem
             Texture2D textureToDraw;
             if (IsMouseHovering)
             {
-                textureToDraw = ModContent.Request<Texture2D>($"{CellConverterUISystem.RootTexturePath}CrystalSelected").Value;
+                textureToDraw = AssetReferences.Assets.Textures.UI.CellConverter.CrystalSelected.Asset.Value;
             }
             else
             {
-                textureToDraw = ModContent.Request<Texture2D>($"{CellConverterUISystem.RootTexturePath}Crystal").Value;
+                textureToDraw = AssetReferences.Assets.Textures.UI.CellConverter.Crystal.Asset.Value;// ModContent.Request<Texture2D>($"{CellConverterUISystem.RootTexturePath}Crystal").Value;
             }
             bool contains = ContainsPoint(Main.MouseScreen);
             if (contains && !PlayerInput.IgnoreMouseInterface)
