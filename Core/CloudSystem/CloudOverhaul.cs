@@ -1,4 +1,5 @@
-﻿using Stellamod.Core.LunarLightingSystem;
+﻿using MonoMod.Cil;
+using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
 using System;
@@ -117,21 +118,74 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
 public class CloudOverhaul : ModSystem
 {
     CoolerClouds _coolerClouds = new();
-    short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
-    VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
+    static short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
+    static VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
+
+    public static Color SkyTopColor
+    {
+        get
+        {
+            var topColor = new Color(104, 152, 205);
+            topColor = Color.Lerp(topColor, Color.DeepSkyBlue, 0.06f);
+            topColor = Color.Lerp(topColor, Color.White, 0.1F);
+//            topColor = Color.Lerp(topColor, Main.ColorOfTheSkies, 0.5f);
+            return topColor;
+        }
+    }
+    
+    public static Color SkyBottomColor
+    {
+        get
+        {
+            var topColor = new Color(104, 152, 205);
+            topColor = Color.Lerp(topColor, Color.DeepSkyBlue, 0.06f);
+            topColor = Color.Lerp(topColor, Color.White, 0.1F);
+            topColor = Color.Lerp(topColor, Color.DarkBlue, 0.4f);
+            return topColor;
+        }
+    }
+
     public override void Load()
     {
         base.Load();
         On_Cloud.UpdateClouds += RemoveClouds;
         On_Main.DrawSurfaceBG += DrawNewClouds;
-        On_Main.SetBackColor += DrawBackColor;
-
+        IL_Main.DoDraw += DrawSkyGradient;
         _coolerClouds.Load(Mod);
     }
 
-    private void DrawBackColor(On_Main.orig_SetBackColor orig, Main.InfoToSetBackColor info, out Color sunColor, out Color moonColor)
+    private void DrawSkyGradient(ILContext il)
     {
-        orig(info, out sunColor, out moonColor);
+        var cursor = new ILCursor(il);
+        if(cursor.TryGotoNext(x => x.MatchLdstr("Sepia")))
+        {
+            if(cursor.TryGotoNext(x => x.MatchCall<Main>($"{nameof(Main.DrawStarsInBackground)}")))
+            {
+                if(cursor.TryGotoPrev(x => x.MatchCallvirt<SpriteBatch>($"{nameof(SpriteBatch.End)}") ))
+                {
+                    cursor.Index -= 2;
+                    cursor.EmitDelegate(DrawNewSky);
+                }
+            }
+        }
+        //throw new NotImplementedException();
+    }
+    static void DrawNewSky()
+    {
+
+        var betterYGradient = AssetReferences.Assets.Effects.CrystalShaders.YGradient.CreatePixelPass();
+        betterYGradient.Parameters.startColor = SkyTopColor.ToVector3();
+        betterYGradient.Parameters.endColor = SkyBottomColor.ToVector3();
+        betterYGradient.Apply();
+        var sb = Main.spriteBatch;
+        using (sb.Ctx(sb.Parameters with { effect = betterYGradient.Shader }))
+        {
+            var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
+            drawer.dstRect = new Rectangle(0 , 0 , Main.screenWidth, Main.screenHeight);
+            drawer.drawOrigin = Vector2.Zero;
+            drawer.color = Color.White;
+            sb.Draw(drawer);
+        }
     }
 
     public override void Unload()
@@ -139,8 +193,15 @@ public class CloudOverhaul : ModSystem
         base.Unload();
         _coolerClouds.Unload();
     }
-
-    void PrepareGradient(Color top, Color bottom)
+    static void PrepareGradientNoScreenPosition(Color top, Color bottom)
+    {
+        var start = Vector2.Zero;
+        _gradientVertices[0] = new(new Vector3(start, 0), top);
+        _gradientVertices[1] = new(new Vector3(start.X + Main.screenWidth, start.Y, 0), top);
+        _gradientVertices[2] = new(new Vector3(start.X, start.Y + Main.screenHeight, 0), bottom);
+        _gradientVertices[3] = new(new Vector3(start.X + Main.screenWidth, start.Y + Main.screenHeight, 0), bottom);
+    }
+    static void PrepareGradient(Color top, Color bottom)
     {
         var start = Main.screenPosition;
         _gradientVertices[0] = new(new Vector3(start, 0), top);
