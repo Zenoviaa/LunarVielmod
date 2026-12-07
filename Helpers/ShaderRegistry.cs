@@ -135,6 +135,11 @@ namespace Stellamod.Helpers
             RegisterMiscCrystalShader("CloudsDesertNight", "ScreenPass");
             RegisterMiscCrystalShader("Gradient", "ScreenPass");
 
+            //Crystal Moon Skies
+            SkyManager.Instance["CrystalMoon:CloudySky"] = new CloudySky();
+            SkyManager.Instance["CrystalMoon:CloudySky"].Load();
+            Filters.Scene["CrystalMoon:CloudySky"] = new Filter(new ScreenShaderData("FilterMiniTower").UseColor(0f, 0f, 0f).UseOpacity(0f), EffectPriority.VeryHigh);
+
             SkyManager.Instance["CrystalMoon:DesertSky"] = new DesertSky();
             SkyManager.Instance["CrystalMoon:DesertSky"].Load();
             Filters.Scene["CrystalMoon:DesertSky"] = new Filter(new ScreenShaderData("FilterMiniTower").UseColor(0f, 0f, 0f).UseOpacity(0f), EffectPriority.VeryHigh);
