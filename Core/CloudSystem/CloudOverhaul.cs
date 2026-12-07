@@ -128,7 +128,8 @@ public class CloudOverhaul : ModSystem
             var topColor = new Color(104, 152, 205);
             topColor = Color.Lerp(topColor, Color.DeepSkyBlue, 0.06f);
             topColor = Color.Lerp(topColor, Color.White, 0.1F);
-//            topColor = Color.Lerp(topColor, Main.ColorOfTheSkies, 0.5f);
+            topColor = Color.Lerp(topColor, Color.Green, 0.1F);
+            //            topColor = Color.Lerp(topColor, Main.ColorOfTheSkies, 0.5f);
             return topColor;
         }
     }
@@ -172,10 +173,13 @@ public class CloudOverhaul : ModSystem
     }
     static void DrawNewSky()
     {
-
+        if (!LunarVeilClientConfig.Instance.SkiesToggle)
+            return;
+        var gradient = LunarLightingRenderer.GetDayGradient();
+        float dayGradienStrength = LunarLightingRenderer.GetDayGradientStrength();
         var betterYGradient = AssetReferences.Assets.Effects.CrystalShaders.YGradient.CreatePixelPass();
-        betterYGradient.Parameters.startColor = SkyTopColor.ToVector3();
-        betterYGradient.Parameters.endColor = SkyBottomColor.ToVector3();
+        betterYGradient.Parameters.startColor = gradient.TopColor.ToVector3();
+        betterYGradient.Parameters.endColor = gradient.BottomColor.ToVector3();
         betterYGradient.Apply();
         var sb = Main.spriteBatch;
         using (sb.Ctx(sb.Parameters with { effect = betterYGradient.Shader }))
@@ -183,7 +187,7 @@ public class CloudOverhaul : ModSystem
             var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
             drawer.dstRect = new Rectangle(0 , 0 , Main.screenWidth, Main.screenHeight);
             drawer.drawOrigin = Vector2.Zero;
-            drawer.color = Color.White;
+            drawer.color = Color.White * dayGradienStrength;
             sb.Draw(drawer);
         }
     }
@@ -242,7 +246,6 @@ public class CloudOverhaul : ModSystem
 
         Main.cloudBGActive = 0;
         Main.cloudBGAlpha = 0;
-        Main.cloudAlpha = 0;
         for (var i = 0; i < Main.maxClouds; i++)
         {
             Main.cloud[i].active = false;
@@ -257,7 +260,7 @@ public class CloudOverhaul : ModSystem
         if (!Main.gameMenu && LunarVeilClientConfig.Instance.SkiesToggle)
         {
             _coolerClouds.Draw(Main.spriteBatch, Main.screenPosition);
-            PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f);
+            PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f * LunarLightingRenderer.GetDayGradientStrength());
             var gDevice = Main.spriteBatch.GraphicsDevice;
             gDevice.RasterizerState = RasterizerState.CullNone;
             var pass = AssetReferences.Assets.Effects.Generic.VertexGradient.CreatePrimitivesPass();

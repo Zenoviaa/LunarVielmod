@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.GameContent;
+using Stellamod.Core.LunarLightingSystem;
 
 namespace Stellamod.Helpers;
 
@@ -662,6 +663,20 @@ public static class DrawUtilities
         Color interpolatedColor = Color.Lerp(currentColor, nextColor, localProgress);
         return interpolatedColor;
     }
+    public static Gradient InterpolateGradientArray(float lerpValue, params Gradient[] colors)
+    {
+        int currentIndex = (int)MathF.Floor(lerpValue * colors.Length) % colors.Length;
+        int nextIndex = (currentIndex + 1) % colors.Length;
+        float stepSize = 1f / colors.Length;
+
+        Gradient currentColor = colors[currentIndex];
+        Gradient nextColor = colors[nextIndex];
+
+        float localProgress = (lerpValue - (stepSize * currentIndex)) / stepSize;
+        Gradient interpolatedColor = Gradient.Lerp(currentColor, nextColor, localProgress);
+        return interpolatedColor;
+    }
+
 
 
     /// <summary>
