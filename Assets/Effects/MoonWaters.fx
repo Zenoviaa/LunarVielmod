@@ -238,7 +238,7 @@ HeightPixelShaderOutput HeightPS(VertexShaderOutput input)
     
 
     HeightPixelShaderOutput output;
-    output.Height = 0.5;
+    output.Height = newAlpha;
     output.Light = float4(color.r, color.g, color.b, 1.0);
     return output;
 }
