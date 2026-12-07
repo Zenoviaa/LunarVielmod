@@ -59,6 +59,7 @@ namespace Stellamod.Core.Skies
             LunarVeilClientConfig clientConfig = ModContent.GetInstance<LunarVeilClientConfig>();
             if (!clientConfig.SkiesToggle)
                 return;
+            return;
 
             if (maxDepth >= 11 && minDepth < 11)
             {

@@ -1,4 +1,5 @@
-﻿using Stellamod.Core.Particles;
+﻿using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
 using System;
 using System.Collections.Generic;
@@ -65,25 +66,47 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
 
         Array.Sort(_drawBuffer, (x, y) => x.depth.CompareTo(y.depth));
 
-        var framing2 = GetParticleFrame(0);
-        var drawer = SpritebatchDrawer.FromTextureWhite(framing2.texture);
-        for(var i = 0; i < _drawBuffer.Length; i++)
-        {
-            ref var particle = ref _drawBuffer[i];
-            if (particle.timeLeft <= 0)
-                continue;
 
-            var framing = GetParticleFrame(particle.frame);
-            drawer.sourceRect = framing.frame;
-            drawer.CenterOrigin();
-            drawer.worldPosition = particle.position + Main.screenPosition;
-            drawer.color = Main.ColorOfTheSkies;
-            drawer.color *= particle.depth;
-            float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);
-            float easeIn = EasingFunction.InOutSine((float)particle.alpha / 120F);
-            drawer.color *= easeOut * easeIn;
-            spriteBatch.Draw(drawer);
+        var pass = AssetReferences.Assets.Effects.Generic.CloudyDistortion.CreatePixelPass();
+        pass.Parameters.time = Main.GlobalTimeWrappedHourly * 0.01f;
+        pass.Parameters.texelSize = GetParticleFrame(0).texture.GetTexelSize();
+        pass.Parameters.cloudNoiseSampler = new HlslSampler2D()
+        {
+            Texture = AssetReferences.Assets.NoiseTextures.PerlinNoise.Asset.Value,
+            Sampler = SamplerState.LinearWrap
+        };
+        pass.Parameters.sunScreenPosition = LightingHelper.GetSunPosition();
+        pass.Parameters.lightDir = new Vector3(LightingGlobals.ShadowDirection, 0);
+        pass.Parameters.cloudNormalSampler = new HlslSampler2D()
+        {
+            Texture = AssetReferences.Assets.Textures.Ambient.Clouds_Normal.Asset.Value,
+            Sampler = SamplerState.PointClamp
+        };
+        pass.Apply();
+        using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader }))
+        {
+            var framing2 = GetParticleFrame(0);
+            var drawer = SpritebatchDrawer.FromTextureWhite(framing2.texture);
+            for (var i = 0; i < _drawBuffer.Length; i++)
+            {
+                ref var particle = ref _drawBuffer[i];
+                if (particle.timeLeft <= 0)
+                    continue;
+
+                var framing = GetParticleFrame(particle.frame);
+                drawer.sourceRect = framing.frame;
+                drawer.CenterOrigin();
+                drawer.worldPosition = particle.position + Main.screenPosition;
+                drawer.color = Main.ColorOfTheSkies;
+                drawer.color *= particle.depth;
+                drawer.color *= 0.6F;
+                float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);
+                float easeIn = EasingFunction.InOutSine((float)particle.alpha / 120F);
+                drawer.color *= easeOut * easeIn;
+                spriteBatch.Draw(drawer);
+            }
         }
+     
         //base.Draw(spriteBatch, screenPos);
     }
 }
@@ -128,7 +151,7 @@ public class CloudOverhaul : ModSystem
     {
         base.PostUpdateDusts();
         DisableClouds();
-        if (Main.GameUpdateCount % 24 == 0)
+        if (Main.GameUpdateCount % 36 == 0)
         {
             _coolerClouds.Spawn(new()
             {
@@ -177,6 +200,9 @@ public class CloudOverhaul : ModSystem
 
     private void RemoveClouds(On_Cloud.orig_UpdateClouds orig)
     {
+        if (LunarVeilClientConfig.Instance.SkiesToggle)
+            return;
+
         orig();
         //throw new NotImplementedException();
     }
