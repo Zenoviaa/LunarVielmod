@@ -102,7 +102,7 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
                 drawer.worldPosition = particle.position + Main.screenPosition;
                 drawer.color = Main.ColorOfTheSkies;
                 drawer.color *= particle.depth;
-                drawer.color *= 0.6F;
+                drawer.color *= 0.47F;
                 float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);
                 float easeIn = EasingFunction.InOutSine((float)particle.alpha / 120F);
                 drawer.color *= easeOut * easeIn;
@@ -124,9 +124,16 @@ public class CloudOverhaul : ModSystem
         base.Load();
         On_Cloud.UpdateClouds += RemoveClouds;
         On_Main.DrawSurfaceBG += DrawNewClouds;
+        On_Main.SetBackColor += DrawBackColor;
 
         _coolerClouds.Load(Mod);
     }
+
+    private void DrawBackColor(On_Main.orig_SetBackColor orig, Main.InfoToSetBackColor info, out Color sunColor, out Color moonColor)
+    {
+        orig(info, out sunColor, out moonColor);
+    }
+
     public override void Unload()
     {
         base.Unload();
@@ -154,7 +161,7 @@ public class CloudOverhaul : ModSystem
     {
         base.PostUpdateDusts();
         DisableClouds();
-        if (Main.GameUpdateCount % 36 == 0)
+        if (Main.GameUpdateCount % 24 == 0)
         {
             _coolerClouds.Spawn(new()
             {
@@ -189,7 +196,7 @@ public class CloudOverhaul : ModSystem
         if (!Main.gameMenu && LunarVeilClientConfig.Instance.SkiesToggle)
         {
             _coolerClouds.Draw(Main.spriteBatch, Main.screenPosition);
-            PrepareGradient(Main.ColorOfTheSkies * 0f, Main.ColorOfTheSkies);
+            PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f);
             var gDevice = Main.spriteBatch.GraphicsDevice;
             gDevice.RasterizerState = RasterizerState.CullNone;
             var pass = AssetReferences.Assets.Effects.Generic.VertexGradient.CreatePrimitivesPass();

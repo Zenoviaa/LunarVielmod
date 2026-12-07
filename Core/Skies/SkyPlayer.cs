@@ -13,7 +13,6 @@ public class SkyPlayer : ModPlayer
     bool ShouldSkyBeActive()
     {
 
-
         if (Player.ZoneUnderworldHeight || Player.ZoneCinder)
             return true;
         if (Player.GetModPlayer<BiomePlayer>().ZoneAegislavSurface)
