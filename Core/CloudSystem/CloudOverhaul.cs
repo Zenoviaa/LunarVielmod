@@ -12,6 +12,89 @@ using Terraria.ModLoader;
 
 namespace Stellamod.Core;
 
+public class CoolerStars : ParticleUpdater<CoolerStars.Data>
+{
+    public struct Data : IParticleData
+    {
+        public Vector2 position;
+        public byte frame;
+        public float rotationOffset;
+        public float offset;
+        public float timeLeft;
+        public float timer;
+        public bool IsActive => timeLeft > 0;
+    }
+
+    public override ParticleFrameData FrameData => base.FrameData with { FrameCount = 5, Texture = AssetReferences.Assets.Textures.Ambient.Stars.KEY } ;
+    public override void OnSpawn(ref Data particle, in int index)
+    {
+        base.OnSpawn(ref particle, index);
+        particle.frame = (byte)MRand.Next(0, 5);
+        particle.rotationOffset = MRand.NextFloat(0, 65);
+    }
+    public override int GetPoolSize()
+    {
+        return 256;
+    }
+
+    protected override void UpdateParticles()
+    {
+        base.UpdateParticles();
+        Vector2 parallaxDiff = Main.screenPosition - Main.screenLastPosition;
+        for (var i = 0; i < _length; i++)
+        {
+            ref var particle = ref _particles[i];
+            float px = -parallaxDiff.X;
+            px *= 0.01f;
+            particle.position.X += px;
+            particle.timer++;
+            if (Main.dayTime)
+                particle.timeLeft--;
+        }
+    }
+    public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
+    {
+        using(spriteBatch.Ctx(spriteBatch.Parameters with { blendState = BlendState.Additive }))
+        {
+            for(var i = 0; i < _length; i++)
+            {
+                ref var particle = ref _particles[i];
+                var framing = GetParticleFrame(particle.frame);
+                var drawer = SpritebatchDrawer.FromTextureWhite(framing.texture);
+                drawer.worldPosition = particle.position + Main.screenPosition;
+                drawer.sourceRect = framing.frame;
+                drawer.CenterOrigin();
+                drawer.rotation = particle.rotationOffset + ExtraMath.Osc(-0.2f, 0.2f, speed: 1, particle.rotationOffset);
+                drawer.color *= ExtraMath.Osc(0.5f, 1f, speed: 1, offset: particle.rotationOffset);
+                float inEase = EasingFunction.InOutSine((float)particle.timeLeft / 60F);
+                float outEase = EasingFunction.InOutSine(particle.timer / 60F);
+                drawer.color *= inEase * outEase;
+                drawer.scale = new Vector2(0.2F + ExtraMath.Osc(-0.05f, 0.05f, speed: 1, particle.rotationOffset));
+                spriteBatch.Draw(drawer);
+            }
+
+
+            var glowDrawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset);
+            glowDrawer.CenterOrigin();
+            for (var i = 0; i < _length; i++)
+            {
+                ref var particle = ref _particles[i];
+         
+                glowDrawer.worldPosition = particle.position + Main.screenPosition;
+                
+
+                float inEase = EasingFunction.InOutSine((float)particle.timeLeft / 60F);
+                float outEase = EasingFunction.InOutSine(particle.timer / 60F);
+                glowDrawer.color = Color.White * 0.11f;
+                glowDrawer.color *= ExtraMath.Osc(0.5f, 1f, speed: 1, offset: particle.rotationOffset);
+                glowDrawer.color *= inEase * outEase;
+                glowDrawer.scale = new Vector2(0.06F + ExtraMath.Osc(-0.05f, 0.05f, speed: 1, particle.rotationOffset));
+                spriteBatch.Draw(glowDrawer);
+            }
+        }
+        //base.Draw(spriteBatch, screenPos);
+    }
+}
 public class CoolerCloudsSmall : ParticleUpdater<CoolerCloudsSmall.Data>
 {
     public struct Data : IParticleData
@@ -85,9 +168,10 @@ public class CoolerCloudsSmall : ParticleUpdater<CoolerCloudsSmall.Data>
             Texture = AssetReferences.Assets.Textures.Ambient.CloudsSmall_Normal.Asset.Value,
             Sampler = SamplerState.PointClamp
         };
+
         pass.Parameters.sunStrength = _sunStrength;
         pass.Apply();
-        using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader }))
+        using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, matrix = Main.GameViewMatrix.TransformationMatrix }))
         {
             var framing2 = GetParticleFrame(0);
             var drawer = SpritebatchDrawer.FromTextureWhite(framing2.texture);
@@ -189,7 +273,7 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
         };
         pass.Parameters.sunStrength = _sunStrength;
         pass.Apply();
-        using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader }))
+        using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, matrix = Main.GameViewMatrix.TransformationMatrix }))
         {
             var framing2 = GetParticleFrame(0);
             var drawer = SpritebatchDrawer.FromTextureWhite(framing2.texture);
@@ -221,6 +305,7 @@ public class CloudOverhaul : ModSystem
 {
     CoolerCloudsSmall _coolerCloudsSmall = new();
     CoolerClouds _coolerClouds = new();
+    CoolerStars _coolerStars = new();
     static short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
     static VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
 
@@ -255,9 +340,26 @@ public class CloudOverhaul : ModSystem
         base.Load();
         On_Cloud.UpdateClouds += RemoveClouds;
         On_Main.DrawSurfaceBG += DrawNewClouds;
+        On_Main.DrawStarsInBackground += RemoveStars;
+     
         IL_Main.DoDraw += DrawSkyGradient;
         _coolerCloudsSmall.Load(Mod);
         _coolerClouds.Load(Mod);
+        _coolerStars.Load(Mod);
+    }
+
+    private void RemoveStars(On_Main.orig_DrawStarsInBackground orig, Main self, Main.SceneArea sceneArea, bool artificial)
+    {
+        if (LunarVeilClientConfig.Instance.SkiesToggle)
+        {
+            //New Draw();
+
+        }
+        else
+        {
+            orig(self, sceneArea, artificial);
+        }
+     
     }
 
     private void DrawSkyGradient(ILContext il)
@@ -287,7 +389,7 @@ public class CloudOverhaul : ModSystem
         betterYGradient.Parameters.endColor = gradient.BottomColor.ToVector3();
         betterYGradient.Apply();
         var sb = Main.spriteBatch;
-        using (sb.Ctx(sb.Parameters with { effect = betterYGradient.Shader }))
+        using (sb.Ctx(sb.Parameters with { effect = betterYGradient.Shader}))
         {
             var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
             drawer.dstRect = new Rectangle(0 , 0 , Main.screenWidth, Main.screenHeight);
@@ -302,6 +404,7 @@ public class CloudOverhaul : ModSystem
         base.Unload();
         _coolerCloudsSmall.Unload();
         _coolerClouds.Unload();
+        _coolerStars.Unload();
     }
     static void PrepareGradientNoScreenPosition(Color top, Color bottom)
     {
@@ -353,8 +456,17 @@ public class CloudOverhaul : ModSystem
                 depth = MRand.NextFloat(0.05f, 0.1f)
             });
         }
+        if(!Main.dayTime && Main.GameUpdateCount % 8 == 0)
+        {
+            _coolerStars.Spawn(new()
+            {
+                position = NextCloudSpawnPosition(),
+                timeLeft = 200,
+            });
+        }
         _coolerClouds.Update();
         _coolerCloudsSmall.Update();
+        _coolerStars.Update();
         var targetCloudColor = Main.ColorOfTheSkies;
         if (!Main.dayTime)
             targetCloudColor = Color.Lerp(targetCloudColor, Color.White, 0.1f);
@@ -383,6 +495,8 @@ public class CloudOverhaul : ModSystem
         {
             _coolerCloudsSmall.Draw(Main.spriteBatch, Main.screenPosition);
             _coolerClouds.Draw(Main.spriteBatch, Main.screenPosition);
+            if (_coolerStars.Length > 0)
+                _coolerStars.Draw(Main.spriteBatch, Main.screenPosition);
             PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f * LunarLightingRenderer.GetDayGradientStrength());
             var gDevice = Main.spriteBatch.GraphicsDevice;
             gDevice.RasterizerState = RasterizerState.CullNone;
