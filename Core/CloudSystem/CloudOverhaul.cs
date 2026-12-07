@@ -43,9 +43,9 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
         float windSpeed = Main.windSpeedCurrent;
         Vector2 parallaxDiff = Main.screenPosition - Main.screenLastPosition;
 
-        _sunStrength = MathHelper.Lerp(_su
-        {nStrength, Main.dayTime ? 1f : 0.2f, 0.03f);
+        _sunStrength = MathHelper.Lerp(_sunStrength, Main.dayTime ? 1f : 0.2f, 0.03f);
         for(var i = 0; i <  _length; i++)
+        {
             ref var particle = ref _particles[i];
             float targetXSpeed = MathHelper.Lerp(0.1f, 0.5f, particle.depth) * windSpeed;
             particle.xSpeed = MathHelper.Lerp(particle.xSpeed, targetXSpeed, 0.1f);
