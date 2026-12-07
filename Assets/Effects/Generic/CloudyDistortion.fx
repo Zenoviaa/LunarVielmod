@@ -38,6 +38,7 @@ float4 PixelShaderFunction(float2 coords : TEXCOORD0, float4 tintColor : COLOR0,
     float2 offsetCoords = coords + float2(-time, time);
     float4 noiseColor = tex2D(cloudNoiseSampler, offsetCoords * 4.0);
     coords += float2(-1.0, -1.0) * texelSize * noiseColor.r * 19.0;
+    coords = saturate(coords);
     float4 spriteColor = tex2D(spriteSampler, coords);
     
     float3 normal = tex2Dlod(cloudNormalSampler, float4(coords.x, coords.y, 0.0, 0.1)).rgb;
