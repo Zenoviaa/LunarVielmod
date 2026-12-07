@@ -61,7 +61,7 @@ namespace Stellamod.Core.WindLineSystem
         private void RenderPixelatedWindlines(GraphicsDevice graphicsDevice)
         {
             var windLineShader = BasicLaserAlphaShader.Instance;
-            windLineShader.LaserTexture = AssetReferences.Assets.NoiseTextures.GlowTrailNoBlack.Asset;
+            windLineShader.LaserTexture = AssetReferences.Assets.LaserTextures.Line.Asset;
             windLineShader.Time = 0;
             windLineShader.ApplyPasses();
 

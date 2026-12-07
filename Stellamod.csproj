@@ -38,6 +38,7 @@
 
 	<ItemGroup>
 	  <Folder Include="Assets\Textures\ThunderForest\Harpis\" />
+	  <Folder Include="Core\NewFolder\" />
 	</ItemGroup>
 
 </Project>
