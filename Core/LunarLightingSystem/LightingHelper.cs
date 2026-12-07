@@ -95,12 +95,13 @@ public static class LightingHelper
         if (dayTime)
         {
             Vector2 position = new Vector2(num3, num4 + sunModY) + sceneArea.SceneLocalScreenPositionOffset;
-            position.Y -= 256;
+            position.Y -= Main.offScreenRange;
             return position;
         }
         else
         {
             Vector2 position2 = new Vector2(num6, num7 + moonModY) + sceneArea.SceneLocalScreenPositionOffset;
+            position2.Y -= Main.offScreenRange;
             return position2;
         }
     }

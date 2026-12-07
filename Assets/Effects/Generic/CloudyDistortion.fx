@@ -26,12 +26,13 @@ float2 texelSize;
 float3 lightDir;
 float2 sunScreenPosition;
 float2 screenSize;
+float sunStrength;
 
 float4 PixelShaderFunction(float2 coords : TEXCOORD0, float4 tintColor : COLOR0, float2 screenPosition : SV_Position) : COLOR0
 {
   
     float dist = distance(sunScreenPosition, screenPosition);
-    float strength = 1.0 - saturate(dist / 512.0);
+    float strength = 1.0 - saturate(dist / 666.0);
     float glowStrength = 1.0 - saturate(dist / 256.0);
 
     float2 offsetCoords = coords + float2(-time, time);
@@ -44,12 +45,13 @@ float4 PixelShaderFunction(float2 coords : TEXCOORD0, float4 tintColor : COLOR0,
     
     float diff = max(dot(normal, lightDir), 0.0);
     float4 finalColor = spriteColor * tintColor;
-    float4 lightColor = diff * finalColor.a * strength * 1.7;
+    float4 lightColor = diff * finalColor.a * strength * 0.6 * sunStrength;
     lightColor.gb *= 0.85;
     finalColor += lightColor ;
     
-    float4 ambColor = glowStrength * finalColor.a;
+    float4 ambColor = glowStrength * finalColor.a * sunStrength;
     ambColor.gb *= 0.85;
+    ambColor *= 0.5;
     finalColor += ambColor;
     return finalColor;
 

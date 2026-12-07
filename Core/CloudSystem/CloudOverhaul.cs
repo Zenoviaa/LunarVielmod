@@ -24,6 +24,7 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
         public bool IsActive => timeLeft > 0;
     }
 
+    float _sunStrength;
     public override ParticleFrameData FrameData => base.FrameData with { FrameCount = 4, Texture = AssetReferences.Assets.Textures.Ambient.Clouds.KEY };
     Data[] _drawBuffer;
     public override void OnSpawn(ref Data particle, in int index)
@@ -42,8 +43,9 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
         float windSpeed = Main.windSpeedCurrent;
         Vector2 parallaxDiff = Main.screenPosition - Main.screenLastPosition;
 
+        _sunStrength = MathHelper.Lerp(_su
+        {nStrength, Main.dayTime ? 1f : 0.2f, 0.03f);
         for(var i = 0; i <  _length; i++)
-        {
             ref var particle = ref _particles[i];
             float targetXSpeed = MathHelper.Lerp(0.1f, 0.5f, particle.depth) * windSpeed;
             particle.xSpeed = MathHelper.Lerp(particle.xSpeed, targetXSpeed, 0.1f);
@@ -82,6 +84,7 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
             Texture = AssetReferences.Assets.Textures.Ambient.Clouds_Normal.Asset.Value,
             Sampler = SamplerState.PointClamp
         };
+        pass.Parameters.sunStrength = _sunStrength;
         pass.Apply();
         using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader }))
         {
