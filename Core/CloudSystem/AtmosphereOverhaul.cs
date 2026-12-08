@@ -2,6 +2,8 @@
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Shaders;
 using Terraria;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core;
@@ -18,7 +20,9 @@ public class AtmosphereOverhaul : ModSystem
     static short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
     static VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
 
+    public static Color ColorOfBackgroundDepthFade { get; private set; }
     public static Color ColorOfTheClouds { get; private set; }
+    public static float BackgroundDarkness { get; private set; }
     public override void Load()
     {
         base.Load();
@@ -33,6 +37,10 @@ public class AtmosphereOverhaul : ModSystem
         _constellationStars.Load(Mod);
     }
 
+    public static float GetDarkness()
+    {
+        return BackgroundDarkness;
+    }
     public static int GetStarryTimeLeft()
     {
         int tl = 0;
@@ -149,7 +157,7 @@ public class AtmosphereOverhaul : ModSystem
             {
                 position = NextCloudSpawnPosition(),
                 timeLeft = 1200,
-                depth = MRand.NextFloat(0.1f, 1f)
+                depth = MRand.NextFloat(0.1f, 0.6f)
             });
         }
         if (Main.GameUpdateCount % 8 == 0)
@@ -169,7 +177,8 @@ public class AtmosphereOverhaul : ModSystem
                 timeLeft = 200,
             });
         }
-        if(!Main.dayTime && !_hasSpawnedConstellations)
+
+        if (!Main.dayTime && !_hasSpawnedConstellations)
         {
             //roll constelaltions
             int numConstellations = 2;
@@ -214,6 +223,42 @@ public class AtmosphereOverhaul : ModSystem
         if (!Main.dayTime)
             targetCloudColor = Color.Lerp(targetCloudColor, Color.White, 0.1f);
         ColorOfTheClouds = Color.Lerp(ColorOfTheClouds, targetCloudColor, 0.1f);
+
+        var gradient = LunarLightingRenderer.GetDayGradient();
+        var depthFadeColor = Color.Lerp(Main.ColorOfTheSkies, gradient.TopColor,  LunarLightingRenderer.GetDayGradientStrength());
+        ColorOfBackgroundDepthFade = Color.Lerp(ColorOfBackgroundDepthFade, depthFadeColor, 0.1f);
+
+        float targetDarkness = 0;
+        if (Main.dayTime)
+        {
+            float t = (float)Main.time;
+            float dayLength = (float)Main.dayLength;
+            float inTime = dayLength * 0.1f;
+
+            float outTime = dayLength * 0.9f;
+            float inRatio = t / inTime;
+            float outRatio = (t - outTime) / inTime;
+
+            if (t < inTime)
+            {
+                targetDarkness = MathHelper.Lerp(1f, 0f, inRatio);
+            } else if(t > outTime)
+            {
+
+                targetDarkness = MathHelper.Lerp(0f, 1f, outRatio);
+            }
+            else
+            {
+                targetDarkness = 0;
+            }
+
+        }
+        else
+        {
+            targetDarkness = 1;
+        }
+
+        BackgroundDarkness = MathHelper.Lerp(BackgroundDarkness, targetDarkness, 0.1f);
     }
 
     void DisableClouds()

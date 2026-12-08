@@ -18,7 +18,17 @@ public static class BiomeExtensions
 {
     extension(Player player)
     {
-
+        public bool ZoneSpringHills
+        {
+            get
+            {
+                return player.GetModPlayer<BiomePlayer>().ZoneSpringHills;
+            }
+            set
+            {
+                player.GetModPlayer<BiomePlayer>().ZoneSpringHills = value;
+            }
+        }
         public bool ZoneMoonspiralTower
         {
             get

@@ -1,12 +1,8 @@
 ﻿using ReLogic.Content;
-using Stellamod.Core.BackgroundRendering;
 using Stellamod.Content.Biomes;
-using Stellamod.Core.Backgrounds;
-using Stellamod.Core.Effects;
+using Stellamod.Core.BackgroundRendering;
 using System;
 using Terraria;
-using Terraria.ModLoader;
-using static Terraria.ModLoader.BackupIO;
 
 namespace Stellamod.Content.Areas.Fable;
 
@@ -93,7 +89,7 @@ public class FableBackgroundReal : ABackground
         FableParticles.MiniLantern.Draw(spriteBatch, Main.screenPosition);
 
         DrawBackgroundLayer(spriteBatch, draw, AssetReferences.Assets.Textures.Backgrounds.Fable.Asset, 0, 4, scale: 2, parallaxX: 0.12f, parallaxY: 0.25f);
-        DrawBackgroundLayer(spriteBatch, draw, AssetReferences.Assets.Textures.Backgrounds.Fable.Asset, 3, 4, scale: 2, parallaxX: 0.1f, parallaxY: 0.25f, drawOffset: new Vector2(0, 533*2));
+        DrawBackgroundLayer(spriteBatch, draw, AssetReferences.Assets.Textures.Backgrounds.Fable.Asset, 3, 4, scale: 2, parallaxX: 0.1f, parallaxY: 0.25f, drawOffset: new Vector2(0, 533 * 2));
         FableParticles.NyoomSparkle.Draw(spriteBatch, Main.screenPosition);
         FableParticles.Witch.Draw(spriteBatch, Main.screenPosition);
         FableParticles.Lantern.Draw(spriteBatch, Main.screenPosition);
@@ -126,7 +122,7 @@ public class FableBackgroundReal : ABackground
 
     public override bool IsActive()
     {
-      // return false;
+        // return false;
         return Main.LocalPlayer.ZoneWitchesFable;
     }
 }

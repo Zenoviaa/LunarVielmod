@@ -8,6 +8,8 @@ Headers: {
 	Lighting: Lighting
 	Experimental: Experimental
 	Dev: Dev Header
+	EssentialVisuals: Essential Visuals Header
+	ExtraVisuals: Extra Visuals Header
 }
 
 FocusMode: {
