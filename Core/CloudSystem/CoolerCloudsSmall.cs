@@ -95,7 +95,7 @@ public class CoolerCloudsSmall : ParticleUpdater<CoolerCloudsSmall.Data>
                 drawer.sourceRect = framing.frame;
                 drawer.CenterOrigin();
                 drawer.worldPosition = particle.position + Main.screenPosition;
-                drawer.color = CloudOverhaul.ColorOfTheClouds;
+                drawer.color = AtmosphereOverhaul.ColorOfTheClouds;
                 drawer.color *= particle.depth;
                 drawer.color *= 0.6F;
                 float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);

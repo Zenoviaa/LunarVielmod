@@ -8,7 +8,7 @@ namespace Stellamod.Core;
 
 
 [Autoload(Side = ModSide.Client)]
-public class CloudOverhaul : ModSystem
+public class AtmosphereOverhaul : ModSystem
 {
     bool _hasSpawnedConstellations;
     CoolerCloudsSmall _coolerCloudsSmall = new();

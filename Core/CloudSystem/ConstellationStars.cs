@@ -37,7 +37,7 @@ public class ConstellationStars : ParticleUpdater<ConstellationStars.Data>
     {
         base.UpdateParticles();
         Vector2 parallaxDiff = Main.screenPosition - Main.screenLastPosition;
-        int tl = CloudOverhaul.GetStarryTimeLeft();
+        int tl = AtmosphereOverhaul.GetStarryTimeLeft();
         for (var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];
