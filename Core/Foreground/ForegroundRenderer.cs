@@ -241,7 +241,7 @@ namespace Stellamod.Core.Foreground
 
           //  Main.NewText("e");
             Rectangle drawRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
-            float foregroundAlpha = ModContent.GetInstance<LunarVeilClientConfig>().Foreground;
+            float foregroundAlpha = LunarVeilClientConfig.Instance.Foreground;
             foregroundAlpha /= 100f;
 
             Color drawColor = Color.White * 1f * layer.fade * layer.drawAlpha * foregroundAlpha;
@@ -271,7 +271,7 @@ namespace Stellamod.Core.Foreground
 
             Rectangle targetRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
             Color drawColor = Color.Black;
-            float foregroundAlpha = ModContent.GetInstance<LunarVeilClientConfig>().Foreground;
+            float foregroundAlpha = LunarVeilClientConfig.Instance.Foreground;
             foregroundAlpha /= 100f;
             spriteBatch.Draw(foregroundTexture, new Vector2(0, Main.screenHeight), targetRectangle, drawColor * 0.62f * layer.fade * layer.drawAlpha * foregroundAlpha, 0, 
                 new Vector2(0, foregroundTexture.Height), scale, SpriteEffects.None, 0);

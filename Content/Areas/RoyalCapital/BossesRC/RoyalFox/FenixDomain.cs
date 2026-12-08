@@ -20,7 +20,7 @@ public class FenixDomain : ModSystem
     }
 
     private bool ShouldRenderPlatforms() => drawFenix;
-    private bool ShouldRenderClouds() => drawFenix && !ModContent.GetInstance<LunarVeilClientConfig>().FocusMode;
+    private bool ShouldRenderClouds() => drawFenix && !LunarVeilClientConfig.Instance.FocusMode;
     private void PrepareDomainContent(RenderTargetHandle domainTarget, RenderTargetHandle domainTargetSwap)
     {
         Rectangle targetRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
@@ -88,7 +88,7 @@ public class FenixDomain : ModSystem
             Color drawColor2 = Color.SkyBlue;
             drawColor2 *= ExtraMath.Osc(0.25f, 0.35f, speed: 0.3f);
 
-            var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            var config = LunarVeilClientConfig.Instance;
             spriteBatch.Draw(domainTargetSwap, Vector2.Zero, drawColor2);
             spriteBatch.Draw(domainTargetSwap, Vector2.Zero, null, Color.White * 0.27f, 0, Vector2.Zero, 1f, SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically, 0);
         }

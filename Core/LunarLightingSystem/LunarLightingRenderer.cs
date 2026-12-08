@@ -66,7 +66,7 @@ public partial class LunarLightingRenderer : ModSystem,
     public bool leviathanDarken;
 
     public float sunShadowAlpha;
-    public bool IsLightingEnabled => ModContent.GetInstance<LunarVeilClientConfig>().BeamingLights;
+    public bool IsLightingEnabled => LunarVeilClientConfig.Instance.BeamingLights;
     public override void Load()
     {
         _pointLights = new PointLights(MAX_POINT_LIGHTS);
@@ -252,8 +252,7 @@ public partial class LunarLightingRenderer : ModSystem,
 
     private static bool DrawSunShadows2()
     {
-        var config = ModContent.GetInstance<LunarVeilClientConfig>();
-        return config.SunShadows2;
+        return LunarVeilClientConfig.Instance.SunShadows2;
     }
 
     public override void PreUpdateNPCs()

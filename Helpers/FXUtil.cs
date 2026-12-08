@@ -53,7 +53,7 @@ public static class FXUtil
 
     public static void ApplyContrastBrightness(float contrast, float brightness)
     {
-        var config = ModContent.GetInstance<LunarVeilClientConfig>();
+        var config = LunarVeilClientConfig.Instance;
         if (!config.DramaticEffects)
             return;
         if (Main.netMode == NetmodeID.Server)

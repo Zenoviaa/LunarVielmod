@@ -121,7 +121,7 @@ namespace Stellamod.Core.Shaders
 
         private bool OutlineAnyPlayers()
         {
-            LunarVeilClientConfig clientConfig = ModContent.GetInstance<LunarVeilClientConfig>();
+            LunarVeilClientConfig clientConfig = LunarVeilClientConfig.Instance;
             return clientConfig.OutlinePlayer || clientConfig.OutlineOtherPlayers;
 
         }

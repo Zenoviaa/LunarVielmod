@@ -85,7 +85,7 @@ public class BlackSeaRenderer : ModSystem
                 spriteBatch.EndOut(out var oldParameters);
                 using (RT.Clear(blackHurricaneRT, Color.Transparent))
                 {
-                    var config = ModContent.GetInstance<LunarVeilClientConfig>();
+                    var config = LunarVeilClientConfig.Instance;
                     spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.AnisotropicClamp, DepthStencilState.None, Main.Rasterizer);
                     if (!config.FocusMode)
                     {

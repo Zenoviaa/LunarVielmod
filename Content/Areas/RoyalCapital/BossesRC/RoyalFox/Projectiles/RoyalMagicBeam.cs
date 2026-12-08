@@ -106,7 +106,7 @@ public class RoyalMagicBeam : ModProjectile,
         float ease3 = MathHelper.Lerp(ease1, ease2, EasingFunction.InOutSine(ratio));
         float newRadians = Utils.AngleLerp(InitialRadians, InitialRadians + TargetRadiansOffset, ease3);
         Projectile.velocity = newRadians.ToRotationVector2() * 4000;
-        if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects)
+        if (LunarVeilClientConfig.Instance.DramaticEffects)
         {
             SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
             effectsPlayer.darknessCurve = MathHelper.Lerp(0.5f, 0f, EasingFunction.InOutExpo(Timer / (60f*Multiplier)));

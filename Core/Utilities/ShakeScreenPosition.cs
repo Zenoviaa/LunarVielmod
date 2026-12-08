@@ -14,7 +14,7 @@ public class ShakeScreenPosition : ModSystem
         }
         set
         {
-            LunarVeilClientConfig config = ModContent.GetInstance<LunarVeilClientConfig>();
+            LunarVeilClientConfig config = LunarVeilClientConfig.Instance;
             if (!config.ShakeToggle)
                 return;
             _shake = value;

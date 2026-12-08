@@ -22,7 +22,7 @@ public class DisableBossNameHover : GlobalNPC
     public override void AI(NPC npc)
     {
         base.AI(npc);
-        var config = ModContent.GetInstance<LunarVeilClientConfig>();
+        var config = LunarVeilClientConfig.Instance;
         if (npc.boss && config.DisableBossNameHover)
         {
             npc.ShowNameOnHover = false;
@@ -51,7 +51,20 @@ public class LunarVeilClientConfig : ModConfig
     [DefaultValue(true)]
     public bool SunShadows2;
 
-    [Header("Visual")] // Headers are like titles in a config. You only need to declare a header on the item it should appear over, not every item in the category.                                       // [Tooltip("$Some.Key")] // A tooltip is a description showed when you hover your mouse over the option. It can be used as a more in-depth explanation of the option. Like with Label, a specific key can be provided.
+    [Header("Essential Visuals")]
+    [DefaultValue(true)]
+    public bool LiquidsToggle;
+
+    [DefaultValue(true)] // This sets the configs default value. // Marking it with [ReloadRequired] makes tModLoader force a mod reload if the option is changed. It should be used for things like item toggles, which only take effect during mod loading
+    public bool SkiesToggle;
+
+    [DefaultValue(true)]
+    public bool Overhaul;
+
+    [DefaultValue(true)]
+    public bool DramaticEffects;
+
+    [Header("Extra Visuals")] // Headers are like titles in a config. You only need to declare a header on the item it should appear over, not every item in the category.                                       // [Tooltip("$Some.Key")] // A tooltip is a description showed when you hover your mouse over the option. It can be used as a more in-depth explanation of the option. Like with Label, a specific key can be provided.
     [Range(0f, 100f)]
     [DefaultValue(50f)]
     public float Foreground = 100;
@@ -63,10 +76,6 @@ public class LunarVeilClientConfig : ModConfig
     [Range(0, 100)]
     [Slider]
     public int blurSamples;
-
-
-    [DefaultValue(true)]
-    public bool DramaticEffects;
 
     [DefaultValue(false)]
     public bool DisableSummonHealthbar;
@@ -83,32 +92,13 @@ public class LunarVeilClientConfig : ModConfig
     public bool VanillaUIRespritesToggle;
 
     [DefaultValue(true)]
-    public bool VanillaBiomesPaletteShadersToggle;
-
-    [DefaultValue(true)]
-    public bool PaletteShadersToggle;
-
-    [DefaultValue(true)]
     public bool RedDamageNumbersToggle;
-
-    [DefaultValue(true)]
-    public bool LiquidsToggle;
-
-    [DefaultValue(true)] // This sets the configs default value. // Marking it with [ReloadRequired] makes tModLoader force a mod reload if the option is changed. It should be used for things like item toggles, which only take effect during mod loading
-    public bool SkiesToggle;
-
-    [DefaultValue(true)] // This sets the configs default value.// Marking it with [ReloadRequired] makes tModLoader force a mod reload if the option is changed. It should be used for things like item toggles, which only take effect during mod loading
-    public bool ParticlesToggle;
 
     [DefaultValue(true)] // This sets the configs default value.// Marking it with [ReloadRequired] makes tModLoader force a mod reload if the option is changed. It should be used for things like item toggles, which only take effect during mod loading
     public bool OutlinePlayer;
 
     [DefaultValue(true)] // This sets the configs default value.// Marking it with [ReloadRequired] makes tModLoader force a mod reload if the option is changed. It should be used for things like item toggles, which only take effect during mod loading
     public bool OutlineOtherPlayers;
-
-    [Header("Effects")]
-    [DefaultValue(true)]
-    public bool Overhaul;
 
     [DefaultValue(true)]
     public bool ShakeToggle;
@@ -120,7 +110,6 @@ public class LunarVeilClientConfig : ModConfig
     [Header("UI")]
     [DefaultValue(true)]
     public bool fontReplace;
-
 
     [DefaultValue(75)]
     [Range(0f, 100f)]

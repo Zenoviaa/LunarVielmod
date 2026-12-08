@@ -33,7 +33,7 @@ public class GaussianBlurHelper : ModSystem
     public override void PostUpdateEverything()
     {
         base.PostUpdateEverything();
-        _newBlurSamples = ModContent.GetInstance<LunarVeilClientConfig>().blurSamples;
+        _newBlurSamples = LunarVeilClientConfig.Instance.blurSamples;
         if(_oldBlurSamples != _newBlurSamples)
         {
             Main.QueueMainThreadAction(DisposeBlurredTextures);

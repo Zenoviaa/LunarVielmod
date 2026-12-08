@@ -45,7 +45,7 @@ namespace Stellamod.Core.SummonerSystem.UI
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             //  base.DrawSelf(spriteBatch);
-            var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            var config = LunarVeilClientConfig.Instance;
             if (config.DisableSummonHealthbar)
                 return;
 

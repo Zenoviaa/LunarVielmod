@@ -56,8 +56,8 @@ LiquidsToggle: {
 }
 
 SkiesToggle: {
-	Label: Skies
-	Tooltip: Adds additional clouds and colors to the skies!
+	Label: Rich Atmosphere
+	Tooltip: Adds additional clouds, colors, and stars to the skies! This replaces Vanilla's skies.
 }
 
 ParticlesToggle: {

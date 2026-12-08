@@ -28,7 +28,7 @@ public class GothiviaDomain : ModSystem
 
     private bool ShouldRenderPlatforms() => drawGothivia;
 
-    private bool ShouldRender() => drawGothivia && !ModContent.GetInstance<LunarVeilClientConfig>().FocusMode;
+    private bool ShouldRender() => drawGothivia && !LunarVeilClientConfig.Instance.FocusMode;
 
     private void DrawWind(SpriteBatch spriteBatch, Vector2 screenPos)
     {

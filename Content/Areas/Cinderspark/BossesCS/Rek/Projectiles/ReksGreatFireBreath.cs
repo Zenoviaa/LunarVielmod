@@ -232,7 +232,7 @@ public class ReksGreatFireBreath : ModProjectile,
         {
             ShootEffects();
         }
-        if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects)
+        if (LunarVeilClientConfig.Instance.DramaticEffects)
         {
             SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
             effectsPlayer.darknessCurve = MathHelper.Lerp(0.75f, 0f, EasingFunction.InOutExpo(Timer / (60f)));

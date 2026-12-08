@@ -55,7 +55,7 @@ public class CoolTeleport : ModProjectile,
             }
         }
         ShakeScreenPosition.Shake = MathHelper.Lerp(2, 0, EasingFunction.InExpo(Timer / Time));
-        if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects)
+        if (LunarVeilClientConfig.Instance.DramaticEffects)
         {
             SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
             effectsPlayer.darknessCurve = MathHelper.Lerp(0.6f, 0f, EasingFunction.InExpo(Timer / Time));

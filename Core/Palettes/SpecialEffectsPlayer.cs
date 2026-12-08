@@ -47,7 +47,7 @@ public class SpecialEffectsPlayer : ModPlayer
     {
         if (!ShaderRegistry.ScreenShaders.Contains(name))
             return;
-        LunarVeilClientConfig clientConfig = ModContent.GetInstance<LunarVeilClientConfig>();
+        LunarVeilClientConfig clientConfig = LunarVeilClientConfig.Instance;
         if (isActive)
         {
             if (!FilterManager[name].IsActive())

@@ -162,7 +162,7 @@ namespace Stellamod.Core.MagicSystem.UI
         {
             base.DrawSelf(spriteBatch);
            // bool mouseInteract = this.QuickMouseInteraction();
-            var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            var config = LunarVeilClientConfig.Instance;
             Vector2 ratioPos = new Vector2(config.EnchantmentMenuX, config.EnchantmentMenuY);
             if (ratioPos.X < 0f || ratioPos.X > 100f)
             {

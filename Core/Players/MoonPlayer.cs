@@ -13,7 +13,7 @@ namespace Stellamod.Core.Players
             //Disbale damage variation on everything
             base.ModifyHitNPC(target, ref modifiers);
             modifiers.DamageVariationScale *= 0;
-            if (ModContent.GetInstance<LunarVeilClientConfig>().RedDamageNumbersToggle)
+            if (LunarVeilClientConfig.Instance.RedDamageNumbersToggle)
             {
                 modifiers.HideCombatText();
             }
@@ -22,7 +22,7 @@ namespace Stellamod.Core.Players
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             base.OnHitNPC(target, hit, damageDone);
-            if (ModContent.GetInstance<LunarVeilClientConfig>().RedDamageNumbersToggle)
+            if (LunarVeilClientConfig.Instance.RedDamageNumbersToggle)
             {
                 if (hit.Crit)
                 {

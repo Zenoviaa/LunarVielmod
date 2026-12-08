@@ -69,7 +69,7 @@ public class RoyalMagicStarryDashTrail : ModProjectile,
 
         if (Timer >= 33)
             Projectile.hostile = false;
-        if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects)
+        if (LunarVeilClientConfig.Instance.DramaticEffects)
         {
             SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
             effectsPlayer.darknessCurve = MathHelper.Lerp(1f, 0f, EasingFunction.InOutExpo(Timer / 60f));
