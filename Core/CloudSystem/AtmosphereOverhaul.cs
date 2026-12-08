@@ -2,9 +2,10 @@
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Shaders;
 using Terraria;
+
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.CloudSystem;
+namespace Stellamod.Core;
 
 
 [Autoload(Side = ModSide.Client)]
