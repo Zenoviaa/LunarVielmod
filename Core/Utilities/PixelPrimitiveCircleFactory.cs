@@ -654,6 +654,7 @@ public static class PixelPrimitiveCircleFactory
             shader.OuterColor = Color.Turquoise;
             shader.BackColor = Color.DarkTurquoise;
             shader.PrimaryTexture2 = AssetManager.LaserTextures.Lightning2;
+            Main.graphics.GraphicsDevice.BlendState = BlendState.Additive;
             DrawUtilities.DrawUserIndexedPrimitivesWithEffect(draw.vertices, draw.indices, shader);
         }
 

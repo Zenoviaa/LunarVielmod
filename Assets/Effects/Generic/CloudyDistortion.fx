@@ -32,7 +32,8 @@ float4 PixelShaderFunction(float2 coords : TEXCOORD0, float4 tintColor : COLOR0,
 {
   
     float dist = distance(sunScreenPosition, screenPosition);
-    float strength = 1.0 - saturate(dist / 1111.0);
+    float strength = 1.0 - saturate(dist / 800.0);
+    strength *= 3.0;
     float glowStrength = 1.0 - saturate(dist / 256.0);
 
     float2 offsetCoords = coords + float2(-time, time);

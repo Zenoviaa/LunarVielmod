@@ -41,7 +41,7 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
         for(var i = 0; i <  _length; i++)
         {
             ref var particle = ref _particles[i];
-            float targetXSpeed = MathHelper.Lerp(0.1f, 0.5f, particle.depth) * windSpeed;
+            float targetXSpeed = MathHelper.Lerp(0.1f, 2f, particle.depth) * windSpeed;
             particle.xSpeed = MathHelper.Lerp(particle.xSpeed, targetXSpeed, 0.1f);
             particle.position.X += particle.xSpeed;
             float px = -parallaxDiff.X * ( particle.depth);
