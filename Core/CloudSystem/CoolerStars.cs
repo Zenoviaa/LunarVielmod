@@ -5,6 +5,7 @@ namespace Stellamod.Core;
 
 public class CoolerStars : ParticleUpdater<CoolerStars.Data>
 {
+  
     public struct Data : IParticleData
     {
         public Vector2 position;
@@ -43,6 +44,7 @@ public class CoolerStars : ParticleUpdater<CoolerStars.Data>
                 particle.timeLeft--;
         }
     }
+
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
         using(spriteBatch.Ctx(spriteBatch.Parameters with { blendState = BlendState.Additive }))

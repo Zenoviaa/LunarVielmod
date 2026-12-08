@@ -1,20 +1,20 @@
 ﻿using MonoMod.Cil;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Shaders;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core;
+
+
 [Autoload(Side = ModSide.Client)]
 public class CloudOverhaul : ModSystem
 {
+    bool _hasSpawnedConstellations;
     CoolerCloudsSmall _coolerCloudsSmall = new();
     CoolerClouds _coolerClouds = new();
     CoolerStars _coolerStars = new();
+    ConstellationStars _constellationStars = new();
     static short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
     static VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
 
@@ -25,11 +25,12 @@ public class CloudOverhaul : ModSystem
         On_Cloud.UpdateClouds += RemoveClouds;
         On_Main.DrawSurfaceBG += DrawNewClouds;
         On_Main.DrawStarsInBackground += RemoveStars;
-     
+
         IL_Main.DoDraw += DrawSkyGradient;
         _coolerCloudsSmall.Load(Mod);
         _coolerClouds.Load(Mod);
         _coolerStars.Load(Mod);
+        _constellationStars.Load(Mod);
     }
 
     private void RemoveStars(On_Main.orig_DrawStarsInBackground orig, Main self, Main.SceneArea sceneArea, bool artificial)
@@ -43,17 +44,17 @@ public class CloudOverhaul : ModSystem
         {
             orig(self, sceneArea, artificial);
         }
-     
+
     }
 
     private void DrawSkyGradient(ILContext il)
     {
         var cursor = new ILCursor(il);
-        if(cursor.TryGotoNext(x => x.MatchLdstr("Sepia")))
+        if (cursor.TryGotoNext(x => x.MatchLdstr("Sepia")))
         {
-            if(cursor.TryGotoNext(x => x.MatchCall<Main>($"{nameof(Main.DrawStarsInBackground)}")))
+            if (cursor.TryGotoNext(x => x.MatchCall<Main>($"{nameof(Main.DrawStarsInBackground)}")))
             {
-                if(cursor.TryGotoPrev(x => x.MatchCallvirt<SpriteBatch>($"{nameof(SpriteBatch.End)}") ))
+                if (cursor.TryGotoPrev(x => x.MatchCallvirt<SpriteBatch>($"{nameof(SpriteBatch.End)}")))
                 {
                     cursor.Index -= 2;
                     cursor.EmitDelegate(DrawNewSky);
@@ -73,10 +74,10 @@ public class CloudOverhaul : ModSystem
         betterYGradient.Parameters.endColor = gradient.BottomColor.ToVector3();
         betterYGradient.Apply();
         var sb = Main.spriteBatch;
-        using (sb.Ctx(sb.Parameters with { effect = betterYGradient.Shader}))
+        using (sb.Ctx(sb.Parameters with { effect = betterYGradient.Shader }))
         {
             var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
-            drawer.dstRect = new Rectangle(0 , 0 , Main.screenWidth, Main.screenHeight);
+            drawer.dstRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
             drawer.drawOrigin = Vector2.Zero;
             drawer.color = Color.White * dayGradienStrength;
             sb.Draw(drawer);
@@ -89,6 +90,7 @@ public class CloudOverhaul : ModSystem
         _coolerCloudsSmall.Unload();
         _coolerClouds.Unload();
         _coolerStars.Unload();
+        _constellationStars.Unload();
     }
     static void PrepareGradientNoScreenPosition(Color top, Color bottom)
     {
@@ -114,7 +116,13 @@ public class CloudOverhaul : ModSystem
         pos.Y = MRand.NextFloat(0f, Main.screenHeight);
         return pos;
     }
-
+    Vector2 NextConstellationPosition()
+    {
+        var pos = Vector2.Zero;
+        pos.X = MRand.NextFloat(0f, Main.screenWidth);
+        pos.Y = MRand.NextFloat(0f, Main.screenHeight * 0.5F);
+        return pos;
+    }
     public override void PostUpdateDusts()
     {
         base.PostUpdateDusts();
@@ -140,7 +148,7 @@ public class CloudOverhaul : ModSystem
                 depth = MRand.NextFloat(0.05f, 0.1f)
             });
         }
-        if(!Main.dayTime && Main.GameUpdateCount % 8 == 0)
+        if (!Main.dayTime && Main.GameUpdateCount % 8 == 0)
         {
             _coolerStars.Spawn(new()
             {
@@ -148,9 +156,47 @@ public class CloudOverhaul : ModSystem
                 timeLeft = 200,
             });
         }
+        if(!Main.dayTime && !_hasSpawnedConstellations)
+        {
+            //roll constelaltions
+            int numConstellations = 2;
+            var constellations = ConstellationSystem.NewConstellations(numConstellations);
+            for(var n = 0; n < constellations.Count; n++)
+            {
+                var constellation = constellations[n];
+                var rootPosition = NextConstellationPosition();
+                for(var j = 0; j < constellation.Offsets.Length; j++)
+                {
+                    var nextPosition = Vector2.Zero;
+                    bool noLine = false;
+                    if(j == constellation.Offsets.Length - 1)
+                    {
+                        noLine = true;
+                    }
+                    else
+                    {
+                        nextPosition = rootPosition + constellation.Offsets[j];
+                    }
+                    _constellationStars.Spawn(new()
+                    {
+                        position = rootPosition + constellation.Offsets[j],
+                        nextPosition = nextPosition,
+                        noLine = noLine,
+                        timeLeft = 600,
+                    });
+                }
+            }
+            
+            _hasSpawnedConstellations = true;
+        }
+        if (Main.dayTime)
+        {
+            _hasSpawnedConstellations = false;
+        }
         _coolerClouds.Update();
         _coolerCloudsSmall.Update();
         _coolerStars.Update();
+        _constellationStars.Update();
         var targetCloudColor = Main.ColorOfTheSkies;
         if (!Main.dayTime)
             targetCloudColor = Color.Lerp(targetCloudColor, Color.White, 0.1f);
@@ -181,6 +227,8 @@ public class CloudOverhaul : ModSystem
             _coolerClouds.Draw(Main.spriteBatch, Main.screenPosition);
             if (_coolerStars.Length > 0)
                 _coolerStars.Draw(Main.spriteBatch, Main.screenPosition);
+            if (_constellationStars.Length > 0)
+                _constellationStars.Draw(Main.spriteBatch, Main.screenPosition);
             PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f * LunarLightingRenderer.GetDayGradientStrength());
             var gDevice = Main.spriteBatch.GraphicsDevice;
             gDevice.RasterizerState = RasterizerState.CullNone;
