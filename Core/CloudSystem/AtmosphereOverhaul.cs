@@ -157,7 +157,7 @@ public class AtmosphereOverhaul : ModSystem
             {
                 position = NextCloudSpawnPosition(),
                 timeLeft = 1200,
-                depth = MRand.NextFloat(0.1f, 0.6f)
+                depth = MRand.NextFloat(0.1f, 0.3f)
             });
         }
         if (Main.GameUpdateCount % 8 == 0)
