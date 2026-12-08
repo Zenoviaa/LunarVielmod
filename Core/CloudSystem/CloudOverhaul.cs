@@ -33,6 +33,19 @@ public class CloudOverhaul : ModSystem
         _constellationStars.Load(Mod);
     }
 
+    public static int GetStarryTimeLeft()
+    {
+        int tl = 0;
+        if (Main.dayTime)
+        {
+            tl = (int)MathHelper.Lerp(100, 0, ((float)Main.time / (float)Main.dayLength) / 0.15f);
+        }
+        else
+        {
+            tl = 60;
+        }
+        return tl;
+    }
     private void RemoveStars(On_Main.orig_DrawStarsInBackground orig, Main self, Main.SceneArea sceneArea, bool artificial)
     {
         if (LunarVeilClientConfig.Instance.SkiesToggle)

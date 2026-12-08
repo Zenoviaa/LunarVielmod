@@ -37,6 +37,7 @@ public class ConstellationStars : ParticleUpdater<ConstellationStars.Data>
     {
         base.UpdateParticles();
         Vector2 parallaxDiff = Main.screenPosition - Main.screenLastPosition;
+        int tl = CloudOverhaul.GetStarryTimeLeft();
         for (var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];
@@ -45,8 +46,7 @@ public class ConstellationStars : ParticleUpdater<ConstellationStars.Data>
             particle.position.X += px;
             particle.nextPosition.X += px;
             particle.timer++;
-            if (Main.dayTime)
-                particle.timeLeft--;
+            particle.timeLeft = tl;
         }
     }
 

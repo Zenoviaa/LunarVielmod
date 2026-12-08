@@ -33,6 +33,8 @@ public class CoolerStars : ParticleUpdater<CoolerStars.Data>
     {
         base.UpdateParticles();
         Vector2 parallaxDiff = Main.screenPosition - Main.screenLastPosition;
+
+        int tl = CloudOverhaul.GetStarryTimeLeft();
         for (var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];
@@ -40,8 +42,8 @@ public class CoolerStars : ParticleUpdater<CoolerStars.Data>
             px *= 0.01f;
             particle.position.X += px;
             particle.timer++;
-            if (Main.dayTime)
-                particle.timeLeft--;
+            particle.timeLeft = tl;
+
         }
     }
 
