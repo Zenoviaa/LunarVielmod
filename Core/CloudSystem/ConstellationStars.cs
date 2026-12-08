@@ -1,4 +1,5 @@
-﻿using Stellamod.Core.Particles;
+﻿using Stellamod.Core.CloudSystem;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Rendering.RTs;
 using System;
 using Terraria;

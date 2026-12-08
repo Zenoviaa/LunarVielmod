@@ -7,11 +7,6 @@ public readonly record struct ConstellationData(Vector2[] Offsets);
 public class ConstellationSystem : ModSystem
 {
     public static readonly List<ConstellationData> Constellations = new();
-    public override void SetupContent()
-    {
-        base.SetupContent();
-
-    }
 
     public override void SetStaticDefaults()
     {
@@ -31,6 +26,7 @@ public class ConstellationSystem : ModSystem
             }
         });
     }
+    
     public static List<ConstellationData> NewConstellations(int num)
     {
         List<ConstellationData> constellations = new();
@@ -40,6 +36,7 @@ public class ConstellationSystem : ModSystem
         }
         return constellations;
     }
+
     public static void RegisterConstellation(ConstellationData data)
     {
         Constellations.Add(data);

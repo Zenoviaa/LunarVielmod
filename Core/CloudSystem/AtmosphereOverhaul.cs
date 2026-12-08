@@ -2,11 +2,9 @@
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Shaders;
 using Terraria;
-using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core;
+namespace Stellamod.Core.CloudSystem;
 
 
 [Autoload(Side = ModSide.Client)]
@@ -43,7 +41,7 @@ public class AtmosphereOverhaul : ModSystem
     }
     public static int GetStarryTimeLeft()
     {
-        int tl = 0;
+        int tl;
         if (Main.dayTime)
         {
             tl = (int)MathHelper.Lerp(100, 0, ((float)Main.time / (float)Main.dayLength) / 0.15f);
@@ -82,7 +80,6 @@ public class AtmosphereOverhaul : ModSystem
                 }
             }
         }
-        //throw new NotImplementedException();
     }
     static void DrawNewSky()
     {
@@ -228,7 +225,7 @@ public class AtmosphereOverhaul : ModSystem
         var depthFadeColor = Color.Lerp(Main.ColorOfTheSkies, gradient.TopColor,  LunarLightingRenderer.GetDayGradientStrength());
         ColorOfBackgroundDepthFade = Color.Lerp(ColorOfBackgroundDepthFade, depthFadeColor, 0.1f);
 
-        float targetDarkness = 0;
+        float targetDarkness;
         if (Main.dayTime)
         {
             float t = (float)Main.time;

@@ -1,6 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.BackgroundRendering;
+using Stellamod.Core.CloudSystem;
 using System;
 using Terraria;
 
