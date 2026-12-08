@@ -1064,6 +1064,35 @@ public partial class VeilGen
             }
         }
     }
+    public static void Place3x3<TreeTrunk>(int treex, int treey)
+        where TreeTrunk : ModTile
+    {
+
+        for(int x = -1; x <= 1; x++)
+        {
+            for(int y = 0; y <= 2; y++)
+            {
+                WorldGen.KillTile(treex + x, treey - y);
+            }
+        }
+
+        for (int x = -1; x <= 1; x++)
+        {
+            for (int y = 0; y <= 2; y++)
+            {
+                WorldGen.PlaceTile(treex + x, treey - y, ModContent.TileType<TreeTrunk>(), true, true);
+            }
+        }
+
+        for (int x = -1; x <= 1; x++)
+        {
+            for (int y = 0; y <= 2; y++)
+            {
+                WorldGen.TileFrame(treex + x, treey - y);
+            }
+        }
+    }
+
     public static void PlaceTrees<TreeTrunk, TreeTop>(int treex, int treey, int height)
         where TreeTrunk : ModTile
         where TreeTop : ModTile

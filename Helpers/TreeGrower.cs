@@ -1,4 +1,5 @@
-﻿using Stellamod.Content.Areas.Terror.TilesTR;
+﻿using Stellamod.Content.Areas.SpringHills.TilesSH;
+using Stellamod.Content.Areas.Terror.TilesTR;
 using Stellamod.WorldG;
 using Terraria;
 using Terraria.ID;
@@ -48,7 +49,8 @@ namespace Stellamod.Helpers
             int i = (int)Main.MouseWorld.X / 16;
             int j = (int)Main.MouseWorld.Y / 16;
             int height = Main.rand.Next(12, 45);
-            VeilGen.PlaceBigTrees<BigDeadTree, BigDeadTreeTop>(i, j, height);
+            VeilGen.Place3x3<LushTreeStump>(i, j);
+//            VeilGen.PlaceTrees<LushTree, LushTreeTop>(i, j, height);
             return true;
         }
     }
