@@ -148,7 +148,7 @@ public class CloudOverhaul : ModSystem
                 depth = MRand.NextFloat(0.05f, 0.1f)
             });
         }
-        if (!Main.dayTime && Main.GameUpdateCount % 8 == 0)
+        if (!Main.dayTime && Main.GameUpdateCount % 1 == 0)
         {
             _coolerStars.Spawn(new()
             {
@@ -175,7 +175,7 @@ public class CloudOverhaul : ModSystem
                     }
                     else
                     {
-                        nextPosition = rootPosition + constellation.Offsets[j];
+                        nextPosition = rootPosition + constellation.Offsets[j + 1];
                     }
                     _constellationStars.Spawn(new()
                     {

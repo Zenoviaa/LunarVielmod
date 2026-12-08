@@ -10,13 +10,13 @@ public class ConstellationSystem : ModSystem
     public override void SetupContent()
     {
         base.SetupContent();
-        Constellations.Clear();
+
     }
 
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-
+        Constellations.Clear();
         RegisterConstellation(new()
         {
             Offsets = new Vector2[]
