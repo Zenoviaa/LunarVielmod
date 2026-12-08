@@ -235,7 +235,7 @@ public class AtmosphereOverhaul : ModSystem
             float dayLength = (float)Main.dayLength;
             float inTime = dayLength * 0.1f;
 
-            float outTime = dayLength * 0.9f;
+            float outTime = dayLength * 0.6f;
             float inRatio = t / inTime;
             float outRatio = (t - outTime) / inTime;
 
