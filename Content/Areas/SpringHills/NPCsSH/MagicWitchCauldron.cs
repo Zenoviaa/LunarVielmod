@@ -83,6 +83,7 @@ public class MagicWitchCauldron : VeilTownNPC
     public override void AI()
     {
         base.AI();
+        Lighting.AddLight(NPC.Center, new Vector3(0.8F));
         if (Main.rand.NextBool(24))
         {
             Vector2 pos = NPC.position;

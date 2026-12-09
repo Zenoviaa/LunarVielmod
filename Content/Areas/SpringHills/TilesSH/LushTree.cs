@@ -136,11 +136,15 @@ public class LushTreeTop : ModTile
 
     public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
     {
-        Vector2 pos = (new Vector2(i, j) + VeilGen.TileAdj) * 16;
+        Vector2 pos = Vector2.TileToWorldOffscreenFix(i, j); //(new Vector2(i, j) + VeilGen.TileAdj) * 16;
         var tex = TextureAssets.Tile[Type].Value;
         var drawer = SpritebatchDrawer.FromTextureWhite(tex);
         drawer.color = Lighting.GetColor(i, j);
         drawer.worldPosition = pos;
+
+        var hash = new Point(i, j).GetHashCode();
+        var frame = (int)ExtraMath.Osc(0, 2, 0, hash);
+        drawer.VerticalFrame(frame, 3);
         drawer.BottomCenterOrigin();
         drawer.rotation = GetLeafSway(3, 0.05f, 0.008f);
         drawer.worldPosition += new Vector2(15, 18);

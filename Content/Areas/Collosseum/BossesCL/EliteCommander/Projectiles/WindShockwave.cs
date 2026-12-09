@@ -135,7 +135,7 @@ namespace Stellamod.Content.Areas.Collosseum.BossesCL.EliteCommander.Projectiles
             sb.Restart(effect: waveShader.Effect);
             SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(waveTexture, Projectile.Center);
             drawer.BottomCenterOrigin();
-            drawer.color = Color.White * fade;
+            drawer.color = Color.White * fade * 0.4f;
             drawer.color.A = 0;
             drawer.scale *= 0.5f * inScale;
             if (Projectile.velocity.X < 0)

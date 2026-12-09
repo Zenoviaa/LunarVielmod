@@ -453,7 +453,7 @@ BlazingSerpentHead: {
 }
 
 StarrVeriplant: {
-	DisplayName: Stone Guardian
+	DisplayName: Stone Golem
 	BossChecklistIntegration.SpawnInfo: Interact with the Old Guard's Shrine. After using the [i:Stellamod/AnotherRock] in your Starter bag.
 	Bestiary: A beloved magical stone guardian, protected the natural life and would petrify anyone who disturbs it.
 }
