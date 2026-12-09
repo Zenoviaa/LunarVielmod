@@ -234,10 +234,12 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
 
             SoundStyle spearHit = AssetRegistry.Sounds.Melee.CrystalHit1;
             spearHit.PitchVariance = 0.5f;
+            spearHit.Volume = 0.4f;
             SoundEngine.PlaySound(spearHit, Projectile.position);
 
             SoundStyle spearHit2 = AssetRegistry.Sounds.Melee.NormalSwordHit1;
             spearHit2.PitchVariance = 0.2f;
+            spearHit2.Volume = 0.4f;
             SoundEngine.PlaySound(spearHit2, Projectile.position);
 
             modifiers.FinalDamage *= 3;

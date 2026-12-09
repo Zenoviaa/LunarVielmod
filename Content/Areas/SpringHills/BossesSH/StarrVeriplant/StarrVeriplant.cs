@@ -35,7 +35,9 @@ public class StarrVeriplant : ScarletBoss,
         set => NPC.ai[0] = (float)value;
     }
 
+    float _wiggleTimer;
     Outliner _outliner;
+    int _currentFrame;
     private ref float Timer => ref NPC.ai[1];
     private ref float AttackCounter => ref NPC.ai[2];
     private ref float StompCounter => ref NPC.ai[3];
@@ -78,7 +80,7 @@ public class StarrVeriplant : ScarletBoss,
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-        Main.npcFrameCount[Type] = 1;
+        Main.npcFrameCount[Type] = 5;
         NPCID.Sets.TrailCacheLength[Type] = 10;
         NPCID.Sets.TrailingMode[Type] = 1;
         NPCID.Sets.BossBestiaryPriority.Add(Type);
@@ -103,6 +105,11 @@ public class StarrVeriplant : ScarletBoss,
         {
             Music = AssetReferences.Assets.Music.StoneGolem.Slot;
         }
+    }
+    public override void FindFrame(int frameHeight)
+    {
+        base.FindFrame(frameHeight);
+        NPC.frame.Y = frameHeight * (int)MathHelper.Lerp(5, 0, (float)NPC.life / (float)NPC.lifeMax);
     }
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -166,6 +173,7 @@ public class StarrVeriplant : ScarletBoss,
         _fallVelocity = reader.ReadVector2();
     }
 
+    int GetHealthFrame() => (int)MathF.Floor(MathHelper.Lerp(5, 0, (float)NPC.life / (float)NPC.lifeMax));
     public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
     {
         NPC.lifeMax = (int)(NPC.lifeMax * balance);
@@ -216,9 +224,14 @@ public class StarrVeriplant : ScarletBoss,
             StompSpeed = MathF.Max(StompSpeed, finalStompSpeed);
         }
 
-        NPC.rotation = MathHelper.Lerp(NPC.rotation, NPC.velocity.X * 0.05f, 0.1f);
-
-
+        var rot = MathHelper.Lerp(NPC.rotation, NPC.velocity.X * 0.05f, 0.1f);
+        if(_wiggleTimer > 0)
+        {
+            _wiggleTimer--;
+            rot += MathF.Sin(_wiggleTimer * 0.06f) * (_wiggleTimer / 60f) * 0.05f;
+        }
+        NPC.rotation = rot;
+        NPC.spriteDirection = 1;
 
         if (!NPC.HasValidTarget)
         {
@@ -231,6 +244,8 @@ public class StarrVeriplant : ScarletBoss,
 
         }
 
+
+        _currentFrame = GetHealthFrame();
         _outliner.SetDefaults();
 
         if (State != ActionState.Spawn)
@@ -398,7 +413,6 @@ public class StarrVeriplant : ScarletBoss,
                 {
                     SwitchState(ActionState.Stomp);
                 }
-                SwitchState(ActionState.Stomp_Super);
             }
         }
     }
@@ -420,6 +434,44 @@ public class StarrVeriplant : ScarletBoss,
         return fallPosition;
     }
 
+
+    void BreakEffect()
+    {
+        _wiggleTimer = 60;
+        var sound = AssetReferences.Assets.Sounds.RockBreak.Asset with { PitchVariance = 1f };
+        SoundEngine.PlaySound(sound, NPC.position);
+        FXUtil.ShakeCamera(NPC.Center, 1024, 16);
+        for(var i = 0; i < 16; i++)
+        {
+            var pos = NPC.Center + Main.rand.NextVector2Circular(64, 64);
+            var vel = (pos - NPC.Center);
+            vel = vel * 0.05f;
+            Dust.NewDustPerfect(pos, DustID.Stone, vel);
+        }
+
+        for (var i = 0; i < 16; i++)
+        {
+            var pos = NPC.Center + Main.rand.NextVector2Circular(64, 64);
+            PS.RoughSmoke.Spawn(new()
+            {
+                position = pos,
+                timeLeft = 52,
+                color = DrawUtilities.InterpolateColorArray(MRand.NextFloat(0f, 1f), Color.DarkGray, Color.White, Color.DarkSlateGray, Color.RosyBrown),
+                scale = Main.rand.NextFloat(0.5f, 0.8f),
+                rotation = Main.rand.NextFloat(6f)
+            });
+        }
+    }
+
+    void MakeFallLines()
+    {
+        if(Timer % 2 == 0)
+        {
+            var fx = FXUtil.GlowStretch(NPC.RandomPositionInNPCRect(), -Vector2.UnitY);
+            fx.VectorScale.Y *= 0.4f;
+        }
+
+    }
     void MakeSmokeEffects()
     {
         for(var i = 0; i < 6; i++)
@@ -508,12 +560,7 @@ public class StarrVeriplant : ScarletBoss,
                 if (_fallVelocity.Y > 1)
                 {
                     _fallVelocity.Y *= MathHelper.Lerp(1.01f, 1.12f, EasingFunction.InExpo(Timer / 30f));
-                    if (Timer % 15 == 0)
-                    {
-                        var fx = FXUtil.GlowStretch(NPC.RandomPositionInNPCRect(), -Vector2.UnitY);
-                        fx.VectorScale.Y *= 0.4f;
-                        //   LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, -_fallVelocity.SafeNormalize(Vector2.Zero));
-                    }
+                    MakeFallLines();
                 }
                 else
                 {
@@ -794,10 +841,7 @@ public class StarrVeriplant : ScarletBoss,
         if (_fallVelocity.Y > 1)
         {
             _fallVelocity.Y *= MathHelper.Lerp(1.01f, 1.12f, EasingFunction.InExpo(Timer / 30f));
-            if (Timer % 5 == 0)
-            {
-                LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, -_fallVelocity.SafeNormalize(Vector2.Zero));
-            }
+            MakeFallLines();
         }
         else
         {
@@ -997,6 +1041,11 @@ public class StarrVeriplant : ScarletBoss,
     public override void HitEffect(NPC.HitInfo hit)
     {
         base.HitEffect(hit);
+        int newFrame = GetHealthFrame();
+        if(_currentFrame != newFrame)
+        {
+            BreakEffect();
+        }
         if (NPC.life <= 0)
         {
             if (State != ActionState.Death)
