@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace Stellamod.Core;
 
-public class EarlyNoonSystem : ModSystem
+public class StoneGolemNoonTime : ModSystem
 {
     public override void PreUpdateTime()
     {

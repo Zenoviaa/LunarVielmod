@@ -50,7 +50,7 @@ public class BossFightTimer : ModSystem
             NPC npc = Main.npc[timer.whoAmI];
             if (!npc.active)
             {
-                OutputTimer(timer.timer, npc.FullName);
+                OutputTimer(timer.timer, npc.FullName, (float)npc.life / (float)npc.lifeMax);
                 timer.whoAmI = -1;
             }
         }
@@ -67,6 +67,12 @@ public class BossFightTimer : ModSystem
         TimeSpan killTime = TimeSpan.FromSeconds(timer / 60f);
         string timeString = string.Format("{0:00}h:{1:00}m:{2:00}s", killTime.Hours, killTime.Minutes, killTime.Seconds);
         Main.NewText($"{displayName} - Fight Time: {timeString}", Color.SkyBlue);
+    }
+    public void OutputTimer(float timer, string displayName, float pct)
+    {
+        TimeSpan killTime = TimeSpan.FromSeconds(timer / 60f);
+        string timeString = string.Format("{0:00}h:{1:00}m:{2:00}s", killTime.Hours, killTime.Minutes, killTime.Seconds);
+        Main.NewText($"{displayName} {string.Format("{0:P2}.", pct)} - Fight Time: {timeString} ", Color.SkyBlue);
     }
 }
 

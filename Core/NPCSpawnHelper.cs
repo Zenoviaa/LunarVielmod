@@ -338,5 +338,7 @@ public class NPCSpawnHelper : GlobalNPC
         //No enemies can spawn on this tile
         if (TileID.Sets.CantSpawnEnemies[spawnInfo.SpawnTileType])
             pool.Clear();
+        if(!DownedBossTracker.IsDowned(DownedBossFlag.StoneGolem))
+            pool.Clear();
     }
 }
