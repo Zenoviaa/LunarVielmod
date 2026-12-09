@@ -413,8 +413,8 @@ public class GooberDialogueSystem : ModSystem
         outlinerPass.Parameters.spriteSampler = spriteSampler;
         outlinerPass.Parameters.texelSize = texelSize;
         outlinerPass.Apply();
-        DrawOutline(boxRenderTarget, boxRenderTargetSwap, spriteBatch, outlinerPass.Shader, Color.White);
-        DrawOutline(boxRenderTargetSwap, boxRenderTarget, spriteBatch, outlinerPass.Shader, Color.White);
+        DrawOutline(boxRenderTarget, boxRenderTargetSwap, spriteBatch, outlinerPass.Shader, speechBubble.speaker.profile.innerOutlineColor);
+        DrawOutline(boxRenderTargetSwap, boxRenderTarget, spriteBatch, outlinerPass.Shader, speechBubble.speaker.profile.innerOutlineColor);
         DrawOutline(boxRenderTarget, boxRenderTargetSwap, spriteBatch, outlinerPass.Shader, speechBubble.speaker.profile.outlineColor);
 
         if (speechBubble.speaker.profile.boxStyle != null)

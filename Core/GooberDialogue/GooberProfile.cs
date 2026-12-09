@@ -26,6 +26,7 @@ public struct GooberProfile
     public Color startGradientColor;
     public Color endGradientColor;
     public Color outlineColor;
+    public Color innerOutlineColor;
 
     public float timeBetweenTexts;
     public string name;

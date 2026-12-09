@@ -54,6 +54,7 @@ public class Mordred : VeilTownNPC
     {
         base.OpenTownDialogue(ref talkingParameters, buttons);
         talkingParameters.profile = GooberDialoguePresets.Mordred;
+
         //Set buttons
         buttons.Add(new Tuple<string, Action>("Talk", Talk));
         buttons.Add(new Tuple<string, Action>("Shop", OpenShop));
