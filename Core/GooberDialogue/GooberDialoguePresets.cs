@@ -152,6 +152,7 @@ public static class GooberDialoguePresets
         startGradientColor = new Color(50, 50, 50),
         endGradientColor = new Color(0, 0, 0),
         outlineColor = Color.Red,
+        innerOutlineColor = Color.White,
         bigPortraitTextureAsset = AssetReferences.Assets.Textures.UI.Dialogue.QuestionMark.Asset,
         portraitTextureAsset = AssetReferences.Content.GooberPortraits.ZuiMiniPortrait.Asset,
         timeBetweenTexts = 2,
