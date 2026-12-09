@@ -151,7 +151,6 @@ public class LushTreeTop : ModTile
         spriteBatch.Draw(drawer);
     }
 }
-
 public class LushTree : ModTile
 {
     public override void SetStaticDefaults()
