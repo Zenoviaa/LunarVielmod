@@ -6,6 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
@@ -50,7 +51,8 @@ public class BigLushTreeTop : ModTile
         drawer.VerticalFrame(frame, 2);
         drawer.BottomCenterOrigin();
         drawer.rotation = GetLeafSway(3, 0.05f, 0.008f);
-        drawer.worldPosition += new Vector2(15, 18);
+        drawer.worldPosition += new Vector2(4, 18);
+
         spriteBatch.Draw(drawer);
     }
 }
@@ -77,10 +79,26 @@ public class BigLushTree : ModTile
         var osc = ExtraMath.Osc(0f, 1f, speed: 0, hash);
         var drawBranch = osc < 0.25f;
         var flip = osc < 0.075F;
+
+
+
+        bool left = Framing.GetTileSafely(i - 1, j).TileType == Type;
+        bool right = Framing.GetTileSafely(i + 1, j).TileType == Type;
+        bool up = Framing.GetTileSafely(i, j - 1).TileType == Type;
+        bool down = Framing.GetTileSafely(i, j + 1).TileType == Type;
+
+        if(!left && up && right && !down)
+        {
+            Vector2 pos = Vector2.TileToWorldOffscreenFix(i, j);
+            var tex = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Content.Areas.SpringHills.TilesSH.BigLushTreeTrunk.Asset, pos);
+            tex.color = Lighting.GetColor(i, j);
+            tex.worldPosition.X += 16;
+            spriteBatch.Draw(tex);
+        }
         if (drawBranch && j % 3 == 0)
         {
             Vector2 pos2 = (new Vector2(i + 1, j) + VeilGen.TileAdj) * 16;
-            Texture2D tex2 = AssetReferences.Content.Areas.SpringHills.TilesSH.LushTree_Branches.Asset.Value;
+            Texture2D tex2 = AssetReferences.Content.Areas.SpringHills.TilesSH.BigLushTree_Branches.Asset.Value;
             var drawer = SpritebatchDrawer.FromTextureGetLightingColor(tex2, pos2);
 
             int frame = 0;
@@ -91,15 +109,16 @@ public class BigLushTree : ModTile
                 frame = 1;
             }
 
-            drawer.VerticalFrame(frame, 2);
+            drawer.VerticalFrame(frame, 3);
             drawer.LeftCenterOrigin();
-            drawer.rotation = GetLeafSway(0, 0.25f, 0.01f);
+            drawer.rotation = GetLeafSway(0, 0.125f, 0.005f);
             drawer.color = Lighting.GetColor(i, j);
+            drawer.worldPosition.X -= 4;
             if (flip)
             {
                 drawer.spriteEffects = SpriteEffects.FlipHorizontally;
                 drawer.drawOrigin.X = drawer.Width - drawer.drawOrigin.X;
-                drawer.worldPosition.X -= 16;
+                drawer.worldPosition.X -= 6;
             }
             spriteBatch.Draw(drawer);
         }
@@ -129,7 +148,7 @@ public class BigLushTree : ModTile
         bool up = Framing.GetTileSafely(i, j - 1).TileType == Type;
         bool down = Framing.GetTileSafely(i, j + 1).TileType == Type;
 
-        int var = (short)Main.rand.Next(5) * 36;
+        int var = (short)Main.rand.Next(4) * 36;
         if(right && !left)
         {
             x = 0;

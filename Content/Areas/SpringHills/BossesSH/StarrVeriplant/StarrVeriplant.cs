@@ -467,7 +467,10 @@ public class StarrVeriplant : ScarletBoss,
     {
         if(Timer % 2 == 0)
         {
-            var fx = FXUtil.GlowStretch(NPC.RandomPositionInNPCRect(), -Vector2.UnitY);
+            var pos = NPC.Bottom;
+            pos.X += MRand.NextBool(2) ? -32 : 32;
+            pos.X += MRand.NextFloat(-8f, 8f);
+            var fx = FXUtil.GlowStretch(pos, -Vector2.UnitY);
             fx.VectorScale.Y *= 0.4f;
         }
 

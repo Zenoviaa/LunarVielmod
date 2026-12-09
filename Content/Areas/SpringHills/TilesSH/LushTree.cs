@@ -6,6 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
@@ -198,6 +199,22 @@ public class LushTree : ModTile
                 drawer.drawOrigin.X = drawer.Width - drawer.drawOrigin.X;
                 drawer.worldPosition.X -= 16;
             }
+            spriteBatch.Draw(drawer);
+        }
+
+  //      bool left = Framing.GetTileSafely(i - 1, j).TileType == Type;
+//        bool right = Framing.GetTileSafely(i + 1, j).TileType == Type;
+        bool up = Framing.GetTileSafely(i, j - 1).TileType == Type;
+        bool down = Framing.GetTileSafely(i, j + 1).TileType == Type;
+
+        if(up && !down)
+        {
+            var pos = Vector2.TileToWorldOffscreenFix(i, j);
+            var drawer = SpritebatchDrawer.FromTextureGetLightingColor(
+                AssetReferences.Content.Areas.SpringHills.TilesSH.LushTreeTrunk.Asset, 
+                pos);
+            drawer.color = Lighting.GetColor(i, j);
+            drawer.worldPosition += new Vector2(11);
             spriteBatch.Draw(drawer);
         }
 

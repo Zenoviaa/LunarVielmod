@@ -44,12 +44,12 @@ public class TreeGrower2 : ModItem
 
     public override bool? UseItem(Player player)
     {
-        Main.NewText(Main.worldSurface);
         int i = (int)Main.MouseWorld.X / 16;
         int j = (int)Main.MouseWorld.Y / 16;
         int height = Main.rand.Next(14, 25);
         //   VeilGen.Place3x3<LushTreeStump>(i, j);
-        VeilGen.PlaceTrees<BigLushTree, BigLushTreeTop>(i, j, height);
+          VeilGen.PlaceTrees2x2<BigLushTree, BigLushTreeTop>(i, j, height);
+      //  VeilGen.PlaceTrees<LushTree, LushTreeTop>(i, j, 15);
         return true;
     }
 }

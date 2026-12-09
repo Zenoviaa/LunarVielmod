@@ -95,7 +95,9 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
                 drawer.CenterOrigin();
                 drawer.worldPosition = particle.position + Main.screenPosition;
                 drawer.color = AtmosphereOverhaul.ColorOfTheClouds;
-                drawer.color *= particle.depth;
+                float d = particle.depth;
+                d += MathHelper.Lerp(0f, 0.3f, d);
+                drawer.color *= d;
                 drawer.color *= 0.47F;
                 float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);
                 float easeIn = EasingFunction.InOutSine((float)particle.alpha / 120F);

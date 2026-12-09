@@ -13,7 +13,11 @@ public class StoneGolemNoonTime : ModSystem
     public override void PreUpdateTime()
     {
         base.PreUpdateTime();
-        if(!DownedBossTracker.IsDowned(DownedBossFlag.StoneGolem))
+        if (!DownedBossTracker.IsDowned(DownedBossFlag.StoneGolem))
+        {
             Main.time = 14000;
+            Main.dayTime = true;
+        }
+ 
     }
 }
