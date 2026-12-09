@@ -282,11 +282,11 @@ float4 ReflectPS(VertexShaderOutput input) : COLOR
     float2 reflectedCoords = coords + reflectionOffset + reflectionFixingOffset;
     
     //Step 4. Distortion
-    float d = tex2D(NoiseTextureSampler, coords + float2(time * -0.02, time * -0.04) + screenOffset).r;
+    float d = tex2D(NoiseTextureSampler, coords + float2(time * -0.02, time * -0.08) + screenOffset).r;
     float rotOffset = d * 3.14;
     float2 distortionOffset = float2(sin(rotOffset), 0.0) * distortion;
  
-    reflectedCoords += distortionOffset;
+  //  reflectedCoords += distortionOffset;
     float4 color = tex2D(ClampTextureSampler, reflectedCoords);
     
     //Step 4. blend the reflection with the height gradient so there's no reflection deep in the water
