@@ -133,9 +133,18 @@ public class BigLushTree : ModTile
 
         Framing.GetTileSafely(i, j).HasTile = false;
         var upTile = Framing.GetTileSafely(i, j - 1);
+
+        var leftTile = Framing.GetTileSafely(i - 1, j );
+        var rightTile = Framing.GetTileSafely(i + 1, j);
         bool up = upTile.TileType == Type || upTile.TileType == ModContent.TileType<BigLushTreeTop>();
+        bool right = rightTile.TileType == Type || rightTile.TileType == ModContent.TileType<BigLushTreeTop>();
+        bool left = leftTile.TileType == Type || leftTile.TileType == ModContent.TileType<BigLushTreeTop>();
         if (up)
             WorldGen.KillTile(i, j - 1);
+        if (left)
+            WorldGen.KillTile(i- 1, j );
+        if (right)
+            WorldGen.KillTile(i + 1, j );
     }
 
     public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
