@@ -273,7 +273,7 @@ namespace Stellamod.Tiles
             }
             Color color2 = Lighting.GetColor(lightI, lightJ);
 
-            Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+            Texture2D texture = TextureAssets.Wall[Type].Value; //ModContent.Request<Texture2D>(Texture).Value;
             int textureWidth = texture.Width;
             int textureHeight = texture.Height;
 
