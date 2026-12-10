@@ -8,6 +8,7 @@
 		<Nullable>disable</Nullable>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<Platforms>AnyCPU;x64;x86</Platforms>
+		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
 		<RestoreUseStaticGraphEvaluation>true</RestoreUseStaticGraphEvaluation>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

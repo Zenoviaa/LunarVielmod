@@ -18,6 +18,12 @@ using Terraria.WorldBuilding;
 
 namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
+//Here's how the API for the new stamp system is going to work
+//The stamp system is going to abstract away all of the data and netsyncing for objects arbitrarily placed in the world
+//Remember to still keep the structs as small as possible!
+
+
+
 
 public readonly record struct SpringVineData(Point Start, Point End);
 
@@ -155,9 +161,12 @@ public class SpringVineRenderer : ModSystem
         {
             SpringVinesToRender.Clear();
             var rect = TileUtilities.CameraTileRectangle(384);
-            foreach(Point point in rect.Points)
+            for(var y = rect.Top; y < rect.Bottom; y++)
             {
-                QueueRender(point.X, point.Y);
+                for(var x = rect.Left; x < rect.Right; x++)
+                {
+                    QueueRender(x, y);
+                }
             }
         }
         if (SpringVinesToRender.Count > 0)
