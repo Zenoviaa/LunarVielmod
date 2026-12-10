@@ -12460,3 +12460,8 @@ HeartbreakScythe: {
 	BasicSlash: Inflicts heart bleed
 	StaminaSlash: Break and attack to unleash a fury of dragon claws!
 }
+
+SpringViner: {
+	DisplayName: Spring Viner
+	Tooltip: ""
+}

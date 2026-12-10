@@ -57,7 +57,11 @@
         ClearItems,
 
         RequestMushroomData,
-        MushroomSync
+        MushroomSync,
+
+
+        RequestSpringVineData,
+        SpringVineSync
     }
 
     public enum DialogueType : byte

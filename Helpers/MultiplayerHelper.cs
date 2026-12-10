@@ -28,6 +28,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Stellamod.Content.Areas.SpringHills.TilesSH;
 
 namespace Stellamod;
 
@@ -82,6 +83,12 @@ public static class MultiplayerHelper
         byte player;
         switch (id)
         {
+            case MessageType.SpringVineSync:
+                SpringVineRenderer.ReceiveSpringVineSync(reader, whoAmI);
+                break;
+            case MessageType.RequestSpringVineData:
+                SpringVineRenderer.HandleRequestPacket(reader, whoAmI);
+                break;
             case MessageType.MushroomSync:
                 DarkspaceStalks.ReceiveMushroomSync(reader, whoAmI);
                 break;
