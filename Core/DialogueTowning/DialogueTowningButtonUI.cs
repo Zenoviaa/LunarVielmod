@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Core;
+using Stellamod.Core.Rendering.RTs;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -17,6 +18,7 @@ namespace Stellamod.Core.DialogueTowning
 {
     public class DialogueTowningButtonUI : UIPanel
     {
+        bool _isShining;
         private float _realHoverAlpha;
         private float _hoverAlpha;
         private float _timer;
@@ -38,16 +40,24 @@ namespace Stellamod.Core.DialogueTowning
             
         }
 
+        float ShineTime => 0.85f;
         public int index;
         public string realText;
         public Action onClickEvent;
         public float alpha;
+        public float shineTimer;
+        public void StartShine()
+        {
+            shineTimer = 0;
+            _isShining = true;
+        }
         public SpeechBoxTalkingParameters talkingParameters;
         private void OnButtonClick(UIMouseEvent evt, UIElement listeningElement)
         {
             SoundStyle soundStyle = SoundID.MenuTick;
             SoundEngine.PlaySound(soundStyle);
             onClickEvent?.Invoke();
+            StartShine();
         }
 
         private void OnMouseHover(UIMouseEvent evt, UIElement listeningElement)
@@ -59,6 +69,15 @@ namespace Stellamod.Core.DialogueTowning
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
+            if (_isShining)
+            {
+                shineTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+                if(shineTimer >= ShineTime)
+                {
+                    shineTimer = 0;
+                    _isShining = false;
+                }
+            }
             if (IsMouseHovering)
             {
                 _timer += (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -128,16 +147,59 @@ namespace Stellamod.Core.DialogueTowning
             if(talkingParameters.profile.boxStyle is IButtonStyle buttonStyle)
             {
 
-             //   drawRect = drawRect.CenterPad(-16, -4);
+                //   drawRect = drawRect.CenterPad(-16, -4);
+
                 buttonStyle.RenderButton(new(spriteBatch, nameTagDrawer));
             }
 
             var nameTagOutlineDrawer = nameTagDrawer;
             nameTagOutlineDrawer.texture = AssetReferences.Content.GooberPortraits.NameTagOutline.Asset.Value;
             nameTagOutlineDrawer.color = Color.Lerp(Color.White, terrariaYellow, _realHoverAlpha) * _spriteAlpha;
-            nameTagOutlineDrawer.color *= 0.25f;
+            nameTagOutlineDrawer.color *= MathHelper.Lerp(0.25f, 1f, _realHoverAlpha);
+            nameTagOutlineDrawer.color *= MathHelper.Lerp(1f, ExtraMath.Osc(0.5f, 1f, speed: 16), _realHoverAlpha);
             spriteBatch.Draw(nameTagOutlineDrawer);
 
+            if(shineTimer > 0)
+            {
+                using var rt = RT.Context(RenderTargets.ScreenTarget);
+                using var rt2 = RT.Context(RenderTargets.ScreenTarget);
+                spriteBatch.EndOut(out var oldParameters);
+
+                using(RT.Clear(rt, Color.Transparent))
+                {
+                    using(new SpritebatchContext(spriteBatch, oldParameters with { matrix = Matrix.Identity }))
+                    {
+                        spriteBatch.Draw(nameTagDrawer);
+                    }
+      
+                }
+                using (RT.Clear(rt2, Color.Transparent))
+                {
+                    using (new SpritebatchContext(spriteBatch, oldParameters with { matrix = Matrix.Identity }))
+                    {
+                        var ratio = shineTimer / ShineTime;
+                        var ease = EasingFunction.OutQuad(ratio);
+                        var inOut = EasingFunction.QuadraticBump(ratio);
+                        nameTagDrawer.texture = AssetReferences.Content.GooberPortraits.NameTagShine.Asset.Value;
+                        nameTagDrawer.worldPosition.X += MathHelper.Lerp(-32, 256, ease);
+                        nameTagDrawer.color = Color.Lerp(Color.Transparent, terrariaYellow, inOut);
+                        spriteBatch.Draw(nameTagDrawer);
+                    }
+
+                }
+
+
+                var maskCombine = AssetReferences.Assets.Effects.MaskA.CreatePixelPass();
+                maskCombine.Parameters.maskTexture = rt.Target;
+                maskCombine.Apply();
+                using(new SpritebatchContext(spriteBatch, oldParameters with { effect = maskCombine.Shader }))
+                {
+                    spriteBatch.Draw(rt2, Vector2.Zero, Color.White);
+                }
+
+                spriteBatch.Begin(oldParameters);
+ 
+            }
             Vector2 pos = rect.Center();
             pos -= FontAssets.DeathText.Value.MeasureString(realText) * 0.5f * 0.65f;
         pos.Y += MathHelper.Lerp(16, 0, _spriteAlpha);

@@ -33,7 +33,7 @@ namespace Stellamod.Helpers
             if (npc.ModNPC == null)
                 return;
 
-            Main.NewText("Open Shop");
+     
             Main.LocalPlayer.SetTalkNPC(npc.whoAmI);
             string shopName = null;
             npc.ModNPC.OnChatButtonClicked(false, ref shopName);

@@ -77,13 +77,15 @@ public record struct WitchTownDialogueStyle :
     public void RenderButton(DialogueButtonDrawParameters buttonDrawParameters)
     {
         var drawer = buttonDrawParameters.NameTagDrawer;
+        var a = drawer.color.A;
 
+        var alpha = (float)a / 255F;
         var size = AssetReferences.Assets.Textures.UI.Dialogue.WitchTownButtonBackground.Asset.Value.Size();
         var diff = drawer.Size / size;
 
         drawer.texture = AssetReferences.Assets.Textures.UI.Dialogue.WitchTownButtonBackground.Asset.Value;
         drawer.CenterOrigin();
-        drawer.color = Color.DarkGray;
+        drawer.color = Color.White * alpha;
         drawer.scale *= diff;
         buttonDrawParameters.SpriteBatch.Draw(drawer);
         //throw new System.NotImplementedException();

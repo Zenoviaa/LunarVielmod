@@ -225,7 +225,7 @@ namespace Stellamod.Core
         public void OpenShop()
         {
             DialogueTowningUISystem uiSystem = ModContent.GetInstance<DialogueTowningUISystem>();
-            uiSystem.OnlyCloseWindow();
+            uiSystem.CloseUI();
             NPCHelper.OpenShop(NPC);
            
         }
