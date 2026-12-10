@@ -22,6 +22,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringRock : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringRock_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -45,6 +46,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringRockTiny : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringRockTiny_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -69,6 +71,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringRockMossy : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringRockMossy_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -92,6 +95,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringRockPink : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringRockPink_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

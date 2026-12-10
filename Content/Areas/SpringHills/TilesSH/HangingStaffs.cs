@@ -29,7 +29,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff1 : HangingStaff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff1_S.KEY;
     }
     public class HangingStaff2Item : DecorativeWallItem
     {
@@ -41,7 +41,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff2 : HangingStaff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff2_S.KEY;
     }
     public class HangingStaff3Item : DecorativeWallItem
     {
@@ -53,7 +53,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff3 : HangingStaff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff3_S.KEY;
     }
     public class HangingStaff4Item : DecorativeWallItem
     {
@@ -65,7 +65,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff4 : HangingStaff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff4_S.KEY;
     }
     public class HangingStaff5Item : DecorativeWallItem
     {
@@ -77,6 +77,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff5 : HangingStaff
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff5_S.KEY;
 
     }
     public class HangingStaff6Item : DecorativeWallItem
@@ -89,7 +90,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff6 : HangingStaff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff6_S.KEY;
     }
     public class HangingStaff7Item : DecorativeWallItem
     {
@@ -101,6 +102,6 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingStaff7 : HangingStaff
     {
-
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingStaff7_S.KEY;
     }
 }

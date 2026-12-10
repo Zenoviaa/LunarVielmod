@@ -13,6 +13,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
 public class BigLushTreeTop : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.BigLushTreeTop.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -58,6 +59,7 @@ public class BigLushTreeTop : ModTile
 }
 public class BigLushTree : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.BigLushTree.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -90,7 +92,7 @@ public class BigLushTree : ModTile
         if(!left && up && right && !down)
         {
             Vector2 pos = Vector2.TileToWorldOffscreenFix(i, j);
-            var tex = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Content.Areas.SpringHills.TilesSH.BigLushTreeTrunk.Asset, pos);
+            var tex = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.SpringHills.Tiles.BigLushTreeTrunk.Asset, pos);
             tex.color = Lighting.GetColor(i, j);
             tex.worldPosition.X += 16;
             spriteBatch.Draw(tex);
@@ -98,7 +100,7 @@ public class BigLushTree : ModTile
         if (drawBranch && j % 3 == 0)
         {
             Vector2 pos2 = (new Vector2(i + 1, j) + VeilGen.TileAdj) * 16;
-            Texture2D tex2 = AssetReferences.Content.Areas.SpringHills.TilesSH.BigLushTree_Branches.Asset.Value;
+            Texture2D tex2 = AssetReferences.Assets.Textures.SpringHills.Tiles.BigLushTree_Branches.Asset.Value;
             var drawer = SpritebatchDrawer.FromTextureGetLightingColor(tex2, pos2);
 
             int frame = 0;

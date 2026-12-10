@@ -82,7 +82,7 @@ public class SpringVineHelper : ModSystem
 }
 public class SpringViner : ModItem
 {
-    public override string Texture => AssetReferences.Content.Areas.SpringHills.TilesSH.SpringViner.KEY;
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringViner.KEY;
     public static Vector2? startPosition;
     public static Vector2? endPosition;
     public override void SetDefaults()
@@ -251,8 +251,8 @@ public class SpringVineRenderer : ModSystem
 
     void DrawVines(SpriteBatch sb, Vector2 sp)
     {
-        var root = AssetReferences.Content.Areas.SpringHills.TilesSH.SpringVineRoot.Asset;
-        var vine = AssetReferences.Content.Areas.SpringHills.TilesSH.SpringVine.Asset;
+        var root = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringVineRoot.Asset;
+        var vine = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringVine.Asset;
         var height = 9F;
         foreach(var sv in SpringVinesToRender)
         {

@@ -9,6 +9,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
 public class SpringTree : ModTree
 {
+
     public override TreePaintingSettings TreeShaderSettings => new TreePaintingSettings
     {
         UseSpecialGroups = true,
@@ -21,9 +22,9 @@ public class SpringTree : ModTree
     public override void SetStaticDefaults() => GrowsOnTileId = new int[] { ModContent.TileType<SpringGrass>() };
     public override int CreateDust() => 22;
     public override int DropWood() => ModContent.ItemType<Ivythorn>();
-    public override Asset<Texture2D> GetTexture() => ModContent.Request<Texture2D>(this.GetType().DirectoryHere() + "/SpringTree");
-    public override Asset<Texture2D> GetTopTextures() => ModContent.Request<Texture2D>(this.GetType().DirectoryHere() + "/SpringTree_Top");
-    public override Asset<Texture2D> GetBranchTextures() => ModContent.Request<Texture2D>(this.GetType().DirectoryHere() + "/SpringTree_Branches");
+    public override Asset<Texture2D> GetTexture() => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringTree.Asset;//ModContent.Request<Texture2D>(this.GetType().DirectoryHere() + "/SpringTree");
+    public override Asset<Texture2D> GetTopTextures() => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringTree_Top.Asset;
+    public override Asset<Texture2D> GetBranchTextures() => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringTree_Branches.Asset;
 
     public override int SaplingGrowthType(ref int style)
     {

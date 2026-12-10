@@ -7,6 +7,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 {
     public class AcademyWood : ModItem
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.AcademyWood.KEY;
         public override void SetStaticDefaults()
         {
             // Tooltip.SetDefault("This is a modded tile.");

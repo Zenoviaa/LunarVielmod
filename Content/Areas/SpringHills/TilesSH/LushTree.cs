@@ -13,6 +13,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
 public class LushTreeStump : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.LushTreeStump.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -110,6 +111,7 @@ public class LushTreeStump : ModTile
 
 public class LushTreeTop : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.LushTreeTop.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -154,6 +156,7 @@ public class LushTreeTop : ModTile
 }
 public class LushTree : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.LushTree.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -178,7 +181,7 @@ public class LushTree : ModTile
         if (drawBranch && j % 3 == 0)
         {
             Vector2 pos2 = (new Vector2(i + 1, j) + VeilGen.TileAdj) * 16;
-            Texture2D tex2 = AssetReferences.Content.Areas.SpringHills.TilesSH.LushTree_Branches.Asset.Value;
+            Texture2D tex2 = AssetReferences.Assets.Textures.SpringHills.Tiles.LushTree_Branches.Asset.Value;
             var drawer = SpritebatchDrawer.FromTextureGetLightingColor(tex2, pos2);
 
             int frame = 0;
@@ -211,7 +214,7 @@ public class LushTree : ModTile
         {
             var pos = Vector2.TileToWorldOffscreenFix(i, j);
             var drawer = SpritebatchDrawer.FromTextureGetLightingColor(
-                AssetReferences.Content.Areas.SpringHills.TilesSH.LushTreeTrunk.Asset, 
+                AssetReferences.Assets.Textures.SpringHills.Tiles.LushTreeTrunk.Asset, 
                 pos);
             drawer.color = Lighting.GetColor(i, j);
             drawer.worldPosition += new Vector2(11);

@@ -21,6 +21,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringPatch1 : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPatch1_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -52,6 +53,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringPatch2 : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPatch2_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -83,6 +85,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringPatch3 : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPatch3_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
