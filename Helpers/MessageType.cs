@@ -61,7 +61,10 @@
 
 
         RequestSpringVineData,
-        SpringVineSync
+        SpringVineSync,
+
+        RequestStampData,
+        StampSync,
     }
 
     public enum DialogueType : byte

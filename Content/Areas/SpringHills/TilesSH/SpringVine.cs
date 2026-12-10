@@ -2,6 +2,7 @@
 using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.RibbonSystem;
+using Stellamod.Core.StampSystem;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -25,8 +26,6 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
 
 
-public readonly record struct SpringVineData(Point Start, Point End);
-
 //For this system it's simply going to use a global tile to check if there are spring vines in the area/get the spring vines that should
 //be rendered
 //that data will be submitted published to the SpringVineRenderer, which clears itself every render tiles
@@ -36,16 +35,51 @@ public readonly record struct SpringVineData(Point Start, Point End);
 //So we'll need a function for
 //HasSpringVine(int i, int j)
 
-public class SpringVineGlobalTile : GlobalTile
+[Autoload(Side = ModSide.Client)]
+public class SpringVineHelper : ModSystem
 {
-    public override void DrawEffects(int i, int j, int type, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
+    public static int SpringVinerType;
+    public override void PostSetupRecipes()
     {
-        base.DrawEffects(i, j, type, spriteBatch, ref drawData);
-        SpringVineRenderer.QueueRender(i, j);
-        //SpringVineRenderer.SpringVinesToRender.Add(new());
+        base.PostSetupRecipes();
+        SpringVinerType = ModContent.ItemType<SpringViner>();
+    }
+
+    public override void PostDrawTiles()
+    {
+        base.PostDrawTiles();
+        if(Main.LocalPlayer.HeldItem.type == SpringVinerType)
+        {
+            
+            Main.spriteBatch.Begin();
+            
+            var rect = TileUtilities.CameraTileRectangle(384);
+            for (var y = rect.Top; y < rect.Bottom; y++)
+            {
+                for (var x = rect.Left; x < rect.Right; x++)
+                {
+                    var tilePoint = new Point(x, y);
+                    if (SpringVines.Instance.Data.ContainsKey(tilePoint))
+                    {
+                        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
+                        drawer.worldPosition = tilePoint.ToWorldCoordinates();
+                        drawer.color = Color.Red * ExtraMath.Osc(0.5f, 1f);
+                        Main.spriteBatch.Draw(drawer);
+                    }
+                }
+            }
+
+            var drawer2 = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
+            drawer2.worldPosition = Main.MouseWorld.ToTileCoordinates().ToWorldCoordinates();
+            drawer2.color = Color.White * ExtraMath.Osc(0.5f, 1f);
+            Main.spriteBatch.Draw(drawer2);
+
+
+
+            Main.spriteBatch.End();
+        }
     }
 }
-
 public class SpringViner : ModItem
 {
     public override string Texture => AssetReferences.Content.Areas.SpringHills.TilesSH.SpringViner.KEY;
@@ -82,7 +116,8 @@ public class SpringViner : ModItem
             Vector2 proposedPosition = new Vector2(mouseX, mouseY);
             if (player.altFunctionUse == 2)
             {
-                SpringVineRenderer.KillVine(proposedPosition.ToTileCoordinates());
+                SpringVines.Instance.KillStamp(proposedPosition.ToTileCoordinates());
+                
             }
             else
             {
@@ -103,34 +138,64 @@ public class SpringViner : ModItem
                     Vector2 temp = start;
 
 
-                    SpringVineRenderer.PlaceVine(start.ToTileCoordinates(), end.ToTileCoordinates());
+                    SpringVines.Instance.PlaceStamp(
+                        start.ToTileCoordinates(),
+                        new(start.ToTileCoordinates(), end.ToTileCoordinates()));
                     startPosition = null;
                     endPosition = null;
-
-    
                 }
             }
-
         }
 
 
         return true;
     }
 }
-public class SpringVinePlayer : ModPlayer
-{
-    public override void OnEnterWorld()
-    {
-        base.OnEnterWorld();
-        if (Main.netMode == NetmodeID.SinglePlayer)
-            return;
-        if (Main.netMode == NetmodeID.Server)
-            return;
 
-        SpringVineRenderer.RequestSpringVineData();
+
+
+public readonly record struct SpringVineData(Point Start, Point End);
+public class SpringVineSerializer : TagSerializer<SpringVineData, TagCompound>
+{
+    public override SpringVineData Deserialize(TagCompound tag)
+    {
+        var start = tag.Get<Point>("Start");
+        var end = tag.Get<Point>("End");
+        return new(start, end);
+    }
+
+    public override TagCompound Serialize(SpringVineData value)
+    {
+        return new TagCompound
+        {
+            ["Start"] = value.Start,
+            ["End"] = value.End,
+        };
     }
 }
 
+public class SpringVines : AStampSystem<SpringVineData>
+{
+
+    public override SpringVineData NetReceive(BinaryReader reader, Point tilePoint)
+    {
+        ushort startX = reader.ReadUInt16();
+        ushort startY = reader.ReadUInt16();
+        ushort endX = reader.ReadUInt16();
+        ushort endY = reader.ReadUInt16();
+        Point start = new Point(startX, startY);
+        Point end = new Point(endX, endY);
+        return new(start, end);
+    }
+
+    public override void NetSend(ModPacket writer, SpringVineData data)
+    {
+        writer.Write((ushort)data.Start.X);
+        writer.Write((ushort)data.Start.Y);
+        writer.Write((ushort)data.End.X);
+        writer.Write((ushort)data.End.Y);
+    }
+}
 
 [Autoload(Side = ModSide.Client)]
 public class SpringVineRenderer : ModSystem
@@ -144,7 +209,6 @@ public class SpringVineRenderer : ModSystem
         }
     }
 
-    public static readonly Dictionary<Point, Point> SpringVinePoints = new();
     public static readonly List<SpringVineData> SpringVinesToRender = new();
     public override void Load()
     {
@@ -160,7 +224,7 @@ public class SpringVineRenderer : ModSystem
         if(Main.GameUpdateCount % 4 == 0)
         {
             SpringVinesToRender.Clear();
-            var rect = TileUtilities.CameraTileRectangle(384);
+            var rect = TileUtilities.CameraTileRectangle(666);
             for(var y = rect.Top; y < rect.Bottom; y++)
             {
                 for(var x = rect.Left; x < rect.Right; x++)
@@ -174,124 +238,14 @@ public class SpringVineRenderer : ModSystem
             PixelationManager.QueueSpritebatchDrawAction(DrawVines, DrawLayer.BehindTiles);
         }
     }
-    public static void RequestSpringVineData()
-    {
-        ModPacket packet = Stellamod.Instance.GetPacket(capacity: 16);
-        packet.Write((byte)MessageType.RequestSpringVineData);
-        packet.Send();
-    }
-    public static void SendSpringVineSync(int requester, int ignore, int x, int y, int width, int height)
-    {
-        Rectangle rect = new Rectangle(x, y, width, height);
-        List<SpringVineData> points = new List<SpringVineData>();
-        foreach (var kvp in SpringVinePoints)
-        {
-            if (rect.Contains(kvp.Key))
-                points.Add(new(kvp.Key, kvp.Value));
-        }
-
-        SendSpringVineSync(requester, ignore, rect, points);
-    }
-
-
-    public static void SendSpringVineSync(int requester, int ignore, Rectangle areaToSend, List<SpringVineData> points)
-    {
-        var packet = Stellamod.Instance.GetPacket();
-        packet.Write((byte)MessageType.SpringVineSync);
-        packet.Write(areaToSend.X);
-        packet.Write(areaToSend.Y);
-        packet.Write(areaToSend.Width);
-        packet.Write(areaToSend.Height);
-        packet.Write(points.Count);
-        foreach (var p in points)
-        {
-            packet.Write((ushort)p.Start.X);
-            packet.Write((ushort)p.Start.Y);
-            packet.Write((ushort)p.End.X);
-            packet.Write((ushort)p.End.Y);
-        }
-        packet.Send(-1);
-    }
-
-    public static void HandleRequestPacket(BinaryReader reader, int whoAmI)
-    {
-        //This should loop over the world, appending points and when it gets to big it cuts it off and goes next
-        List<SpringVineData> points = new();
-        foreach (var wf in SpringVinePoints)
-        {
-            points.Add(new(wf.Key, wf.Value));
-            if (points.Count >= 1500)
-            {
-                SendSpringVineSync(whoAmI, -1, Rectangle.Empty, points);
-                points.Clear();
-            }
-        }
-
-        if (points.Count > 0)
-        {
-            SendSpringVineSync(whoAmI, -1, Rectangle.Empty, points);
-        }
-    }
-
-    public static void ReceiveSpringVineSync(BinaryReader reader, int whoAmI)
-    {
-        int x = reader.ReadInt32();
-        int y = reader.ReadInt32();
-        int width = reader.ReadInt32();
-        int height = reader.ReadInt32();
-
-        Rectangle rect = new Rectangle(x, y, width, height);
-        var pointsToRemove = SpringVinePoints.Keys.Where(x => rect.Contains(x));
-        foreach(var ptr in pointsToRemove)
-        {
-            SpringVinePoints.Remove(ptr);
-        }
-        
-        int count = reader.ReadInt32();
-        List<SpringVineData> points = new();
-        for (int i = 0; i < count; i++)
-        {
-            ushort xPos = reader.ReadUInt16();
-            ushort yPos = reader.ReadUInt16();
-            ushort xPos2 = reader.ReadUInt16();
-            ushort yPos2 = reader.ReadUInt16();
-            SpringVinePoints.Add(new Point(xPos, yPos), new Point(xPos2, yPos2));
-            points.Add(new(new Point(xPos, yPos), new(xPos2, yPos2)));
-        }
-
-        if (Main.netMode == NetmodeID.Server)
-        {
-            // Forward the changes to the other clients
-            SendSpringVineSync(-1, -1, rect, points);
-        }
-    }
-
-    public override void SaveWorldData(TagCompound tag)
-    {
-        base.SaveWorldData(tag);
-        tag["SpringVinePointKeys"] = SpringVinePoints.Keys.ToList();
-        tag["SpringVinePointValues"] = SpringVinePoints.Values.ToList();
-    }
-    
-    public override void LoadWorldData(TagCompound tag)
-    {
-        base.LoadWorldData(tag);
-
-        var keys = tag.Get<List<Point>>("SpringVinePointKeys");
-        var values = tag.Get<List<Point>>("SpringVinePointValues");
-        SpringVinePoints.Clear();
-        for(var i = 0; i < keys.Count; i++)
-        {
-            SpringVinePoints.Add(keys[i], values[i]);
-        }
-    }
 
     Vector2 VineInterpolationFunction(Vector2 start, Vector2 end, float interpolant)
     {
         var perp = (end - start).RotatedBy(MathHelper.PiOver2).SafeNormalize(Vector2.Zero);
         var pos = Vector2.Lerp(start, end, interpolant);
         pos += Vector2.Lerp(Vector2.Zero, perp * 16, EasingFunction.QuadraticBump(interpolant));
-        pos += Vector2.Lerp(Vector2.Zero, perp * 5, ExtraMath.Osc(0f, 1f, speed: 0.4f, offset: interpolant * 2));
+        pos += Vector2.Lerp(Vector2.Zero, perp * 8, ExtraMath.Osc(0f, 1f, speed: 0.4f, offset: interpolant * 2));
+        pos += Vector2.Lerp(-perp * 24, perp * 24, ExtraMath.Osc(0f, 1f, 0, offset: interpolant * 16));
         return pos;
     }
 
@@ -299,7 +253,7 @@ public class SpringVineRenderer : ModSystem
     {
         var root = AssetReferences.Content.Areas.SpringHills.TilesSH.SpringVineRoot.Asset;
         var vine = AssetReferences.Content.Areas.SpringHills.TilesSH.SpringVine.Asset;
-        var height = 14F;
+        var height = 9F;
         foreach(var sv in SpringVinesToRender)
         {
 
@@ -307,14 +261,13 @@ public class SpringVineRenderer : ModSystem
             var worldEnd = sv.End.ToWorldCoordinates();
             var dist = Vector2.Distance(worldStart, worldEnd);
             var steps = dist / height;
-            //  steps += 8;
-
             Random.SetSeed((int)worldEnd.X);
-            for(var s = 0F; s < steps; s++)
+            for(var s = steps; s > 0; s--)
             {
                 var ratio = s / steps;
+                var nextRatio = (s + 1) / steps;
                 var pos = VineInterpolationFunction(worldStart, worldEnd, ratio);
-                var nextPos = VineInterpolationFunction(worldStart, worldEnd, ratio + 0.01f);
+                var nextPos = VineInterpolationFunction(worldStart, worldEnd, nextRatio);
                 var rot = (nextPos - pos).ToRotation();
                 var drawer = SpritebatchDrawer.FromTextureGetLightingColor(vine, pos);
                 drawer.VerticalFrame(Random.Next(0, 10), 10);
@@ -322,7 +275,9 @@ public class SpringVineRenderer : ModSystem
                 drawer.rotation = rot + MathHelper.PiOver2;
 
 
-
+                var distToNextPoint = Vector2.Distance(pos, nextPos);
+                var scaleX = distToNextPoint / height;
+                drawer.scale.X = scaleX;
                 sb.Draw(drawer);
             }
         }
@@ -357,37 +312,13 @@ public class SpringVineRenderer : ModSystem
         }
     }
 
-    public static void QueueRender(int i,  int j)
+    public void QueueRender(int i,  int j)
     {
         Point tile = new(i, j);
-        if (!SpringVinePoints.ContainsKey(tile))
+        if (!SpringVines.Instance.Data.ContainsKey(tile))
             return;
 
-        SpringVinesToRender.Add(new(tile, SpringVinePoints[tile]));
-    }
-
-    public static void KillVine(Point start)
-    {
-        if (!SpringVinePoints.ContainsKey(start))
-            return;
-        SpringVinePoints.Remove(start);
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            SendSpringVineSync(-1, -1, start.X, start.Y, 1, 1);
-    }
-
-    public static void PlaceVine(Point start, Point end)
-    {
-        if (SpringVinePoints.ContainsKey(start))
-        {
-            SpringVinePoints[start] = end;
-        }
-        else
-        {
-            SpringVinePoints.Add(start, end);
-        }
-
-        if (Main.netMode != NetmodeID.SinglePlayer)
-           SendSpringVineSync(-1, -1, start.X, start.Y, 1, 1);
+        SpringVinesToRender.Add(SpringVines.Instance.Data[tile]);
     }
 }
 

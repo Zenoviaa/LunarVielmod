@@ -1,4 +1,5 @@
 ﻿using Stellamod.Content.Areas.Tundra.Abyss;
+using Stellamod.Core.StampSystem;
 using Stellamod.Core.TileOverlaySystem;
 using Stubble.Core.Classes;
 using System.Collections.Generic;
@@ -65,6 +66,10 @@ public static class ExtraDataStructurizer
         {
             root["tileOverlays"] = overlays;
         }
+
+        //Save Stamps
+        StampManager.SerializeToStructure(bottomLeft, topRight, root);
+
         return root;
     }
 
@@ -83,6 +88,8 @@ public static class ExtraDataStructurizer
             Point point = new Point(bottomLeft.X + overlay.x, bottomLeft.Y - overlay.y);
             TileOverlayUtility.PlaceTileOverlay(point.X, point.Y, overlay.overlayType, new() { frame = overlay.overlayFrame });
         }
+
+        StampManager.DeserializeFromStructure(root, bottomLeft);
     }
 
     /// <summary>

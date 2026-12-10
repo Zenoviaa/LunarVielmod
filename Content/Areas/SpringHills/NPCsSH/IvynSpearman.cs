@@ -1,7 +1,8 @@
-﻿using Stellamod.Core;
-using Stellamod.Core.Particles;
+﻿using Stellamod.Content.CommonMaterials;
+using Stellamod.Core;
 using Stellamod.Core.Astar;
 using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Visual.Particles;
@@ -9,6 +10,7 @@ using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 namespace Stellamod.Content.Areas.SpringHills.NPCsSH;
@@ -390,6 +392,13 @@ public class IvynSpearman : ModNPC,
         this.MakeGore("_Gore_Head", NPC.position, NPC.velocity + new Vector2(0, -1));
         this.MakeGore("_Gore_Butt", NPC.position, NPC.velocity + new Vector2(0, 1));
     }
+
+    public override void ModifyNPCLoot(NPCLoot npcLoot)
+    {
+        base.ModifyNPCLoot(npcLoot);
+        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ivythorn>(), minimumDropped: 1, maximumDropped: 3));
+    }
+
 
     public void DrawToRenderTargets()
     {

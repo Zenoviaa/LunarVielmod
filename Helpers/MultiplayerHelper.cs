@@ -1,20 +1,22 @@
-﻿using Stellamod.Core.ClassReworkSystem;
-using Stellamod.Core.DevTools;
-using Stellamod.Core.DialogueTowning;
-using Stellamod.Core.DungeonGeneration;
-using Stellamod.Core.GooberDialogue;
-using Stellamod.Core.Players;
-using Stellamod.Core.StaminaSystem;
-using Stellamod.Core.WaypointSystem;
-using Stellamod.Content.Areas.Collosseum.Event.Common;
+﻿using Stellamod.Content.Areas.Collosseum.Event.Common;
 using Stellamod.Content.Areas.Fable.WeaponsFB;
+using Stellamod.Content.Areas.SpringHills.TilesSH;
 using Stellamod.Content.Areas.Tundra.Abyss;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.Special.DeadRomancesExcalibur;
+using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.DevTools;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.DungeonGeneration;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Core.PlayerLevelingSystem;
+using Stellamod.Core.Players;
 using Stellamod.Core.RibbonSystem;
+using Stellamod.Core.StaminaSystem;
+using Stellamod.Core.StampSystem;
 using Stellamod.Core.TileOverlaySystem;
+using Stellamod.Core.WaypointSystem;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.Items;
 using Stellamod.NPCs.Bosses.IrradiaNHavoc.Irradia;
@@ -28,7 +30,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Stellamod.Content.Areas.SpringHills.TilesSH;
 
 namespace Stellamod;
 
@@ -83,11 +84,11 @@ public static class MultiplayerHelper
         byte player;
         switch (id)
         {
-            case MessageType.SpringVineSync:
-                SpringVineRenderer.ReceiveSpringVineSync(reader, whoAmI);
+            case MessageType.StampSync:
+                StampManager.ReceiveSync(reader, whoAmI);
                 break;
-            case MessageType.RequestSpringVineData:
-                SpringVineRenderer.HandleRequestPacket(reader, whoAmI);
+            case MessageType.RequestStampData:
+                StampManager.HandleRequestPacket(reader, whoAmI);
                 break;
             case MessageType.MushroomSync:
                 DarkspaceStalks.ReceiveMushroomSync(reader, whoAmI);
