@@ -7,7 +7,7 @@ using Terraria;
 
 namespace Stellamod.Core.DialogueTowning;
 
-public struct ZuiDialogueStyle : IBoxStyle
+public record struct ZuiDialogueStyle : IBoxStyle
 {
     private Color SunLineColor
     {

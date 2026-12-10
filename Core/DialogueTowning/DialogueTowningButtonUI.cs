@@ -88,12 +88,13 @@ namespace Stellamod.Core.DialogueTowning
             {
                 Main.LocalPlayer.mouseInterface = true;
             }
-            Height.Pixels = 42;
+
             var terrariaYellow = new Color(255, 230, 71);
             var textColor = Color.Lerp(Color.White, terrariaYellow, _realHoverAlpha);
             CalculatedStyle dimensions = GetDimensions();
             Rectangle rect = dimensions.ToRectangle();
             rect.Y += 8;
+
 
             rect = rect.CenterPad((int)(16 * _realHoverAlpha));
             //Daraw the background for the button
@@ -123,6 +124,14 @@ namespace Stellamod.Core.DialogueTowning
                 nameTagDrawer.color *= 0.5f;
                 spriteBatch.Draw(nameTagDrawer);
             }
+
+            if(talkingParameters.profile.boxStyle is IButtonStyle buttonStyle)
+            {
+
+             //   drawRect = drawRect.CenterPad(-16, -4);
+                buttonStyle.RenderButton(new(spriteBatch, nameTagDrawer));
+            }
+
             var nameTagOutlineDrawer = nameTagDrawer;
             nameTagOutlineDrawer.texture = AssetReferences.Content.GooberPortraits.NameTagOutline.Asset.Value;
             nameTagOutlineDrawer.color = Color.Lerp(Color.White, terrariaYellow, _realHoverAlpha) * _spriteAlpha;
@@ -141,22 +150,6 @@ namespace Stellamod.Core.DialogueTowning
 
 
             TextHelper.DrawStringIndividually(FontAssets.DeathText.Value, spriteBatch, snippets);
-            /*
-            Color drawColor = Color.White.MultiplyRGB(Color.DarkGray);
-            drawColor *= 0.2f;
-            if (IsMouseHovering)
-            {
-                float progress = _timer / 0.12f;
-                Color colorToMultiplyBy = Color.Lerp(Color.White, Color.LightGoldenrodYellow, progress);
-                drawColor = drawColor.MultiplyRGB(colorToMultiplyBy);
-            }
-            CalculatedStyle dimensions = GetDimensions();
-            Point point = new Point((int)dimensions.X, (int)dimensions.Y);
-            Texture2D textureToDraw = ModContent.Request<Texture2D>($"{DialogueTowningUISystem.RootTexturePath}DialogueBoxButton").Value;
-
-
-            spriteBatch.Draw(textureToDraw, point.ToVector2(), null,
-                drawColor * _spriteAlpha, 0f, Vector2.Zero, 0.5f, SpriteEffects.None, 0f);*/
         }
     }
 }

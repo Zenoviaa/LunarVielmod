@@ -3,7 +3,9 @@ using Terraria;
 
 namespace Stellamod.Core.DialogueTowning;
 
-public struct WitchTownDialogueStyle : IBoxStyle
+public record struct WitchTownDialogueStyle : 
+    IBoxStyle, 
+    IButtonStyle
 {
     public void Update()
     {
@@ -70,5 +72,20 @@ public struct WitchTownDialogueStyle : IBoxStyle
             spriteBatch.Draw(drawer);
 
         }
+    }
+
+    public void RenderButton(DialogueButtonDrawParameters buttonDrawParameters)
+    {
+        var drawer = buttonDrawParameters.NameTagDrawer;
+
+        var size = AssetReferences.Assets.Textures.UI.Dialogue.WitchTownButtonBackground.Asset.Value.Size();
+        var diff = drawer.Size / size;
+
+        drawer.texture = AssetReferences.Assets.Textures.UI.Dialogue.WitchTownButtonBackground.Asset.Value;
+        drawer.CenterOrigin();
+        drawer.color = Color.DarkGray;
+        drawer.scale *= diff;
+        buttonDrawParameters.SpriteBatch.Draw(drawer);
+        //throw new System.NotImplementedException();
     }
 }
