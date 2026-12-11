@@ -1,5 +1,4 @@
-﻿using ReLogic.Content;
-using Stellamod.Helpers;
+﻿using Stellamod.Content.Areas.Tundra.MoonspiralTower;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
@@ -13,7 +12,7 @@ public class CathediteTile : ModTile
         Main.tileSolid[Type] = true;
         Main.tileMergeDirt[Type] = true;
         Main.tileBlockLight[Type] = true;
-        RegisterItemDrop(ModContent.ItemType<Items.Placeable.Cathedral.CathediteBlock>());
+        RegisterItemDrop(ModContent.ItemType<CathediteBlock>());
         DustType = Main.rand.Next(110, 113);
 
         MineResist = 2f;

@@ -1,6 +1,6 @@
-﻿using Stellamod.Content.Dusts;
+﻿using Stellamod.Content.Areas.Tundra.MoonspiralTower;
+using Stellamod.Content.Dusts;
 using Stellamod.Items.Consumables;
-using Stellamod.Items.Placeable.Cathedral;
 using System;
 using Terraria;
 using Terraria.GameContent.ObjectInteractions;

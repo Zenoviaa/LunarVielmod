@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.Xna.Framework;
+using Stellamod.Content.Areas.Tundra.MoonspiralTower;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -17,7 +18,7 @@ namespace Stellamod.Tiles
 
             MineResist = 2f;
             MinPick = 225;
-            RegisterItemDrop(ModContent.ItemType<Items.Placeable.Cathedral.CathediteGrassBlock>());
+            RegisterItemDrop(ModContent.ItemType<CathediteGrassBlock>());
             AddMapEntry(new Color(7, 26, 2));
 
             // TODO: implement

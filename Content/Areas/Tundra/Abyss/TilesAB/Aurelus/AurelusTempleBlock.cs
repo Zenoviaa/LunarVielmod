@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
-using Stellamod.Items.Placeable.Cathedral;
+using Stellamod.Content.Areas.Tundra.MoonspiralTower;
+using Stellamod.Content.Areas.Tundra.MoonspiralTower.TilesMT;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
