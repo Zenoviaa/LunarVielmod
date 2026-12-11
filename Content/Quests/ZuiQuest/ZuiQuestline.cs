@@ -1,12 +1,11 @@
-﻿using Stellamod.Core.DialogueTowning;
+﻿using Stellamod.Content.CommonMaterials;
+using Stellamod.Content.Vanity;
+using Stellamod.Core.BossTracking;
+using Stellamod.Core.DialogueTowning;
 using Stellamod.Core.QuestSystem;
-using Stellamod.Content.CommonMaterials;
-using Stellamod.Content.Vanity.Witchen;
-using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Items.Accessories;
 using Stellamod.Items.Consumables;
-using Stellamod.Items.Special;
 using Stellamod.Items.Weapons.Ranged;
 using Stellamod.Items.Weapons.Summon;
 using Stellamod.Items.Weapons.Thrown;
@@ -15,7 +14,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Quests.ZuiQuest;
 
@@ -54,7 +52,7 @@ public class CraftAtCauldron : ZuiQuest
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-       // AddReward(ModContent.ItemType<AnotherRock>(), 1);
+        // AddReward(ModContent.ItemType<AnotherRock>(), 1);
         IsAutoQuest = true;
     }
 
@@ -223,7 +221,7 @@ public class GetVoidalPassageway : ZuiQuest
     public override bool CheckCompletion(Player player)
     {
         return true;
-     //   return player.HasItem(ModContent.ItemType<VoidalPassageway>());
+        //   return player.HasItem(ModContent.ItemType<VoidalPassageway>());
     }
 }
 
@@ -282,7 +280,7 @@ public class KillEreshkigal : ZuiQuest
     }
 
     public override bool CheckCompletion(Player player)
-    {           
+    {
         //TODO:
         return false;
     }

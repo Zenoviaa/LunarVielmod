@@ -1,29 +1,22 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.DialogueTowning;
-using Stellamod.Core.GooberDialogue;
-using Stellamod.Content.Areas.Shop.AccShop;
 using Stellamod.Content.Areas.Tundra.Abyss.AccAB;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 using Stellamod.Content.Dialogue;
-using Stellamod.Content.Vanity.RedFeatherHat;
-using Stellamod.Content.Vanity.VerliaHat;
-using Stellamod.Core;
-using Stellamod.Core.DialogueSystem;
+using Stellamod.Content.Vanity;
+using Stellamod.Core.BossTracking;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Core.Particles;
 using Stellamod.Core.TriggersSystem.Triggers;
-using Stellamod.Items.Insources;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
 
@@ -81,7 +74,7 @@ public class VerliaIdle : VeilTownNPC,
             shop = "Shop";
         }
     }
-    
+
 
 
     public override void FindFrame(int frameHeight)
@@ -116,7 +109,7 @@ public class VerliaIdle : VeilTownNPC,
     {
         base.OpenTownDialogue(ref talkingParameters, buttons);
         talkingParameters.profile = GooberDialoguePresets.Verlia;
-        
+
         //Set buttons
         buttons.Add(new Tuple<string, Action>("Talk", Talk));
         buttons.Add(new Tuple<string, Action>("Shop", OpenShop));
@@ -137,8 +130,8 @@ public class VerliaIdle : VeilTownNPC,
         CutsceneHandler.SpeakerNPCs[0] = NPC.whoAmI;
         CutsceneHandler.Play<VerliaKillingCutscene>();
         CloseTownDialogue();
-     //   DialogueSystemV2 dialogueSystem = ModContent.GetInstance<DialogueSystemV2>();
-     //   dialogueSystem.StartDialogueSequence(ModContent.GetInstance<VerliaKillDialogue>());
+        //   DialogueSystemV2 dialogueSystem = ModContent.GetInstance<DialogueSystemV2>();
+        //   dialogueSystem.StartDialogueSequence(ModContent.GetInstance<VerliaKillDialogue>());
     }
 
     public override void AI()
@@ -161,14 +154,14 @@ public class VerliaIdle : VeilTownNPC,
             }
         }
 
-        if(Timer == 120)
+        if (Timer == 120)
         {
             if (MultiplayerHelper.IsHost && !GameFlags.IsCleared(GameFlag.VerliaAwakeningCutscene))
             {
                 //Start free cutscene
                 CutsceneHandler.SpeakerNPCs[0] = NPC.whoAmI;
                 CutsceneHandler.Play<VerliaAwakeningCutscene>();
-  
+
             }
         }
 
@@ -200,7 +193,7 @@ public class VerliaIdle : VeilTownNPC,
         npcShop.Register();
 
     }
-    */ 
+    */
     /*
     void AddListShop()
     {
@@ -281,10 +274,10 @@ public class VerliaIdle : VeilTownNPC,
         {
             shopCustomPrice = 2,
             shopSpecialCurrency = Stellamod.MedalCurrencyID
-        }); 
+        });
         npcShop.Register();
     }
-    
+
 
     public bool CanSpawn()
     {

@@ -1,11 +1,11 @@
-﻿using Stellamod.Core.DialogueTowning;
-using Stellamod.Core.GooberDialogue;
-using Stellamod.Core.QuestSystem;
-using Stellamod.Content.Areas.SpringHills.WeaponsSH;
+﻿using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Content.Areas.Tundra.Snow.AccsSN;
 using Stellamod.Content.Dialogue;
 using Stellamod.Content.Quests.ZuiQuest;
-using Stellamod.Content.Vanity.Witchen;
+using Stellamod.Content.Vanity;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
+using Stellamod.Core.QuestSystem;
 using Stellamod.Items.Armors.Vanity.Nyxia;
 using Stellamod.Items.Armors.Vanity.Solarian;
 using Stellamod.Items.Weapons.Ranged;

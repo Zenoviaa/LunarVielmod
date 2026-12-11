@@ -1,6 +1,5 @@
 ﻿using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
-using Stellamod.Content.Vanity.Illurian;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -61,12 +60,6 @@ namespace Stellamod.NPCs.Illuria
 
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-
-            npcLoot.Add(ItemDropRule.OneFromOptions(2,
-            ModContent.ItemType<IllurianWarriorChestplate>(),
-            ModContent.ItemType<IllurianWarriorGreaves>(),
-            ModContent.ItemType<IllurianWarriorHelm>()
-            ));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<IllurineScale>(), minimumDropped: 1, maximumDropped: 2));
         }
 

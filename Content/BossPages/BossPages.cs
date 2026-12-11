@@ -1,5 +1,4 @@
-﻿using Stellamod.Core.BossBannerSystem;
-using Stellamod.Content.Areas.Cinderspark.BossesCS.Skullrunner;
+﻿using Stellamod.Content.Areas.Cinderspark.BossesCS.Skullrunner;
 using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia;
 using Stellamod.Content.Areas.Collosseum.BossesCL.EliteCommander;
 using Stellamod.Content.Areas.Collosseum.BossesCL.Gustbeak;
@@ -36,12 +35,13 @@ using Stellamod.Content.Armors.Stone;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Currencies;
 using Stellamod.Content.Relics;
-using Stellamod.Content.Vanity.IllurianGeneralHat;
+using Stellamod.Content.Vanity;
+using Stellamod.Core.BossBannerSystem;
+using Stellamod.Core.BossTracking;
 using Stellamod.Items.Accessories.Wings;
 using Stellamod.Items.Consumables;
 using Stellamod.Items.Insources;
 using Terraria.ModLoader;
-using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.BossPages
 {
@@ -97,7 +97,7 @@ namespace Stellamod.Content.BossPages
             AddMasterModeReward<DaedusRelicItem>();
         }
     }
-    
+
     public class BunnyStormPage : BossPage
     {
         public override void SetStaticDefaults()
@@ -434,7 +434,7 @@ namespace Stellamod.Content.BossPages
             AddReward<DeadEye>();
             AddReward<DragonShard>(2);
             AddReward<RuinMedal>(10);
-        
+
             AddMasterModeReward<DescendingTwinsRelicItem>(stack: 1);
             AddMasterModeReward<GlisteningPearl>(5);
             AddMasterModeReward<DragonShard>(1);

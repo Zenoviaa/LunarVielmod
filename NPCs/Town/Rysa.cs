@@ -1,7 +1,7 @@
-﻿using Stellamod.Core.DialogueTowning;
+﻿using Stellamod.Content.Dialogue;
+using Stellamod.Content.Vanity;
+using Stellamod.Core.DialogueTowning;
 using Stellamod.Core.GooberDialogue;
-using Stellamod.Content.Dialogue;
-using Stellamod.Content.Vanity.AcademyOutfit;
 using System;
 using System.Collections.Generic;
 using Terraria;
