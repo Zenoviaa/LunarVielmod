@@ -1645,6 +1645,43 @@ public partial class StellaWorld : ModSystem
         //Actually, it should be safe to just replace solid tiles, the colosseum doesn't exist yet
         int maxDesertDepth = 150;
         float steps = newDesertRight - newDesertLeft;
+
+        var desertSlopStart = newDesertRight - 200;
+        var desertSlopEnd = newDesertRight;
+        var desertSlopUp = 30;
+
+        var desertSlopSize = (float)(desertSlopEnd - desertSlopStart);
+        for(var dx = desertSlopStart; dx < desertSlopEnd; dx++)
+        {
+            var ratio = (float)(dx - desertSlopStart) / desertSlopSize;
+            var heightAtPosition = MathHelper.Lerp(0, desertSlopUp, EasingFunction.InOutSine(ratio));
+
+            int startY = (int)(Main.worldSurface - 100);
+            for (int k = 0; k < 300; k++)
+            {
+                if (!WorldGen.SolidTile(dx, startY))
+                {
+                    startY++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            //Place along the slop
+            for (var h = 0; h < heightAtPosition; h++)
+            {
+                var tile = Main.tile[dx, startY - h];
+                tile.ClearTile();
+                tile.HasTile = true;
+                tile.TileType = TileID.Sand;
+                tile.TileFrameX = -1;
+                tile.TileFrameY = -1;
+            }
+        }
+
+
         for (int dx = newDesertLeft; dx < newDesertRight; dx++)
         {
             float marker = (dx - newDesertLeft);
@@ -1673,12 +1710,44 @@ public partial class StellaWorld : ModSystem
             {
                 if (WorldGen.SolidTile(tileX, dy))
                 {
-                    WorldGen.PlaceTile(tileX, dy, TileID.Sand);
+                    Tile tile = Main.tile[tileX, dy];
+                    tile.HasTile = true;
+                    tile.TileType = TileID.Sand;
+                    tile.TileFrameX = -1;
+                    tile.TileFrameY = -1;
                 }
 
-                WorldGen.TileRunner(tileX, dy, 3, 10, TileID.Sand);
+                for(var k = 0; k < 2; k++)
+                {
+                    WorldGen.TileRunner(tileX, dy, 3, 24, TileID.Sand);
+                }   
             }
         }
+
+        var numSpikes = 20;
+        for (var d = 0; d < numSpikes; d++)
+        {
+            var rand = genRand.NextFloat(0.5f, 1f);
+            var dx = (int)MathHelper.Lerp(desertSlopStart, desertSlopEnd, rand);
+            var heightAtPosition = MathHelper.Lerp(0, desertSlopUp, EasingFunction.InOutSine(rand));
+
+            int startY = (int)(Main.worldSurface - 100);
+            for (int k = 0; k < 300; k++)
+            {
+                if (!WorldGen.SolidTile(dx, startY))
+                {
+                    startY++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            Point spike = new(dx, startY);
+            VeilGen.PlaceSpike(spike, TileID.Stone);
+        }
+
     }
 
     private void WorldGenMarsh(GenerationProgress progress, GameConfiguration configuration)
@@ -2268,8 +2337,9 @@ public partial class StellaWorld : ModSystem
         RandomlyPlaceStructureInSurfaceDesert("Structures/DesertOrgan");
         RandomlyPlaceStructureInSurfaceDesert("Structures/DesertEresh");
 
-        int newDesertLeft = GenVars.desertHiveLeft - Desert_Padding;
-        int newDesertRight = GenVars.desertHiveRight + Desert_Padding;
+        int desertPadding = 100;
+        int newDesertLeft = GenVars.desertHiveLeft - desertPadding;
+        int newDesertRight = GenVars.desertHiveRight + desertPadding;
 
         //Place Houses
         int numHouses = genRand.Next(12, 15);

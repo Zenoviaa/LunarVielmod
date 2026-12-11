@@ -1,11 +1,23 @@
-﻿using Stellamod.Content.Areas.SpringHills.TilesSH;
+﻿using ReLogic.Utilities;
+using Stellamod.Content.Areas.SpringHills.TilesSH;
 using Terraria;
 using Terraria.ID;
+using Terraria.WorldBuilding;
 
 namespace Stellamod.WorldG;
 
 public partial class VeilGen
 {
+    public static void PlaceSpike(Point tilePoint, int tileType)
+    {
+        Vector2 startPoint = new Vector2(tilePoint.X, tilePoint.Y);
+        Vector2D endPoint = new Vector2D(WorldGen.genRand.Next(-10, 10), WorldGen.genRand.Next(-20, -8));
+        WorldUtils.Gen(startPoint.ToPoint(), new Shapes.Tail(10, endPoint), Actions.Chain(new GenAction[]
+        {
+            new Actions.SetTile((ushort)tileType),
+        }));
+    }
+
     /// <summary>
     /// Clears regular trees in the specified area, we're skipping the grow trees pass, but I'm not sure how many are part of structures
     /// </summary>
