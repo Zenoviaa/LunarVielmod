@@ -247,6 +247,9 @@ public partial class StellaWorld : ModSystem
     {
         PassWriter passWriter = new PassWriter(tasks);
         passWriter.DisablePass("Traps");
+        passWriter.DisablePass("Planting Trees");
+        passWriter.SetInsertionIndex("Planting Trees");
+        passWriter.NextPass(new PassLegacy("New Forest Trees", PlantNewTrees));
         // passWriter.DisablePass("Grass");
 
         passWriter.SetInsertionIndex("Ocean Sand");
@@ -2917,8 +2920,11 @@ public partial class StellaWorld : ModSystem
         int fluff = 10;
         int startFloweringY = (int)(Main.worldSurface - 25);
         int startGrassingY = startFloweringY - 600;
+        var size = (double)(Main.maxTilesX - fluff);
+      
         for (int x = fluff; x < Main.maxTilesX - fluff; x++)
         {
+            progress.Set((double)(x - fluff) / size);
             for (int y = startGrassingY; y < (int)Main.worldSurface + 600; y++)
             {
                 Tile tile = Main.tile[x, y];
@@ -2930,7 +2936,9 @@ public partial class StellaWorld : ModSystem
                 if ((tile.TileType == TileID.Dirt || tile.TileType == TileID.Stone || tile.TileType == TileID.Grass))
                 {
                     tile.TileType = TileID.Grass;
-                    VeilGen.WallWalker(x, y, genRand.Next(2, 6) * 3, WallID.FlowerUnsafe, 3);
+                    VeilGen.WallWalker(x, y, genRand.Next(6, 18), WallID.FlowerUnsafe, 3);
+                    if(genRand.NextBool(2))
+                        VeilGen.WallWalker(x, y, genRand.Next(6, 18), WallID.LivingLeaf, 3);
                 }
             }
         }
@@ -3681,8 +3689,14 @@ public partial class StellaWorld : ModSystem
         }
 
         FableFarEdgeLocation = fableFalloffEnd;
-
     }
+
+    public void PlantNewTrees(GenerationProgress progress, GameConfiguration configuration)
+    {
+        progress.Message = "Planting Oak Trees";
+        VeilGen.GrowNewTrees();
+    }
+
     public void WorldGenFabiliaRuin(GenerationProgress progress, GameConfiguration configuration)
     {
         progress.Message = "Daedus is Reading Books...";

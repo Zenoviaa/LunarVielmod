@@ -180,7 +180,7 @@ public partial class VeilGen
     {
         //Walker algorithm looks spiky
         //I want it to look blobby hmm
-        VeilGen.Walker(x, y, WorldGen.genRand.Next(50, 90), tileType, maxDist: 3);
+        VeilGen.Walker(x, y, WorldGen.genRand.Next(66, 110), tileType, maxDist: 2);
     }
 
     public static void Walker(int x, int y, int steps, int tileType, int maxDist)
