@@ -37,9 +37,4 @@
 	</ItemGroup>
 
 
-	<ItemGroup>
-	  <Folder Include="Content\Areas\SpringHills\VanitiesSH\" />
-	</ItemGroup>
-
-
 </Project>
