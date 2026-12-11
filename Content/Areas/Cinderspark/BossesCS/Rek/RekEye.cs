@@ -1,29 +1,20 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.EyeProjectiles;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
 using Stellamod.Core.CameraHelpers;
-using Stellamod.Core.InverseKinematics;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Visual.Particles;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.Animations;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 
@@ -136,7 +127,7 @@ public class RekEye : ModNPC
         NPC.npcSlots = 10f;
         NPC.aiStyle = -1;
     }
-    
+
     public override bool CanHitPlayer(Player target, ref int cooldownSlot)
     {
         return base.CanHitPlayer(target, ref cooldownSlot) && _contactDamage;
@@ -146,7 +137,7 @@ public class RekEye : ModNPC
     {
         base.FindFrame(frameHeight);
         NPC.frameCounter += 0.5f;
-        if(NPC.frameCounter >= 1f)
+        if (NPC.frameCounter >= 1f)
         {
             _frame++;
             NPC.frameCounter = 0;
@@ -181,7 +172,7 @@ public class RekEye : ModNPC
     public override void AI()
     {
         base.AI();
- 
+
         if (!NPC.HasValidTarget)
         {
             NPC.TargetClosest();
@@ -270,7 +261,7 @@ public class RekEye : ModNPC
     private void AI_Return()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _startPosition = NPC.Center;
             _pointToMoveToward = Parent.Center;
@@ -283,7 +274,7 @@ public class RekEye : ModNPC
         Vector2 vel = pointToMoveTowards - NPC.Center;
         Vector2 easedVelocity = Vector2.Lerp(_initialVelocity, vel, EasingFunction.InOutSine(Timer / 30f));
         NPC.velocity = easedVelocity;
-        if(Timer >= time)
+        if (Timer >= time)
         {
             CreateSpawnEffect();
             CreateFirebreathChargeEffect(NPC.Center);
@@ -300,13 +291,13 @@ public class RekEye : ModNPC
     private void AI_Spawn()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             CreateSpawnEffect();
             _myRemainingLifeTime = 2500;
         }
 
-        if(Timer >= 60)
+        if (Timer >= 60)
         {
             SwitchState(AIState.Idle);
         }
@@ -345,17 +336,17 @@ public class RekEye : ModNPC
                         _initialVelocity = NPC.velocity;
                     }
                     LookAtPlayer();
-              //      _pointToMoveToward = _pointToMoveToward.RotatedBy(0.03f, MyTarget.Center);
+                    //      _pointToMoveToward = _pointToMoveToward.RotatedBy(0.03f, MyTarget.Center);
                     float ratio = Timer / Fireball_Prep_Time;
                     float ease = EasingFunction.InOutQuad(ratio);
                     float ease2 = Timer / (Fireball_Prep_Time * 0.5f);
                     ease2 = EasingFunction.InOutSine(ease2);
                     Vector2 posToMoveTo = Vector2.Lerp(_startPosition, _pointToMoveToward, ease);
-                   // posToMoveTo = Vector2.Lerp(posToMoveTo, MyTarget.Center, ease * 0.75f);
+                    // posToMoveTo = Vector2.Lerp(posToMoveTo, MyTarget.Center, ease * 0.75f);
                     Vector2 vel = posToMoveTo - NPC.Center;
                     Vector2 easedVelocity = Vector2.Lerp(_initialVelocity, vel, ease2);
                     NPC.velocity = easedVelocity;
-                    if(Timer >= Fireball_Prep_Time)
+                    if (Timer >= Fireball_Prep_Time)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -388,7 +379,7 @@ public class RekEye : ModNPC
                         fx.Scale *= 0.5f;
                     }
 
-                    if(Timer >= 60)
+                    if (Timer >= 60)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -402,7 +393,7 @@ public class RekEye : ModNPC
                     {
                         NPC.TargetClosest();
                     }
-                    if(Timer == 14)
+                    if (Timer == 14)
                     {
                         CreateFirebreathChargeEffect(NPC.Center);
                     }
@@ -411,7 +402,7 @@ public class RekEye : ModNPC
                     NPC.velocity *= 0.91f;
 
                     float dist = Vector2.Distance(NPC.Center, MyTarget.Center);
-                    if(Timer < 25)
+                    if (Timer < 25)
                     {
                         NPC.velocity -= (MyTarget.Center - NPC.Center).SafeNormalize(Vector2.Zero) * 0.85F;
                     }
@@ -439,7 +430,7 @@ public class RekEye : ModNPC
                         }
 
                         _fireballAttackCount++;
-                        if(_fireballAttackCount >= 3)
+                        if (_fireballAttackCount >= 3)
                         {
                             Timer = 0;
                             AttackCycle++;
@@ -450,7 +441,7 @@ public class RekEye : ModNPC
             case 3:
                 {
                     NPC.velocity *= 0.94f;
-                    if(Timer >= Fireball_End_Time)
+                    if (Timer >= Fireball_End_Time)
                     {
                         SwitchState(AIState.Idle);
                     }
@@ -489,7 +480,7 @@ public class RekEye : ModNPC
         SoundEngine.PlaySound(sound2, position);
 
         FXUtil.ShakeCamera(position, 1024, 8);
-        for (float f = 0; f <8; f++)
+        for (float f = 0; f < 8; f++)
         {
             Vector2 vel = _eyeOffset;
             vel = vel.SafeNormalize(Vector2.Zero);
@@ -565,7 +556,7 @@ public class RekEye : ModNPC
                     NPC.velocity += ((MyTarget.Center + new Vector2(0, -128)) - NPC.Center).SafeNormalize(Vector2.Zero) * 0.5f;
                     NPC.velocity = NPC.velocity.RotatedBy(0.05f);
                     NPC.rotation *= 0.94f;
-                    if(Timer % 60 == 0)
+                    if (Timer % 60 == 0)
                     {
                         CreateFirebreathChargeEffect(NPC.Center);
                     }
@@ -604,7 +595,7 @@ public class RekEye : ModNPC
                             firer.New();
                         }
                     }
-                    if(Timer >= 100f)
+                    if (Timer >= 100f)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -696,7 +687,7 @@ public class RekEye : ModNPC
                     {
                         if (NPC.velocity.Y < 0)
                             NPC.velocity.Y += 0.15f;
-                        else if(NPC.velocity.Y < 15)
+                        else if (NPC.velocity.Y < 15)
                             NPC.velocity.Y += 1.5f;
                     }
 
@@ -779,7 +770,7 @@ public class RekEye : ModNPC
 
             case 3:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         var lavaSound = AssetReferences.Assets.Sounds.Rek.EyeInTheLava.Asset with { PitchVariance = 0.5f };
                         SoundEngine.PlaySound(lavaSound);
@@ -804,7 +795,7 @@ public class RekEye : ModNPC
                             firer.velocity = firer.velocity.RotatedBy(0.05f);
                             firer.New();
 
-                            for(int i = 0; i < 7; i++)
+                            for (int i = 0; i < 7; i++)
                             {
                                 ProjFirer lilFirer = ProjFirer.From<BigVulcanFireball>(NPC);
                                 lilFirer.damage = Fireball_Damage;
@@ -819,7 +810,7 @@ public class RekEye : ModNPC
                     FXUtil.ApplyContrast(MathHelper.Lerp(0.5f, 0f, Timer / 30f));
                     NPC.velocity *= 0.94f;
                     NPC.velocity = NPC.velocity.RotatedBy(0.05f);
-                    if(Timer >= Fireball_End_Time)
+                    if (Timer >= Fireball_End_Time)
                     {
                         SwitchState(AIState.Idle);
                     }

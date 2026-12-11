@@ -1,16 +1,12 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Shaders.MagicTrails;
+﻿using Stellamod.Assets;
 using Stellamod.Content.Areas.SpringHills.BossesSH.Minerva.Projectiles;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
-using Stellamod.Core;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
-using Stellamod.Content.Gores;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Visual.Particles;
 using System.IO;
 using Terraria;
@@ -369,7 +365,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
             if (NPC.velocity.Y < 0)
                 NPC.velocity.Y *= 0.8f;
             NPC.noGravity = false;
-            if(Timer >= 100)
+            if (Timer >= 100)
             {
                 NPC.active = false;
             }
@@ -379,14 +375,14 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
         {
             Timer++;
             _animation = AnimationState.Stunned;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 NPC.velocity.Y = -5;
                 SoundStyle death = AssetRegistry.Sounds.Minerva.MinervaDeath;
                 SoundEngine.PlaySound(death, NPC.position);
             }
 
-            if(Timer < 60)
+            if (Timer < 60)
                 CameraTargetSystem.AddTarget(NPC.Center);
             NPC.rotation += NPC.direction * 0.05f;
             NPC.noTileCollide = true;
@@ -412,7 +408,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
             if (Timer >= 130)
             {
                 FXUtil.ShakeCamera(NPC.position, 1024, 12);
-                var p =FXUtil.GlowCircleBoom(NPC.Center, Color.Green, Color.GreenYellow, Color.DarkGreen);
+                var p = FXUtil.GlowCircleBoom(NPC.Center, Color.Green, Color.GreenYellow, Color.DarkGreen);
                 p.Scale *= 2f;
                 var p2 = FXUtil.GlowCircleBoom(NPC.Center, Color.Green, Color.GreenYellow, Color.DarkGreen);
                 p2.Scale *= 1.2f;
@@ -458,7 +454,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
                 SoundEngine.PlaySound(stunned, NPC.position);
                 FXUtil.ShakeCamera(NPC.position, 1024, 4);
             }
-        
+
             _animation = AnimationState.Stunned;
             _haloColor = Color.Lerp(_haloColor, Color.Goldenrod, 0.1f);
             TargetOutlineColor = Color.Transparent;
@@ -466,7 +462,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
             NPC.velocity.X *= 0.9f;
             if (Timer >= 240)
             {
-            
+
                 SwitchState(AIState.Idle);
             }
         }
@@ -484,11 +480,11 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
             _afterImageTime *= 0.9f;
             _animation = AnimationState.IdleDance;
             TargetOutlineColor = Color.Transparent;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 NPC.TargetClosest();
             }
-        
+
             if (NPC.HasValidTarget)
             {
                 NPC.spriteDirection = -NPC.direction;
@@ -1263,7 +1259,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
                 Vector2 oldDrawPos = oldPos - screenPos;
 
                 float f = i;
-                float interpolant = f / (float)NPC.oldPos.Length;
+                float interpolant = f / NPC.oldPos.Length;
                 Color fadeColor = Color.Lerp(Color.White, Color.Transparent, interpolant);
                 fadeColor *= _afterImageTime;
                 oldDrawPos += NPC.Size / 2f;
@@ -1287,7 +1283,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             base.PostDraw(spriteBatch, screenPos, drawColor);
-            if(State == AIState.Stunned)
+            if (State == AIState.Stunned)
             {
                 DrawHelper.DrawHalo(NPC.Center - new Vector2(0, 54), _haloColor, 3);
             }

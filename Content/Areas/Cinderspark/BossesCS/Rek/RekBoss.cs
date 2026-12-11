@@ -13,6 +13,7 @@ using Terraria.Graphics.Effects;
 using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 

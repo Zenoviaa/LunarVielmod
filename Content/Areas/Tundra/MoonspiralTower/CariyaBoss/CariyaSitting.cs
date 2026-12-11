@@ -7,13 +7,13 @@ using Stellamod.Core.DialogueSystem;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.TriggersSystem.Triggers;
 using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.CariyaBoss;
 

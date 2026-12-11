@@ -1,14 +1,9 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Projectiles.IgniterExplosions;
 using Terraria;
 using Terraria.Audio;
@@ -26,7 +21,7 @@ namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.STARBOMBER.Projectiles
             get
             {
                 _laserPoints ??= new Vector2[64];
-                for(int  i = 0; i < _laserPoints.Length; i++)
+                for (int i = 0; i < _laserPoints.Length; i++)
                 {
                     float f = i;
                     float numPoints = _laserPoints.Length;
@@ -134,7 +129,7 @@ namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.STARBOMBER.Projectiles
         {
             base.AI();
             Timer++;
-            if(Timer >= 30)
+            if (Timer >= 30)
             {
                 Projectile.hostile = false;
             }
@@ -160,7 +155,7 @@ namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.STARBOMBER.Projectiles
 
                 ShakeScreenPosition.Shake = 3;
                 SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, explosionCenter);
-    
+
 
                 SoundStyle morrowExp = new SoundStyle($"Stellamod/Assets/Sounds/MorrowExp");
                 morrowExp.PitchVariance = 0.3f;
@@ -223,8 +218,8 @@ namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.STARBOMBER.Projectiles
                     Dust.NewDustPerfect(explosionCenter, ModContent.DustType<TSmokeDust>(), (Vector2.One * Main.rand.Next(1, 5)).RotatedByRandom(19.0), 0, Color.DarkGray, 1f).noGravity = true;
                 }
             }
-         
-      
+
+
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
@@ -235,7 +230,7 @@ namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.STARBOMBER.Projectiles
         {
             return false;
         }
-        
+
 
         private Color ColorFunction(float completionRatio)
         {

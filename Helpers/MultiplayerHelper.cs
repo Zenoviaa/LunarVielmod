@@ -5,6 +5,7 @@ using Stellamod.Content.Areas.Tundra.Abyss;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.Special.DeadRomancesExcalibur;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.ClassReworkSystem;
 using Stellamod.Core.DevTools;
 using Stellamod.Core.DialogueTowning;

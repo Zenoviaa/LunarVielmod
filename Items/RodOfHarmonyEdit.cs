@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 
 namespace Stellamod.Items
 {
-    public class ShimmerEdit : ModSystem
+    public class RodOfHarmonyEdit : ModSystem
     {
         public override void Load()
         {
@@ -22,7 +22,7 @@ namespace Stellamod.Items
         private bool CanShimmer(On_Item.orig_CanShimmer orig, Item self)
         {
             //Cannot shimmer until goth is dead
-            if (self.type == ItemID.RodofDiscord && !DownedBossSystem.downedGothBoss)
+            if (self.type == ItemID.RodofDiscord)
                 return false;
             return orig(self);
         }

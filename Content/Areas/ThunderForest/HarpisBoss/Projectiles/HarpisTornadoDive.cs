@@ -326,19 +326,7 @@ public class HarpisTornadoDive : ModProjectile
         dust.position.X += Main.rand.Next(-32, 32);
 
         ground.Y -= Main.rand.Next(32, 64);
-        void Yeah()
-        {
-            TornadoDestructionRenderer.DestructionMaskParticleSystem.Spawn(new()
-            {
-                position = ground + Main.rand.NextVector2Circular(32, 8),
-                upPosition = ground + Main.rand.NextVector2Circular(32, 32) + new Vector2(0, -16),
-                scale = Vector2.One * new Vector2(Main.rand.NextFloat(0.6f, 1f), Main.rand.NextFloat(1f, 5f)),
-                rotation = Main.rand.NextFloat(-0.5f, 0.5f),
-                color = Color.White * Main.rand.NextFloat(0.2f, 1f),
-                timeLeft = 129
-            });
-
-        }
+       
 
         if (Main.rand.NextBool(12))
         {

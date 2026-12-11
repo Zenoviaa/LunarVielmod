@@ -1,14 +1,11 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Animations;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
-using Stellamod.Core;
+using Stellamod.Core.Animations;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
-using Stellamod.Core.Utilities;
-using Stellamod.Content.Gores;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -54,7 +51,7 @@ public class PunkerBoom : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             if (this.OwnedByLocalClient())
             {
@@ -98,7 +95,7 @@ public class PunkerBoom : ModProjectile
             sear.outerColor = Color.Blue;
             sear.fadeToColor = Color.Black;
             FXUtil.ShakeCamera(Projectile.Center, 1024, 8);
-    
+
             for (float f = 0; f < 4f; f++)
             {
                 Vector2 pos = Projectile.Center;
@@ -163,7 +160,7 @@ public class PunkerBoom : ModProjectile
                 dp.gravity = 0;
             }
         }
-        float alpha = (float)Projectile.timeLeft / 12f;
+        float alpha = Projectile.timeLeft / 12f;
         ShakeScreenPosition.Shake = MathHelper.Lerp(8, 2, alpha);
     }
     public override bool PreDraw(ref Color lightColor)
@@ -236,7 +233,7 @@ public class PunkerPrime : ScarletBoss,
     {
         get
         {
-            if( _disabledArms == null)
+            if (_disabledArms == null)
             {
                 _disabledArms = new bool[8];
             }
@@ -577,7 +574,7 @@ public class PunkerPrime : ScarletBoss,
     {
         _animationToPlay = Anim_Idle;
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             if (MultiplayerHelper.IsHost)
             {
@@ -599,7 +596,7 @@ public class PunkerPrime : ScarletBoss,
         NPC.rotation = NPC.velocity.X * 0.025f;
         NPC.rotation += MathHelper.SmoothStep(0, MathHelper.TwoPi, EasingFunction.InOutExpo(ratio));
         TargetOutlineColor = Color.Yellow;
-        if(Timer >= revTime)
+        if (Timer >= revTime)
         {
             SwitchState(AIState.Crash_Smash);
         }
@@ -609,7 +606,7 @@ public class PunkerPrime : ScarletBoss,
     {
         _animationToPlay = Anim_Bouncing_Fast;
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.TargetClosest();
         }
@@ -625,7 +622,7 @@ public class PunkerPrime : ScarletBoss,
             Vector2 velocity = -Vector2.UnitY;
             velocity *= Main.rand.NextFloat(5f, 10f);
             velocity = velocity.RotatedByRandom(MathHelper.ToRadians(60));
-            
+
             DustParticleSpawnParams spawnParams = DustParticleSpawnParams.Default;
             spawnParams.outerColor = Color.Red;
             var d = DustParticle.Spawn(NPC.Bottom, velocity, spawnParams);
@@ -635,7 +632,7 @@ public class PunkerPrime : ScarletBoss,
         NPC.noTileCollide = false;
         NPC.velocity.X *= 0.8f;
         NPC.velocity.Y += 0.1f;
-        if(NPC.velocity.Y > 0)
+        if (NPC.velocity.Y > 0)
             NPC.velocity.Y *= 1.05f;
         if (NPC.velocity.Y > 35)
             NPC.velocity.Y = 35;
@@ -650,22 +647,22 @@ public class PunkerPrime : ScarletBoss,
     {
         _animationToPlay = Anim_Bouncing_Slow;
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             if (MultiplayerHelper.IsHost)
             {
                 Projectile.NewProjectile(SourceFromThis, NPC.Center, Vector2.Zero, ModContent.ProjectileType<PunkerBoom>(), PunkerBoomDamage, 1, Main.myPlayer);
             }
-            NPC.TargetClosest();         
+            NPC.TargetClosest();
         }
 
-        if(NPC.velocity.Y > 0)
+        if (NPC.velocity.Y > 0)
             NPC.velocity.Y *= 0.8f;
         else
         {
             NPC.velocity.Y -= 0.05f;
             NPC.velocity.Y *= 1.05f;
-            if(NPC.velocity.Y < -10)
+            if (NPC.velocity.Y < -10)
             {
                 SwitchState(AIState.Emote_Start);
             }
@@ -676,7 +673,7 @@ public class PunkerPrime : ScarletBoss,
     {
         _animationToPlay = Anim_Bouncing_Fast;
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             SoundStyle cheering = AssetRegistry.Sounds.Collosseum.GintzeCheer;
 
@@ -685,7 +682,7 @@ public class PunkerPrime : ScarletBoss,
             {
                 for (int i = 0; i < _arms.Length; i++)
                 {
-                    if(i < 4)
+                    if (i < 4)
                     {
                         _arms[i].dabinState = PunkerPrimeArm.DabState.DabLeft_Bent;
                     }
@@ -698,7 +695,7 @@ public class PunkerPrime : ScarletBoss,
             }
         }
 
-        if(Timer % 30 == 0)
+        if (Timer % 30 == 0)
         {
             int gore1 = GoreHelper.TypeFallingLeafWhite;
             int gore2 = GoreHelper.TypeFallingLeafRed;
@@ -719,7 +716,7 @@ public class PunkerPrime : ScarletBoss,
         NPC.velocity.Y *= 0.95f;
         NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.01f);
         CameraTargetSystem.AddTarget(NPC.Center);
-        if(Timer >= 160)
+        if (Timer >= 160)
         {
             SwitchState(AIState.Emote_Laugh);
         }
@@ -745,11 +742,11 @@ public class PunkerPrime : ScarletBoss,
         NPC.velocity.X = ExtraMath.Osc(-4f, 4f, speed: 3);
         NPC.velocity.Y *= 0.95f;
         NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.01f);
-        if(Timer >= 80)
+        if (Timer >= 80)
         {
             SwitchState(AIState.Idle);
         }
-        
+
     }
 
     private void AI_Special()
@@ -944,11 +941,11 @@ public class PunkerPrime : ScarletBoss,
 
     private void InitializeArmsIfDead()
     {
-        if(_arms == null)
+        if (_arms == null)
         {
             _arms = new PunkerPrimeArm[8];
             int index = 0;
-            foreach(var npc in Main.ActiveNPCs)
+            foreach (var npc in Main.ActiveNPCs)
             {
                 if (npc.ModNPC == null)
                     continue;
@@ -1008,7 +1005,7 @@ public class PunkerPrime : ScarletBoss,
         {
             if (MultiplayerHelper.IsHost)
             {
-                for(int i = 0; i < _arms.Length; i++)
+                for (int i = 0; i < _arms.Length; i++)
                 {
                     _arms[i].dabinState = PunkerPrimeArm.DabState.None;
                     _arms[i].NPC.netUpdate = true;
@@ -1054,7 +1051,7 @@ public class PunkerPrime : ScarletBoss,
             {
                 SpecialTimer = 0f;
                 _attackCycle++;
-                if(_attackCycle % 2 == 0)
+                if (_attackCycle % 2 == 0)
                 {
                     SwitchState(AIState.Special_Start);
                 }
@@ -1062,7 +1059,7 @@ public class PunkerPrime : ScarletBoss,
                 {
                     SwitchState(AIState.Crash_Start);
                 }
-         
+
             }
             else
             {
@@ -1293,7 +1290,7 @@ public class PunkerPrime : ScarletBoss,
     }
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
-      //  return false;
+        //  return false;
         if (_arms == null)
         {
             InitializeArmsIfDead();
@@ -1337,7 +1334,7 @@ public class PunkerPrime : ScarletBoss,
         DrawBodySprite(spriteBatch, screenPos, drawColor);
 
         //oh yeah spot light
-        if(_spotlightColor != Color.Transparent)
+        if (_spotlightColor != Color.Transparent)
         {
             float height = -250;
             Vector2 startPos = NPC.Center + new Vector2(-250, height);

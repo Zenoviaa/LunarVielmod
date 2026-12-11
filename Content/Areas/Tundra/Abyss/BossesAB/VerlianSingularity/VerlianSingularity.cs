@@ -1,25 +1,19 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
+﻿using Stellamod.Content.Areas.RoyalCapital;
 using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity.Projectiles;
 using Stellamod.Content.Dusts;
-using Stellamod.Core;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
-using Stellamod.Helpers;
-using Stellamod.Projectiles.Wings;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
-using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Stellamod.Content.Areas.RoyalCapital;
 
 namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
 {
@@ -93,7 +87,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             {
                 Vector2 velocity = pullVelocity.Value;
                 Player.velocity = velocity;
-                for(float f = 0; f < 3; f++)
+                for (float f = 0; f < 3; f++)
                 {
                     FXUtil.GlowStretch(Player.Center, velocity.RotatedByRandom(MathHelper.ToRadians(15)));
                 }
@@ -142,7 +136,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             }
             else
             {
-                if(_frame > 0)
+                if (_frame > 0)
                 {
                     _frameCounter--;
                     if (_frameCounter <= 0)
@@ -151,8 +145,8 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                         _frame--;
                     }
                 }
-          
-              
+
+
             }
         }
 
@@ -313,7 +307,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                     SwitchState(AIState.Despawn);
                 }
             }
-            if(State == AIState.Death)
+            if (State == AIState.Death)
             {
                 CameraTargetSystem.AddTarget(NPC.Center);
             }
@@ -321,7 +315,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             {
                 CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, 0.5f));
             }
-  
+
             _spinTimer++;
             if (_starField)
             {
@@ -458,7 +452,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
         private void AI_BlackLightning()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 SoundStyle chargeSound = new SoundStyle("Stellamod/Assets/Sounds/SingularityFragment_Charge");
                 SoundEngine.PlaySound(chargeSound, NPC.position);
@@ -492,18 +486,18 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             else if (Timer >= 500)
             {
                 _spawnScale = MathHelper.Lerp(_spawnScale, 1f, 0.05f);
-                if(Timer >= 600)
+                if (Timer >= 600)
                 {
                     SwitchState(AIState.SingularityBoom);
                 }
-            
+
             }
         }
 
         private void AI_SweepingLaser()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 PixelPrimitiveCircleFactory.CreateInWhiteSuck(NPC.Center);
                 SoundStyle chargeSound = new SoundStyle("Stellamod/Assets/Sounds/SingularityFragment_Charge2");
@@ -511,7 +505,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 SpawnPulse();
                 _xDirection = NPC.XDirectionToTarget;
             }
-            if(Timer % 40 == 0 && Timer < 120)
+            if (Timer % 40 == 0 && Timer < 120)
             {
                 PixelPrimitiveCircleFactory.CreateInWhiteSuck(NPC.Center);
             }
@@ -521,9 +515,9 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 _spawnScale = MathHelper.Lerp(_spawnScale, 0.5f, 0.01f);
             }
 
-            if(Timer < 120)
+            if (Timer < 120)
             {
-                for(int i = 0; i < 2; i++)
+                for (int i = 0; i < 2; i++)
                 {
                     Vector2 posAimingFrom = NPC.Center + new Vector2(_xDirection * 256, -256);
                     Vector2 vel = NPC.Center - posAimingFrom;
@@ -531,14 +525,14 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                     vel *= Main.rand.NextFloat(5f, 45);
                     PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
                     {
-                        position = NPC.Center + Main.rand.NextVector2Circular(64, 64) -vel * 4,
+                        position = NPC.Center + Main.rand.NextVector2Circular(64, 64) - vel * 4,
                         velocity = -vel,
                         innerColor = Color.White.ToVector4(),
                         outerColor = Color.Blue.ToVector4(),
                         scale = new Vector2(Main.rand.NextFloat(0.2f, 0.5f))
                     });
                 }
-        
+
             }
             if (Timer == 120)
             {
@@ -558,7 +552,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             }
             if (Timer >= 120 && Timer % 2 == 0)
             {
-      
+
                 _shakeOffset = Main.rand.NextVector2Circular(12, 12);
             }
             if (Timer >= 120)
@@ -567,7 +561,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 _bloomLine *= 0.9f;
                 SuckingParticles();
             }
-            if(Timer >= 240)
+            if (Timer >= 240)
             {
                 SwitchState(AIState.Idle);
             }
@@ -588,10 +582,10 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 _spawnScale = MathHelper.Lerp(_spawnScale, 0.5f, 0.01f);
             }
 
-            if(Timer < 120)
+            if (Timer < 120)
             {
                 _bloomLine = MathHelper.Lerp(_bloomLine, 1f, EasingFunction.InOutSine(Timer / 120f));
-                if(Timer % 5 == 0)
+                if (Timer % 5 == 0)
                 {
                     Vector2 position = NPC.Center - Vector2.UnitY * Main.rand.NextFloat(0, 1000);
                     Vector2 velocity = -Vector2.UnitY;
@@ -619,14 +613,14 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 }
             }
 
-            if(Timer >= 120)
+            if (Timer >= 120)
             {
                 _bloomLine *= 0.9f;
                 SuckingParticles();
             }
-            if(Timer >= 120 && Timer % 45 == 0 && Timer < 1200)
+            if (Timer >= 120 && Timer % 45 == 0 && Timer < 1200)
             {
-         
+
                 SpawnPulse();
                 if (MultiplayerHelper.IsHost)
                 {
@@ -642,18 +636,18 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
                 }
             }
 
-            if(Timer >= 120 && Timer < 1200)
+            if (Timer >= 120 && Timer < 1200)
             {
                 _ragingGlowCircle = true;
             }
-            if(Timer >= 120 && Timer % 2 == 0)
+            if (Timer >= 120 && Timer % 2 == 0)
             {
                 _shakeOffset = Main.rand.NextVector2Circular(12, 12);
             }
 
-            if(Timer > 600)
+            if (Timer > 600)
             {
-       
+
             }
             if (Timer >= 1320)
             {
@@ -736,7 +730,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             Timer++;
             if (Timer < 100)
             {
-              
+
                 float interpolant = Timer / 100;
                 float ease = EasingFunction.InOutSine(interpolant);
                 _spawnScale = MathHelper.Lerp(1f, 0.25f, ease);
@@ -1236,9 +1230,10 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             if (_warning)
             {
                 ringDrawColor = Color.Lerp(Color.Transparent, Color.Yellow, ExtraMath.Osc(0f, 1f, speed: 24));
-            } else
+            }
+            else
             {
-            
+
             }
             ringDrawColor *= 0.15f;
             ringDrawColor *= _spawnScale;
@@ -1303,14 +1298,14 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             spriteBatch.Draw(extra67, drawPosition, null, extra67DrawColor, NPC.rotation, extra67DrawOrigin, drawScale * 0.8f * scaleOsc, SpriteEffects.None, 0);
             DrawIncresionDiskBottom(spriteBatch, screenPos, drawColor);
             DrawIncresionDiskTop(spriteBatch, screenPos, drawColor);
-            if(_bloomLine > 0)
+            if (_bloomLine > 0)
             {
                 Texture2D bloomLineTexture = ModContent.Request<Texture2D>("Stellamod/Assets/NoiseTextures/BloomLine").Value;
                 Vector2 bloomLineOrigin = bloomLineTexture.Size() / 2f;
                 Color glowDrawColor = Color.Lerp(Color.Yellow, Color.Cyan, ExtraMath.Osc(0f, 1f, speed: 32));
                 glowDrawColor *= _bloomLine;
                 glowDrawColor.A = 0;
-                spriteBatch.Draw(bloomLineTexture, drawPosition - new Vector2(0, (float)bloomLineTexture.Height), null, glowDrawColor, 0, bloomLineOrigin, drawScale, SpriteEffects.None, 0);
+                spriteBatch.Draw(bloomLineTexture, drawPosition - new Vector2(0, bloomLineTexture.Height), null, glowDrawColor, 0, bloomLineOrigin, drawScale, SpriteEffects.None, 0);
             }
             if (_ragingGlowCircle)
             {
@@ -1327,12 +1322,12 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             }
             return false;
         }
-     
+
         private void DrawVerlianAura(SpriteBatch spriteBatch, Vector2 screenPos)
         {
             using var maskTarget = RT.Context(RenderTargets.ScreenTarget);
             spriteBatch.EndOut(out var oldParameters);
-            using(RT.Clear(maskTarget, Color.Transparent))
+            using (RT.Clear(maskTarget, Color.Transparent))
             {
                 //Draw a circle
                 var circlePass = AssetReferences.Assets.Effects.Abyss.VerliaAuraFilled.CreatePixelPass();
@@ -1356,7 +1351,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             mistPass.Parameters.cloudSampler = cloudSampler;
             mistPass.Parameters.time = Main.GlobalTimeWrappedHourly;
             mistPass.Apply();
-            using(new SpritebatchContext(spriteBatch, oldParameters with { effect = mistPass.Shader }))
+            using (new SpritebatchContext(spriteBatch, oldParameters with { effect = mistPass.Shader }))
             {
                 spriteBatch.Draw(maskTarget, Vector2.Zero, Color.White);
             }
@@ -1364,7 +1359,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
             var pass = AssetReferences.Assets.Effects.Abyss.VerlianAura.CreatePixelPass();
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Apply();
-            using(new SpritebatchContext(spriteBatch, oldParameters with { effect = pass.Shader }))
+            using (new SpritebatchContext(spriteBatch, oldParameters with { effect = pass.Shader }))
             {
                 SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(
                     AssetReferences.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity.VerlianAura.Asset, NPC.Center);
@@ -1388,9 +1383,9 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.VerlianSingularity
 
             Vector2 drawPos = NPC.Center - screenPos;
             Vector2 drawOrigin = incresionDiskRect.Size() / 2;
-            float drawScale = NPC.scale  * _spawnScale * 1.75f;
+            float drawScale = NPC.scale * _spawnScale * 1.75f;
             spriteBatch.Draw(supernovaTopTexture, drawPos, incresionDiskRect, incresionDiskDrawColor, NPC.rotation, drawOrigin, drawScale, SpriteEffects.None, 0);
-           
+
             incresionDiskDrawColor = Color.Cyan;
             incresionDiskDrawColor *= 0.25f;
             incresionDiskDrawColor.A = 0;

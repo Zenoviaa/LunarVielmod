@@ -1,13 +1,12 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Core.DrawEffects;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Core.Palettes;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.ProjectileHelpers;
 using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.Generic;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;
@@ -45,7 +44,7 @@ public class ReksGreatFireBreathRenderer : ModSystem
         SpritebatchParams startParams = SpritebatchParams.InWorldAndZoomed();
         using var greatFireRT = RT.Context(RenderTargets.ScreenTarget);
         using var greatFireRT2 = RT.Context(RenderTargets.ScreenTarget);
-        using(RT.Clear(greatFireRT2, Color.Transparent))
+        using (RT.Clear(greatFireRT2, Color.Transparent))
         {
             spriteBatch.Begin(startParams);
             foreach (var drawAction in FirebreathDrawActions)
@@ -324,7 +323,7 @@ public class ReksGreatFireBreath : ModProjectile,
 
         if (Timer % 1 == 0 && hitLava)
         {
-            for(var i = 0;i < 4; i++)
+            for (var i = 0; i < 4; i++)
             {
 
                 var pos = startPos + Main.rand.NextVector2Circular(16, 16);

@@ -1,4 +1,5 @@
-﻿using Stellamod.WorldG;
+﻿using Stellamod.Core.BossTracking;
+using Stellamod.WorldG;
 using System;
 using System.IO;
 using Terraria;

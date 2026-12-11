@@ -4,11 +4,11 @@ using Stellamod.Core.Shaders;
 using Stellamod.Core;
 using Stellamod.Core.Particles;
 using Stellamod.Core.TriggersSystem.Triggers;
-using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.SpringHills.BossesSH.Ravager
 {

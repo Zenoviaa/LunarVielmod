@@ -7,6 +7,7 @@ using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
 using Stellamod.Content.Areas.Underground;
 using Stellamod.Content.Areas.WaterSide;
 using Stellamod.Content.Areas.WondrousDarkspace;
+using Stellamod.Core.BossTracking;
 using Stellamod.WorldG;
 using System.Collections.Generic;
 using Terraria;

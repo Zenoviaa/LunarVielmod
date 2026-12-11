@@ -1,23 +1,14 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Dusts;
-using Stellamod.Content.Gores;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
-using Stellamod.Content.Gores;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Projectiles.IgniterExplosions;
 using Stellamod.Visual.Particles;
-using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -70,7 +61,7 @@ public class DeadRomanceLightningStrike : ModProjectile
 
                 float interp = i / numPoints;
                 Vector2 point = Vector2.Lerp(start, end, interp);
-             //   point.X += EasingFunction.QuadraticBump(interp) * 64 * randOffset;
+                //   point.X += EasingFunction.QuadraticBump(interp) * 64 * randOffset;
                 //if(i % 4 == 0)
                 //point.X += Main.rand.Next(-16, 16);
                 beamPoints.Add(point);
@@ -402,7 +393,7 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
         }
 
 
-     //   SmokeParticles();
+        //   SmokeParticles();
         switch (State)
         {
             case AIState.Fall:
@@ -501,7 +492,7 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
         Timer++;
         if (Timer == 1)
         {
-            if(Target != -1)
+            if (Target != -1)
             {
                 _offset = (Projectile.position - Main.npc[Target].position);
             }
@@ -543,7 +534,7 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
                 Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<HeavenlyCrashBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
             }
         }
-        if(Target != -1)
+        if (Target != -1)
         {
             NPC target = Main.npc[Target];
             if (!target.active)
@@ -551,7 +542,7 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
             else
             {
                 Projectile.position = target.position + _offset;
-          
+
             }
         }
         Projectile.extraUpdates = 0;
@@ -588,14 +579,14 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
     {
         base.OnHitNPC(target, hit, damageDone);
 
-        if(State != AIState.Stick)
+        if (State != AIState.Stick)
         {
             SwitchState(AIState.Stick);
             target.AddBuff(ModContent.BuffType<HeavenlyImpact>(), 60 * 15);
             Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero,
                 ModContent.ProjectileType<HolyBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
         }
- 
+
 
     }
 
@@ -610,7 +601,7 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
             Vector2 worldPos = pos + Projectile.Size * 0.5f;
             drawer.worldPosition = worldPos;
             drawer.rotation = Projectile.oldRot[i];
-            float ratio = (float)i / (float)Projectile.oldPos.Length;
+            float ratio = i / (float)Projectile.oldPos.Length;
             float ease = EasingFunction.InOutSine(ratio);
             Color bladeColor = Color.Lerp(Color.Goldenrod, Color.Black, ease);
             bladeColor.A = 0;
@@ -636,7 +627,7 @@ public class DeadRomanceAscendedCrashBlade : ModProjectile
 
 
         drawer.worldPosition = Projectile.Center;
-      spriteBatch.Draw(drawer);
+        spriteBatch.Draw(drawer);
     }
 
     public override bool PreDraw(ref Color lightColor)

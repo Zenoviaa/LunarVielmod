@@ -11,6 +11,7 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Dungeon.BossesDG.Bisinine
 {
@@ -89,7 +90,7 @@ namespace Stellamod.Content.Areas.Dungeon.BossesDG.Bisinine
 
         public bool CanSpawn()
         {
-            return !NPC.AnyNPCs(ModContent.NPCType<Bishinine>()) && !DownedBossSystem.downedBishinineBoss;
+            return !NPC.AnyNPCs(ModContent.NPCType<Bishinine>()) && !DownedBossTracker.IsDowned(DownedBossFlag.Bishinine);
         }
     }
 }

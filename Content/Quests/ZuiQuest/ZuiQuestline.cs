@@ -15,271 +15,275 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
-namespace Stellamod.Content.Quests.ZuiQuest
+namespace Stellamod.Content.Quests.ZuiQuest;
+
+public abstract class ZuiQuest : Quest
 {
-    public abstract class ZuiQuest : Quest
+    public override void QuestIntroDialogue(ref string text, ref string portrait, ref float timeBetweenTexts, ref SoundStyle? talkingSound)
     {
-        public override void QuestIntroDialogue(ref string text, ref string portrait, ref float timeBetweenTexts, ref SoundStyle? talkingSound)
-        {
-            base.QuestIntroDialogue(ref text, ref portrait, ref timeBetweenTexts, ref talkingSound);
-            portrait = "ZuiPortrait";
-            timeBetweenTexts = 0.015f;
-            talkingSound = SoundID.Item1;
-        }
+        base.QuestIntroDialogue(ref text, ref portrait, ref timeBetweenTexts, ref talkingSound);
+        portrait = "ZuiPortrait";
+        timeBetweenTexts = 0.015f;
+        talkingSound = SoundID.Item1;
+    }
+}
+
+public class TalkToZui : Quest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<Ivythorn>(), 10);
     }
 
-    public class TalkToZui : Quest
+    public override bool CanGiveQuest(Player player)
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<Ivythorn>(), 10);
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return true;
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return ModContent.GetInstance<DialogueTowningUISystem>().WhosTalking == ModContent.NPCType<Zui>();
-        }
+        return true;
     }
 
-    public class CraftAtCauldron : ZuiQuest
+    public override bool CheckCompletion(Player player)
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-           // AddReward(ModContent.ItemType<AnotherRock>(), 1);
-            IsAutoQuest = true;
-        }
+        return ModContent.GetInstance<DialogueTowningUISystem>().WhosTalking == ModContent.NPCType<Zui>();
+    }
+}
 
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<TalkToZui>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return ModContent.GetInstance<Cauldron>().JustCrafted != null;
-        }
+public class CraftAtCauldron : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+       // AddReward(ModContent.ItemType<AnotherRock>(), 1);
+        IsAutoQuest = true;
     }
 
-    public class GoTrainI : ZuiQuest
+    public override bool CanGiveQuest(Player player)
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<TomeofRaining>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<CraftAtCauldron>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedStoneGolemBoss;
-        }
+        return HasCompletedQuest<TalkToZui>(player);
     }
 
-    public class GoTrainII : ZuiQuest
+    public override bool CheckCompletion(Player player)
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<GoTrainI>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedJackBoss;
-        }
+        return ModContent.GetInstance<Cauldron>().JustCrafted != null;
     }
-    public class ReadyUp : ZuiQuest
+}
+
+public class GoTrainI : ZuiQuest
+{
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ItemID.BundleofBalloons, 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<GoTrainII>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return player.HasItem(ModContent.ItemType<VoidKey>());
-        }
-    }
-    public class DestroySingularity : ZuiQuest
-    {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<Hookarama>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<ReadyUp>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedSOMBoss;
-        }
-    }
-    public class KillWallofFlesh : ZuiQuest
-    {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<EckasectSire>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<DestroySingularity>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return Main.hardMode;
-        }
-    }
-    public class KillPlantera : ZuiQuest
-    {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<ChromaCutter>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<KillWallofFlesh>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return NPC.downedPlantBoss;
-        }
-    }
-    public class GoTrainIII : ZuiQuest
-    {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<IshtarKey>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<KillPlantera>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedZuiBoss;
-        }
-    }
-    public class GetVoidalPassageway : ZuiQuest
-    {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<WitchenHat>(), 1);
-            AddReward(ModContent.ItemType<WitchenRobe>(), 1);
-            AddReward(ModContent.ItemType<WitchenPants>(), 1);
-
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<GoTrainIII>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return true;
-         //   return player.HasItem(ModContent.ItemType<VoidalPassageway>());
-        }
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<TomeofRaining>(), 1);
+        IsAutoQuest = true;
     }
 
-    public class DestroySingularityII : ZuiQuest
+    public override bool CanGiveQuest(Player player)
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<Hookarama>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<GetVoidalPassageway>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedSupernovaFragmentBoss;
-        }
+        return HasCompletedQuest<CraftAtCauldron>(player);
     }
-    public class DestroySingularityIII : ZuiQuest
+
+    public override bool CheckCompletion(Player player)
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<Hookarama>(), 1);
-            IsAutoQuest = true;
-        }
-
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<DestroySingularityII>(player);
-        }
-
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedSupernovaFragmentBoss;
-        }
+        return DownedBossTracker.IsDowned(DownedBossFlag.StoneGolem);
     }
-    public class KillEreshkigal : ZuiQuest
+}
+
+public class GoTrainII : ZuiQuest
+{
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            AddReward(ModContent.ItemType<Hookarama>(), 1);
-            IsAutoQuest = true;
-        }
+        base.SetStaticDefaults();
+        IsAutoQuest = true;
+    }
 
-        public override bool CanGiveQuest(Player player)
-        {
-            return HasCompletedQuest<DestroySingularityIII>(player);
-        }
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<GoTrainI>(player);
+    }
 
-        public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedSupernovaFragmentBoss;
-        }
+    public override bool CheckCompletion(Player player)
+    {
+        return DownedBossTracker.IsDowned(DownedBossFlag.Jack);
+    }
+}
+public class ReadyUp : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ItemID.BundleofBalloons, 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<GoTrainII>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        return player.HasItem(ModContent.ItemType<VoidKey>());
+    }
+}
+public class DestroySingularity : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<Hookarama>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<ReadyUp>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        return DownedBossTracker.IsDowned(DownedBossFlag.Verlian_Singularity);
+    }
+}
+public class KillWallofFlesh : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<EckasectSire>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<DestroySingularity>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        return Main.hardMode;
+    }
+}
+public class KillPlantera : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<ChromaCutter>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<KillWallofFlesh>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        return NPC.downedPlantBoss;
+    }
+}
+public class GoTrainIII : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<IshtarKey>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<KillPlantera>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        //TODO:
+        return false;
+    }
+}
+public class GetVoidalPassageway : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<WitchenHat>(), 1);
+        AddReward(ModContent.ItemType<WitchenRobe>(), 1);
+        AddReward(ModContent.ItemType<WitchenPants>(), 1);
+
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<GoTrainIII>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        return true;
+     //   return player.HasItem(ModContent.ItemType<VoidalPassageway>());
+    }
+}
+
+public class DestroySingularityII : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<Hookarama>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<GetVoidalPassageway>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        //TODO:
+        return false;
+    }
+}
+public class DestroySingularityIII : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<Hookarama>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<DestroySingularityII>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {
+        //TODO:
+        return false; // DownedBossSystem.downedSupernovaFragmentBoss;
+    }
+}
+public class KillEreshkigal : ZuiQuest
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        AddReward(ModContent.ItemType<Hookarama>(), 1);
+        IsAutoQuest = true;
+    }
+
+    public override bool CanGiveQuest(Player player)
+    {
+        return HasCompletedQuest<DestroySingularityIII>(player);
+    }
+
+    public override bool CheckCompletion(Player player)
+    {           
+        //TODO:
+        return false;
     }
 }

@@ -3,6 +3,7 @@ using Stellamod.Assets;
 using Stellamod.Content.Areas.Ishtar.BossesIS.SanguineSingularity.Projectiles;
 using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;

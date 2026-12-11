@@ -1,5 +1,4 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Particles;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Rendering.RTs;

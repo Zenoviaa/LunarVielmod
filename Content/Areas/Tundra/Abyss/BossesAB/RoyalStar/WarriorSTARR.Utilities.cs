@@ -1,11 +1,8 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Gores;
+﻿using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Gores;
 using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Projectiles;
 using Stellamod.Content.Dusts;
-using Stellamod.Core;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
-
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -368,7 +365,7 @@ public partial class WarriorSTARR
     {
         var fx = FXUtil.GlowCircleBoom(position, Color.LightGoldenrodYellow, Color.Gold, Color.DarkOrange);
         fx.Scale *= 1.5f;
-        for(float f = 0; f < 16; f++)
+        for (float f = 0; f < 16; f++)
         {
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -411,10 +408,10 @@ public partial class WarriorSTARR
         FXUtil.ShakeCamera(position, 1024, 8);
 
         //Rock impact sound
-       /*
-        SoundStyle rockHitSound = AssetReferences.Assets.Sounds.STARR.STARRPUNCH.Asset with { PitchVariance = 1f };
-        SoundEngine.PlaySound(rockHitSound, position);
-        */
+        /*
+         SoundStyle rockHitSound = AssetReferences.Assets.Sounds.STARR.STARRPUNCH.Asset with { PitchVariance = 1f };
+         SoundEngine.PlaySound(rockHitSound, position);
+         */
 
         for (float f = 0; f < 8; f++)
         {

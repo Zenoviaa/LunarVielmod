@@ -1,11 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Stellamod.Assets.Biomes;
-using Stellamod.Core.Particles;
+﻿using Stellamod.Assets.Biomes;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Biomes;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Particles;
-using Stellamod.Visual.Particles;
 using Stellamod.WorldG;
 using Terraria;
 using Terraria.Graphics.Capture;

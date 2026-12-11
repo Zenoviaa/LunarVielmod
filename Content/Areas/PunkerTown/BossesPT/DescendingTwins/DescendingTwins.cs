@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Stellamod.Core;
-using Stellamod.Helpers;
+using Stellamod.Core.BossTracking;
 using System;
 using System.IO;
 using Terraria;

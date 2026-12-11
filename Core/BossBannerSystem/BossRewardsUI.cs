@@ -1,7 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.CommonMaterials;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
 using Terraria;

@@ -210,7 +210,8 @@ namespace Stellamod.Content.Quests.VeiizalQuest
 
         public override bool CheckCompletion(Player player)
         {
-            return DownedBossSystem.downedIrradiaBoss;
+            //TODO:
+            return false;
         }
     }
     public class HuntX : Quest
@@ -228,8 +229,9 @@ namespace Stellamod.Content.Quests.VeiizalQuest
         }
 
         public override bool CheckCompletion(Player player)
-        {
-            return DownedBossSystem.downedSyliaBoss;
+        {            
+            //TODO:
+            return false;
         }
     }
     public class HuntXI : Quest
@@ -248,7 +250,8 @@ namespace Stellamod.Content.Quests.VeiizalQuest
 
         public override bool CheckCompletion(Player player)
         {
-            return DownedBossSystem.downedRekBoss;
+            //TODO:
+            return false;
         }
     }
     public class HuntXII : Quest
@@ -267,7 +270,8 @@ namespace Stellamod.Content.Quests.VeiizalQuest
 
         public override bool CheckCompletion(Player player)
         {
-            return DownedBossSystem.downedRekBoss;
+            //TODO:
+            return false;
         }
     }
 }

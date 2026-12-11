@@ -1,7 +1,4 @@
-﻿using Stellamod.Assets;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Content.CommonMaterials;
+﻿using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Particles;
@@ -9,7 +6,6 @@ using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -155,7 +151,7 @@ public class BurningFlaskThrow : ModProjectile
         base.OnKill(timeLeft);
         if (this.OwnedByLocalClient())
         {
-            for(var i= 0; i < 4; i++)
+            for (var i = 0; i < 4; i++)
             {
                 var velocity = -Vector2.UnitY;
                 velocity = velocity.RotatedByRandom(1.5f);

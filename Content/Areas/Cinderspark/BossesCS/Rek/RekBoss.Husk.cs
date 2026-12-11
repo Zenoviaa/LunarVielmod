@@ -1,7 +1,4 @@
-﻿using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Core.Animations;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Particles;
+﻿using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;
@@ -93,7 +90,7 @@ public partial class RekBoss
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)pos.X, (int)pos.Y, ModContent.NPCType<RekEye>(), ai0: NPC.whoAmI);
                         }
                     }
-                    if(Timer < 60)
+                    if (Timer < 60)
                     {
                         if (Timer % 10 == 0)
                         {
@@ -105,7 +102,7 @@ public partial class RekBoss
                     _huskAlpha = MathHelper.Lerp(0f, 0.5f, EasingFunction.InOutSine(Timer / 180));
                     Animator.PlayAnimation("EyelessHusk", AnimationParams.Default with { IsLooping = true });
                     NPC.velocity *= 0.97f;
-                 //   NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.ToRotation(), 0.1f);
+                    //   NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.ToRotation(), 0.1f);
                     if (Timer >= 180 && !HasAbaby())
                     {
                         Timer = 0;
@@ -115,7 +112,7 @@ public partial class RekBoss
                 break;
             case 3:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         var sound = AssetRegistry.Sounds.Rek.RekIdleroar;
                         SoundEngine.PlaySound(sound);
@@ -136,7 +133,7 @@ public partial class RekBoss
                     sp.gravity = 0f;
                     sp.fast = true;
                     sp.dampening = 0.1f;
-                   
+
                     Animator.PlayAnimation(ANIM_MOUTH_BITE, AnimationParams.Default with { IsLooping = true });
                     _huskAlpha *= 0.94f;
                     NPC.velocity.Y += 0.4f;

@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.Shaders;
 using Stellamod.Core.Utilities;
 using Stellamod.Core.ZTileSystem;
-using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;
 

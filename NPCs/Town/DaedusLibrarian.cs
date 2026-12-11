@@ -5,7 +5,6 @@ using Stellamod.Content.Areas.Shop.ItemsShop;
 using Stellamod.Content.Areas.Tundra.Snow.WeaponsSN;
 using Stellamod.Core;
 using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using Stellamod.Items.Weapons.Mage.Tomes;
 using System;
 using System.Collections.Generic;
@@ -14,6 +13,7 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.NPCs.Town;
 

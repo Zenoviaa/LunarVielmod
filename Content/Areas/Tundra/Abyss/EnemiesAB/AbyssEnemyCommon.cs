@@ -1,6 +1,4 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
-using Stellamod.Core;
+﻿using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
@@ -77,16 +75,18 @@ public static class AbyssEnemyCommon
 
                 var sound = AssetReferences.Assets.Sounds.NiiviWingFlap.Asset with { Pitch = 0.5f, PitchVariance = 0.3f };
                 SoundEngine.PlaySound(sound, NPC.Center);
-                for(int i = 0; i < Main.rand.Next(5, 8); i++)
+                for (int i = 0; i < Main.rand.Next(5, 8); i++)
                 {
                     Vector2 velocity = Main.rand.NextVector2Circular(12, 12);
                     velocity.Y -= Main.rand.Next(4, 8);
-                    PS.FeatherDust.Spawn(FeatherDustData.Default with { 
-                        position = NPC.Center + Main.rand.NextVector2Circular(16, 16), 
+                    PS.FeatherDust.Spawn(FeatherDustData.Default with
+                    {
+                        position = NPC.Center + Main.rand.NextVector2Circular(16, 16),
                         velocity = velocity,
                         scale = Main.rand.NextFloat(0.5f, 0.9f) * 0.8f,
-                        timeLeft = Main.rand.Next(120, 240)});
-                }   
+                        timeLeft = Main.rand.Next(120, 240)
+                    });
+                }
 
                 /*
                 for (int i = 0; i < 16; i++)

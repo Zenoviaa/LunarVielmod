@@ -74,7 +74,7 @@ public partial class VeilGen
                 continue;
             }
 
-            var point = new Point(randX, (int)Main.worldSurface - 200);
+            var point = new Point(randX, (int)Main.worldSurface - 300);
             point = TileUtilities.FallToSolidTile(point);
             var tile = Main.tile[point];
             var tileAbove = Main.tile[point + new Point(0, -1)];
@@ -111,7 +111,7 @@ public partial class VeilGen
                 continue;
             }
 
-            var point = new Point(randX, (int)Main.worldSurface - 200);
+            var point = new Point(randX, (int)Main.worldSurface - 300);
             point = TileUtilities.FallToSolidTile(point);
             var tile = Main.tile[point];
             var tileAbove = Main.tile[point + new Point(0, -1)];

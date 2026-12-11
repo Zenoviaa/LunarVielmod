@@ -1,10 +1,8 @@
 ﻿using Stellamod.Assets;
 using Stellamod.Core.ArmorRework;
 using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.GameContent.Creative;

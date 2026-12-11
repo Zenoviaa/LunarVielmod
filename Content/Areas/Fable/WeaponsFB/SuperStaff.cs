@@ -1,12 +1,10 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Particles;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Trails;
 using Stellamod.Visual.Particles;
@@ -196,7 +194,7 @@ public class SuperStaffConjureLightning : ModProjectile
             FlameParticle dp = Particle<FlameParticle>.Spawn(Projectile.Center + Main.rand.NextVector2Circular(32, 32), -Projectile.velocity, Scale: Main.rand.NextFloat(0.2f, 0.35f));
             dp.innerColor = Color.Goldenrod;
             dp.outerColor = Color.DarkGoldenrod;
-         //   dp.parent = Projectile;
+            //   dp.parent = Projectile;
             dp.gravity = 0f;
             dp.dampening = 0.05f;
             dp.fast = true;
@@ -394,7 +392,7 @@ public class SuperStaffHold : ModProjectile
         // player.channel indicates whether the player is still holding down the mouse button to use the item.
         bool stillInUse = player.channel && manaIsAvailable && !player.noItems && !player.CCed;
 
-        if(ChargeTimer < Max_Charge_Time && ChargeTimer % 6 == 0)
+        if (ChargeTimer < Max_Charge_Time && ChargeTimer % 6 == 0)
         {
             var pos = ChargeCenter + Main.rand.NextVector2Circular(36, 36);
             var vel = Main.rand.NextVector2Circular(1, 1);

@@ -58,15 +58,6 @@ namespace Stellamod.Items.Consumables
             }
 
 
-            if (DownedBossSystem.downedZuiBoss)
-            {
-
-
-                if (Main.rand.NextBool(30))
-                {
-                    player.QuickSpawnItem(entitySource, ModContent.ItemType<MeredaX>());
-                }
-            }
 
             if (Main.rand.NextBool(4))
             {

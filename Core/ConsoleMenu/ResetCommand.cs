@@ -10,6 +10,7 @@ using Stellamod.Core.PlayerLevelingSystem;
 using Stellamod.Items;
 using Terraria;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Core.ConsoleMenu;
 public class ResetCommand : ConsoleCommand
@@ -58,7 +59,6 @@ public class ResetCommand : ConsoleCommand
                 player.GetModPlayer<LevelingPlayer>().ResetStats();
                 return true;
             case "boss":
-                DownedBossSystem.ResetFlags();
                 DownedBossTracker.ResetFlags();
                 DownedBossRewardPlayer rewardPlayer = player.GetModPlayer<DownedBossRewardPlayer>();
                 rewardPlayer.ResetFlags();

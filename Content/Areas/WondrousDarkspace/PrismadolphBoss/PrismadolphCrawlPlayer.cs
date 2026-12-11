@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
 using Stellamod.Core;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.Particles;
 using System;
 using Terraria;

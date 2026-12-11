@@ -1,19 +1,11 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
+﻿using Stellamod.Assets;
+using Stellamod.Content.Dusts;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
 using Stellamod.Core.Shaders.MagicTrails;
-using Stellamod.Content.Dusts;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
-using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
@@ -57,7 +49,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         {
             base.AI();
             DrawHelper.UpdateFrame(ref _vortexFrame, 0.8f, 1, 90);
-            if(Timer % 5  == 0)
+            if (Timer % 5 == 0)
             {
                 PS.FallingDarkspaceStar.Spawn(new()
                 {
@@ -92,7 +84,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 float numProjectiles = 8;
                 for (int n = 0; n < numProjectiles; n++)
                 {
-                    float ratio = (float)n / numProjectiles;
+                    float ratio = n / numProjectiles;
                     Vector2 velocity = Vector2.UnitY.RotatedBy(ratio * MathHelper.TwoPi);
                     velocity *= 15;
                     Vector2 spawnOffset = velocity.SafeNormalize(Vector2.Zero) * 64;
@@ -101,7 +93,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 }
                 for (int n = 0; n < numProjectiles; n++)
                 {
-                    float ratio = (float)n / numProjectiles;
+                    float ratio = n / numProjectiles;
                     Vector2 velocity = Vector2.UnitY.RotatedBy(ratio * MathHelper.TwoPi + MathHelper.PiOver4 * 0.5f);
                     velocity *= 7;
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity,
@@ -109,7 +101,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 }
                 for (int n = 0; n < numProjectiles; n++)
                 {
-                    float ratio = (float)n / numProjectiles;
+                    float ratio = n / numProjectiles;
                     Vector2 velocity = Vector2.UnitY.RotatedBy(ratio * MathHelper.TwoPi + MathHelper.PiOver4 * 0.5f);
                     velocity *= 3;
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity,
@@ -203,13 +195,13 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 ExplosionEffect();
                 Projectile.Kill();
             }
-              
+
         }
 
         private void AI_Grow()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 Projectile.scale = 0.001f;
             }
@@ -224,13 +216,13 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private void AI_Bounce()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 Charge++;
                 ShakeScreenPosition.Shake = 8;
                 FXUtil.ShakeCamera(Projectile.position, 1024, 4);
                 Player closest = PlayerHelper.FindClosestPlayer(Projectile.position, 8000);
-                if(closest != null)
+                if (closest != null)
                 {
                     Vector2 velocity = (closest.Center - Projectile.Center);
                     velocity = velocity.SafeNormalize(Vector2.Zero);
@@ -259,7 +251,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 hurriSlash.PitchVariance = 0.3f;
                 SoundEngine.PlaySound(hurriSlash, Projectile.position);
             }
-            if(Timer >= 10)
+            if (Timer >= 10)
             {
                 Projectile.velocity *= 0.98f;
             }
@@ -280,7 +272,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                     Vector2 velocity = (closest.Center - Projectile.Center);
                     velocity = velocity.SafeNormalize(Vector2.Zero);
                     velocity *= Vector2.Distance(closest.Center, Projectile.Center) / 64f;
-                  //  velocity *= 0.5f;
+                    //  velocity *= 0.5f;
                     velocity = velocity.RotatedByRandom(0.25f);
                     Projectile.velocity = velocity;
                     Projectile.netUpdate = true;
@@ -330,7 +322,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             Vector2 drawOrigin = texture.Size() / 2f;
             for (int i = 0; i < TrailCacheLength; i++)
             {
-                float completionRatio = (float)i / (float)TrailCacheLength;
+                float completionRatio = i / (float)TrailCacheLength;
 
                 Vector2 drawCenter = OldCenterPos[i] - Main.screenPosition;
                 float rotation = OldCenterRot[i];
@@ -344,7 +336,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private float GetTrailWidth(float completionRatio)
         {
             float w = MathHelper.SmoothStep(32, 24, completionRatio);
-            float outScale = (float)Projectile.timeLeft / 30f;
+            float outScale = Projectile.timeLeft / 30f;
             outScale = EasingFunction.InOutSine(outScale);
             w *= outScale;
             return w;
@@ -432,7 +424,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private void AI_SingularBaseballStart()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 NPC.TargetClosest();
                 TargetVector = NPC.velocity;
@@ -447,7 +439,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             Vector2 easeVelocity = Vector2.Lerp(TargetVector, targetVelocity, ease);
             NPC.velocity = easeVelocity;
             Animator.PlayAnimation(Anim_BattleIdle);
-            if(Timer >= startupTime)
+            if (Timer >= startupTime)
             {
                 SwitchState(AIState.SingularBaseball_SummonBall);
             }
@@ -456,7 +448,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private void AI_SinuglarBaseballSummonBall()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 if (MultiplayerHelper.IsHost)
                 {
@@ -471,7 +463,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             Animator.PlayAnimation(Anim_Holding);
             float completionRatio = Timer / summonTime;
             NPC.velocity *= 0.9f;
-            if(Timer >= summonTime)
+            if (Timer >= summonTime)
             {
                 SwitchState(AIState.SingularBaseball_HitBall);
             }
@@ -480,26 +472,26 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private void AI_SingularBaseballHitBall()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 if (MultiplayerHelper.IsHost)
                 {
                     TargetVector = NPC.Center;
-                    if(_bounceAttackNumber == 0)
+                    if (_bounceAttackNumber == 0)
                     {
                         _singularBall.SwitchState(SingularBall.AIState.Bounce);
-                     
+
                     }
                     else
                     {
                         _singularBall.SwitchState(SingularBall.AIState.BounceInAccurate);
                     }
 
-                        
+
                     NPC.netUpdate = true;
                 }
             }
-        
+
             float hitTime = _bounceAttackNumber == 0 ? 50 : 26;
             float speedRatio = _attackNumber / 6f;
             speedRatio = MathHelper.Clamp(speedRatio, 0f, 1f);
@@ -510,12 +502,12 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             NPC.velocity *= 0.9f;
             _extraAfterImageAlpha = 0.7f;
 
-       
+
             //ok
             //Every other hit is a slash
             //we can add some scaling
             //Scale in and out
-            if(_bounceAttackNumber == 0)
+            if (_bounceAttackNumber == 0)
             {
                 if (_attackNumber % 2 == 0)
                 {
@@ -554,9 +546,9 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private void AI_SingularBaseballFindBall()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
-             
+
                 if (_bounceAttackNumber == 0)
                 {
                     _attackNumber++;
@@ -566,11 +558,11 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 {
                     _bounceAttackNumber = 0;
                 }
-          
+
                 NPC.TargetClosest();
                 if (MultiplayerHelper.IsHost)
                 {
-                    Projectile.NewProjectile(SourceFromThis, NPC.Center, Vector2.Zero, 
+                    Projectile.NewProjectile(SourceFromThis, NPC.Center, Vector2.Zero,
                         ModContent.ProjectileType<BlackStarTrail>(), 1, 1, Main.myPlayer, ai1: NPC.whoAmI, ai2: 1);
                     _forwardVector = NPC.velocity;
                     TargetVector = _singularBall.Projectile.Center;
@@ -587,7 +579,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             NPC.velocity = easeVelocity;
             NPC.direction = TargetDirection;
             _extraAfterImageAlpha = 0.7f;
-            if(Timer >= findTime)
+            if (Timer >= findTime)
             {
 
                 if (_attackNumber >= 12)
@@ -604,17 +596,17 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
         private void AI_SingularBaseballEnd()
         {
             Timer++;
-            if(Timer == 1)
+            if (Timer == 1)
             {
                 if (MultiplayerHelper.IsHost)
                 {
-                    _singularBall.SwitchState(SingularBall.AIState.Explode);    
+                    _singularBall.SwitchState(SingularBall.AIState.Explode);
                 }
             }
 
             _extraAfterImageAlpha *= 0.2f;
             NPC.velocity *= 0.9f;
-            if(Timer >= 15)
+            if (Timer >= 15)
             {
                 SwitchState(AIState.Idle);
             }

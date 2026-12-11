@@ -1,10 +1,8 @@
-﻿using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Content.CommonMaterials;
+﻿using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -141,7 +139,7 @@ public class ElectroWizardZap : ModProjectile,
         Projectile.Center = Parent.Center;
         _timer++;
 
-        if(_timer < TelegraphTime * 0.5F)
+        if (_timer < TelegraphTime * 0.5F)
         {
             var closestPlayer = PlayerHelper.FindClosestPlayer(Projectile.Center, 2048);
             if (closestPlayer != null)
@@ -585,7 +583,7 @@ public class ElectroWizard : ModNPC,
 
         HoppingSpeedTimer += ratio;
         HoppingSound += ratio;
-        if(HoppingSound >= 6F)
+        if (HoppingSound >= 6F)
         {
             SoundStyle bellHit = AssetRegistry.Sounds.Magic.AutomationHit1;
             bellHit.PitchVariance = 0.2f;
@@ -611,7 +609,7 @@ public class ElectroWizard : ModNPC,
     }
     void AI_HopTowardsTarget()
     {
-      
+
         Timer++;
         if (Timer == 1)
         {
@@ -679,7 +677,7 @@ public class ElectroWizard : ModNPC,
             }
         }
 
-        if(Timer < 100)
+        if (Timer < 100)
         {
             NPC.PlayAnimationOneShot(ANIM_ATTACK);
         }
@@ -690,7 +688,7 @@ public class ElectroWizard : ModNPC,
 
         if (Timer < 30 || Timer > 60)
         {
-        
+
             if (NPC.velocity.Y < 15)
                 NPC.velocity.Y += 0.1f;
         }
@@ -698,8 +696,8 @@ public class ElectroWizard : ModNPC,
 
         if (Timer > 30 && Timer < 100)
         {
-                _outliner.attacking = true;
-                NPC.velocity *= 0.95F;
+            _outliner.attacking = true;
+            NPC.velocity *= 0.95F;
             NPC.velocity.Y -= 0.3f;
         }
         NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.05F, 0.3f);

@@ -1,4 +1,6 @@
-﻿namespace Stellamod.Core.ConsoleMenu;
+﻿using Stellamod.Core.BossTracking;
+
+namespace Stellamod.Core.ConsoleMenu;
 
 public class AllBossesCommand : ConsoleCommand
 {

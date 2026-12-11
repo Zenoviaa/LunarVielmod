@@ -35,7 +35,7 @@ public class WorldGenCommand : ConsoleCommand
             case "darkspace":
 
                 {
-                    int padding = 2600;
+                 //   int padding = 2600;
                     var DarkspaceStart = ModContent.GetInstance<StellaWorld>().DarkspaceStart;
                     var DarkspaceEnd = ModContent.GetInstance<StellaWorld>().DarkspaceEnd;
                     int darkspaceLeft = 3000;

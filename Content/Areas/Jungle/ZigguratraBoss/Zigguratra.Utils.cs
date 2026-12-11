@@ -1,6 +1,4 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Core;
-using Stellamod.Core.CameraHelpers;
+﻿using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
@@ -41,11 +39,11 @@ public partial class Zigguratra
         {
             var axePosition = NPC.Center;
             axePosition.Y = NPC.Top.Y;
-            
+
             return axePosition;
         }
     }
-    
+
     Vector2 AxeSecondSplittingPosition
     {
         get
@@ -54,11 +52,11 @@ public partial class Zigguratra
             axePosition.X -= NPC.direction * 80;
             axePosition.Y = NPC.Center.Y;
             axePosition.Y -= 24;
-        
+
             return axePosition;
         }
     }
-    
+
     Vector2 AxeThirdSplittingPosition
     {
         get
@@ -70,7 +68,7 @@ public partial class Zigguratra
     Color LightGoldenColor => Color.Lerp(Color.Gold, Color.Black, 0.5f);
     Color DarkGoldenColor => Color.Lerp(Color.DarkGoldenrod, Color.Black, 0.5f);
 
-   public static void PlayLightningSound(Vector2 position)
+    public static void PlayLightningSound(Vector2 position)
     {
 
         var zapSound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain1.Asset with { PitchVariance = 1 };

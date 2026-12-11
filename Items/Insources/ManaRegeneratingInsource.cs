@@ -1,12 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Particles;
 using Stellamod.Core.XixianFlaskSystem;
-using Stellamod.Content.CommonMaterials;
-
-using Stellamod.Core.Particles;
-using Stellamod.Items.Materials;
-using Stellamod.Items.Ores;
-using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -32,7 +26,7 @@ namespace Stellamod.Items.Insources
                     position = position,
                     velocity = velocity,
                     color = Color.LightBlue,
-                    timeLeft=180
+                    timeLeft = 180
                 });
             }
         }

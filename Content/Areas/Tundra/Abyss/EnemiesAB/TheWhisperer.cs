@@ -1,19 +1,13 @@
-﻿using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
-using Stellamod.Core;
+﻿using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
@@ -52,15 +46,15 @@ public class WhisperingDeath : ModBuff
         //Ignores life regen stat
 
         Vector2 pos = player.Center;
-        foreach(var npc in Main.ActiveNPCs)
+        foreach (var npc in Main.ActiveNPCs)
         {
-            if(npc.type == ModContent.NPCType<TheWhisperer>())
+            if (npc.type == ModContent.NPCType<TheWhisperer>())
             {
                 pos = npc.Center;
                 break;
             }
         }
-       
+
 
         float dq = Vector2.DistanceSquared(player.Center, pos);
         float ratio = dq / (500 * 500);
@@ -133,7 +127,7 @@ public class TheWhisperer : ModNPC,
     private const float Max_Chase_Distance_Squared = 1024 * 1024;
     private const float Suck_Distance_Squared = 128 * 128;
     private float OscAlpha => ExtraMath.Osc(0.8f, 1f);
-    private float MoveSpeed => 2 + MathHelper.Lerp(0, 2, BellFlowerSystem.RungBellFlowerCount / 5f);    
+    private float MoveSpeed => 2 + MathHelper.Lerp(0, 2, BellFlowerSystem.RungBellFlowerCount / 5f);
     private Player MyTarget => Main.player[NPC.target];
 
     public override void SendExtraAI(BinaryWriter writer)
@@ -207,7 +201,7 @@ public class TheWhisperer : ModNPC,
         if (_spawnTimer < 60)
         {
             _spawnTimer++;
-            if(_spawnTimer == 1)
+            if (_spawnTimer == 1)
             {
                 for (int i = 0; i < 32; i++)
                 {
@@ -232,12 +226,12 @@ public class TheWhisperer : ModNPC,
                 }
             }
 
-            if(_spawnTimer % 4 == 0)
+            if (_spawnTimer % 4 == 0)
             {
                 TinyWhiteMothEffect();
             }
 
-            if(_spawnTimer % 10 == 0)
+            if (_spawnTimer % 10 == 0)
             {
                 PS.InDonutDust.Spawn(new()
                 {
@@ -249,9 +243,9 @@ public class TheWhisperer : ModNPC,
             ShakeScreenPosition.Shake = 4;
         }
 
-        if(BellFlowerSystem.AllBellFlowersRung())
+        if (BellFlowerSystem.AllBellFlowersRung())
         {
-            if(State != AIState.Death)
+            if (State != AIState.Death)
             {
                 SwitchState(AIState.Death);
             }
@@ -263,22 +257,22 @@ public class TheWhisperer : ModNPC,
             NPC.TargetClosest();
             if (!NPC.HasValidTarget)
             {
-                if(State != AIState.Despawn && State != AIState.Death)
+                if (State != AIState.Despawn && State != AIState.Death)
                 {
                     SwitchState(AIState.Despawn);
                 }
             }
         }
         float distanceToTargetSquared = Vector2.DistanceSquared(NPC.Center, MyTarget.Center);
-        if(distanceToTargetSquared > Max_Chase_Distance_Squared)
+        if (distanceToTargetSquared > Max_Chase_Distance_Squared)
         {
-            if(State != AIState.Despawn && State != AIState.Death)
+            if (State != AIState.Despawn && State != AIState.Death)
             {
                 SwitchState(AIState.Despawn);
             }
         }
 
-        foreach(var player in Main.ActivePlayers)
+        foreach (var player in Main.ActivePlayers)
         {
             Vector2 suckVelocity = (NPC.Center - player.Center).SafeNormalize(Vector2.Zero);
             suckVelocity.Y = 0;
@@ -286,7 +280,7 @@ public class TheWhisperer : ModNPC,
 
 
             float distanceToPlayerSquared = Vector2.DistanceSquared(NPC.Center, player.Center);
-            if(distanceToPlayerSquared < 384 * 384)
+            if (distanceToPlayerSquared < 384 * 384)
             {
                 player.AddBuff(ModContent.BuffType<WhisperingDeath>(), 2);
                 Vector2 pos = player.Center;
@@ -333,7 +327,7 @@ public class TheWhisperer : ModNPC,
                 timeLeft = Main.rand.Next(60, 120),
             });
         }
-        
+
         switch (State)
         {
             case AIState.Chase:
@@ -355,7 +349,7 @@ public class TheWhisperer : ModNPC,
         HairRenderer.SimulateHair(NPC.Center + new Vector2(0, -36));
         HairRenderer2.SimulateHair(NPC.Center + new Vector2(0, 36));
         Lighting.AddLight(NPC.Center, new Vector3(0.3f));
-     //  AbyssEffectsRenderer.OverWater.Add(DrawWhisperer);
+        //  AbyssEffectsRenderer.OverWater.Add(DrawWhisperer);
     }
 
     private void TinyWhiteMothEffect()
@@ -376,7 +370,7 @@ public class TheWhisperer : ModNPC,
     {
 
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _circleBackStart = (NPC.Center - MyTarget.Center);
             _circleBackCenter = MyTarget.Center;
@@ -403,7 +397,7 @@ public class TheWhisperer : ModNPC,
         else
         {
             NPC.velocity *= 0.995f;
-            if(Timer >= circleTime + 60)
+            if (Timer >= circleTime + 60)
             {
                 SwitchState(AIState.Chase);
             }
@@ -553,7 +547,7 @@ public class TheWhisperer : ModNPC,
     private void AI_Chase()
     {
         SteamTimer++;
-        float disappearTime = MathHelper.Lerp(1800, 400, (float)BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers);;
+        float disappearTime = MathHelper.Lerp(1800, 400, BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers); ;
         if (SteamTimer >= disappearTime)
         {
             SwitchState(AIState.Despawn);
@@ -561,7 +555,7 @@ public class TheWhisperer : ModNPC,
         }
         Timer++;
         float distanceSquaredToTarget = Vector2.DistanceSquared(NPC.Center, MyTarget.Center);
-        if(distanceSquaredToTarget < 100 * 100)
+        if (distanceSquaredToTarget < 100 * 100)
         {
             NPC.velocity *= 0.96f;
             NPC.velocity.Y += MathF.Sin(Timer * 0.02f) * 0.05f;
@@ -574,12 +568,12 @@ public class TheWhisperer : ModNPC,
                 ref NPC.velocity,
                 speed: MoveSpeed * EasingFunction.InOutSine(Timer / 60f),
                 lerp: 0.05f * EasingFunction.InOutSine(Timer / 60f));
-            
+
             NPC.spriteDirection = MyTarget.Center.X < NPC.Center.X ? -1 : 1;
         }
 
 
-        float circleTime = MathHelper.Lerp(800, 300, (float)BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers); ;
+        float circleTime = MathHelper.Lerp(800, 300, BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers); ;
         if (Timer >= circleTime)
         {
             SwitchState(AIState.CircleBack);
@@ -612,11 +606,11 @@ public class TheWhisperer : ModNPC,
         pass.Parameters.spriteSampler = sampler2;
         pass.Parameters.spiralStrength = 0.95f;
         pass.Apply();
-        using(new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with {  effect = pass.Shader, samplerState = SamplerState.AnisotropicClamp }))
+        using (new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with { effect = pass.Shader, samplerState = SamplerState.AnisotropicClamp }))
         {
             SpritebatchDrawer vortex = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.GlowMasks.SpiralVortex.Asset, NPC.Center);
             vortex.rotation = Main.GlobalTimeWrappedHourly;
-            vortex.color = Color.White * 0.3f* OscAlpha * _alpha; 
+            vortex.color = Color.White * 0.3f * OscAlpha * _alpha;
             vortex.color.A = 0;
             vortex.scale *= 1.5f;
             vortex.worldPosition += _shakePos;
@@ -662,12 +656,12 @@ public class TheWhisperer : ModNPC,
         DrawUtilities.DrawBasicGlow(spriteBatch, NPC.Center + _shakePos, 0.7f, Color.Blue * 0.3f * _alpha);
 
 
-        float a = (float)BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers;
+        float a = BellFlowerSystem.RungBellFlowerCount / (float)BellFlowerSystem.MaxBellFlowers;
         var pass = AssetReferences.Assets.Effects.Abyss.WhispererAura.CreateSpritePass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * 0.5f;
 
-     
-        pass.Parameters.alpha = MathHelper.Lerp(1f, 0f, a );
+
+        pass.Parameters.alpha = MathHelper.Lerp(1f, 0f, a);
         pass.Apply();
 
         SpritebatchDrawer skullDrawer = SpritebatchDrawer.FromNPC(NPC);
@@ -707,13 +701,13 @@ public class TheWhisperer : ModNPC,
 
         using (new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with { effect = pass.Shader }))
         {
-            for(float f = 0; f < MathHelper.TwoPi; f += MathHelper.PiOver2)
+            for (float f = 0; f < MathHelper.TwoPi; f += MathHelper.PiOver2)
             {
                 void Draw(in SpritebatchDrawer drawer)
                 {
                     var d = drawer;
                     d.color *= 0.4f * invAlpha;
-                    d.worldPosition += (f+Main.GlobalTimeWrappedHourly).ToRotationVector2() * 6;
+                    d.worldPosition += (f + Main.GlobalTimeWrappedHourly).ToRotationVector2() * 6;
                     spriteBatch.Draw(d);
                 }
                 Draw(skullDrawer);
@@ -766,7 +760,7 @@ public class TheWhisperer : ModNPC,
         HairRenderer.additive = false;
         HairShader shader = ShaderContent.GetInstance<HairShader>();
         shader.LaserTexture = AssetReferences.Assets.LaserTextures.SpectralHair.Asset;
-        shader.Time = Main.GlobalTimeWrappedHourly * 0.2f + 8f; 
+        shader.Time = Main.GlobalTimeWrappedHourly * 0.2f + 8f;
         shader.WaveFrequency = 8;
         shader.XOffset = 12;
         HairRenderer.Render(shader);
@@ -784,7 +778,7 @@ public class TheWhisperer : ModNPC,
         pass.Parameters.Time = Main.GlobalTimeWrappedHourly * -0.9f;
         pass.Parameters.bloomColor = Color.Cyan.ToVector4();
         pass.Apply();
-        using(new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with
+        using (new SpritebatchContext(spriteBatch, SpritebatchParams.InWorldAndZoomed() with
         {
             effect = pass.Shader,
             samplerState = SamplerState.PointWrap
@@ -799,7 +793,7 @@ public class TheWhisperer : ModNPC,
                 SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.LaserTextures.SpectralSoulSuck.Asset.Value, player.Center);
                 drawer.LeftCenterOrigin();
                 drawer.rotation = (NPC.Center - player.Center).ToRotation();
-                float dist = Vector2.Distance(NPC.Center, player.Center) / (float)AssetReferences.Assets.LaserTextures.SpectralSoulSuck.Asset.Value.Width;
+                float dist = Vector2.Distance(NPC.Center, player.Center) / AssetReferences.Assets.LaserTextures.SpectralSoulSuck.Asset.Value.Width;
                 drawer.scale = Vector2.One * new Vector2(dist, 0.4f);
                 drawer.color = Color.White * whisperingPlayer.suckingAlpha * _alpha;
                 spriteBatch.Draw(drawer);
@@ -818,5 +812,5 @@ public class TheWhisperer : ModNPC,
     }
 
 
- 
+
 }

@@ -6,6 +6,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Core.PlayerLevelingSystem;
 

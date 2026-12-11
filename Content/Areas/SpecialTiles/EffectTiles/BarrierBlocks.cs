@@ -1,4 +1,5 @@
 ﻿using Stellamod.Core;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.Rendering.RTs;
 using System;
 using System.Collections.Generic;

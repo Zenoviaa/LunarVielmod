@@ -1,12 +1,7 @@
 ﻿using Stellamod.Core.Particles;
-using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB.Gores;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.WondrousDarkspace.NPCsWD;
 
@@ -21,7 +16,7 @@ public static class DarkspaceEnemyCommon
         {
             if (Main.netMode != NetmodeID.Server)
             {
-                for(var i = 0; i < 8; i++)
+                for (var i = 0; i < 8; i++)
                 {
                     var pos = NPC.Center;
                     var vel = MoonUtils.Rand.NextVector2CircularEdge(12, 12);

@@ -1,14 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Content.Dusts;
+﻿using Stellamod.Content.Dusts;
 using Stellamod.Content.Gores;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;
@@ -117,7 +111,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                     position = Projectile.Center,
                     color = Color.White,
                     timeLeft = 180,
-                    fast=true
+                    fast = true
                 });
 
                 var d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(16, 16), DustID.Dirt, Vector2.Zero,
@@ -126,7 +120,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 d.noGravity = true;
             }
 
-            float outScale = (float)Projectile.timeLeft / 15f;
+            float outScale = Projectile.timeLeft / 15f;
             outScale = EasingFunction.InOutSine(outScale);
             Projectile.scale = 1f * outScale;
             Projectile.rotation += 0.01f * MathF.Sign(Projectile.velocity.X);
@@ -170,7 +164,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             Vector2 drawOrigin = texture.Size() / 2f;
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {
-                float completionRatio = (float)i / (float)Projectile.oldPos.Length;
+                float completionRatio = i / (float)Projectile.oldPos.Length;
 
                 Vector2 drawCenter = Projectile.oldPos[i] - Main.screenPosition + Projectile.Size / 2f;
                 float rotation = Projectile.oldRot[i];
@@ -405,7 +399,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                     position = Projectile.Center,
                     timeLeft = 180,
                     color = Color.White,
-                    fast=true
+                    fast = true
                 });
 
                 var d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(16, 16), DustID.Dirt, Vector2.Zero,
@@ -414,7 +408,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
                 d.noGravity = true;
             }
 
-            float outScale = (float)Projectile.timeLeft / 15f;
+            float outScale = Projectile.timeLeft / 15f;
             outScale = EasingFunction.InOutSine(outScale);
             Projectile.scale = 1f * outScale;
             Projectile.rotation += 0.01f * MathF.Sign(Projectile.velocity.X);
@@ -437,7 +431,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             Vector2 drawOrigin = texture.Size() / 2f;
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {
-                float completionRatio = (float)i / (float)Projectile.oldPos.Length;
+                float completionRatio = i / (float)Projectile.oldPos.Length;
 
                 Vector2 drawCenter = Projectile.oldPos[i] - Main.screenPosition + Projectile.Size / 2f;
                 float rotation = Projectile.oldRot[i];
@@ -680,7 +674,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.EStyr
             }
 
             float inTornado = Timer / 30f;
-            float outTornado = (float)Projectile.timeLeft / 30f;
+            float outTornado = Projectile.timeLeft / 30f;
 
             inTornado = EasingFunction.InOutSine(inTornado);
             outTornado = EasingFunction.InOutSine(outTornado);

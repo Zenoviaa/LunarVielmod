@@ -10,6 +10,7 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
 {
@@ -121,7 +122,8 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Minerva
 
         public bool CanSpawn()
         {
-            return !NPC.AnyNPCs(ModContent.NPCType<Minerva>()) && !DownedBossSystem.downedMinervaBoss;
+            return !NPC.AnyNPCs(ModContent.NPCType<Minerva>()) && !DownedBossTracker.IsDowned(DownedBossFlag.Minerva);
+
         }
     }
 }

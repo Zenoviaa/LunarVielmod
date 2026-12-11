@@ -16,6 +16,7 @@ using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
 // ModMapLayers are used to draw icons and other things over the map. Pylons and spawn/bed icons are examples of vanilla map layers. This example adds an icon over the dungeon.

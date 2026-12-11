@@ -1,5 +1,6 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.Areas.ThunderForest.HarpisBoss.Projectiles;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.NPCHelpers;
 using System;

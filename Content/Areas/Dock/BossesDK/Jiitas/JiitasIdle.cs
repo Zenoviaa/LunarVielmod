@@ -12,6 +12,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas
 {
@@ -126,7 +127,7 @@ namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas
 
         public bool CanSpawn()
         {
-            return !NPC.AnyNPCs(ModContent.NPCType<Jiitas>()) && !DownedBossSystem.downedJiitasBoss;
+            return !NPC.AnyNPCs(ModContent.NPCType<Jiitas>()) && !DownedBossTracker.IsDowned(DownedBossFlag.Jiitas);//!DownedBossSystem.downedJiitasBoss;
         }
     }
 }

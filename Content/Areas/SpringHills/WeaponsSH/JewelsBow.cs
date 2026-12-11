@@ -1,7 +1,6 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Core.RarityRendering;
-using Stellamod.Core.Bases;
+﻿using Stellamod.Core.Bases;
 using Stellamod.Core.Particles;
+using Stellamod.Core.RarityRendering;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;

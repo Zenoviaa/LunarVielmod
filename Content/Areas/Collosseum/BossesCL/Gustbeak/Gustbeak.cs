@@ -9,7 +9,6 @@ using Stellamod.Core.DrawEffects;
 using Stellamod.Core.Palettes;
 using Stellamod.Core.Utilities;
 using Stellamod.Content.Gores;
-using Stellamod.Helpers;
 using Stellamod.Items.Placeable;
 using Stellamod.Projectiles;
 using Stellamod.Visual.Particles;
@@ -21,6 +20,7 @@ using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Collosseum.BossesCL.Gustbeak
 {
