@@ -1724,7 +1724,7 @@ public partial class StellaWorld : ModSystem
             }
         }
 
-        var numSpikes = 20;
+        var numSpikes = 40;
         for (var d = 0; d < numSpikes; d++)
         {
             var rand = genRand.NextFloat(0.5f, 1f);
