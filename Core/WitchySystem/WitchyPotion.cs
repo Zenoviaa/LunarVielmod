@@ -196,12 +196,22 @@ public class WitchyPotion : ModResourceDisplaySet
 
 
             var index = 0;
+            var life = (float)_snapShot.Life;
             var remaining = _snapShot.Life - HealthInBar;
             var remainingMax = _snapShot.LifeMax - HealthInBar;
-            var lifeRatio = MathHelper.Clamp(remaining / (float)remainingMax, 0, 1);
+
+            var lifeRatio = MathHelper.Clamp(life / (float)remainingMax, 0, 1);
             lifeRatio = 1f - lifeRatio;
 
-            var lifeRatio2 = (float)MathHelper.Clamp(_snapShot.Life / HealthInBar, 0f, 1f);
+            //At 400 it's 0
+            //At 200 it's 1
+
+            var diff = life - HealthInBar;
+            var leftToRightRatio = diff / HealthInBar;
+            leftToRightRatio = 1f - leftToRightRatio;
+            leftToRightRatio = MathHelper.Clamp(leftToRightRatio, 0f, 1f);
+
+    var lifeRatio2 = (float)MathHelper.Clamp(_snapShot.Life / HealthInBar, 0f, 1f);
             lifeRatio2 = 1f - lifeRatio2;
             //Nowe we need the center point of the ball and to spam points around it
             var ballCenter = new Vector2(Main.screenWidth - 138, 124);
@@ -216,6 +226,7 @@ public class WitchyPotion : ModResourceDisplaySet
             var rightBar = new Vector2(TopLeftBar.X + 562, TopLeftBar.Y + 36);
             var midPoint = TopLeftBar.X + rightBar.X;
             midPoint *= 0.5F;
+    
             for (var j = 0; j < 3; j++)
             {
                 for (var i = TopLeftBar.X; i <= rightBar.X; i += 32)
@@ -226,9 +237,15 @@ public class WitchyPotion : ModResourceDisplaySet
                     var pos = new Vector2(i + 24, TopLeftBar.Y + 64);
                     if (j == 0)
                     {
-                        pos.X = MathHelper.Lerp(pos.X, rightBar.X, lifeRatio * 0.3f);
+                        pos.X = MathHelper.Lerp(
+                            pos.X, 
+                            rightBar.X, 
+                            lifeRatio * 0.3f);
                     }
-                    pos = Vector2.Lerp(pos, pos + new Vector2(0, 76), lifeRatio);
+                    pos = Vector2.Lerp(pos, rightBar, leftToRightRatio * 0.3f);
+                    pos = Vector2.Lerp(pos, pos + new Vector2(0, 252), lifeRatio);
+               
+                    //     pos.X = MathHelper.Lerp(pos.X, rightBar.X, lifeRatio);
                     pos.Y += j * 80;
                     Push(pos);
                 }
