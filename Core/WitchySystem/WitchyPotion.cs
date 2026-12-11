@@ -57,10 +57,42 @@ public class WitchyPotion : ModResourceDisplaySet
             return new(6, 4, 22, 48);
         }
     }
+    Vector2 TopLeftManaStar
+    {
+        get
+        {
+            return GetManaStarPosition(0);
+
+
+        }
+    }
+
+    Vector2 GetManaStarPosition(int index)
+    {
+        var startPosition = new Vector2();
+        startPosition.X += Main.screenWidth - TowardsLeft - BarOffsetTowardsLeft;
+        startPosition.X += 64;
+        startPosition.Y += TowardsBottom;
+        //startPosition.X += ExtraLeftOffset;
+        var rotatePosition = startPosition;
+        rotatePosition.X += 64;
+        rotatePosition.Y -= 32;
+
+        Vector2 GetStarOffset(float index)
+        {
+            var radians = index * -0.23f;
+            radians -= 0.6f;
+            return startPosition.RotatedBy(radians, rotatePosition);
+            //return Vector2.Zero;
+        }
+        return GetStarOffset(index);
+    }
     bool DitheredVersion => false;
     int LiquidRectWidth => 528;
     int LiquidRectHeight => 192;
-    int TowardsLeft => 128;
+    int TowardsLeft => 128 + ExtraLeftOffset ;
+
+    int ExtraLeftOffset => 48;
     int TowardsBottom => 111;
     int BarOffsetTowardsLeft => 111;
     int BarOffsetTowardsBottom => 18;
@@ -91,12 +123,24 @@ public class WitchyPotion : ModResourceDisplaySet
         var lfieMax = MathF.Min(_snapShot.LifeMax, 400);
         void DrawInner()
         {
+            void DrawReserveManaMask()
+            {
+                var gradientDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.UI.Witchy.ReserveManaGuard.Asset, Main.screenPosition);
+                gradientDrawer.color = Color.White;
+                gradientDrawer.worldPosition = TopLeftManaStar + Main.screenPosition;
+             //   gradientDrawer.worldPosition += new Vector2(16, 8);
+                gradientDrawer.worldPosition += new Vector2(-64, 80);
+             //   gradientDrawer.scale *= 14;
+                spriteBatch.Draw(gradientDrawer);
+            }
+
             void DrawMask()
             {
                 var gradientDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.UI.Witchy.PotionGuardBackingGradient.Asset, Main.screenPosition);
                 gradientDrawer.color = Color.White;
                 gradientDrawer.worldPosition.X += Main.screenWidth - TowardsLeft;
                 gradientDrawer.worldPosition.Y += TowardsBottom;
+
                 spriteBatch.Draw(gradientDrawer);
 
                 var barDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.UI.Witchy.PotionBar.Asset, Main.screenPosition);
@@ -134,6 +178,7 @@ public class WitchyPotion : ModResourceDisplaySet
                 barEdgeDrawer.drawOrigin = Vector2.Zero;
                 barEdgeDrawer.color = Color.White * ExtraMath.Osc(0.5f, 1f, speed: 2F);
                 barEdgeDrawer.worldPosition = new Vector2(Main.screenWidth - 227, 40) + Main.screenPosition;
+                barEdgeDrawer.worldPosition.X -= ExtraLeftOffset;
                 spriteBatch.Draw(barEdgeDrawer);
 
                 barEdgeDrawer.sourceRect = PotionBarGlowMaskRect;
@@ -212,177 +257,223 @@ public class WitchyPotion : ModResourceDisplaySet
             leftToRightRatio = 1f - leftToRightRatio;
             leftToRightRatio = MathHelper.Clamp(leftToRightRatio, 0f, 1f);
 
-    var lifeRatio2 = (float)MathHelper.Clamp(_snapShot.Life / HealthInBar, 0f, 1f);
+            var lifeRatio2 = (float)MathHelper.Clamp(_snapShot.Life / HealthInBar, 0f, 1f);
             lifeRatio2 = 1f - lifeRatio2;
             //Nowe we need the center point of the ball and to spam points around it
             var ballCenter = new Vector2(Main.screenWidth - 138, 124);
-
-
             void Push(Vector2 pos)
             {
                 if (PointBuffer.Length <= index)
                     return;
                 PointBuffer[index++] = pos;
             }
+
             var rightBar = new Vector2(TopLeftBar.X + 562, TopLeftBar.Y + 36);
             var midPoint = TopLeftBar.X + rightBar.X;
             midPoint *= 0.5F;
     
-            for (var j = 0; j < 3; j++)
-            {
-                for (var i = TopLeftBar.X; i <= rightBar.X; i += 32)
-                {
-                    if ((j == 1 || j == 2) && i < midPoint)
-                        continue;
 
-                    var pos = new Vector2(i + 24, TopLeftBar.Y + 64);
-                    if (j == 0)
+            void SetLifePoints()
+            {
+                index = 0;
+                for (var j = 0; j < 3; j++)
+                {
+                    for (var i = TopLeftBar.X; i <= rightBar.X; i += 32)
                     {
-                        pos.X = MathHelper.Lerp(
-                            pos.X, 
-                            rightBar.X, 
-                            lifeRatio * 0.3f);
-                    }
-                    pos = Vector2.Lerp(pos, rightBar, leftToRightRatio * 0.3f);
-                    pos = Vector2.Lerp(pos, pos + new Vector2(0, 252), lifeRatio);
-               
-                    //     pos.X = MathHelper.Lerp(pos.X, rightBar.X, lifeRatio);
-                    pos.Y += j * 80;
-                    Push(pos);
-                }
-            }
+                        if ((j == 1 || j == 2) && i < midPoint)
+                            continue;
 
+                        var pos = new Vector2(i + 24, TopLeftBar.Y + 64);
+                        if (j == 0)
+                        {
+                            pos.X = MathHelper.Lerp(
+                                pos.X,
+                                rightBar.X,
+                                lifeRatio * 0.3f);
+                        }
+                        pos = Vector2.Lerp(pos, rightBar, leftToRightRatio * 0.3f);
+                        pos = Vector2.Lerp(pos, pos + new Vector2(0, 252), lifeRatio);
 
-            /*
-
-            for (var i = 0; i < 4; i++)
-            {
-                var ratio2 = (float)i / 4F;
-                for (var j = 0; j < 4; j++)
-                {
-                    var ratio = (float)j / 4F;
-                    var ballOffset = new Vector2();
-                    ballOffset.X = MathHelper.Lerp(0f, 128, ratio2);
-
-                    ballOffset.Y += ratio * 128;
-                    ballOffset.X -= 48;
-                    var healthPos = ballCenter + ballOffset;
-                    healthPos = Vector2.Lerp(healthPos, healthPos + new Vector2(0, LowPullOfset), lifeRatio2);
-                    Push(healthPos);
-
-                }
-            }
-            Push(ballCenter);*/
-            PotionLiquidRenderer.waveAmplitude = 0.02f;
-            PotionLiquidRenderer.waveFrequency = 0.025f;
-            PotionLiquidRenderer.SimulateWithInitialPotions(PointBuffer, TopLeftBar, LiquidRect.Size());
-            PotionLiquidRenderer.SimulateBackWithInitialPotions(PointBuffer, TopLeftBar, LiquidRect.Size());
-
-            using var liquidTarget = RT.Context(RenderTargets.ScreenTarget);
-
-            using var potionTarget = RT.Context(RenderTargets.ScreenTarget);
-            using var glowMaskOcclusionTarget = RT.Context(RenderTargets.ScreenTarget);
-
-            spriteBatch.EndOut(out var oldParameters);
-            using (RT.Clear(new RenderTargetBinding[2] { potionTarget.Target, glowMaskOcclusionTarget.Target }, Color.Transparent))
-            {
-                PotionLiquidRenderer.Render(spriteBatch, TopLeftLiquid);
-            }
-            using (RT.Clear(liquidTarget, Color.Transparent))
-            {
-                var white = SpriteWhiteShader.Instance;
-
-
-                using (spriteBatch.Ctx(oldParameters with { sortMode = SpriteSortMode.Deferred, effect = white }))
-                {
-                    DrawMask();
-                }
-                using (spriteBatch.Ctx(oldParameters with { blendState = CustomBlendStates.Multiply, matrix = Matrix.Identity }))
-                {
-                    spriteBatch.Draw(potionTarget, Vector2.Zero, Color.White);
-                }
-            }
-
-
-
-            spriteBatch.Begin(oldParameters with { matrix = Matrix.Identity });
-            spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.White);
-            spriteBatch.End();
-
-            using (RT.Clear(liquidTarget, Color.Transparent))
-            {
-                //Draw glow masks
-
-                var hueShift = AssetReferences.Assets.Effects.Generic.LiquidHealth.HueShift.CreatePixelPass();
-                var hs = Main.LocalPlayer.GetModPlayer<PotionHealthPlayer>().hueShift;
-                if(hs != 0)
-                {
-
-                    hueShift.Parameters.hueShift = hs;
-                    hueShift.Apply();
-                    using (spriteBatch.Ctx(oldParameters with
-                    {
-                        effect = hueShift.Shader,
-                        sortMode = SpriteSortMode.Deferred,
-                        blendState = BlendState.AlphaBlend
-                    }))
-                    {
-                        DrawGlowMask();
+                        //     pos.X = MathHelper.Lerp(pos.X, rightBar.X, lifeRatio);
+                        pos.Y += j * 80;
+                        Push(pos);
                     }
                 }
-                else
+            }
+            void SetManaPoints()
+            {
+                var fillRatio = Main.LocalPlayer.GetModPlayer<PotionHealthPlayer>().GetReserveManaFillRatio();
+                fillRatio = 1f - fillRatio;
+                index = 0;
+           var worldPosition = TopLeftManaStar;
+                //   gradientDrawer.worldPosition += new Vector2(16, 8);
+                worldPosition += new Vector2(-64, 80);
+                worldPosition.Y += 100;
+                for (var i = 0; i < PointBuffer.Length; i++)
                 {
-                    using (spriteBatch.Ctx(oldParameters with
+                    var pos = worldPosition;
+                    var ratio = (float)i / 3f;
+                    ratio %= 1.0f;
+                    pos.X += ratio * 16;
+                    pos.Y += ExtraMath.Osc(-64, 64, speed: 6, i * 2 );
+                    pos.Y += MathHelper.Lerp(0, 384, fillRatio);
+                    PointBuffer[i] = pos;
+                }
+
+            }
+            void DrawMana()
+            {
+                SetManaPoints();
+                PotionLiquidRenderer.waveAmplitude = 0.02f;
+                PotionLiquidRenderer.waveFrequency = 0.025f;
+                PotionLiquidRenderer.SimulateManaWithInitialPotions(PointBuffer, TopLeftBar, LiquidRect.Size());
+                PotionLiquidRenderer.SimulateManaBackWithInitialPotions(PointBuffer, TopLeftBar, LiquidRect.Size());
+
+                using var liquidTarget = RT.Context(RenderTargets.ScreenTarget);
+                using var potionTarget = RT.Context(RenderTargets.ScreenTarget);
+                using var glowMaskOcclusionTarget = RT.Context(RenderTargets.ScreenTarget);
+
+                spriteBatch.EndOut(out var oldParameters);
+                using (RT.Clear(new RenderTargetBinding[2] { potionTarget.Target, glowMaskOcclusionTarget.Target }, Color.Transparent))
+                {
+                    PotionLiquidRenderer.RenderReserveMana(spriteBatch, TopLeftLiquid);
+                }
+                using (RT.Clear(liquidTarget, Color.Transparent))
+                {
+                    var white = SpriteWhiteShader.Instance;
+
+
+                    using (spriteBatch.Ctx(oldParameters with { sortMode = SpriteSortMode.Deferred, effect = white }))
                     {
-                        sortMode = SpriteSortMode.Deferred,
-                        blendState = BlendState.AlphaBlend
-                    }))
+                        DrawReserveManaMask();
+                    }
+                    using (spriteBatch.Ctx(oldParameters with { blendState = CustomBlendStates.Multiply, matrix = Matrix.Identity }))
                     {
-                        DrawGlowMask();
+                        spriteBatch.Draw(potionTarget, Vector2.Zero, Color.White);
                     }
                 }
 
-            }
 
 
-            var liquidCombine = AssetReferences.Assets.Effects.Generic.LiquidHealth.LiquidCombine.CreatePixelPass();
-            liquidCombine.Parameters.mixSampler = new()
-            {
-                Texture = glowMaskOcclusionTarget,
-                Sampler = SamplerState.LinearClamp
-            };
-            liquidCombine.Apply();
-            spriteBatch.Begin(oldParameters with { effect = liquidCombine.Shader, matrix = Matrix.Identity });
-            spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.White);
-            spriteBatch.End();
-
-
-            if (PotionHealthPlayer.hurtTimer > 0)
-            {
-                var white2 = SpriteWhiteShader.Instance;
-                spriteBatch.Begin(oldParameters with { effect = white2, matrix = Matrix.Identity });
-                spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.Red * EasingFunction.OutQuad(PotionHealthPlayer.hurtTimer / 30f));
+                spriteBatch.Begin(oldParameters with { matrix = Matrix.Identity });
+                spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.White);
                 spriteBatch.End();
+
+
+                spriteBatch.Begin(oldParameters);
+
             }
 
-            spriteBatch.Begin(oldParameters);
-
-            /*
-            foreach (var pos in PointBuffer)
+            void DrawLife()
             {
-                var d = SpritebatchDrawer.FromTextureAsset(AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset, pos + Main.screenPosition);
-                d.scale *= 0.05F;
-                d.color = Color.White;
-                d.color.A = 0;
-                spriteBatch.Draw(d);
-            }*/
+                SetLifePoints();
+                PotionLiquidRenderer.waveAmplitude = 0.02f;
+                PotionLiquidRenderer.waveFrequency = 0.025f;
+                PotionLiquidRenderer.SimulateWithInitialPotions(PointBuffer, TopLeftBar, LiquidRect.Size());
+                PotionLiquidRenderer.SimulateBackWithInitialPotions(PointBuffer, TopLeftBar, LiquidRect.Size());
+
+                using var liquidTarget = RT.Context(RenderTargets.ScreenTarget);
+                using var potionTarget = RT.Context(RenderTargets.ScreenTarget);
+                using var glowMaskOcclusionTarget = RT.Context(RenderTargets.ScreenTarget);
+
+                spriteBatch.EndOut(out var oldParameters);
+                using (RT.Clear(new RenderTargetBinding[2] { potionTarget.Target, glowMaskOcclusionTarget.Target }, Color.Transparent))
+                {
+                    PotionLiquidRenderer.Render(spriteBatch, TopLeftLiquid);
+                }
+                using (RT.Clear(liquidTarget, Color.Transparent))
+                {
+                    var white = SpriteWhiteShader.Instance;
+
+
+                    using (spriteBatch.Ctx(oldParameters with { sortMode = SpriteSortMode.Deferred, effect = white }))
+                    {
+                        DrawMask();
+                    }
+                    using (spriteBatch.Ctx(oldParameters with { blendState = CustomBlendStates.Multiply, matrix = Matrix.Identity }))
+                    {
+                        spriteBatch.Draw(potionTarget, Vector2.Zero, Color.White);
+                    }
+                }
+
+
+
+                spriteBatch.Begin(oldParameters with { matrix = Matrix.Identity });
+                spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.White);
+                spriteBatch.End();
+
+                using (RT.Clear(liquidTarget, Color.Transparent))
+                {
+                    //Draw glow masks
+
+                    var hueShift = AssetReferences.Assets.Effects.Generic.LiquidHealth.HueShift.CreatePixelPass();
+                    var hs = Main.LocalPlayer.GetModPlayer<PotionHealthPlayer>().hueShift;
+                    if (hs != 0)
+                    {
+
+                        hueShift.Parameters.hueShift = hs;
+                        hueShift.Apply();
+                        using (spriteBatch.Ctx(oldParameters with
+                        {
+                            effect = hueShift.Shader,
+                            sortMode = SpriteSortMode.Deferred,
+                            blendState = BlendState.AlphaBlend
+                        }))
+                        {
+                            DrawGlowMask();
+                        }
+                    }
+                    else
+                    {
+                        using (spriteBatch.Ctx(oldParameters with
+                        {
+                            sortMode = SpriteSortMode.Deferred,
+                            blendState = BlendState.AlphaBlend
+                        }))
+                        {
+                            DrawGlowMask();
+                        }
+                    }
+
+                }
+
+
+                var liquidCombine = AssetReferences.Assets.Effects.Generic.LiquidHealth.LiquidCombine.CreatePixelPass();
+                liquidCombine.Parameters.mixSampler = new()
+                {
+                    Texture = glowMaskOcclusionTarget,
+                    Sampler = SamplerState.LinearClamp
+                };
+                liquidCombine.Apply();
+                spriteBatch.Begin(oldParameters with { effect = liquidCombine.Shader, matrix = Matrix.Identity });
+                spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.White);
+                spriteBatch.End();
+
+
+                if (PotionHealthPlayer.hurtTimer > 0)
+                {
+                    var white2 = SpriteWhiteShader.Instance;
+                    spriteBatch.Begin(oldParameters with { effect = white2, matrix = Matrix.Identity });
+                    spriteBatch.Draw(liquidTarget, Vector2.Zero, Color.Red * EasingFunction.OutQuad(PotionHealthPlayer.hurtTimer / 30f));
+                    spriteBatch.End();
+                }
+
+                spriteBatch.Begin(oldParameters);
+
+            }
+
+            DrawLife();
+
+            DrawMana();
+
             var font = FontAssets.DeathText.Value;
             var healthText = Main.LocalPlayer.statLife.ToString();
             var size = font.MeasureString(healthText);
             var origin = size * 0.5F;
             var healthScale = 1.25f;
+            ballCenter += new Vector2(-ExtraLeftOffset, 0);
             ChatManager.DrawColorCodedStringWithShadow(spriteBatch, font,
-            healthText, ballCenter + new Vector2(0, 0), Color.White, 0, origin, Vector2.One * healthScale);
+            healthText, ballCenter, Color.White, 0, origin, Vector2.One * healthScale);
 
             var maxHealthText = "/" + Main.LocalPlayer.statLifeMax2.ToString();
             size = font.MeasureString(maxHealthText);
@@ -419,20 +510,33 @@ public class WitchyPotion : ModResourceDisplaySet
         var starFill = Main.Assets.Request<Texture2D>(vanillaFolder + "Star_Fill");
 
 
+        var o = 64;
         var startPosition = new Vector2();
         startPosition.X += Main.screenWidth - TowardsLeft - BarOffsetTowardsLeft;
-        startPosition.X += 64;
+        startPosition.X += o;
         startPosition.Y += TowardsBottom ;
 
         var rotatePosition = startPosition;
-        rotatePosition.X += 64;
+        rotatePosition.X += o;
         rotatePosition.Y -= 32;
 
         Vector2 GetStarOffset(float index)
         {
             var radians = index * -0.23f;
-            radians += 0.3f;
-            return startPosition.RotatedBy(radians, rotatePosition);
+            radians -= 0.6f;
+            if(index >= 10)
+            {
+                radians += MathHelper.ToRadians(110);
+            }
+            var o = startPosition.RotatedBy(radians, rotatePosition);
+            if(index >= 10)
+            {
+                var dir = (o - rotatePosition).SafeNormalize(Vector2.Zero);
+                dir *= 16;
+                o += dir;
+            }
+  
+            return o;
             //return Vector2.Zero;
         }
         var drawer = SpritebatchDrawer.FromTextureWhite(starBacking);
@@ -445,9 +549,10 @@ public class WitchyPotion : ModResourceDisplaySet
         for(var i = segments; i > 0; i--)
         {
             var offset = GetStarOffset(i);
+
             var fillAmount = MathHelper.Clamp(remainingMana / div, 0f, 1f);
             drawer.worldPosition = offset + Main.screenPosition;
-            drawer.worldPosition += new Vector2(16, 8);
+            drawer.worldPosition += new Vector2(40, 8);
             spriteBatch.Draw(drawer);
 
             manaDrawer.worldPosition = drawer.worldPosition;
