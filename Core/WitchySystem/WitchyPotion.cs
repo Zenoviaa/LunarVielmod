@@ -77,6 +77,7 @@ public class WitchyPotion : ModResourceDisplaySet
     {
         base.PreDrawResources(snapshot);
         _snapShot = snapshot;
+
     }
 
     public override void DrawLife(SpriteBatch spriteBatch)
@@ -409,6 +410,52 @@ public class WitchyPotion : ModResourceDisplaySet
     public override void DrawMana(SpriteBatch spriteBatch)
     {
         base.DrawMana(spriteBatch);
+        string vanillaFolder = "Images/UI/PlayerResourceSets/FancyClassic/";
+
+        if (Main.gameMenu)
+            return;
+
+        var starBacking = Main.Assets.Request<Texture2D>(vanillaFolder + "Star_Single");
+        var starFill = Main.Assets.Request<Texture2D>(vanillaFolder + "Star_Fill");
+
+
+        var startPosition = new Vector2();
+        startPosition.X += Main.screenWidth - TowardsLeft - BarOffsetTowardsLeft;
+        startPosition.X += 64;
+        startPosition.Y += TowardsBottom ;
+
+        var rotatePosition = startPosition;
+        rotatePosition.X += 64;
+        rotatePosition.Y -= 32;
+
+        Vector2 GetStarOffset(float index)
+        {
+            var radians = index * -0.23f;
+            radians += 0.3f;
+            return startPosition.RotatedBy(radians, rotatePosition);
+            //return Vector2.Zero;
+        }
+        var drawer = SpritebatchDrawer.FromTextureWhite(starBacking);
+
+        var manaDrawer = SpritebatchDrawer.FromTextureWhite(starFill);
+        var segments = _snapShot.AmountOfManaStars;
+        var remainingMana = (float)_snapShot.Mana;
+        var div = (float)_snapShot.ManaPerSegment;
+      
+        for(var i = segments; i > 0; i--)
+        {
+            var offset = GetStarOffset(i);
+            var fillAmount = MathHelper.Clamp(remainingMana / div, 0f, 1f);
+            drawer.worldPosition = offset + Main.screenPosition;
+            drawer.worldPosition += new Vector2(16, 8);
+            spriteBatch.Draw(drawer);
+
+            manaDrawer.worldPosition = drawer.worldPosition;
+            manaDrawer.color = Color.White * fillAmount;
+            spriteBatch.Draw(manaDrawer);
+            remainingMana -= _snapShot.ManaPerSegment;
+        }
+
     }
 
 }
