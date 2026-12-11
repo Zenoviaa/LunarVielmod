@@ -22,11 +22,13 @@ namespace Stellamod.Content.Dialogue
         public override void GetTalkingParameters(ref SpeechBoxTalkingParameters parameters, int lineNumber)
         {
             parameters.profile = GooberDialoguePresets.List;
+            
         }
         public override int GetLength()
         {
             return 3;
         }
+     
     }
     public class ListZuiDialogue : BaseDialogue
     {
