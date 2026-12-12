@@ -2,6 +2,7 @@
 using Stellamod.Assets;
 using Stellamod.Core;
 using Stellamod.Core.Effects.Trails;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.Audio;
@@ -9,10 +10,29 @@ using Terraria.ID;
 
 namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas.Projectiles
 {
-    public class JiitasKnife : ScarletProjectile
+    public class JiitasKnife : ScarletProjectile,
+        IDrawToRenderTarget
     {
         public SlashTrailer Trailer { get; set; }
         private ref float Timer => ref Projectile.ai[0];
+        float RotOffset
+        {
+            get
+            {
+                var ratio = EasingFunction.OutSine(Timer / 50f);
+                var radians = MathHelper.Lerp(MathHelper.TwoPi * 3, 0, ratio);
+                return radians;
+            }
+        }
+        float Scale
+        {
+            get
+            {
+                var ratio = EasingFunction.OutSine(Timer / 16f);
+                return MathHelper.Lerp(0f, 1f, ratio);
+            }
+        }
+
         private Vector2 ShootVelocity;
         public override void SetDefaults()
         {
@@ -20,7 +40,7 @@ namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas.Projectiles
             TrailCacheLength = 64;
             Projectile.width = 8;
             Projectile.height = 8;
-            Projectile.hostile = true;
+            Projectile.hostile = false;
         }
 
         public override void AI()
@@ -66,6 +86,10 @@ namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas.Projectiles
                 }
             }
 
+            if(Timer >= 60)
+            {
+                Projectile.hostile = true;
+            }
             if (Timer == 60)
             {
                 SoundStyle soundStyle = AssetRegistry.Sounds.Jiitas.JiitasKnifeSlash;
@@ -80,7 +104,25 @@ namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas.Projectiles
         {
             Trailer ??= new SlashTrailer();
             Trailer.DrawTrail(ref lightColor, OldCenterPos);
-            return base.PreDraw(ref lightColor);
+            var drawer = Projectile.Drawer;
+            drawer.rotation += RotOffset;
+            drawer.scale = new Vector2(Scale);
+            Main.spriteBatch.Draw(drawer);
+
+            if(Timer > 50 && Timer < 60)
+            {
+                var t = (Timer - 50);
+                var r = EasingFunction.QuadraticBump(t / 10F);
+                var flashDrawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.Star3.Asset);
+                flashDrawer.worldPosition = Projectile.Center;
+                flashDrawer.worldPosition += Projectile.rotation.ToRotationVector2().Resize(19);
+                flashDrawer.color = Color.White * r;
+                flashDrawer.color.A = 0;
+                flashDrawer.scale = new Vector2(0.2f);
+                Main.spriteBatch.Draw(flashDrawer);
+            }
+   
+            return false;
         }
 
         public override void OnKill(int timeLeft)
@@ -117,6 +159,20 @@ namespace Stellamod.Content.Areas.Dock.BossesDK.Jiitas.Projectiles
                     duration: Main.rand.NextFloat(15, 25));
                 particle.Rotation = rot + MathHelper.ToRadians(45);
             }
+        }
+
+        void DrawOutline(SpriteBatch sb)
+        {
+            var drawer = Projectile.Drawer;
+            drawer.color = Projectile.hostile ? Color.Red : Color.Yellow;
+            drawer.rotation += RotOffset;
+            drawer.scale = new Vector2(Scale);
+            sb.Draw(drawer);
+        }
+
+        public void DrawToRenderTargets()
+        {
+            OutlineRenderer.Queue(DrawOutline);
         }
     }
 }
