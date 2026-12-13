@@ -180,9 +180,9 @@ public partial class LunarLightingRenderer
             field = new Gradient[]
             {
                 GetNightGradient(),
-                GetSunsetDayGradient(),
+              GetNightGradient(),
                          GetSunsetDayGradient(),
-                                  GetSunsetDayGradient(),
+                                       GetDayGradient(),
                 GetDayGradient(),
                 GetSunsetDayGradient(),
                          GetSunsetDayGradient(),
@@ -273,13 +273,13 @@ public partial class LunarLightingRenderer
     {
         get
         {
-            field ??= new Color[]
+            field = new Color[]
             {
                     new Color(8, 79, 126).Towards(Color.White, 0.5f),
                   Color.SkyBlue,
 
-                    new Color(255, 173, 63),
-                       new Color(255, 173, 63),
+                     Color.SkyBlue,
+                       Color.SkyBlue,
                                 new Color(255, 173, 63),
                                          new Color(255, 173, 63),
                                             new Color(255, 173, 63),

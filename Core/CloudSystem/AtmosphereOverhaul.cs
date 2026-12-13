@@ -220,6 +220,12 @@ public class AtmosphereOverhaul : ModSystem
         var targetCloudColor = Main.ColorOfTheSkies;
         if (!Main.dayTime)
             targetCloudColor = Color.Lerp(targetCloudColor, Color.White, 0.1f);
+        var top = Main.dayLength / 4;
+        if(Main.dayTime && Main.time < top)
+        {
+            var ratio = (float)Main.time / (float)top;
+            targetCloudColor = Color.Lerp(targetCloudColor, Color.White, ratio);
+        }
         ColorOfTheClouds = Color.Lerp(ColorOfTheClouds, targetCloudColor, 0.1f);
 
         var gradient = LunarLightingRenderer.GetDayGradient();
