@@ -1,5 +1,6 @@
 ﻿using Stellamod.WorldG;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -9,6 +10,7 @@ using Terraria.ModLoader;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace Stellamod.Content.Areas.SpringHills.TilesSH;
+
 
 
 public class BigLushTreeTop : ModTile
@@ -74,7 +76,28 @@ public class BigLushTree : ModTile
     {
         return (float)Math.Sin(Main.GameUpdateCount * speed + offset) * magnitude;
     }
+    public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
+    {
+        base.DrawEffects(i, j, spriteBatch, ref drawData);
+        Main.instance.TilesRenderer.AddSpecialLegacyPoint(new Point(i, j));
+    }
+    public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
+    {
+        base.SpecialDraw(i, j, spriteBatch);
+        bool left = Framing.GetTileSafely(i - 1, j).TileType == Type;
+        bool right = Framing.GetTileSafely(i + 1, j).TileType == Type;
+        bool up = Framing.GetTileSafely(i, j - 1).TileType == Type;
+        bool down = Framing.GetTileSafely(i, j + 1).TileType == Type;
 
+        if (!left && up && right && !down)
+        {
+            Vector2 pos = Vector2.TileToWorldOffscreenFix(i, j);
+            var tex = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.SpringHills.Tiles.BigLushTreeTrunk.Asset, pos);
+            tex.color = Lighting.GetColor(i, j);
+            tex.worldPosition.X += 16;
+            spriteBatch.Draw(tex);
+        }
+    }
     public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
     {
         var hash = new Point(i, j).GetHashCode();
@@ -84,19 +107,7 @@ public class BigLushTree : ModTile
 
 
 
-        bool left = Framing.GetTileSafely(i - 1, j).TileType == Type;
-        bool right = Framing.GetTileSafely(i + 1, j).TileType == Type;
-        bool up = Framing.GetTileSafely(i, j - 1).TileType == Type;
-        bool down = Framing.GetTileSafely(i, j + 1).TileType == Type;
 
-        if(!left && up && right && !down)
-        {
-            Vector2 pos = Vector2.TileToWorldOffscreenFix(i, j);
-            var tex = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.SpringHills.Tiles.BigLushTreeTrunk.Asset, pos);
-            tex.color = Lighting.GetColor(i, j);
-            tex.worldPosition.X += 16;
-            spriteBatch.Draw(tex);
-        }
         if (drawBranch && j % 3 == 0)
         {
             Vector2 pos2 = (new Vector2(i + 1, j) + VeilGen.TileAdj) * 16;
