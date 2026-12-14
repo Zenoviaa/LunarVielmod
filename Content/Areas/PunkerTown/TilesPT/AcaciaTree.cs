@@ -1,30 +1,21 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Content.Areas.Terror.TilesTR;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Godrays;
 using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
-using Stellamod.TilesNew.RainforestTiles;
 using Stellamod.WorldG;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
-using Terraria.GameContent;
 using Terraria.GameContent.Metadata;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Stellamod.Content.Areas.PunkerTown.TilesPT
 {
@@ -161,13 +152,13 @@ namespace Stellamod.Content.Areas.PunkerTown.TilesPT
         {
             base.PostDrawTiles();
 
-        
+
             _invalidPoints.Clear();
             int width = Main.screenWidth * 2;
-            int height = Main.screenHeight * 2; 
+            int height = Main.screenHeight * 2;
             Rectangle screenRectangle = new Rectangle((int)Main.Camera.Center.X - width / 2, (int)Main.Camera.Center.Y - height / 2, width, height);
             VelocityMap velocityMap = ModContent.GetInstance<VelocityMap>();
-            foreach(var vine in _vines)
+            foreach (var vine in _vines)
             {
                 Vector2 worldPoint = vine.Key.ToWorldCoordinates();
                 if (!screenRectangle.Contains(worldPoint.ToPoint()))
@@ -181,12 +172,12 @@ namespace Stellamod.Content.Areas.PunkerTown.TilesPT
                 chain.points[0].position = CalculateRootPosition(vine.Key);
                 chain.externalForces = Vector2.UnitX * Main.windSpeedCurrent * ExtraMath.Osc(0, 1f, offset: worldPoint.X) * 0.1f;
 
-                for(int i = 0; i < chain.points.Length; i++)
+                for (int i = 0; i < chain.points.Length; i++)
                 {
                     Vector2 effector = chain.points[i].position;
                     chain.externalForces += velocityMap.GetVelocity(effector) * 0.1f;
                 }
-   
+
                 /*
        
                 float distanceToEndEffector = Vector2.Distance(Main.LocalPlayer.Center, endEffector);
@@ -197,7 +188,7 @@ namespace Stellamod.Content.Areas.PunkerTown.TilesPT
                 chain.Update();
             }
 
-            for(int i = 0; i < _invalidPoints.Count; i++)
+            for (int i = 0; i < _invalidPoints.Count; i++)
             {
                 _vines.Remove(_invalidPoints[i]);
             }
@@ -254,7 +245,7 @@ namespace Stellamod.Content.Areas.PunkerTown.TilesPT
         }
         private void RenderPixelatedVines(SpriteBatch spriteBatch, Vector2 screenPos)
         {
-            foreach(var vine in _vines)
+            foreach (var vine in _vines)
             {
                 VerletChain chain = vine.Value;
                 Color lightColor = Lighting.GetColor(vine.Key.X, vine.Key.Y);
@@ -271,11 +262,12 @@ namespace Stellamod.Content.Areas.PunkerTown.TilesPT
                     Vector2 position = point.position;
                     Vector2 drawPosition = position - screenPos;
                     int localFrameIndex;
-                    if(i == 0)
+                    if (i == 0)
                     {
                         //Leaf frame
                         localFrameIndex = 0;
-                    } else if (i == chain.points.Length - 1)
+                    }
+                    else if (i == chain.points.Length - 1)
                     {
                         //edge frame
                         localFrameIndex = 2;
@@ -288,9 +280,9 @@ namespace Stellamod.Content.Areas.PunkerTown.TilesPT
                     int localFrameY = localFrameIndex * frameHeight;
                     int frameY = localFrameY + variantOffset;
                     Rectangle frame = new Rectangle(0, frameY, frameWidth, frameHeight);
-           
+
                     float rotation;
-                    if(i < chain.points.Length - 1)
+                    if (i < chain.points.Length - 1)
                     {
                         rotation = (chain.points[i + 1].position - point.position).ToRotation() - MathHelper.PiOver2;
                     }

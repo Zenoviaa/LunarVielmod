@@ -1,16 +1,17 @@
 ﻿using ReLogic.Utilities;
-using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.Areas.Collosseum.TilesCL;
 using Stellamod.Content.Areas.Fable.TilesFB;
 using Stellamod.Content.Areas.Junkyard.TilesJY;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Content.Areas.Terror.TilesTR;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
 using Stellamod.Content.Areas.Underground.TilesUG;
 using Stellamod.Content.Areas.WaterSide.TilesWS;
 using Stellamod.Content.Areas.WorldsEnd.TilesWE;
 using Stellamod.Content.CommonMaterials;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Core.RibbonSystem;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.Items.Accessories.AlcadChests;
@@ -26,7 +27,6 @@ using Stellamod.Items.Weapons.Thrown;
 using Stellamod.Tiles;
 using Stellamod.Tiles.Veil;
 using Stellamod.TilesNew.MothlightTiles;
-using Stellamod.TilesNew.RainforestTiles;
 using Stellamod.TilesNew.Virulent;
 using Stellamod.WorldG.MarshJungle;
 using System;
@@ -1651,9 +1651,9 @@ public partial class StellaWorld : ModSystem
         var desertSlopUp = 30;
 
         var desertSlopSize = (float)(desertSlopEnd - desertSlopStart);
-        for(var dx = desertSlopStart; dx < desertSlopEnd; dx++)
+        for (var dx = desertSlopStart; dx < desertSlopEnd; dx++)
         {
-            var ratio = (float)(dx - desertSlopStart) / desertSlopSize;
+            var ratio = (dx - desertSlopStart) / desertSlopSize;
             var heightAtPosition = MathHelper.Lerp(0, desertSlopUp, EasingFunction.InOutSine(ratio));
 
             int startY = (int)(Main.worldSurface - 100);
@@ -1717,10 +1717,10 @@ public partial class StellaWorld : ModSystem
                     tile.TileFrameY = -1;
                 }
 
-                for(var k = 0; k < 2; k++)
+                for (var k = 0; k < 2; k++)
                 {
                     WorldGen.TileRunner(tileX, dy, 3, 24, TileID.Sand);
-                }   
+                }
             }
         }
 
@@ -2991,10 +2991,10 @@ public partial class StellaWorld : ModSystem
         int startFloweringY = (int)(Main.worldSurface - 25);
         int startGrassingY = startFloweringY - 600;
         var size = (double)(Main.maxTilesX - fluff);
-      
+
         for (int x = fluff; x < Main.maxTilesX - fluff; x++)
         {
-            progress.Set((double)(x - fluff) / size);
+            progress.Set((x - fluff) / size);
             for (int y = startGrassingY; y < (int)Main.worldSurface + 600; y++)
             {
                 Tile tile = Main.tile[x, y];
@@ -3007,7 +3007,7 @@ public partial class StellaWorld : ModSystem
                 {
                     tile.TileType = TileID.Grass;
                     VeilGen.WallWalker(x, y, genRand.Next(6, 18), WallID.FlowerUnsafe, 3);
-                    if(genRand.NextBool(2))
+                    if (genRand.NextBool(2))
                         VeilGen.WallWalker(x, y, genRand.Next(6, 18), WallID.LivingLeaf, 3);
                 }
             }

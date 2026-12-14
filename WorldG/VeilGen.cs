@@ -1,9 +1,9 @@
 ﻿using ReLogic.Utilities;
-using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
-using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.CommonMaterials;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.TilesNew.RainforestTiles;
 using System;
@@ -852,7 +852,7 @@ public partial class VeilGen
             int height = heights[heightIndex];
 
             int randY = startTile.Y - height + 10 + genRand.Next(0, 100);
-            randY = (int)MathHelper.Clamp(randY, startTile.Y - height, startTile.Y);
+            randY = MathHelper.Clamp(randY, startTile.Y - height, startTile.Y);
 
             int radius = genRand.Next(8, 20);
             Point point = new Point(randX, randY);
@@ -1113,9 +1113,9 @@ public partial class VeilGen
         where TreeTrunk : ModTile
     {
 
-        for(int x = -1; x <= 1; x++)
+        for (int x = -1; x <= 1; x++)
         {
-            for(int y = 0; y <= 2; y++)
+            for (int y = 0; y <= 2; y++)
             {
                 WorldGen.KillTile(treex + x, treey - y);
             }

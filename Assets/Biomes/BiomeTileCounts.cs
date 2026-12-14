@@ -4,6 +4,7 @@ using Stellamod.Content.Areas.Ishtar.TilesIS;
 using Stellamod.Content.Areas.Junkyard.TilesJY;
 using Stellamod.Content.Areas.SpringHills.TilesSH;
 using Stellamod.Content.Areas.Terror.TilesTR;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB.Aurelus;
 using Stellamod.Content.Areas.Underground.TilesUG;
@@ -13,9 +14,7 @@ using Stellamod.Tiles.Ishtar;
 using Stellamod.Tiles.RoyalCapital;
 using Stellamod.Tiles.Veil;
 using Stellamod.TilesNew.MothlightTiles;
-using Stellamod.TilesNew.RainforestTiles;
 using System;
-using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -28,7 +27,7 @@ public class BiomeTileCounts : ModSystem
     public static bool InAbyss => AbyssCount > 80;
 
     public static ref int AurelusCount => ref Instance.TileCounts[1];
-    
+
     public static bool InAurelus => AurelusCount > 70;
 
     public static ref int GovheilCount => ref Instance.TileCounts[2];
@@ -123,7 +122,7 @@ public class BiomeTileCounts : ModSystem
         if (Domain.noRender)
         {
 
-            for(var i = 0; i < TileCounts.Length; i++)
+            for (var i = 0; i < TileCounts.Length; i++)
             {
                 TileCounts[i] = 0;
             }
@@ -147,7 +146,7 @@ public class BiomeTileCounts : ModSystem
         GovheilCount = tileCounts[ModContent.TileType<GovheilCastleTile>()];
         RoyalCapitalCount = tileCounts[ModContent.TileType<AlcazBlock>()];
         FableCount = tileCounts[ModContent.TileType<WitchCarvedStone>()];
-  
+
         XixCount = tileCounts[ModContent.TileType<HuntiacTile>()];
         EveroseCount = tileCounts[ModContent.TileType<VeriplantGrass>()];
         CinderCount = tileCounts[ModContent.TileType<CindersparkDirt>()];
@@ -164,7 +163,7 @@ public class BiomeTileCounts : ModSystem
         DesertTownCount = tileCounts[TileID.SmoothSandstone];
 
 
-       
+
         HeatedDepthsCount = tileCounts[ModContent.TileType<CharredStone>()];
         if (InCinder || InDarkspace)
         {
