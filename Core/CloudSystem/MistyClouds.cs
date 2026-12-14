@@ -24,6 +24,7 @@ public class MistyClouds : NoSwapParticleUpdater<MistyClouds.Data>
     float _sunStrength;
     Color _tintColor;
     Color _colorOfTheClouds;
+    public bool isBack;
     public override ParticleFrameData FrameData => base.FrameData with { FrameCount = 4, Texture = AssetReferences.Assets.Textures.Ambient.CloudsMist.KEY };
     public override void OnSpawn(ref Data particle, in int index)
     {
@@ -108,7 +109,7 @@ public class MistyClouds : NoSwapParticleUpdater<MistyClouds.Data>
                     drawer.CenterOrigin();
                     drawer.worldPosition = particle.position;
                     drawer.color = Color.Lerp(_colorOfTheClouds, Color.White, 0.75f);
-                    drawer.color *= 0.31f;
+                    drawer.color *= 0.27f;
                     float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);
                     float easeIn = EasingFunction.InOutSine((float)particle.alpha / 120F);
                     drawer.color *= easeOut * easeIn;
@@ -153,6 +154,68 @@ public class MistyClouds : NoSwapParticleUpdater<MistyClouds.Data>
     }
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
+        spriteBatch.EndOut(out var oldParameters);
 
+        using var rt = RT.Context(RenderTargets.ScreenTarget);
+
+        using (RT.Clear(rt, Color.Transparent))
+        {
+            using (spriteBatch.Ctx(spriteBatch.Parameters with { matrix = Matrix.Identity }))
+            {
+                var framing2 = GetParticleFrame(0);
+                for (var i = 0; i < _particles.Length; i++)
+                {
+                    ref var particle = ref _particles[i];
+                    if (particle.timeLeft <= 0)
+                        continue;
+
+                    var drawer = SpritebatchDrawer.FromTextureWhite(framing2.texture);
+                    var framing = GetParticleFrame(particle.frame);
+                    drawer.sourceRect = framing.frame;
+                    drawer.CenterOrigin();
+                    drawer.worldPosition = particle.position;
+                    drawer.color = Color.Lerp(_colorOfTheClouds, Color.White, 0.75f);
+                    drawer.color *= 0.27f;
+                    float easeOut = EasingFunction.InOutSine((float)particle.timeLeft / 120F);
+                    float easeIn = EasingFunction.InOutSine((float)particle.alpha / 120F);
+                    drawer.color *= easeOut * easeIn;
+                    drawer.scale *= new Vector2(1f, 0.75f) * particle.scale;
+                    spriteBatch.Draw(drawer);
+                }
+
+            }
+        }
+
+        //Draw to screen with dithering and palette
+        var pass = AssetReferences.Assets.Effects.Generic.MistPostProcess.CreateScreenPass();
+        var ditherTex = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset;
+        var noiseTex = AssetReferences.Assets.NoiseTextures.PerlinNoise.Asset;
+        pass.Parameters.ditherSampler = new()
+        {
+            Texture = ditherTex.Value,
+            Sampler = SamplerState.PointWrap
+        };
+        pass.Parameters.noiseSampler = new()
+        {
+            Texture = noiseTex.Value,
+            Sampler = SamplerState.PointWrap
+        };
+        pass.Parameters.time = Main.GlobalTimeWrappedHourly;
+        pass.Parameters.ditherTexelSize = ditherTex.GetTexelSize();
+        pass.Parameters.noiseTexelSize = noiseTex.GetTexelSize();
+        pass.Parameters.screenOffset = Main.screenPosition;
+        pass.Parameters.ColorSpectrumTexture = PaletteAssets.FromPaletteFile(PaletteAssets.MIST).Value.ColorAtlas;
+        pass.Parameters.spriteSize = rt.Size();
+        pass.Apply();
+
+        var alpha = 1f;
+        if (isBack)
+            alpha *= 0.6f;
+        using (spriteBatch.Ctx(oldParameters with { effect = pass.Shader }))
+        {
+            spriteBatch.Draw(rt, Vector2.Zero, _tintColor * alpha);
+        }
+
+        spriteBatch.Begin(oldParameters);
     }
 }

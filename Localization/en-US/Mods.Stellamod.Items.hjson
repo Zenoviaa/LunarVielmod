@@ -12465,3 +12465,8 @@ SpringViner: {
 	DisplayName: Spring Viner
 	Tooltip: ""
 }
+
+BackFogSpawnerBlock: {
+	DisplayName: Back Fog Spawner Block
+	Tooltip: ""
+}

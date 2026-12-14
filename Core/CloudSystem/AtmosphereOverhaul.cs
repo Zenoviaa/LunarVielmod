@@ -1,4 +1,5 @@
 ﻿using MonoMod.Cil;
+using Stellamod.Content.Areas.SpecialTiles.EffectTiles;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Shaders;
 using System;
@@ -18,6 +19,7 @@ public class AtmosphereOverhaul : ModSystem
     CoolerStars _coolerStars = new();
     ConstellationStars _constellationStars = new();
     MistyClouds _mistyClouds = new();
+    MistyClouds _mistyCloudsBack = new();
     CloudBit _cloudBit = new();
     static short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
     static VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
@@ -33,6 +35,8 @@ public class AtmosphereOverhaul : ModSystem
         On_Main.DrawSurfaceBG += DrawNewClouds;
         On_Main.DrawStarsInBackground += RemoveStars;
         On_Main.DrawInfernoRings += RenderFogOverPlayers;
+        On_Main.DoDraw_Tiles_NonSolid += RenderFogBehindPlayers;
+        On_Main.DoDraw_WallsTilesNPCs += RenderFogBehindTiles;
         IL_Main.DoDraw += DrawSkyGradient;
         _coolerCloudsSmall.Load(Mod);
         _coolerClouds.Load(Mod);
@@ -40,7 +44,19 @@ public class AtmosphereOverhaul : ModSystem
         _constellationStars.Load(Mod);
         _cloudBit.Load(Mod);
         _mistyClouds.Load(Mod);
+        _mistyCloudsBack.Load(Mod);
+        _mistyCloudsBack.isBack = true;
         Instance = this;
+    }
+
+    private void RenderFogBehindTiles(On_Main.orig_DoDraw_WallsTilesNPCs orig, Main self)
+    {
+        if (!Main.gameMenu)
+        {
+            if (_mistyCloudsBack.IsActive())
+                _mistyCloudsBack.Draw(Main.spriteBatch, Main.screenPosition);
+        }
+        orig(self);
     }
 
     public override void Unload()
@@ -52,9 +68,15 @@ public class AtmosphereOverhaul : ModSystem
         _constellationStars.Unload();
         _mistyClouds.Unload();
         _cloudBit.Unload();
+        _mistyCloudsBack.Unload();
         Instance = null;
     }
+    private void RenderFogBehindPlayers(On_Main.orig_DoDraw_Tiles_NonSolid orig, Main self)
+    {
 
+        orig(self);
+
+    }
 
     private void RenderFogOverPlayers(On_Main.orig_DrawInfernoRings orig, Main self)
     {
@@ -169,6 +191,7 @@ public class AtmosphereOverhaul : ModSystem
         base.PostUpdateDusts();
         DisableClouds();
         _mistyClouds.Update();
+        _mistyCloudsBack.Update();
         _cloudBit.Update();
         if (!LunarVeilClientConfig.Instance.SkiesToggle)
             return;
@@ -304,6 +327,16 @@ public class AtmosphereOverhaul : ModSystem
     public static void NewMist(Vector2 rootWorldPosition)
     {
         Instance._mistyClouds.Spawn(new()
+        {
+            position = rootWorldPosition,
+            scale = new Vector2(MRand.NextFloat(0.6f, 1f), MRand.NextFloat(0.6f, 1f)),
+            timeLeft = 480,
+            depth = MRand.NextFloat(0f, 1f),
+        });
+    }
+    public static void NewBackMist(Vector2 rootWorldPosition)
+    {
+        Instance._mistyCloudsBack.Spawn(new()
         {
             position = rootWorldPosition,
             scale = new Vector2(MRand.NextFloat(0.6f, 1f), MRand.NextFloat(0.6f, 1f)),
