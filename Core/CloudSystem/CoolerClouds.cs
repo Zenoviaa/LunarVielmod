@@ -4,7 +4,6 @@ using System;
 using Terraria;
 
 namespace Stellamod.Core;
-
 public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
 {
     public struct Data : IParticleData

@@ -33,6 +33,7 @@ public class PaletteAssets : ModSystem
     public const string WITCHTOWN = "Witchtown";
     public const string ZUISUN = "ZuiSun";
     public const string FIREBREATH = "FireBreath";
+    public const string MIST = "Mist";
     public const string ROOT_PATH = "Stellamod/Assets/Palettes";
     public override void Unload()
     {

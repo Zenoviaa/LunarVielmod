@@ -245,6 +245,7 @@ public class EmeraldLightArtifactHeld : ModProjectile
 
     void AI_Swing()
     {
+  
         var owner = Projectile.PlayerOwner;
         var startUp = -Vector2.UnitY * 16;
         var oscRange = 0.08f;
@@ -291,6 +292,12 @@ public class EmeraldLightArtifactHeld : ModProjectile
             AI_Swing();
             return;
         }
+        if (Timer < 55 && AttackNumber == 0)
+        {
+            Timer = 55;
+            AttackTimer = 55;
+        }
+     
         //Wave upwards/side to side above the player
         var owner = Projectile.PlayerOwner;
         var startUp = -Vector2.UnitY * 16;

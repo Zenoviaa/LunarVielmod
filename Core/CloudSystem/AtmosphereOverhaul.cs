@@ -1,6 +1,7 @@
 ﻿using MonoMod.Cil;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Shaders;
+using System;
 using Terraria;
 
 using Terraria.ModLoader;
@@ -16,9 +17,12 @@ public class AtmosphereOverhaul : ModSystem
     CoolerClouds _coolerClouds = new();
     CoolerStars _coolerStars = new();
     ConstellationStars _constellationStars = new();
+    MistyClouds _mistyClouds = new();
+    CloudBit _cloudBit = new();
     static short[] _gradientIndices = DrawUtilities.PrepareIndicesForDrawing(1);
     static VertexPositionColor[] _gradientVertices = new VertexPositionColor[4];
 
+    public static AtmosphereOverhaul Instance { get; private set; }
     public static Color ColorOfBackgroundDepthFade { get; private set; }
     public static Color ColorOfTheClouds { get; private set; }
     public static float BackgroundDarkness { get; private set; }
@@ -28,12 +32,37 @@ public class AtmosphereOverhaul : ModSystem
         On_Cloud.UpdateClouds += RemoveClouds;
         On_Main.DrawSurfaceBG += DrawNewClouds;
         On_Main.DrawStarsInBackground += RemoveStars;
-
+        On_Main.DrawInfernoRings += RenderFogOverPlayers;
         IL_Main.DoDraw += DrawSkyGradient;
         _coolerCloudsSmall.Load(Mod);
         _coolerClouds.Load(Mod);
         _coolerStars.Load(Mod);
         _constellationStars.Load(Mod);
+        _cloudBit.Load(Mod);
+        _mistyClouds.Load(Mod);
+        Instance = this;
+    }
+
+    public override void Unload()
+    {
+        base.Unload();
+        _coolerCloudsSmall.Unload();
+        _coolerClouds.Unload();
+        _coolerStars.Unload();
+        _constellationStars.Unload();
+        _mistyClouds.Unload();
+        _cloudBit.Unload();
+        Instance = null;
+    }
+
+
+    private void RenderFogOverPlayers(On_Main.orig_DrawInfernoRings orig, Main self)
+    {
+        orig(self);
+        if (Main.gameMenu)
+            return;
+        if(_cloudBit.Length > 0 || _mistyClouds.IsActive())
+            _mistyClouds.DrawWithBits(Main.spriteBatch, Main.screenPosition, _cloudBit);
     }
 
     public static float GetDarkness()
@@ -103,14 +132,7 @@ public class AtmosphereOverhaul : ModSystem
         }
     }
 
-    public override void Unload()
-    {
-        base.Unload();
-        _coolerCloudsSmall.Unload();
-        _coolerClouds.Unload();
-        _coolerStars.Unload();
-        _constellationStars.Unload();
-    }
+
     static void PrepareGradientNoScreenPosition(Color top, Color bottom)
     {
         var start = Vector2.Zero;
@@ -146,6 +168,8 @@ public class AtmosphereOverhaul : ModSystem
     {
         base.PostUpdateDusts();
         DisableClouds();
+        _mistyClouds.Update();
+        _cloudBit.Update();
         if (!LunarVeilClientConfig.Instance.SkiesToggle)
             return;
 
@@ -217,6 +241,7 @@ public class AtmosphereOverhaul : ModSystem
         _coolerCloudsSmall.Update();
         _coolerStars.Update();
         _constellationStars.Update();
+
         var targetCloudColor = Main.ColorOfTheSkies;
         if (!Main.dayTime)
             targetCloudColor = Color.Lerp(targetCloudColor, Color.White, 0.1f);
@@ -263,6 +288,28 @@ public class AtmosphereOverhaul : ModSystem
         }
 
         BackgroundDarkness = MathHelper.Lerp(BackgroundDarkness, targetDarkness, 0.1f);
+    }
+
+    public static void NewBit(Vector2 rootWorldPosition, Vector2 velocity)
+    {
+        Instance._cloudBit.Spawn(new()
+        {
+            position = rootWorldPosition,
+            velocity = velocity,
+            scale = new Vector2(MRand.NextFloat(0.5f, 1f)),
+            timeLeft = 90,
+        });
+    }
+
+    public static void NewMist(Vector2 rootWorldPosition)
+    {
+        Instance._mistyClouds.Spawn(new()
+        {
+            position = rootWorldPosition,
+            scale = new Vector2(MRand.NextFloat(0.6f, 1f), MRand.NextFloat(0.6f, 1f)),
+            timeLeft = 480,
+            depth = MRand.NextFloat(0f, 1f),
+        });
     }
 
     void DisableClouds()

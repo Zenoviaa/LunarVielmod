@@ -549,7 +549,8 @@ public class WitchyPotion : ModResourceDisplaySet
         for(var i = segments; i > 0; i--)
         {
             var offset = GetStarOffset(i);
-
+            offset.X -= 5;
+            offset.Y += 2;
             var fillAmount = MathHelper.Clamp(remainingMana / div, 0f, 1f);
             drawer.worldPosition = offset + Main.screenPosition;
             drawer.worldPosition += new Vector2(40, 8);
