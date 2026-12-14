@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.ID;
 
 namespace Stellamod.Core.ConsoleMenu;
-
 public class ClassCommand : ConsoleCommand
 {
     public override string GetCommandName()
