@@ -2,7 +2,6 @@
 using Terraria;
 
 namespace Stellamod.Core.Particles;
-
 public class StabTriangle : ParticleUpdater<StabTriangle.Data>
 {
     public struct Data : IParticleData

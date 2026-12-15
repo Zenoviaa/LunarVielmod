@@ -469,6 +469,9 @@ public partial class Niivi : ScarletBoss,
             case AIState.PingPong:
                 AI_PingPong();
                 break;
+            case AIState.SUPERPRISMATICRAY:
+                AI_SuperPrismaticRay();
+                break;
         }
         RotateCrystals(NPC.Center, 100);
         _afAlpha = MathHelper.Lerp(_afAlpha, _isAfterImaging ? 1f : 0f, 0.1f);
