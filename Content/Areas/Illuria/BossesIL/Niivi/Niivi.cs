@@ -390,7 +390,7 @@ public partial class Niivi : ScarletBoss,
         NPC.HitSound = SoundID.DD2_WitherBeastCrystalImpact;
         if (!Main.dedServ)
         {
-            Music = MusicLoader.GetMusicSlot(Mod, "Assets/Music/Niivi");
+            Music = AssetReferences.Assets.Music.DanceNiivi.Slot;
         }
     }
 
@@ -488,7 +488,7 @@ public partial class Niivi : ScarletBoss,
             _pattern++;
         }
 
-        SwitchState(AIState.PrismBomb);
+        SwitchState(AIState.AsrielLightning);
     }
 
     void ResetSegments()
@@ -560,7 +560,7 @@ public partial class Niivi : ScarletBoss,
             ref var wantedAngle = ref WantedAngles[i];
             if(NPC.direction == -1 && _useFK)
                 wantedAngle = MathHelper.Pi  - wantedAngle;
-            currentAngle = Utils.AngleLerp(currentAngle, wantedAngle, 0.1f);
+            currentAngle = Utils.AngleLerp(currentAngle, wantedAngle, 0.04f);
         }
 
         Vector2 current = NPC.Center;

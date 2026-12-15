@@ -1,5 +1,6 @@
 ﻿using Stellamod.Core.Particles;
 using System;
+
 using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
@@ -23,6 +24,24 @@ public partial class Niivi
         offset = offset.RotatedBy(MathHelper.TwoPi / 3f);
         _starCrystalPosition = point + offset;
 
+    }
+
+    void CreateLightningTeleportEffect(Vector2 pos)
+    {
+        PixelPrimitiveCircleFactory.CreateElectricBoom(pos);
+        PlayLightningSound(pos);
+        for (var i = 0; i < 16; i++)
+        {
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = pos,
+                velocity = -Vector2.UnitY.RotatedByRandom(3.4f) * Main.rand.NextFloat(20, 35),
+                timeLeft = 60,
+                innerColor = Vector4.Lerp(Color.Gold.ToVector4(), Vector4.One, 0.65f),
+                outerColor = Color.DarkGoldenrod.ToVector4(),
+                scale = new Vector2(Main.rand.NextFloat(0.3f, 0.8f))
+            });
+        }
     }
     void AmbientSuckingParticles()
     {
