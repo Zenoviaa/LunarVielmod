@@ -108,7 +108,10 @@ public class NiiviPrisblastBreath : ModProjectile,
     Vector2 _hitPoint;
     ref float Timer => ref Projectile.ai[0];
     NPC Parent => Main.npc[(int)Projectile.ai[1]];
+    ref float LifeTime => ref Projectile.ai[2];
     float ContrastShockTime => 15;
+    float FlashTime => 15;
+    float OutSine => EasingFunction.InOutSine((float)Projectile.timeLeft / 24F);
     public override string Texture => ModType.NoTexture;
     public override void SetStaticDefaults()
     {
@@ -125,6 +128,7 @@ public class NiiviPrisblastBreath : ModProjectile,
         Projectile.light = 0.6f;
         Projectile.timeLeft = 240;
     }
+
     public override bool ShouldUpdatePosition()
     {
         return false;
@@ -133,7 +137,7 @@ public class NiiviPrisblastBreath : ModProjectile,
     public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
     {
         float collisionPoint = 0;
-        var lineWidth = 80;
+        var lineWidth = 111;
         Vector2 position = Projectile.Center + Projectile.velocity;
         Vector2 previousPosition = Projectile.Center;
         if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), position, previousPosition, lineWidth, ref collisionPoint))
@@ -144,6 +148,9 @@ public class NiiviPrisblastBreath : ModProjectile,
     public override void AI()
     {
         base.AI();
+        if (Projectile.timeLeft > LifeTime)
+            Projectile.timeLeft = (int)(LifeTime - Timer);
+
         Timer++;
         if (Timer == 1)
         {
@@ -154,7 +161,6 @@ public class NiiviPrisblastBreath : ModProjectile,
             MakeDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
             MakeSwirlDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
         }
-
 
         if (Timer % 8 == 0)
         {
@@ -188,7 +194,7 @@ public class NiiviPrisblastBreath : ModProjectile,
 
         Projectile.Center = Parent.Center;
         _hitPoint = CollisionHelper.SolidTileRayCast(Projectile.Center, Projectile.velocity, 2400);
-        if (!Parent.active)
+        if (!Parent.active || Timer >= LifeTime)
             Projectile.Kill();
     }
 
@@ -316,15 +322,20 @@ public class NiiviPrisblastBreath : ModProjectile,
         color.ScrollHue(ratio * 360);
         return Color.Lerp(Color.White, color, 0.15f);
     }
+    
     Color GetTrailColor2(float ratio)
     {
         return GetTrailColor(ratio).Towards(Color.Black, 0.45f) * 0.6f;
     }
+
     float GetTrailWidth(float ratio)
     {
-
-        return MathHelper.SmoothStep(MathHelper.Lerp(96, 212, EasingFunction.OutExpo(ratio)), 384, ratio);
+        var w = MathHelper.SmoothStep(MathHelper.Lerp(96, 212, EasingFunction.OutExpo(ratio)), 512, ratio);
+        var inSine = EasingFunction.OutExpo(Timer / FlashTime);
+        var finalWidth = w * inSine * OutSine;
+        return finalWidth;
     }
+
     float GetTrailWidth2(float ratio)
     {
         return GetTrailWidth(ratio) * 2.1f;
@@ -397,16 +408,15 @@ public class NiiviPrisblastBreath : ModProjectile,
             var drawer = SpritebatchDrawer.FromTextureWhite(tex);
             drawer.worldPosition = Projectile.Center;
             var frameIndex = Main.GlobalTimeWrappedHourly * 16 % 4;
-
             drawer.CenterOrigin();
-     //       drawer.VerticalFrame((int)frameIndex, 4);
-        //    drawer.LeftCenterOrigin();
             drawer.rotation = Projectile.velocity.ToRotation();
             drawer.scale *= new Vector2(0.2f, 1f);
-            drawer.worldPosition -= Projectile.velocity.Resize(64);
-            //drawer.rotation += ExtraMath.Osc(-0.05f, 0.05f, speed: )
-            //  drawer.scale *= new Vector2(MRand.NextFloat(0.5f, 1.5f), MRand.NextFloat(0.5f, 1.5f));
 
+
+            var inSine = EasingFunction.OutSine(Timer / FlashTime);
+            drawer.scale *= inSine;
+            drawer.scale *= OutSine;
+            drawer.worldPosition -= Projectile.velocity.Resize(64);
             spriteBatch.Draw(drawer);
         }
     }
@@ -427,6 +437,10 @@ public class NiiviPrisblastBreath : ModProjectile,
             drawer.rotation = Projectile.velocity.ToRotation();
             drawer.scale *= 1.5f;
             drawer.scale *= ExtraMath.Osc(0.94f, 1f, speed: 32);
+
+            var inSine = EasingFunction.OutSine(Timer / FlashTime);
+            drawer.scale *= inSine;
+            drawer.scale *= OutSine;
             drawer.worldPosition -= Projectile.velocity.Resize(64);
             //drawer.rotation += ExtraMath.Osc(-0.05f, 0.05f, speed: )
             //  drawer.scale *= new Vector2(MRand.NextFloat(0.5f, 1.5f), MRand.NextFloat(0.5f, 1.5f));
@@ -448,10 +462,6 @@ public class NiiviPrisblastBreath : ModProjectile,
             drawer2.scale *= 1.5f;
             spriteBatch.Draw(drawer2);
         }
-
-
-
-
     }
 
     void DrawImpactFrame(SpriteBatch spriteBatch, Vector2 sp)

@@ -6,20 +6,66 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
 public partial class Niivi
 {
+    float SPR_SideDistance => 512;
+    float SPR_SideHeight => 384;
+    float SPR_ReadyTime => 120;
+    float SPR_ChargeTime => 80;
+    float SPR_ChargeCount => 3;
     void AI_SuperPrismaticRay()
     {
         Timer++;
+        ref float Side = ref _vec1.X;
+        ref float ChargeCount = ref _vec1.Y;
+        ref Vector2 InitialVelocity = ref _vec2;
+
         switch (AttackCycle)
         {
             case 0:
                 {
+
+
+                    //Alright, let's just code this attack
+                    //So first niivi needs to fly on a side of you
+                    //Probably just randomize and offset and ease to it
+
+                    //She'll then start charging up a ball while looking at you, and there'll be three big circles that come in as usual
+                    //The ball is all prismatic and cool and uses the new shaders that we made, make a lot of lines like the prismatic blob attack
+
+
                     if (Timer == 1)
                     {
                         _didBreath = false;
                         NPC.TargetClosest();
                         _startHeadRotation = NPC.rotation;
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            Side = MRand.NextBool(2) ? -1 : 1;
+                            NPC.netUpdate = true;
+                        }
+                        InitialVelocity = NPC.velocity;
                     }
 
+                    Vector2 positionToFlyTo = NPC.PlayerImTargeting.Center + new Vector2(Side * SPR_SideDistance, -SPR_SideHeight);
+                    var progress = Timer / SPR_ReadyTime;
+                    var ease = EasingFunction.InOutQuint(progress);
+                    Vector2 velToFlyTo = positionToFlyTo - NPC.Center;
+                    Vector2 easedVelocity = Vector2.Lerp(InitialVelocity, velToFlyTo, ease);
+                    NPC.velocity = easedVelocity;
+
+                    //Have niivi start looking at the player
+                    var targetRot = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
+                    NPC.rotation = Utils.AngleLerp(_startHeadRotation, targetRot, ease);
+
+                    //Slow down the wing animation too
+                    _wingFrameCounter -= MathHelper.Lerp(0, 0.6f, ease);
+
+
+                    //Slowly arcing body as it gets ready
+                    _outliner.warning = true;
+                    _useFK = true;
+                    FK_ArcBody(-MathHelper.Lerp(0.2f, 0.35f, EasingFunction.InSine(progress)), 0.1f);
+
+                    /*
                     var progress = Timer / FrostBreath_LookTime;
                     var chargeEase = EasingFunction.InQuad(progress);
                     _crystalRotationRadians += MathHelper.Lerp(0F, 0.1F, chargeEase);
@@ -44,16 +90,36 @@ public partial class Niivi
 
                     _outliner.warning = true;
                     _useFK = true;
+                    */
+
 
                     CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, 0.2f));
-                    if (Timer >= FrostBreath_LookTime)
+                    if (progress >= 1f)
                     {
+                        ChargeCount = 0;
                         Timer = 0;
                         AttackCycle++;
+                    
                     }
                 }
                 break;
             case 1:
+                {
+                    var targetRot = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
+                    NPC.rotation = Utils.AngleLerp(NPC.rotation, targetRot, 0.1F);
+
+                    _wingFrameCounter -= 0.6F;
+                    _outliner.warning = true;
+                    _useFK = true;
+                    FK_ArcBody(-0.35f, 0.1f);
+                    if(Timer >= SPR_ChargeTime)
+                    {
+
+                    }
+                }
+                break;
+
+            case 2:
                 {
                     if (Timer == 1)
                     {
@@ -93,7 +159,7 @@ public partial class Niivi
                 break;
 
             //Temp, we'll make an actual out state hwne we code hte movement, im doing the visuals first, since they're hte hardest part
-            case 2:
+            case 3:
                 {
 
                     var progress = Timer / FrostBreath_OutTime;
@@ -119,7 +185,7 @@ public partial class Niivi
                     }
                 }
                 break;
-            case 3:
+            case 4:
                 {
                     SwitchState(AIState.Idle);
                 }
