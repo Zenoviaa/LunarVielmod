@@ -95,6 +95,7 @@ public class NiiviPrismaticBomb : ModProjectile
         get => Main.npc[(int)Projectile.ai[2]];
     }
     UnifiedRandom Random => field ??= new();
+    Vector2 Velocity => (Projectile.position - Projectile.oldPosition);
     public override string Texture => ModType.NoTexture;
     public override void SendExtraAI(BinaryWriter writer)
     {
@@ -270,12 +271,12 @@ public class NiiviPrismaticBomb : ModProjectile
             });
         }
 
-
+        var velocity = Velocity;
 
         for (var i = 0; i < 2; i++)
         {
             var pos2 = Projectile.Center + Main.rand.NextVector2Circular(384, 384);
-            var vel2 = -Projectile.velocity.RotatedBy(Projectile.rotation);
+            var vel2 = -velocity.RotatedBy(Projectile.rotation);
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = pos2,
@@ -645,7 +646,7 @@ public class NiiviPrismaticBomb : ModProjectile
             ShakeScreenPosition.Shake = MathHelper.Lerp(0f, 3f, (ratio - 0.5f) / 0.5F);
             for(var i = 0;i < 2; i++)
             {
-                var dir = Projectile.rotation.ToRotationVector2();
+                var dir = Velocity.SafeNormalize(Vector2.Zero);
                 var pos = Projectile.Center + dir * 256 + Main.rand.NextVector2Circular(64, 64);
                 var vel = -dir.RotatedBy(1.54F * (Main.rand.NextBool(2) ? -1 : 1)) * Main.rand.NextFloat(5, 15);
                 PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -659,7 +660,7 @@ public class NiiviPrismaticBomb : ModProjectile
                 });
             }
             {
-                var dir = Projectile.rotation.ToRotationVector2();
+                var dir = Velocity.SafeNormalize(Vector2.Zero);
                 var pos = Projectile.Center + dir * 256 + Main.rand.NextVector2Circular(64, 64);
                 var vel = -dir.RotatedBy(1.14F * (Main.rand.NextBool(2) ? -1 : 1)) * Main.rand.NextFloat(45, 65);
                 var fx = FXUtil.GlowStretch(pos, vel);
