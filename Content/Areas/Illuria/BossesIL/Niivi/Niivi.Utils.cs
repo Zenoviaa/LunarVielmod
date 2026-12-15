@@ -26,6 +26,49 @@ public partial class Niivi
 
     }
 
+    void SuckInIceDust()
+    {
+        var pos2 = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+        var vel2 = (NPC.Center - pos2) * 0.14f;
+        if (MRand.NextBool(4))
+        {
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.Default with
+            {
+                position = pos2,
+                velocity = vel2,
+                innerColor = Color.White.ToVector4(),
+                outerColor = Color.Cyan.ToVector4(),
+                timeLeft = 45,
+                scale = new Vector2(0.3f)
+            });
+        }
+
+        if (MRand.NextBool(2))
+        {
+            pos2 = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+            vel2 = (NPC.Center - pos2) * 0.1f;
+            PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = pos2,
+                timeLeft = 40,
+                velocity = vel2,
+                innerColor = Color.Cyan.ToVector4(),
+                outerColor = Color.DarkBlue.ToVector4(),
+                scale = new Vector2(0.5F)
+
+            });
+        }
+
+        pos2 = NPC.Center + MRand.NextVector2CircularEdge(164, 164);
+        vel2 = (NPC.Center - pos2) * 0.1f;
+        PS.FaintSmokeDust.Spawn(new()
+        {
+            position = pos2,
+            velocity = vel2,
+            timeleft = 45,
+            color = Color.SkyBlue * 0.14f
+        });
+    }
     void CreateLightningTeleportEffect(Vector2 pos)
     {
         PixelPrimitiveCircleFactory.CreateElectricBoom(pos);

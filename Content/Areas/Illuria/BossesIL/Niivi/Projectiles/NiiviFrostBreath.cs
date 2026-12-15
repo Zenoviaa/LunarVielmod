@@ -165,6 +165,7 @@ public class NiiviFrostBreath : ModProjectile
     Vector2 _rightStart;
     Vector2 _leftImpactPoint;
     Vector2 _rightImpactPoint;
+    Vector2 _straightImpactPoint;
     ref float Timer => ref Projectile.ai[0];
     NPC Parent => Main.npc[(int)Projectile.ai[1]];
     ref float FrostBreathTime => ref Projectile.ai[2];
@@ -235,18 +236,21 @@ public class NiiviFrostBreath : ModProjectile
 
         _leftImpactPoint = CollisionHelper.SolidTileRayCast(_leftStart, leftVelocity, 2400);
         _rightImpactPoint = CollisionHelper.SolidTileRayCast(_rightStart, rightVelocity, 2400);
+        _straightImpactPoint = CollisionHelper.SolidTileRayCast(Projectile.Center, Projectile.velocity, 2400);
 
 
-
+        var outRatio = Timer / FrostBreathTime; 
+        _leftImpactPoint = Vector2.Lerp(_leftImpactPoint, _straightImpactPoint, outRatio);
+        _rightImpactPoint = Vector2.Lerp(_rightImpactPoint, _straightImpactPoint, outRatio);
         Vector2 RandLaserPoint()
         {
-            var rand1 = Main.rand.NextFloat(0f, 1f);
-            var rand2 = Main.rand.NextFloat(0f, 1f);
+            var rand1 = MRand.NextFloat(0f, 1f);
+            var rand2 = MRand.NextFloat(0f, 1f);
             Vector2 top1 = Vector2.Lerp(_leftStart, _leftImpactPoint, rand1);
             Vector2 bottom1 = Vector2.Lerp(_rightStart, _rightImpactPoint, rand2);
 
-            var rand3 = Main.rand.NextFloat(0f, 1f);
-            var rand4 = Main.rand.NextFloat(0f, 1f);
+            var rand3 = MRand.NextFloat(0f, 1f);
+            var rand4 = MRand.NextFloat(0f, 1f);
 
             Vector2 pos = new();
             pos.X = MathHelper.Lerp(top1.X, bottom1.X, rand3);

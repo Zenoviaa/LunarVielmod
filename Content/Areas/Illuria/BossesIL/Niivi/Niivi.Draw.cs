@@ -292,6 +292,19 @@ public partial class Niivi
     {
         DrawBody(spriteBatch, Main.screenPosition, Color.White);
     }
+
+    void DrawEyeFlash(SpriteBatch spriteBatch)
+    {
+        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.Star2.Asset);
+        drawer.worldPosition = NPC.Center;
+        drawer.rotation = Main.GlobalTimeWrappedHourly * 3;
+        drawer.scale = new Vector2(_eyeFlashScale);
+        drawer.color = Color.Lerp(Color.Transparent, 
+            Color.Lerp(Color.White, Color.SkyBlue, ExtraMath.Osc(0f, 1f, speed: 16)), _eyeFlashAlpha);
+        drawer.color.A = 0;
+        spriteBatch.Draw(drawer);
+    }
+
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         drawColor = Color.Lerp(drawColor, Color.Black, _blackAlpha);
@@ -302,6 +315,11 @@ public partial class Niivi
         DrawBody(spriteBatch, screenPos, drawColor);
 
         _blend = false;
+
+        if(_eyeFlashAlpha > 0.01f)
+        {
+            DrawEyeFlash(spriteBatch);
+        }
 
         PixelationManager.QueueSpritebatchDrawAction(DrawPixelatedStar, DrawLayer.OverPlayers);
 

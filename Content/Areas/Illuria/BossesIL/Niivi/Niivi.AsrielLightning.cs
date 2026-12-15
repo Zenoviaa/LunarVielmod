@@ -130,8 +130,7 @@ public partial class Niivi
                         NPC.velocity.Y = 4;
                         var teleportPos = MyTarget.Center + new Vector2(0, 128);
                         Teleport(teleportPos);
-                        PixelPrimitiveCircleFactory.CreateElectricBoom(teleportPos);
-                        PlayLightningSound(teleportPos);
+                        CreateLightningTeleportEffect(teleportPos);
                     }
 
                     _invisAlpha = MathHelper.Lerp(1f, 0f, Timer / AsrielLightning_TeleportInTime);

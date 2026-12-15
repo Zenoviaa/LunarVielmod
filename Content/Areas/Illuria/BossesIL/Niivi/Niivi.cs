@@ -64,6 +64,8 @@ public partial class Niivi : ScarletBoss,
     bool _isArmorAura;
     bool _isBLACK;
     bool _isPrismatic;
+    float _eyeFlashScale;
+    float _eyeFlashAlpha;
     float _invisAlpha;
     float _prismaticAlpha;
     float _afAlpha;
@@ -437,6 +439,7 @@ public partial class Niivi : ScarletBoss,
         _invisAlpha = MathHelper.Lerp(_invisAlpha, 1f, 0.03f);
         _crystalRotationRadians += 0.015f;
         _crystalCharge = MathHelper.Lerp(_crystalCharge, 0f, 0.03f);
+        _eyeFlashAlpha *= 0.96f;
         switch (State)
         {
             case AIState.AsrielLightning:
@@ -488,7 +491,7 @@ public partial class Niivi : ScarletBoss,
             _pattern++;
         }
 
-        SwitchState(AIState.PrismBomb);
+        SwitchState(AIState.FrostBreath);
     }
 
     void ResetSegments()
