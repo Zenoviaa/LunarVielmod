@@ -68,7 +68,7 @@ public class PrismDust : ParticleUpdater<PrismDust.Data>
             ref var particle = ref _particles[i];
             particle.position += particle.velocity;
             particle.velocity *= 0.96f;
-            particle.velocity = particle.velocity.RotatedBy(MathF.Sin(particle.timeLeft * 0.15f) * 0.2f);
+            particle.velocity = particle.velocity.RotatedBy(MathF.Sin(particle.timeLeft * 0.15f) * 0.03f);
             particle.scale *= 0.96f;
             particle.timeLeft--;
         }

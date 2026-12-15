@@ -63,6 +63,7 @@ public partial class Niivi
                         {
                             var firer = ProjFirer.From<NiiviPrisblastBreath>(NPC);
                             firer.damage = FrostBreath_Damage;
+                            firer.velocity = new Vector2(15, 0);
                             firer.ai1 = NPC.whoAmI;
                             firer.ai2 = FrostBreath_SwingTime - 30;
                             firer.New();

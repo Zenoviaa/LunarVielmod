@@ -494,7 +494,7 @@ public partial class Niivi : ScarletBoss,
             _pattern++;
         }
 
-        SwitchState(AIState.FrostBreath);
+        SwitchState(AIState.SUPERPRISMATICRAY);
     }
 
     void ResetSegments()
