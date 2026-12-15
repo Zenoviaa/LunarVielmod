@@ -155,7 +155,8 @@ public class NiiviPrisblastBreath : ModProjectile,
             MakeSwirlDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
         }
 
-        if(Timer % 24 == 0)
+
+        if (Timer % 8 == 0)
         {
             MakePrismRingDust(Projectile.Center, Projectile.velocity.Resize(15));
         }
@@ -190,16 +191,18 @@ public class NiiviPrisblastBreath : ModProjectile,
         if (!Parent.active)
             Projectile.Kill();
     }
+
     void MakePrismRingDust(Vector2 pos, Vector2 vel)
     {
-        vel *= MRand.NextFloat(16, 25);
+        vel *= 2;
         var glow = Color.Red;
         glow.ScrollHue(Main.rand.NextFloat(0, 360f));
         PS.PrismRingDust.Spawn(new()
         {
             position = pos,
             velocity = vel,
-            timeLeft = 60,
+            color = Color.White,
+            timeLeft = 120,
             scale = new Vector2(0.2f, 1f)
         });
     }

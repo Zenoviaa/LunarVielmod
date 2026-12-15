@@ -34,6 +34,7 @@ public class PrismRingDust : ParticleUpdater<PrismRingDust.Data>
         var pass = AssetReferences.Assets.Effects.Niivi.PrismDust.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
+
         using (spriteBatch.Ctx(spriteBatch.Parameters with { blendState = BlendState.Additive, effect = pass.Shader }))
         {
             for (var i = 0; i < _length; i++)
@@ -44,10 +45,10 @@ public class PrismRingDust : ParticleUpdater<PrismRingDust.Data>
                 drawer.sourceRect = framing.frame;
                 drawer.CenterOrigin();
                 drawer.color = particle.color;
-                drawer.color *= EasingFunction.InOutSine(particle.timeLeft / 60F);
+               drawer.color *= EasingFunction.InOutSine(particle.timeLeft / 60F);
                 drawer.color.R = (byte)particle.timeLeft;
-                drawer.scale = particle.scale;
-              
+                
+                drawer.scale = particle.scale * MathHelper.Lerp(1.5f, 0.75f, EasingFunction.InOutSine(particle.timeLeft / 120f));
                 spriteBatch.Draw(drawer);
             }
         }
@@ -68,7 +69,6 @@ public class PrismRingDust : ParticleUpdater<PrismRingDust.Data>
         {
             ref var particle = ref _particles[i];
             particle.position += particle.velocity;
-            particle.scale *= 0.96f;
             particle.timeLeft--;
         }
     }
