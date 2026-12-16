@@ -455,7 +455,18 @@ public class NiiviPrisblastBreath : ModProjectile,
 
             spriteBatch.Draw(drawer);
 
-
+            if(Style == 1)
+            {
+                var tex2 = AssetReferences.Assets.Textures.Illuria.NPCs.PrismRayImpact.Asset;
+                var drawer2 = SpritebatchDrawer.FromTextureWhite(tex2);
+                drawer2.worldPosition = _hitPoint;
+                drawer2.rotation = -Projectile.velocity.ToRotation();
+                drawer2.scale *= inSine;
+                drawer2.scale *= OutSine;
+                drawer2.VerticalFrame((int)frameIndex, 4);
+                drawer2.RightCenterOrigin();
+                spriteBatch.Draw(drawer2);
+            }
 
         }
         for (var i = 0; i < 6; i++)
