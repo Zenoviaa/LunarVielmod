@@ -113,6 +113,7 @@ public class NiiviPrisblastBreath : ModProjectile,
     ref float LifeTime => ref Projectile.ai[2];
     float ContrastShockTime => 15;
     float FlashTime => 15;
+    float ImpactParticleSpawnRadius => 300;
     float OutSine => EasingFunction.InOutSine((float)Projectile.timeLeft / 24F);
     public override string Texture => ModType.NoTexture;
     public override void SetStaticDefaults()
@@ -199,10 +200,86 @@ public class NiiviPrisblastBreath : ModProjectile,
         _hitPoint = CollisionHelper.SolidTileRayCast(Projectile.Center, Projectile.velocity, 2400);
         if(Style == 0)
             _hitPoint = Projectile.Center + Projectile.velocity;
+        if(Style == 1)
+        {
+            ShakeScreenPosition.Shake = 4;
+            MakeImpactDust();
+            MakeImpactGlowStretch();
+        }
+
         if (!Parent.active || Timer >= LifeTime)
             Projectile.Kill();
     }
 
+    void MakeImpactGlowStretch()
+    {
+        if(Timer % 10 == 0)
+        {
+            var perpVelocityRight = Projectile.velocity.RotatedBy(MathHelper.PiOver2).SafeNormalize(Vector2.Zero);
+            var perpVelocityLeft = -perpVelocityRight;
+            var speed = 20;
+
+            FXUtil.GlowStretch(_hitPoint, perpVelocityRight * speed);
+            FXUtil.GlowStretch(_hitPoint, perpVelocityLeft * speed);
+        }
+    }
+
+    void MakeImpactDust()
+    {
+        Vector2 GetRandomImpactPoint()
+        {
+            var pos = _hitPoint;
+            var perpVelocityRight = Projectile.velocity.RotatedBy(MathHelper.PiOver2).SafeNormalize(Vector2.Zero) * ImpactParticleSpawnRadius;
+            var perpVelocityLeft = -perpVelocityRight;
+            var perpRight = pos + perpVelocityRight;
+            var perpLeft = pos + perpVelocityLeft;
+            var randPos = Vector2.Lerp(perpLeft, perpRight, MRand.NextFloat(0f, 1f));
+            return randPos;
+        }
+        Vector2 GetRandomImpactVelocity()
+        {
+            var upVelocity = -Projectile.velocity.SafeNormalize(Vector2.Zero);
+            upVelocity = upVelocity.RotatedBy(MRand.NextFloat(-0.3f, 0.3f));
+            upVelocity *= MRand.NextFloat(15, 25);
+            return upVelocity;
+        }
+
+
+        if (MRand.NextBool(2))
+        {
+            PS.PrismDust.Spawn(new()
+            {
+                position = GetRandomImpactPoint(),
+                velocity = GetRandomImpactVelocity(),
+                timeLeft = 60,
+                scale = MRand.NextFloat(0.9f, 1.6f),
+                color = Color.White
+            });
+        }
+
+
+        PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+        {
+            position = GetRandomImpactPoint(),
+            velocity = GetRandomImpactVelocity(),
+            timeLeft = 60,
+            innerColor = Color.White.ToVector4(),
+            outerColor = DrawUtilities.Prismatic.ToVector4(),
+            color = Color.White.ToVector4(),
+            scale = new Vector2(MRand.NextFloat(0.6f, 1f))
+        });
+
+        PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
+        {
+            position = GetRandomImpactPoint(),
+            velocity = GetRandomImpactVelocity(),
+            timeLeft = 60,
+            innerColor = Color.White.ToVector4(),
+            outerColor = DrawUtilities.Prismatic.ToVector4(),
+            color = Color.White.ToVector4(),
+            scale = new Vector2(MRand.NextFloat(0.6f, 1f))
+        });
+    }
     void MakePrismRingDust(Vector2 pos, Vector2 vel)
     {
         vel *= 2;
@@ -465,6 +542,20 @@ public class NiiviPrisblastBreath : ModProjectile,
                 drawer2.scale *= OutSine;
                 drawer2.VerticalFrame((int)frameIndex, 4);
                 drawer2.RightCenterOrigin();
+          
+                spriteBatch.Draw(drawer2);
+
+
+                tex2 = AssetReferences.Assets.Textures.Illuria.NPCs.PrismRayImpactGlow.Asset;
+                drawer2 = SpritebatchDrawer.FromTextureWhite(tex2);
+                drawer2.worldPosition = _hitPoint;
+                drawer2.rotation = -Projectile.velocity.ToRotation();
+                drawer2.scale *= inSine;
+                drawer2.scale *= OutSine;
+                drawer2.scale.X *= 0.4f;
+                drawer2.VerticalFrame((int)frameIndex, 4);
+                drawer2.RightCenterOrigin();
+                drawer2.color = Color.White * 0.3f;
                 spriteBatch.Draw(drawer2);
             }
 
