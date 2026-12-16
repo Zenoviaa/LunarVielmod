@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Stellamod.Content.Biomes;
+﻿using Stellamod.Content.Biomes;
 using Stellamod.Core.Foreground;
 using Stellamod.WorldG;
 using Terraria;
@@ -16,7 +15,7 @@ namespace Stellamod.Backgrounds
         }
         public override bool IsActive()
         {
-            return Main.LocalPlayer.GetModPlayer<BiomePlayer>().ZoneMarsh;
+            return Main.LocalPlayer.ZoneMarsh;
         }
         public override void SetLayering(ref float zLayer, ref Vector2 parallax)
         {

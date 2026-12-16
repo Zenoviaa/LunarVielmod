@@ -68,7 +68,7 @@ namespace Stellamod.Backgrounds
         {
             LocalParallaxSpeed = 0.3f;
             DrawOffset = new Vector2(0, 450);
-            return Main.LocalPlayer.GetModPlayer<BiomePlayer>().ZoneMarsh;
+            return Main.LocalPlayer.ZoneMarsh;
         }
     }
 }

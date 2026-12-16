@@ -18,6 +18,13 @@ public static class BiomeExtensions
 {
     extension(Player player)
     {
+        private BiomePlayer BiomePlayer => player.GetModPlayer<BiomePlayer>();
+        public bool ZoneMarsh
+        {
+            get => player.BiomePlayer.ZoneMarsh;
+            set => player.BiomePlayer.ZoneMarsh = value;
+        }
+
         public bool ZoneSpringHills
         {
             get
