@@ -76,6 +76,7 @@ public static class PixelPrimitiveCircleFactory
             BloomTrailShader bloomTrailShader = BloomTrailShader.Instance;
             bloomTrailShader.InnerColor = Color.OrangeRed;
             bloomTrailShader.OuterColor = Color.Red;
+            Main.graphics.GraphicsDevice.BlendState = BlendState.Additive;
             DrawUtilities.DrawUserIndexedPrimitivesWithEffect(draw.vertices, draw.indices, bloomTrailShader);
         }
         void RenderFire(TrailCircleDraw draw)
@@ -85,6 +86,7 @@ public static class PixelPrimitiveCircleFactory
             blackFireShader.SetDefaults();
             blackFireShader.InnerEmitColor = Color.Yellow * 0.2f;
             blackFireShader.OuterEmiteColor = Color.Red;
+            Main.graphics.GraphicsDevice.BlendState = BlendState.Additive;
             DrawUtilities.DrawUserIndexedPrimitivesWithEffect(draw.vertices, draw.indices, blackFireShader);
         }
 
