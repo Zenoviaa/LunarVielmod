@@ -306,6 +306,7 @@ public partial class Niivi : ScarletBoss,
             //    field.AddPattern(AIState.SUPERPRISMATICRAY, 1f);
             //    field.AddPattern(AIState.VoidSlash, 1f);
                 field.AddPattern(AIState.PrismBomb, 1f);
+                field.AddPattern(AIState.SUPERPRISMATICRAY, 1f);
             }
             return field;
         }

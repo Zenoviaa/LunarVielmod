@@ -2,7 +2,6 @@
 using Stellamod.Core.CameraHelpers;
 using System;
 using Terraria;
-using static tModPorter.ProgressUpdate;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
@@ -10,7 +9,7 @@ public partial class Niivi
 {
     float SPR_SideDistance => 512;
     float SPR_SideHeight => 384;
-    float SPR_ReadyTime => 190;
+    float SPR_ReadyTime => 110;
     float SPR_ChargeTime => 80;
     float SPR_ChargeCount => 3;
     float SPR_QuickBlastTime => 45;
@@ -81,7 +80,7 @@ public partial class Niivi
                     if (Timer == 1)
                     {
                         _startHeadRotation = NPC.rotation;
-       
+
 
                     }
 
@@ -121,7 +120,7 @@ public partial class Niivi
                         PlayGrowSound((int)ChargeCount);
                         ChargeCount++;
                         Timer = 0;
-                        if(ChargeCount >= SPR_ChargeCount)
+                        if (ChargeCount >= SPR_ChargeCount)
                         {
                             AttackCycle++;
                         }
@@ -138,7 +137,7 @@ public partial class Niivi
                     _outliner.warning = true;
                     _prisBeamChargeRatio = 1f;
                     var ratio = Timer / SPR_EyeFlashTime;
-                    if(ratio < 0.6f)
+                    if (ratio < 0.6f)
                     {
                         _eyeFlashAlpha = MathHelper.Clamp(ratio / 0.6f, 0f, 1f);
                         _eyeFlashScale = EasingFunction.OutQuad(ratio / 0.6f) * 1.8f;
@@ -146,7 +145,7 @@ public partial class Niivi
 
                     NPC.velocity *= 0.96f;
 
-                    if(Timer %  10 == 0 && Timer >= 20 && Timer < 50)
+                    if (Timer % 10 == 0 && Timer >= 20 && Timer < 50)
                     {
                         PixelPrimitiveCircleFactory.CreateGenericBoom(BeamChargePoint, DrawUtilities.Prismatic, Color.White, 20, 1512);
                     }
