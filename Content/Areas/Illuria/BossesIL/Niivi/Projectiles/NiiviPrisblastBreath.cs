@@ -171,20 +171,21 @@ public class NiiviPrisblastBreath : ModProjectile,
 
         if(Timer < ContrastShockTime)
         {
-            FXUtil.ApplyContrastBrightness(MathHelper.Lerp(3f, 1f, EasingFunction.InSine(Timer / ContrastShockTime)), 0f);
+            FXUtil.ApplyContrastBrightness(MathHelper.Lerp(16F, 1f, EasingFunction.InSine(Timer / ContrastShockTime)), 0f);
         }
+
 
         if (Timer % 6 == 0)
         {
             if (this.OwnedByLocalClient())
             {
-                var pos = Vector2.Lerp(Projectile.Center, Projectile.Center + Projectile.velocity, MRand.NextFloat(0f, 1f));
+                var pos = Vector2.Lerp(Projectile.Center, Projectile.Center + Projectile.velocity, MRand.NextFloat(0f, 0.2f));
                 var projFirer = ProjFirer.From<PrismaticLightningZap>(Projectile);
                 projFirer.position = pos;
                 projFirer.velocity = Projectile.velocity.Resize(1024);
 
                 var rot = MRand.NextBool(2) ? -1f : 1f;
-                projFirer.velocity.RotatedBy(rot * MRand.NextFloat(2.5f, 6.5f));
+                projFirer.velocity = projFirer.velocity.RotatedBy(rot * MRand.NextFloat(0.05f, 0.5f));
                 projFirer.New();
             }
         }
@@ -196,10 +197,7 @@ public class NiiviPrisblastBreath : ModProjectile,
 
         Projectile.Center = Parent.Center +  Parent.rotation.ToRotationVector2() * 164;
         _hitPoint = CollisionHelper.SolidTileRayCast(Projectile.Center, Projectile.velocity, 2400);
-        if(Style == 0)
-        {
-            _hitPoint = Projectile.Center + Projectile.velocity;
-        }
+        _hitPoint = Projectile.Center + Projectile.velocity;
         if (!Parent.active || Timer >= LifeTime)
             Projectile.Kill();
     }
@@ -336,7 +334,10 @@ public class NiiviPrisblastBreath : ModProjectile,
 
     float GetTrailWidth(float ratio)
     {
-        var w = MathHelper.SmoothStep(MathHelper.Lerp(96, 212, EasingFunction.OutExpo(ratio)), 512, ratio);
+        var endW = 512;
+        if (Style == 1)
+            endW = 1024;
+        var w = MathHelper.SmoothStep(MathHelper.Lerp(96, 212, EasingFunction.OutExpo(ratio)), endW, ratio);
         var inSine = EasingFunction.OutExpo(Timer / FlashTime);
         var finalWidth = w * inSine * OutSine;
         return finalWidth;

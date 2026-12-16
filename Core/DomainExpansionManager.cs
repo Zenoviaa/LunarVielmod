@@ -47,6 +47,7 @@ public struct DomainParameters
     public bool hoveringPlatform;
     public float hoverPlatformY;
     public bool noProjTileCollide;
+    public bool allowBiomes;
     
     /// <summary>
     /// Disables tile rendering, wall rendering, and water rendering as they are not needed while in a domain
@@ -64,6 +65,7 @@ public class DomainExpansionManager : ModSystem
     public float hoverPlatformY;
     public bool noProjTileCollide;
     public bool noRender;
+    public bool noBiomes;
     public override void OnModLoad()
     {
         base.OnModLoad();
@@ -176,6 +178,7 @@ public class DomainExpansionManager : ModSystem
         domain.hoverPlatformY = parameters.hoverPlatformY;
         domain.noProjTileCollide = parameters.noProjTileCollide;
         domain.noRender = parameters.noRender;
+        domain.noBiomes = !parameters.allowBiomes;
     }
 
     private void FallThroughPlatform(On_Player.orig_DryCollision orig, Player self, bool fallThrough, bool ignorePlats)
@@ -303,5 +306,6 @@ public class DomainExpansionManager : ModSystem
         hoveringPlatform = false;
         noProjTileCollide = false;
         noRender = false;
+        noBiomes = false;
     }
 }

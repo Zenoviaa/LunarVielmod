@@ -415,7 +415,8 @@ public partial class Niivi : ScarletBoss,
             inSpace = true,
             hoveringPlatform = true,
             hoverPlatformY = _arenaY,
-            noRender = true
+            noRender = true,
+            allowBiomes = true
         });
 
         if(_teleportPosition != Vector2.Zero)

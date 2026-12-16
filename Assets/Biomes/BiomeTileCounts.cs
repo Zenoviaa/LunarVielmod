@@ -119,7 +119,7 @@ public class BiomeTileCounts : ModSystem
     {
 
         //THis should prevent other biomes triggering during a domain
-        if (Domain.noRender)
+        if (Domain.noBiomes)
         {
 
             for (var i = 0; i < TileCounts.Length; i++)
