@@ -197,7 +197,8 @@ public class NiiviPrisblastBreath : ModProjectile,
 
         Projectile.Center = Parent.Center +  Parent.rotation.ToRotationVector2() * 164;
         _hitPoint = CollisionHelper.SolidTileRayCast(Projectile.Center, Projectile.velocity, 2400);
-        _hitPoint = Projectile.Center + Projectile.velocity;
+        if(Style == 0)
+            _hitPoint = Projectile.Center + Projectile.velocity;
         if (!Parent.active || Timer >= LifeTime)
             Projectile.Kill();
     }
