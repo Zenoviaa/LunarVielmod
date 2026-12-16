@@ -54,7 +54,7 @@ public class LineRig
 public partial class Niivi : ScarletBoss,
     IDrawToRenderTarget
 {
-
+    float _prisBeamChargeRatio;
     float _crystalCharge;
     bool _useFK;
     float _pattern;
@@ -440,6 +440,7 @@ public partial class Niivi : ScarletBoss,
         _crystalRotationRadians += 0.015f;
         _crystalCharge = MathHelper.Lerp(_crystalCharge, 0f, 0.03f);
         _eyeFlashAlpha *= 0.96f;
+        _prisBeamChargeRatio = 0;
         switch (State)
         {
             case AIState.AsrielLightning:

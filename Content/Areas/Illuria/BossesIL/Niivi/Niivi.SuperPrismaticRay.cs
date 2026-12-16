@@ -8,9 +8,12 @@ public partial class Niivi
 {
     float SPR_SideDistance => 512;
     float SPR_SideHeight => 384;
-    float SPR_ReadyTime => 120;
+    float SPR_ReadyTime => 190;
     float SPR_ChargeTime => 80;
     float SPR_ChargeCount => 3;
+    float SPR_QuickBlastTime => 45;
+    float SPR_Recoil => 12;
+    int SPR_Damage => 100;
     void AI_SuperPrismaticRay()
     {
         Timer++;
@@ -105,6 +108,19 @@ public partial class Niivi
                 break;
             case 1:
                 {
+                    if (Timer == 1)
+                    {
+                        SuckChargeCircle(BeamChargePoint, MathHelper.Clamp(ChargeCount / 3f, 0.33f, 1f));
+                    }
+
+                    var progress = Timer / SPR_ChargeTime;
+
+                    var rotMin = ChargeCount * 0.1f;
+                    var rotMax = rotMin + 0.1f;
+                    _crystalRotationRadians += MathHelper.Lerp(rotMin, rotMax, progress);
+                    _crystalCharge = MathHelper.Lerp(0F, 1F, progress);
+                    NPC.velocity *= 0.96F;
+
                     var targetRot = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
                     NPC.rotation = Utils.AngleLerp(NPC.rotation, targetRot, 0.1F);
 
@@ -112,9 +128,22 @@ public partial class Niivi
                     _outliner.warning = true;
                     _useFK = true;
                     FK_ArcBody(-0.35f, 0.1f);
-                    if(Timer >= SPR_ChargeTime)
-                    {
 
+                    var min = ChargeCount / 3f;
+                    var max = (ChargeCount + 1) / 3f;
+                    _prisBeamChargeRatio = MathHelper.Lerp(min, max, EasingFunction.OutExpo(progress));
+                    SuckRainbow(BeamChargePoint);
+
+
+                    CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, 0.2f));
+                    if (Timer >= SPR_ChargeTime)
+                    {
+                        ChargeCount++;
+                        Timer = 0;
+                        if(ChargeCount >= SPR_ChargeCount)
+                        {
+                            AttackCycle++;
+                        }
                     }
                 }
                 break;
@@ -125,16 +154,19 @@ public partial class Niivi
                     {
                         _startHeadRotation = NPC.rotation;
                         _didBreath = true;
+                        var fireVelocity = (NPC.PlayerImTargeting.Center - NPC.Center);
                         if (MultiplayerHelper.IsHost)
                         {
                             var firer = ProjFirer.From<NiiviPrisblastBreath>(NPC);
-                            firer.damage = FrostBreath_Damage;
-                            firer.velocity = new Vector2(15, 0);
+                            firer.damage = SPR_Damage;
+                            firer.velocity = fireVelocity.Resize(2400);
                             firer.ai1 = NPC.whoAmI;
-                            firer.ai2 = FrostBreath_SwingTime - 30;
+                            firer.ai2 = SPR_QuickBlastTime;
                             firer.New();
                         }
 
+                        var fireVelocityNormal = fireVelocity.SafeNormalize(Vector2.Zero);
+                        NPC.velocity = fireVelocityNormal * -SPR_Recoil;
                     }
 
 
@@ -143,14 +175,12 @@ public partial class Niivi
 
                     _outliner.attacking = true;
                     NPC.velocity *= 0.96F;
-                    NPC.rotation = Angle.Right;//MathHelper.Lerp(_startHeadRotation, targetRot, EasingFunction.InOutQuad(Timer / FrostBreath_SwingTime));
 
-                    _simpleChainRendering = true;
                     _useFK = true;
-                    var targetArc = -MathHelper.Lerp(0.2f, 0.05f, EasingFunction.InSine(Timer / (FrostBreath_SwingTime / 2f)));
+                    var targetArc = -MathHelper.Lerp(0.2f, 0.05f, EasingFunction.InSine(Timer / SPR_QuickBlastTime));
                     FK_ArcBody(targetArc, 0.1f);
 
-                    if (Timer >= FrostBreath_SwingTime)
+                    if (Timer >= SPR_QuickBlastTime)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -171,6 +201,9 @@ public partial class Niivi
                     {
                         _startHeadRotation = NPC.rotation;
                     }
+
+                    NPC.velocity *= 0.96f;
+
                     var targetRot = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
                     NPC.rotation = Utils.AngleLerp(_startHeadRotation, targetRot, EasingFunction.InOutQuad(progress));
 

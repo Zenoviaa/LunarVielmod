@@ -106,7 +106,9 @@ public class NiiviPrisblastBreath : ModProjectile,
     IDrawToRenderTarget
 {
     Vector2 _hitPoint;
-    ref float Timer => ref Projectile.ai[0];
+    ref float Style => ref Projectile.ai[0];
+
+    float Timer;
     NPC Parent => Main.npc[(int)Projectile.ai[1]];
     ref float LifeTime => ref Projectile.ai[2];
     float ContrastShockTime => 15;
@@ -192,8 +194,12 @@ public class NiiviPrisblastBreath : ModProjectile,
             MakeBitDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
         }
 
-        Projectile.Center = Parent.Center;
+        Projectile.Center = Parent.Center +  Parent.rotation.ToRotationVector2() * 164;
         _hitPoint = CollisionHelper.SolidTileRayCast(Projectile.Center, Projectile.velocity, 2400);
+        if(Style == 0)
+        {
+            _hitPoint = Projectile.Center + Projectile.velocity;
+        }
         if (!Parent.active || Timer >= LifeTime)
             Projectile.Kill();
     }

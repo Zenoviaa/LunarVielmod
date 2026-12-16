@@ -47,7 +47,7 @@ public class PrismRingDust : ParticleUpdater<PrismRingDust.Data>
                 drawer.color = particle.color;
                drawer.color *= EasingFunction.InOutSine(particle.timeLeft / 60F);
                 drawer.color.R = (byte)particle.timeLeft;
-                
+                drawer.rotation = particle.velocity.ToRotation();
                 drawer.scale = particle.scale * MathHelper.Lerp(1.5f, 0.75f, EasingFunction.InOutSine(particle.timeLeft / 120f));
                 spriteBatch.Draw(drawer);
             }

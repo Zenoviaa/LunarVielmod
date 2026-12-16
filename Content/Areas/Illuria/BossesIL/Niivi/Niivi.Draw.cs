@@ -7,6 +7,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
 public partial class Niivi
 {
+    Vector2 BeamChargePoint => NPC.Center + NPC.rotation.ToRotationVector2() * 190;
     public static int CrystalFrameCount => 9;
     public static int IceCrystalFrame => 0;
     public static int StarCrystalFrame => 1;
@@ -293,6 +294,54 @@ public partial class Niivi
         DrawBody(spriteBatch, Main.screenPosition, Color.White);
     }
 
+    void DrawPrisBeamCharge(SpriteBatch spriteBatch)
+    {
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismDust.CreatePixelPass();
+        pass.Parameters.time = Main.GlobalTimeWrappedHourly;
+        pass.Apply();
+        using(spriteBatch.Ctx(spriteBatch.Parameters with {  effect = pass.Shader }))
+        {
+            var tex = AssetReferences.Assets.Textures.Illuria.NPCs.PrismRayBall.Asset;
+            var drawer = SpritebatchDrawer.FromTextureWhite(tex);
+            drawer.worldPosition = BeamChargePoint;
+            drawer.color = Color.White;
+            drawer.rotation = Main.GlobalTimeWrappedHourly * 3;
+            drawer.scale = new Vector2(_prisBeamChargeRatio);
+            spriteBatch.Draw(drawer);
+        }
+    }
+    void DrawPixelatedBeamCharge(SpriteBatch spriteBatch, Vector2 sp)
+    {
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismDust.CreatePixelPass();
+        pass.Parameters.time = Main.GlobalTimeWrappedHourly;
+        pass.Apply();
+        using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, blendState = BlendState.Additive, samplerState = SamplerState.AnisotropicClamp
+        }))
+        {
+            var tex = AssetReferences.Assets.Textures.Illuria.NPCs.PrismRayBall.Asset;
+            var drawer = SpritebatchDrawer.FromTextureWhite(tex);
+            drawer.worldPosition = BeamChargePoint;
+            drawer.color = Color.White;
+            drawer.rotation = Main.GlobalTimeWrappedHourly * 3;
+            drawer.scale = new Vector2(_prisBeamChargeRatio);
+            spriteBatch.Draw(drawer);
+
+            var index = 0F;
+            foreach(var offset in Vector2.CardinalOffsets)
+            {
+                index++;
+                var offset2 = offset;
+                offset2 = offset2.RotatedBy(Main.GlobalTimeWrappedHourly * 4);
+                var d = drawer;
+                var strength = ExtraMath.Osc(0.5f, 16f, speed: 2, offset: offset.X * 3);
+                d.worldPosition += offset2 * 1 * strength;
+                d.color = Color.White * 0.2f;
+                d.rotation += index * 0.2f;
+                spriteBatch.Draw(d);
+            }
+        }
+    }
+
     void DrawEyeFlash(SpriteBatch spriteBatch)
     {
         var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.Star2.Asset);
@@ -321,6 +370,12 @@ public partial class Niivi
             DrawEyeFlash(spriteBatch);
         }
 
+        if(_prisBeamChargeRatio > 0.01f)
+        {
+           // DrawPrisBeamCharge(spriteBatch);
+            PixelationManager.QueueSpritebatchDrawAction(DrawPixelatedBeamCharge, DrawLayer.OverNPCsAdditive);
+
+        }
         PixelationManager.QueueSpritebatchDrawAction(DrawPixelatedStar, DrawLayer.OverPlayers);
 
         PixelationManager.QueueSpritebatchDrawAction(DrawCrystalGlows, DrawLayer.OverNPCs);
