@@ -26,7 +26,7 @@ public class AuroraWaveDust : ParticleUpdater<AuroraWaveDust.Data>
             return;
         if (_length <= 0)
             return;
-        PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverNPCsAdditive);
+        PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverNPCs);
     }
     void DrawPixelated(SpriteBatch spriteBatch, Vector2 sp)
     {
@@ -49,7 +49,9 @@ public class AuroraWaveDust : ParticleUpdater<AuroraWaveDust.Data>
                 drawer.color *= EasingFunction.InOutSine((float)particle.timeLeft / 30F);
                 drawer.color *= EasingFunction.InOutSine(particle.alpha / 30f);
                 drawer.scale = particle.scale;
-                drawer.scale.Y *= ExtraMath.Osc(0.9f, 1f, speed: 0.5f);
+                drawer.scale.X *= 0.25f;
+                drawer.scale.Y *= ExtraMath.Osc(0.9f, 2, speed: 0.5f);
+                drawer.scale.Y *= EasingFunction.InOutSine((float)particle.timeLeft / 60F);
                 spriteBatch.Draw(drawer);
             }
         }
@@ -61,7 +63,7 @@ public class AuroraWaveDust : ParticleUpdater<AuroraWaveDust.Data>
 
     public override int GetPoolSize()
     {
-        return 64;
+        return 128;
     }
     protected override void UpdateParticles()
     {

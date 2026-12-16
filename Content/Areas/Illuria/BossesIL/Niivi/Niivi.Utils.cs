@@ -13,6 +13,28 @@ public partial class Niivi
     static Color DarkGoldenColor => Color.Lerp(Color.DarkGoldenrod, Color.Black, 0.5f);
     Vector2 RandomPositionOnBody => SegmentPositions[Main.rand.Next(SegmentPositions.Length)];
     float _crystalRotationRadians;
+    void PlayGrowSound(int index)
+    {
+        SoundStyle sound;
+        switch (index)
+        {
+            default:
+            case 0:
+                sound = AssetReferences.Assets.Sounds.PrimGrow1.Asset;
+                break;
+            case 1:
+                sound = AssetReferences.Assets.Sounds.PrimGrow1.Asset;
+                break;
+            case 2:
+                sound = AssetReferences.Assets.Sounds.PrimGrow2.Asset;
+                break;
+        }
+
+        sound.Volume = 0.5f;
+
+        SoundEngine.PlaySound(sound);
+
+    }
     void RotateCrystals(Vector2 point, float distanceOffset)
     {
         var offset = -Vector2.UnitY.RotatedBy(_crystalRotationRadians) * distanceOffset;

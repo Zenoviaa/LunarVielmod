@@ -79,7 +79,8 @@ public partial class Niivi
                     if (Timer == 1)
                     {
                         _startHeadRotation = NPC.rotation;
-                        SuckChargeCircle(BeamChargePoint, MathHelper.Clamp(ChargeCount / 3f, 0.33f, 1f));
+       
+
                     }
 
                     var progress = Timer / SPR_ChargeTime;
@@ -114,6 +115,8 @@ public partial class Niivi
                     CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, 0.3f));
                     if (Timer >= SPR_ChargeTime)
                     {
+                        SuckChargeCircle(BeamChargePoint, MathHelper.Clamp(ChargeCount / 3f, 0.33f, 1f));
+                        PlayGrowSound((int)ChargeCount);
                         ChargeCount++;
                         Timer = 0;
                         if(ChargeCount >= SPR_ChargeCount)
