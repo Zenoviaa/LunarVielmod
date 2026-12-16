@@ -120,7 +120,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             }
             PS.AuroraWaveDust.Spawn(new()
             {
-                position = new Vector2(MRand.NextFloat(0, Main.screenWidth), -256),
+                position = new Vector2(MRand.NextFloat(0, Main.screenWidth), -200),
                 scale = new Vector2(1f, 1f),
                 timeLeft = 100
             });

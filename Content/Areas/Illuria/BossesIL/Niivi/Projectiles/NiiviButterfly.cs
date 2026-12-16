@@ -98,7 +98,7 @@ public class NiiviButterfly : ModProjectile,
         Projectile.width = Projectile.height = 16;
         Projectile.hostile = true;
         Projectile.timeLeft = 600;
-        Projectile.light = 0.8f;
+        Projectile.light = 1f;
         Projectile.ignoreWater = true;
         Projectile.tileCollide = false;
         Projectile.penetrate = -1;
@@ -108,7 +108,7 @@ public class NiiviButterfly : ModProjectile,
     {
         base.AI();
         _inTimer++;
-        if(Timer % 4 == 0)
+        if(Timer % 8 == 0)
         {
             MakePrismaticParticle(Projectile.Center, MRand.NextVector2Circular(1, 1));
         }
@@ -135,7 +135,7 @@ public class NiiviButterfly : ModProjectile,
             position = pos,
             velocity = velocity,
             color = Color.White,
-            scale = MRand.NextFloat(0.4f, 0.6f),
+            scale = MRand.NextFloat(0.3f, 0.5f),
             timeLeft = 60,
         });
     }
