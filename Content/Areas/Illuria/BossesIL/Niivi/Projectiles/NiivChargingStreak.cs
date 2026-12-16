@@ -60,7 +60,7 @@ public class NiivChargingStreak : ModProjectile,
         Projectile.velocity = Projectile.velocity.MoveTowards(targetVelocity, 1);
 
         var distance = Vector2.Distance(Projectile.Center, TargetPosition);
-        if (distance <= 30)
+        if (distance <= 30 && Timer > 15)
         {
             _deathTimer++;
             if (_deathTimer >= DeathTime)

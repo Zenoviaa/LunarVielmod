@@ -36,6 +36,18 @@ public partial class Niivi
 
                     //Slo wing movement
                     SuckInIceDust();
+                    if(Timer % 20 == 0 && Timer < 80)
+                    {
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            var pos = FrostChargePoint;
+                            var firer = ProjFirer.From<NiivChargingStreak>(NPC);
+                            firer.ai1 = pos.X;
+                            firer.ai2 = pos.Y;
+                            firer.velocity = MRand.NextVector2CircularEdge(25, 25);
+                            firer.New();
+                        }
+                    }
 
                     var progress = Timer / FrostBreath_LookTime;
                     var chargeEase = EasingFunction.InQuad(progress);

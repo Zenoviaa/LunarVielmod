@@ -7,6 +7,7 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
 public partial class Niivi
 {
+    Vector2 FrostChargePoint => NPC.Center;
     Vector2 BeamChargePoint => NPC.Center + NPC.rotation.ToRotationVector2() * 190;
     public static int CrystalFrameCount => 9;
     public static int IceCrystalFrame => 0;
