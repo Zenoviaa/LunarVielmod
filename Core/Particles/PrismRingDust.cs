@@ -2,7 +2,6 @@
 using Terraria;
 
 namespace Stellamod.Core.Particles;
-
 public class PrismRingDust : ParticleUpdater<PrismRingDust.Data>
 {
     public struct Data : IParticleData
