@@ -2,7 +2,6 @@
 using Terraria;
 
 namespace Stellamod.Core.Particles;
-
 public class IceImpactDust : ParticleUpdater<IceImpactDust.Data>
 {
     public struct Data : IParticleData

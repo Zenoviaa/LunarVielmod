@@ -89,6 +89,7 @@ public sealed class PS : ModSystem
     public static readonly PrismDust PrismDust = new();
     public static readonly PrismRingDust PrismRingDust = new();
     public static readonly IceImpactDust IceImpactDust = new();
+    public static readonly AuroraWaveDust AuroraWaveDust = new();
     public override void Load()
     {
         base.Load();
@@ -156,7 +157,8 @@ public sealed class PS : ModSystem
             HarpisEggShell,
             PrismDust,
             PrismRingDust,
-            IceImpactDust
+            IceImpactDust,
+            AuroraWaveDust
         };
 
         if (Main.netMode == NetmodeID.Server)

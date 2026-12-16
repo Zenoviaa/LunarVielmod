@@ -113,6 +113,15 @@ public class NiiviPrisblastBreath : ModProjectile,
             {
                 MakeButterflie();
             }
+            if(Timer % 12 == 0)
+            {
+                PS.AuroraWaveDust.Spawn(new()
+                {
+                    position = Main.screenPosition + new Vector2(MRand.NextFloat(0, Main.screenWidth), 0),
+                    scale = new Vector2(1f, 1f),
+                    timeLeft = 100
+                });
+            }
         }
 
         if (!Parent.active || Timer >= LifeTime)
