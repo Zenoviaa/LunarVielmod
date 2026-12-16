@@ -85,9 +85,9 @@ public class NiiviFrostSpike : ModProjectile,
             }
         }
 
-        if (Main.rand.NextBool(30))
+        if (MRand.NextBool(30))
         {
-            var pos = Projectile.Bottom + Main.rand.NextVector2Circular(64, 64);
+            var pos = Projectile.Bottom + MRand.NextVector2Circular(64, 64);
             pos.Y -= 128;
 
             PS.FaintSmokeDust.Spawn(new()
@@ -119,7 +119,7 @@ public class NiiviFrostSpike : ModProjectile,
         for(var i = 0; i < 64; i++)
         {
             var pos = Projectile.Center;
-            pos += Main.rand.NextVector2Circular(32, 128);
+            pos += MRand.NextVector2Circular(32, 128);
             var vel = -Vector2.UnitY * 6;
             vel = vel.RotatedByRandom(1.5F);
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -142,7 +142,7 @@ public class NiiviFrostSpike : ModProjectile,
         drawer.rotation = _rot;
         drawer.scale = _scale * Scale;
         drawer.color = lightColor;
-        Main.spriteBatch.Draw(drawer);
+        sb.Draw(drawer);
     }
     public override bool PreDraw(ref Color lightColor)
     {
@@ -391,6 +391,7 @@ public class NiiviFrostBreath : ModProjectile
             MakeIceSpikeParticles();
 
         MakeImpactParticles();
+        /*
         if(this.OwnedByLocalClient() && Timer % 20 == 0)
         {
             var firer = ProjFirer.From<NiiviFrostSpike>(Projectile);
@@ -401,6 +402,7 @@ public class NiiviFrostBreath : ModProjectile
             firer.velocity = -Vector2.UnitY;
             firer.New();
         }
+        */
         _leftImpactPoint += leftVelocity * 196;
         _rightImpactPoint += rightVelocity * 196;
         {
