@@ -314,6 +314,7 @@ public class NiiviPrisblastBreath : ModProjectile,
     void MakeSwirlDust(Vector2 pos, Vector2 vel)
     {
         vel *= MRand.NextFloat(16, 45);
+        vel = vel.RotatedByRandom(0.25f);
         var glow = Color.Red;
         glow.ScrollHue(Main.rand.NextFloat(0, 360f));
         PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -360,6 +361,7 @@ public class NiiviPrisblastBreath : ModProjectile,
         int timeLeft = 90;
         timeLeft += MRand.Next(0, 30);
         vel *= MRand.NextFloat(16, 45);
+        vel = vel.RotatedByRandom(0.25f);
         var scale = MRand.NextFloat(0.5f, 1f);
         PS.PrismDust.Spawn(new()
         {
