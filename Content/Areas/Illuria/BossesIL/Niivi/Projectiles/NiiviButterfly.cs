@@ -64,6 +64,7 @@ public class NiiviButterfly : ModProjectile,
         Zap,
         SlowDown,
     }
+    float _telegraphAlpha;
 
     float _inTimer;
     public override string Texture => AssetReferences.Assets.Textures.Illuria.NPCs.PrismButterfly.KEY;
@@ -76,14 +77,14 @@ public class NiiviButterfly : ModProjectile,
     float InScale => EasingFunction.InOutSine(_inTimer / 45F);
     ref float ZapCount => ref Projectile.ai[2];
     float SlowDownTime => 70;
-    float ZapTime => 17;
+    float ZapTime => 140;
     float SiningSpeed => 0.1f;
     float SiningAmp => 5f;
     float Accel => 0.1f;
-    float RisingSpeed => 8;
-    float ZapSpeed => 8;
+    float RisingSpeed => 6;
+    float ZapSpeed => 14;
     float SiningOffset => Projectile.identity * 4;
-    float SiningWaitTime => 24;
+    float SiningWaitTime => 48;
 
     public override void SetStaticDefaults()
     {
@@ -94,7 +95,7 @@ public class NiiviButterfly : ModProjectile,
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = Projectile.height = 24;
+        Projectile.width = Projectile.height = 16;
         Projectile.hostile = true;
         Projectile.timeLeft = 600;
         Projectile.light = 0.8f;
@@ -111,6 +112,7 @@ public class NiiviButterfly : ModProjectile,
         {
             MakePrismaticParticle(Projectile.Center, MRand.NextVector2Circular(1, 1));
         }
+        _telegraphAlpha *= 0.96f;
         switch (State)
         {
             case AIState.Sining:
@@ -154,20 +156,20 @@ public class NiiviButterfly : ModProjectile,
         Projectile.velocity.X = MathHelper.Lerp(Projectile.velocity.X, 
             MathF.Sin(t) * SiningAmp, Accel);
         Projectile.velocity.Y = MathHelper.Lerp(Projectile.velocity.Y, 
-            -RisingSpeed + MathF.Cos(t) * SiningAmp * 0.2f, Accel);
+            -RisingSpeed + MathF.Cos(t) * 0.2f, Accel);
 
         var targetPlayer = PlayerHelper.FindClosestPlayer(Projectile.Center, 2048);
         if(targetPlayer != null)
         {
             //Slightly move towards the palyer
             var velToPalyer = (targetPlayer.Center - Projectile.Center);
-            Projectile.velocity += velToPalyer.SafeNormalize(Vector2.Zero);
+            Projectile.velocity.X += velToPalyer.SafeNormalize(Vector2.Zero).X * 0.2f;
         }
 
         Projectile.rotation = Utils.AngleLerp(Projectile.rotation, Projectile.velocity.X * 0.05f, 0.1f);
         if(Timer >= SiningWaitTime && 
             targetPlayer != null && 
-            targetPlayer.Top.Y < Projectile.Top.Y)
+            targetPlayer.Top.Y < Projectile.Top.Y && Vector2.Distance(targetPlayer.Center, Projectile.Center) < 384)
         {
             SwitchState(AIState.Zap);
         }
@@ -177,6 +179,7 @@ public class NiiviButterfly : ModProjectile,
     {
         SoundStyle soundStyle = AssetReferences.Assets.Sounds.StormDragon_Wave.Asset;//new SoundStyle("Stellamod/Assets/Sounds/StormDragon_Wave");
         soundStyle.PitchVariance = 0.15f;
+        soundStyle.Volume = 0.4f;
         SoundEngine.PlaySound(soundStyle, Projectile.position);
 
         var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, Projectile.Center + Projectile.velocity, TriColorPalette.Moonly, new Vector2(5, 20));
@@ -191,7 +194,25 @@ public class NiiviButterfly : ModProjectile,
     void AI_Zap()
     {
         Timer++;
-        if (Timer == 1)
+        int zapTime = 90;
+        if(Timer == 1)
+        {
+          //  PixelPrimitiveCircleFactory.CreateGenericInBoom(Projectile.Center, Color.White, Color.White, 24, 32);
+        }
+        if(Timer < zapTime)
+        {
+            _telegraphAlpha = EasingFunction.InOutSine(Timer / zapTime);
+            Projectile.velocity *= 0.96f;
+            var targetPlayer = PlayerHelper.FindClosestPlayer(Projectile.Center, 2048);
+            if (targetPlayer != null)
+            {
+                //Slightly move towards the palyer
+                var velToPalyer = (targetPlayer.Center - Projectile.Center);
+                Projectile.velocity += velToPalyer.SafeNormalize(Vector2.Zero) * 0.08f;
+            }
+        }
+
+        if (Timer == zapTime)
         {
             BurstEffect();
             var targetPlayer = PlayerHelper.FindClosestPlayer(Projectile.Center, 2048);
@@ -225,17 +246,41 @@ public class NiiviButterfly : ModProjectile,
     
     void DrawFairy(SpriteBatch sb, Vector2 sp)
     {
-        DrawUtilities.DrawSpriteAfterImage(sb, Projectile, Color.White, Color.Transparent, 0.05f);
+        DrawUtilities.DrawSpriteAfterImage(sb, Projectile, Color.White * 0.5F, Color.Transparent, 0.02f);
 
         var drawer = Projectile.Drawer;
         drawer.scale *= InScale;
+        drawer.scale += new Vector2(_telegraphAlpha * 0.4f);
+        if(_telegraphAlpha > 0.01f)
+        {
+            drawer.color = Color.Lerp(drawer.color, Color.White, ExtraMath.Osc(0f, 1f, speed: 16));
+        }
         //The shader is handled outside of this function
         //we can assume the spritebatch is alr properly prepared
         sb.Draw(drawer);
+
+
+    }
+
+    void DrawStarTelegraph(SpriteBatch sb, Vector2 sp)
+    {
+        var texDrawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.FivePointedStar.Asset);
+        texDrawer.worldPosition = Projectile.Center;
+        texDrawer.rotation = Main.GlobalTimeWrappedHourly * 3;
+        texDrawer.color = Color.Lerp(Color.White, Color.Red, ExtraMath.Osc(0f, 1f, speed: 32, Projectile.identity)) * 0.3f;
+        // texDrawer.color.A = 0;
+        texDrawer.scale = new Vector2(_telegraphAlpha * 0.5f);
+        sb.Draw(texDrawer);
     }
 
     public override bool PreDraw(ref Color lightColor)
     {
+
+        if (_telegraphAlpha > 0.03f)
+        {
+            PixelationManager.QueueSpritebatchDrawAction(DrawStarTelegraph);
+ 
+        }
         return false;
     }
 
@@ -246,16 +291,15 @@ public class NiiviButterfly : ModProjectile,
     public override void OnKill(int timeLeft)
     {
         base.OnKill(timeLeft);
-        var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.White, DrawUtilities.Prismatic, DrawUtilities.Prismatic, 20, 0.16F);
-        fx.Scale *= 1.4f;
-        for(var i = 0;i < 9; i++)
+        var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.White, DrawUtilities.Prismatic, DrawUtilities.Prismatic, 20, 0.12F);
+        for(var i = 0; i < 16; i++)
         {
             PS.PrismDust.Spawn(new()
             {
                 position = Projectile.Center,
                 velocity = MRand.NextVector2Circular(15, 15),
-                scale = MRand.NextFloat(0.7f, 1f),
-                timeLeft = 60,
+                scale = MRand.NextFloat(0.2f, 0.5f),
+                timeLeft = 54,
                 color = Color.White
             });
         }

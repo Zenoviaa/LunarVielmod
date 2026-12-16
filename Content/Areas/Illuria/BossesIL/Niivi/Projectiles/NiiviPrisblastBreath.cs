@@ -3,6 +3,7 @@ using Stellamod.Core.Pixelation;
 using Stellamod.Core.Shaders;
 using Stellamod.Effects.RoyalMagic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi.Projectiles;
@@ -29,6 +30,8 @@ public class NiiviPrisblastBreath : ModProjectile,
     {
         base.SetDefaults();
         Projectile.tileCollide = false;
+        Projectile.hostile = true;
+        Projectile.ignoreWater = true;
         Projectile.width = 2560;
         Projectile.height = 16;
         Projectile.penetrate = -1;
@@ -61,6 +64,7 @@ public class NiiviPrisblastBreath : ModProjectile,
         Timer++;
         if (Timer == 1)
         {
+            PlayShootSound();
             StartBlastEffect();
         }
         for (var i = 0; i < 2; i++)
@@ -106,10 +110,11 @@ public class NiiviPrisblastBreath : ModProjectile,
             _hitPoint = Projectile.Center + Projectile.velocity;
         if(Style == 1)
         {
+            _hitPoint += Projectile.velocity.Resize(48);
             ShakeScreenPosition.Shake = 4;
             MakeImpactDust();
             MakeImpactGlowStretch();
-            if(Timer % 30 == 0)
+            if(Timer % 18 == 0)
             {
                 MakeButterflie();
             }
@@ -141,6 +146,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             var firer = ProjFirer.From<NiiviButterfly>(Projectile);
             firer.damage /= 2;
             firer.position = pos;
+            firer.position.Y += 256;
             firer.velocity = -Vector2.UnitY;
             firer.New();
         }
@@ -350,7 +356,7 @@ public class NiiviPrisblastBreath : ModProjectile,
     {
         var endW = 512;
         if (Style == 1)
-            endW = 1024;
+            endW = 512;
         var w = MathHelper.SmoothStep(MathHelper.Lerp(96, 212, EasingFunction.OutExpo(ratio)), endW, ratio);
         var inSine = EasingFunction.OutExpo(Timer / FlashTime);
         var finalWidth = w * inSine * OutSine;
@@ -473,9 +479,11 @@ public class NiiviPrisblastBreath : ModProjectile,
                 var tex2 = AssetReferences.Assets.Textures.Illuria.NPCs.PrismRayImpact.Asset;
                 var drawer2 = SpritebatchDrawer.FromTextureWhite(tex2);
                 drawer2.worldPosition = _hitPoint;
-                drawer2.rotation = -Projectile.velocity.ToRotation();
+                drawer2.rotation = Projectile.velocity.ToRotation();
                 drawer2.scale *= inSine;
                 drawer2.scale *= OutSine;
+                drawer2.scale.Y *= 1.3f;
+                drawer2.scale.X *= 1.6f;
                 drawer2.VerticalFrame((int)frameIndex, 4);
                 drawer2.RightCenterOrigin();
           
@@ -485,13 +493,16 @@ public class NiiviPrisblastBreath : ModProjectile,
                 tex2 = AssetReferences.Assets.Textures.Illuria.NPCs.PrismRayImpactGlow.Asset;
                 drawer2 = SpritebatchDrawer.FromTextureWhite(tex2);
                 drawer2.worldPosition = _hitPoint;
-                drawer2.rotation = -Projectile.velocity.ToRotation();
+                drawer2.rotation = Projectile.velocity.ToRotation();
                 drawer2.scale *= inSine;
                 drawer2.scale *= OutSine;
-                drawer2.scale.X *= 0.4f;
-                drawer2.VerticalFrame((int)frameIndex, 4);
+                drawer2.scale *= 2f;
+                drawer2.scale.Y *= 2;
+                drawer2.scale.X *= 0.5f;
+                //awer2.scale.X *= 0.4f;
+                drawer2.VerticalFrame(0, 1);
                 drawer2.RightCenterOrigin();
-                drawer2.color = Color.White * 0.3f;
+                drawer2.color = Color.White * 0.5f;
                 spriteBatch.Draw(drawer2);
             }
 
@@ -510,6 +521,14 @@ public class NiiviPrisblastBreath : ModProjectile,
         }
     }
 
+    void PlayShootSound()
+    {
+        var sound = AssetReferences.Assets.Sounds.NStarblast.Asset with { PitchVariance = 0.5f };
+        if (Main.rand.NextBool(2))
+            sound = AssetReferences.Assets.Sounds.NStarblast2.Asset with { PitchVariance = 0.5f };
+        SoundEngine.PlaySound(sound, Projectile.position);
+
+    }
     void DrawImpactFrame(SpriteBatch spriteBatch, Vector2 sp)
     {
         if (Timer > 3)

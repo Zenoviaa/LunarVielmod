@@ -14,10 +14,10 @@ public partial class Niivi
     float SPR_ChargeTime => 80;
     float SPR_ChargeCount => 3;
     float SPR_QuickBlastTime => 45;
-    float SPR_LongBlastTime => 360;
+    float SPR_LongBlastTime => 540;
     float SPR_Recoil => 24;
     float SPR_CircleDistance => 384;
-    int SPR_Damage => 100;
+    int SPR_Damage => 140;
     float SPR_EyeFlashTime => 60;
     float SPR_ChargeTime2 => 100;
     void AI_SuperPrismaticRay()
@@ -255,7 +255,7 @@ public partial class Niivi
                         var fireVelocityNormal = fireVelocity.SafeNormalize(Vector2.Zero);
                         NPC.velocity = fireVelocityNormal * -SPR_Recoil * 0.3f;
                     }
-                    OffsetCameraModifier.FocusTargetOffset = new Vector2(0, -128);
+                    OffsetCameraModifier.FocusTargetOffset = new Vector2(0, 128);
                     var progress = Timer / SPR_LongBlastTime;
                     var ease = EasingFunction.OutExpo(progress);
                     _prisBeamChargeRatio = MathHelper.Lerp(1f, 0.5f, ease);

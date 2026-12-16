@@ -131,6 +131,7 @@ public class PrismaticLightningZap : ModProjectile,
                 sound = AssetReferences.Assets.Sounds.Dreadmire_LightingRain3.Asset;
                 break;
         }
+        sound.Volume = 0.4f;
         sound.PitchVariance = 1F;
         return sound;
     }
