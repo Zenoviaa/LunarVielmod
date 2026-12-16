@@ -6,102 +6,6 @@ using Terraria;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi.Projectiles;
-
-public class NiiviFairy : ModProjectile,
-    IDrawToRenderTarget
-{
-    enum AIState
-    {
-        Zap,
-        SlowDown,
-
-    }
-    public override string Texture => AssetReferences.Assets.Textures.Illuria.NPCs.PrismFairy.KEY;
-    ref float Timer => ref Projectile.ai[0];
-    AIState State
-    {
-        get => (AIState)Projectile.ai[1];
-        set => Projectile.ai[1] = (float)value;
-    }
-
-    ref float ZapCount => ref Projectile.ai[2];
-    float SlowDownTime => 70;
-    float ZapTime => 30F;
-    public override bool PreDraw(ref Color lightColor)
-    {
-        return false;
-    }
-    public override void SetStaticDefaults()
-    {
-        base.SetStaticDefaults();
-        Projectile.SetTrailCacheLength(8);
-    }
-    public override void SetDefaults()
-    {
-        base.SetDefaults();
-        Projectile.width = Projectile.height = 24;
-        Projectile.hostile = true;
-        Projectile.timeLeft = 360;
-        Projectile.light = 0.6f;
-        Projectile.ignoreWater = true;
-        Projectile.tileCollide = false;
-    }
-    public override void AI()
-    {
-        base.AI();
-
-        switch (State)
-        {
-            case AIState.Zap:
-                AI_Zap();
-                break;
-            case AIState.SlowDown:
-                AI_SlowDown();
-                break;
-        }
-    }
-
-    void SwitchState(AIState state)
-    {
-        State = state;
-        Timer = 0;
-        Projectile.netUpdate = true;
-    }
-    void AI_Zap()
-    {
-        Timer++;
-        if (Timer == 1)
-        {
-            ZapCount++;
-        }
-        if (Timer >= ZapTime)
-        {
-            SwitchState(AIState.SlowDown);
-        }
-    }
-    void AI_SlowDown()
-    {
-        Timer++;
-        Projectile.velocity *= 0.96F;
-        Projectile.rotation = Projectile.velocity.X * 0.05f;
-        if (Timer >= SlowDownTime)
-        {
-            SwitchState(AIState.Zap);
-        }
-    }
-    public override void OnHitPlayer(Player target, Player.HurtInfo info)
-    {
-        base.OnHitPlayer(target, info);
-    }
-    public override void OnKill(int timeLeft)
-    {
-        base.OnKill(timeLeft);
-    }
-    public void DrawToRenderTargets()
-    {
-
-    }
-}
 public class NiiviPrisblastBreath : ModProjectile,
     IDrawToRenderTarget
 {
@@ -205,12 +109,33 @@ public class NiiviPrisblastBreath : ModProjectile,
             ShakeScreenPosition.Shake = 4;
             MakeImpactDust();
             MakeImpactGlowStretch();
+            if(Timer % 30 == 0)
+            {
+                MakeButterflie();
+            }
         }
 
         if (!Parent.active || Timer >= LifeTime)
             Projectile.Kill();
     }
 
+    void MakeButterflie()
+    {
+        if (this.OwnedByLocalClient())
+        {
+            var palyer = PlayerHelper.FindClosestPlayer(_hitPoint, 9000);
+            if (palyer == null)
+                return;
+
+
+            var pos = palyer.Bottom + new Vector2(MRand.NextFloat(-1000f, 1000f), 256);
+            var firer = ProjFirer.From<NiiviButterfly>(Projectile);
+            firer.damage /= 2;
+            firer.position = pos;
+            firer.velocity = -Vector2.UnitY;
+            firer.New();
+        }
+    }
     void MakeImpactGlowStretch()
     {
         if(Timer % 10 == 0)
