@@ -53,8 +53,10 @@ public partial class Niivi
                     var progress = Timer / SPR_ReadyTime;
                     var ease = EasingFunction.InOutCubic(progress);
 
-                    NPC.velocity *= 0.96f;
-                    NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, MathF.Sin(Timer * 0.05f) * 0.2f, 0.1f);
+
+                    var targetVelocity = Vector2.Zero;
+                    targetVelocity.Y = MathHelper.Lerp(targetVelocity.Y, MathF.Sin(Timer * 0.05f) * 0.8f, 0.1f);
+                    NPC.velocity = Vector2.Lerp(InitialVelocity, targetVelocity, ease);
 
                     //Have niivi start looking at the player
                     var targetRot = (NPC.PlayerImTargeting.Center - NPC.Center).ToRotation();
@@ -261,7 +263,7 @@ public partial class Niivi
                     OffsetCameraModifier.FocusTargetOffset = new Vector2(0, 128);
                     var progress = Timer / SPR_LongBlastTime;
                     var ease = EasingFunction.OutExpo(progress);
-                    _prisBeamChargeRatio = MathHelper.Lerp(1f, 0.5f, ease);
+                    _prisBeamChargeRatio = MathHelper.Lerp(1f, 0f, ease);
 
                     _crystalRotationRadians += 0.1f;
                     _crystalCharge = 1f;
