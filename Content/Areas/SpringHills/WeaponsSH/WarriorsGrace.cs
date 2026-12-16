@@ -73,7 +73,7 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             bloom.outerBloomColor = Color.DarkGray;
             bloom.bloomWidthFunction = GetBloomWidth;
             bloom.bloomColorFunction = GetBloomColor;       
-            SwingV2Helper.AddSwordSwingStyle(this); 
+            SwingV2Helper.AddSwordSwingStyleV2(this); 
         }
 
 

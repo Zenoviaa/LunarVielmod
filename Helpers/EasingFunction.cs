@@ -333,6 +333,21 @@ namespace Stellamod.Helpers
             const float factor = 4;
             return t * (factor - t * factor);
         }
+
+        public static float SwordSwingAnticipation(float t)
+        {
+            //composite ease function shuold give what I want I think?
+            float startPoint = 0.55f;
+            float inverseStartPoint = 1f - startPoint;
+            if(t < startPoint)
+            {
+                return MathHelper.Lerp(0f, -0.15f, EasingFunction.QuadraticBump(t / startPoint));
+            }
+            else
+            {
+                return OutQuad((t - startPoint) / inverseStartPoint);
+            }
+        }
         public static float GreatswordAnticipation(float t)
         {
             float easeIn = MathHelper.Lerp(0f, 1f, EasingFunction.InExpo(t / 0.5f));
