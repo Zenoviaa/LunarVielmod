@@ -36,10 +36,4 @@
 		<Publicize Include="ReLogic" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false" />
 	</ItemGroup>
 
-
-	<ItemGroup>
-	  <Folder Include="Assets\Textures\WaterSide\Items\" />
-	</ItemGroup>
-
-
 </Project>
