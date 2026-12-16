@@ -1,5 +1,6 @@
 ﻿using Stellamod.Content.Areas.WaterSide.BossesWS;
 using Stellamod.Content.Biomes;
+using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.ID;
@@ -21,9 +22,15 @@ public class LeviathanHornBubblePlayer : ModPlayer
             Vector2 pos = Player.Center;
             pos.X += Player.direction * 24;
             pos += MRand.NextVector2Circular(32, 32);
-            var bp = BubbleParticle.Spawn(pos, -Vector2.UnitY);
-            bp.Scale *= MRand.NextFloat(0.3f, 0.6f);
-            bp.gravity = 0;
+
+            PS.HarmonicBubble.Spawn(new()
+            {
+                position = pos,
+                color = Color.White * 0.7F,
+                timeLeft = 360,
+                scale = MRand.NextFloat(0.3f, 0.6f),
+                velocity = new Vector2(0, -9.2f)
+            });
         }
         if (bubbleTimer == 0)
         {
@@ -51,6 +58,8 @@ public class LeviathanHorn : ModItem
     public override bool CanUseItem(Player player)
     {
         if (!player.ZoneDeepBelowCoralways)
+            return false;
+        if (NPC.AnyNPCs(ModContent.NPCType<LeviathanEel>()))
             return false;
         return base.CanUseItem(player);
     }

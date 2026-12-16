@@ -2,7 +2,6 @@
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Backgrounds;
 using Stellamod.Core.LunarLightingSystem;
-using Stellamod.Visual.Particles;
 using Stellamod.WorldG;
 using Terraria;
 using Terraria.Graphics.Capture;
@@ -10,60 +9,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.WaterSide;
-
-public class HarmonicCoralwaysEffects : ModPlayer
-{
-    public override void PostUpdateMiscEffects()
-    {
-        base.PostUpdateMiscEffects();
-        if (Main.myPlayer != Player.whoAmI)
-            return;
-
-        if (!Player.ZoneHarmonicCoralways)
-            return;
-
-        if (!MRand.NextBool(100))
-            return;
-
-        Rectangle spawnRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
-        Vector2 pos = new Vector2();
-        pos.X = Main.rand.NextFloat(Main.screenPosition.X, Main.screenPosition.X + Main.screenWidth);
-        pos.Y = Main.rand.NextFloat(Main.screenPosition.Y, Main.screenPosition.Y + Main.screenHeight);
-        var bp = BubbleParticle.Spawn(pos, -Vector2.UnitY, Scale: Main.rand.NextFloat(0.4f, 0.8f));
-        bp.gravity = 0;
-        bp.longBubble = true;
-    }
-}
-public class HarmonicCoralwaysSpawnRates : GlobalNPC
-{
-    public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
-    {
-        base.EditSpawnRate(player, ref spawnRate, ref maxSpawns);
-        if (player.InModBiome<HarmonicCoralwaysBiome>())
-        {
-            spawnRate = (int)(spawnRate * 0.06f);
-            maxSpawns *= (int)(maxSpawns * 2f);
-        }
-    }
-}
-public class HarmonicCoralwaysTileGlow : GlobalTile
-{
-    public override void ModifyLight(int i, int j, int type, ref float r, ref float g, ref float b)
-    {
-        base.ModifyLight(i, j, type, ref r, ref g, ref b);
-        if (!Main.LocalPlayer.ZoneHarmonicCoralways)
-            return;
-        if (Main.LocalPlayer.ZoneDeepBelowCoralways)
-            return;
-        Tile tile = Main.tile[i, j];
-        if(WorldGen.TileIsExposedToAir(i, j))
-        {
-            r = 0.5f;
-            g = 0.51f;
-            b = 0.8f;
-        }
-    }
-}
 public class HarmonicCoralwaysBiome : ModBiome,
     IBackLightModifier
 {

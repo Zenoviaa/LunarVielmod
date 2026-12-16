@@ -93,6 +93,7 @@ public class AuroraEffectRenderer : ModSystem
         isActive |= Main.LocalPlayer.ZoneMoonspiralTower;
         isActive |= Main.LocalPlayer.ZoneAbyss;
         isActive |= effectTimer > 0;
+
         if (effectTimer > 0)
             effectTimer--;
         //isActive |= Main.LocalPlayer.GetModPlayer<BiomePlayer>().ZoneEdgeoftheMoon;
@@ -101,7 +102,7 @@ public class AuroraEffectRenderer : ModSystem
             _activeTimer++;
             if (!Main.LocalPlayer.ZoneAbyss)
             {
-                if (MoonUtils.Rand.NextBool(5))
+                if (MoonUtils.Rand.NextBool(12))
                 {
                     float xRand = MoonUtils.Rand.NextFloat(-1000, 1000);
                     float yRand = MoonUtils.Rand.NextFloat(-1000, 1000);
@@ -112,6 +113,7 @@ public class AuroraEffectRenderer : ModSystem
                         timeLeft = 180
                     });
                 }
+
                 if (MoonUtils.Rand.NextBool(9))
                 {
                     Vector2 startPosition = Main.LocalPlayer.Top;

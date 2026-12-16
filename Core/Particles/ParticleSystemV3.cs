@@ -90,6 +90,7 @@ public sealed class PS : ModSystem
     public static readonly PrismRingDust PrismRingDust = new();
     public static readonly IceImpactDust IceImpactDust = new();
     public static readonly AuroraWaveDust AuroraWaveDust = new();
+    public static readonly HarmonicBubble HarmonicBubble = new();
     public override void Load()
     {
         base.Load();
@@ -158,7 +159,8 @@ public sealed class PS : ModSystem
             PrismDust,
             PrismRingDust,
             IceImpactDust,
-            AuroraWaveDust
+            AuroraWaveDust,
+            HarmonicBubble
         };
 
         if (Main.netMode == NetmodeID.Server)
