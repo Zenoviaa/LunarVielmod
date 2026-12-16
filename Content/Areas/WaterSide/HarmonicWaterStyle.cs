@@ -1,14 +1,13 @@
-﻿
-using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace Stellamod.Assets.Biomes;
+namespace Stellamod.Content.Areas.WaterSide;
 
 public class HarmonicWaterStyle : ModWaterStyle
 {
+    public override string Texture => AssetReferences.Assets.Textures.HarmonicCoralways.Tiles.HarmonicWaterStyle.KEY;
     public override int ChooseWaterfallStyle() => ModContent.GetInstance<HarmonicWaterfallStyle>().Slot;
     public override int GetSplashDust() => DustID.Water;
     public override int GetDropletGore() => GoreID.WaterDrip;
@@ -21,8 +20,10 @@ public class HarmonicWaterStyle : ModWaterStyle
         b = 1f;
     }
 }
+
 public class HarmonicWaterfallStyle : ModWaterfallStyle
 {
+    public override string Texture => AssetReferences.Assets.Textures.HarmonicCoralways.Tiles.HarmonicWaterfallStyle.KEY;
     // Makes the waterfall provide light
     // Learn how to make a waterfall: https://terraria.wiki.gg/wiki/Waterfall
     public override void AddLight(int i, int j) =>

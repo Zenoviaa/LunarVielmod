@@ -1,4 +1,4 @@
-﻿using Stellamod.Assets.Biomes;
+﻿
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Backgrounds;
 using Stellamod.Core.LunarLightingSystem;
@@ -19,11 +19,10 @@ public class HarmonicCoralwaysEffects : ModPlayer
         if (Main.myPlayer != Player.whoAmI)
             return;
 
-        BiomePlayer biomePlayer = Player.GetModPlayer<BiomePlayer>();
-        if (!biomePlayer.ZoneHarmonicCoralways)
+        if (!Player.ZoneHarmonicCoralways)
             return;
 
-        if (!Main.rand.NextBool(100))
+        if (!MRand.NextBool(100))
             return;
 
         Rectangle spawnRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
@@ -52,10 +51,9 @@ public class HarmonicCoralwaysTileGlow : GlobalTile
     public override void ModifyLight(int i, int j, int type, ref float r, ref float g, ref float b)
     {
         base.ModifyLight(i, j, type, ref r, ref g, ref b);
-        var biomePlayer = Main.LocalPlayer.GetModPlayer<BiomePlayer>();
-        if (!biomePlayer.ZoneHarmonicCoralways)
+        if (!Main.LocalPlayer.ZoneHarmonicCoralways)
             return;
-        if (biomePlayer.ZoneDeepBelowCoralways)
+        if (Main.LocalPlayer.ZoneDeepBelowCoralways)
             return;
         Tile tile = Main.tile[i, j];
         if(WorldGen.TileIsExposedToAir(i, j))
@@ -69,7 +67,6 @@ public class HarmonicCoralwaysTileGlow : GlobalTile
 public class HarmonicCoralwaysBiome : ModBiome,
     IBackLightModifier
 {
-    //   public override ModSurfaceBackgroundStyle SurfaceBackgroundStyle => ModContent.GetInstance<NoBackgroundStyle>();
     public override CaptureBiome.TileColorStyle TileColorStyle => CaptureBiome.TileColorStyle.Normal;
 
     // Select Music
@@ -82,11 +79,11 @@ public class HarmonicCoralwaysBiome : ModBiome,
             Player localPlayer = Main.LocalPlayer;
             if (IsDeepBelow)
             {
-                return MusicLoader.GetMusicSlot(Mod, "Assets/Music/SongsDeepBelow");
+                return AssetReferences.Assets.Music.SongsDeepBelow.Slot;
             } 
             else
             {
-                return MusicLoader.GetMusicSlot(Mod, "Assets/Music/HarmonicCoralways");
+                return AssetReferences.Assets.Music.HarmonicCoralways.Slot;
             }
         }
     }
