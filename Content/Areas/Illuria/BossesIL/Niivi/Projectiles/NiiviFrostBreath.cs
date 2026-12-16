@@ -109,7 +109,19 @@ public class NiiviFrostBreath : ModProjectile
             return pos;
         }
 
+        void MakeImpactSmoke()
+        {
+            var ratio = MRand.NextFloat(0.2f, 0.8f);
+            var pos = Vector2.Lerp(_leftImpactPoint, _rightImpactPoint, ratio);
 
+            PS.FaintSmokeDust.Spawn(new()
+            {
+                position = pos,
+                velocity = Vector2.Zero,
+                timeleft = 45,
+                color = Color.SkyBlue * 0.14f
+            });
+        }
         void MakeIceBit()
         {
             var ratio = MRand.NextFloat(0.2f, 0.8f);
@@ -128,7 +140,8 @@ public class NiiviFrostBreath : ModProjectile
 
             //var vel2 = Vector2.Lerp(leftVelocity, rightVelocity, ratio);
         }
-
+        if(MRand.NextBool(3))
+            MakeImpactSmoke();
         MakeIceBit();
         void MakeIceSpikeParticles()
         {
