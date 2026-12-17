@@ -242,7 +242,7 @@ public class BangingOctohammerSwing : BaseSwingProjectileV2
         _traveledRotation += MathF.Abs(Projectile.rotation - _oldRot);
         _oldRot = Projectile.rotation;
 
-        if (_traveledRotation > 0.12f)
+        if (_traveledRotation > 0.06f)
         {
             _traveledRotation = 0f;
             int index = (int)(Interpolant * swingTrailCache.Length) % swingTrailCache.Length;
