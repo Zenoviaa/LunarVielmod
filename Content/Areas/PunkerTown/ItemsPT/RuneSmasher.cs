@@ -79,8 +79,8 @@ public class RuneSmasherSwing : BaseSwingProjectileV2
         slashTrailBuilder.lightColor = Color.White;
         slashTrailBuilder.colorFunction = GetTrailColor;
         slashTrailBuilder.widthFunction = GetTrailWidth;
+
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
         //Bloom
@@ -344,7 +344,6 @@ public class RuneSmasherCharge : BaseSwingProjectileV2
         slashTrailBuilder.colorFunction = GetTrailColor;
         slashTrailBuilder.widthFunction = GetTrailWidth;
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
 

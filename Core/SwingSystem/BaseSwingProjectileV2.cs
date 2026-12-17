@@ -511,7 +511,8 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
 
         //Set the position of the hand for the swing
         AI_OrientHand();
-
+        Trailer?.TrailOrigin = Owner.Center;
+        
         //Calculate the trailing
         swing.CalculateTrailingPoints(this);
         swing.CalculateAfterImagePoints(this);

@@ -71,7 +71,6 @@ public class MinersSwordSlash : BaseSwingProjectileV2
             }
         };
 
-        swingTrailer.invert = ComboIndex % 2 != 0;
         Trailer = swingTrailer;
 
         useBloom = true;

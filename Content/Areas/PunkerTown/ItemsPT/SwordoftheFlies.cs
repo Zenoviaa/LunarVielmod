@@ -631,7 +631,6 @@ public class SwordoftheFliesSuperSword : BaseSwingProjectileV2
         slashTrailBuilder.colorFunction = GetTrailColor;
         slashTrailBuilder.widthFunction = GetTrailWidth;
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
         trailVisibilityOffset = 0.45f;
 

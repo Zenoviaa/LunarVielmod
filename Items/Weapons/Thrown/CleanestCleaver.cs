@@ -63,7 +63,6 @@ public class CleanestCleaverSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
         hitStopTime = EXTRA_UPDATE_COUNT * 8;

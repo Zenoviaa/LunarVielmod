@@ -4,6 +4,7 @@ namespace Stellamod.Core.Effects
 {
     public interface ITrailer
     {
+        public Vector2 TrailOrigin { get; set; }
         delegate float GetTrailWidth(float interpolant);
         delegate Color GetTrailColor(float interpolant);
         IShader Shader { get; set; }

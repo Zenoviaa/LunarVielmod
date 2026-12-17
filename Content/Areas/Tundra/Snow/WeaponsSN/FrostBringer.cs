@@ -132,7 +132,6 @@ public class FrostBringerSlash : BaseSwingProjectileV2
         });
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
         outlineColor = Color.SkyBlue;

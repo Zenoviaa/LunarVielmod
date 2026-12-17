@@ -80,7 +80,6 @@ public class MooningSlicerSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
         trailOffsetOverride = 1.75f;
@@ -173,7 +172,6 @@ public class MooningSlicerStaminaSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
     

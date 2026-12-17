@@ -65,7 +65,6 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             base.DefineCombo();
             SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
             SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-            slashTrailer.invert = ComboIndex % 2 != 0;
             Trailer = slashTrailer;
 
             useBloom = true;
@@ -80,8 +79,23 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             base.OnHitNPC(target, hit, damageDone);
-            if (!Hit && ComboIndex == 5)
+            if (!Hit && IsFinishingSwing())
             {
+                for (float i = 0; i < 2; i++)
+                {
+                    float progress = i / 2f;
+                    float rot = progress * MathHelper.ToRadians(360);
+                    rot += Main.rand.NextFloat(-0.5f, 0.5f);
+                    Vector2 offset = rot.ToRotationVector2() * 24;
+                    var particle = FXUtil.GlowCircleLongBoom(target.Center,
+                        innerColor: Color.White,
+                        glowColor: Color.LightGray,
+                        outerGlowColor: Color.Black,
+                        baseSize: Main.rand.NextFloat(0.05f, 0.1f),
+                        duration: Main.rand.NextFloat(5, 10));
+                    particle.Rotation = rot + MathHelper.ToRadians(45);
+                    particle.VectorScale.X *= 2f;
+                }
                 FXUtil.ShakeCamera(target.Center, 1024, 4);
                 FXUtil.GlowCircleBoom(target.Center,
                     innerColor: Color.White,
@@ -112,7 +126,7 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             SoundStyle spearHit = AssetRegistry.Sounds.Melee.SpearHit1;
             spearHit.PitchVariance = 0.5f;
             SoundEngine.PlaySound(spearHit, Projectile.position);
-            if (ComboIndex == 5)
+            if (IsFinishingSwing())
             {
                 modifiers.FinalDamage *= 2;
             }
@@ -225,6 +239,7 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
                     baseSize: Main.rand.NextFloat(0.05f, 0.1f),
                     duration: Main.rand.NextFloat(5, 10));
                 particle.Rotation = rot + MathHelper.ToRadians(45);
+                particle.VectorScale.X *= 3f;
             }
         }
 

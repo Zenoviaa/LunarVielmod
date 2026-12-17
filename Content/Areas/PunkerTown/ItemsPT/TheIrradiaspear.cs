@@ -140,8 +140,6 @@ public class IrradiaspearSlash : BaseSwingProjectileV2
             rls.LaserTexture = TrailRegistry.BeamTrail;
             rls.BloomTexture = AssetManager.LaserTextures.Bloom;
             slashTrailer.Shader = rls;
-
-            slashTrailer.invert = ComboIndex % 2 != 0;
             Trailer = slashTrailer;
 
         }

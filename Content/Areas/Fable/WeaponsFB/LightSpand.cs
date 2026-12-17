@@ -386,7 +386,6 @@ public class LightSpandSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
         outlineColor = Color.Yellow;
         useBloom = true;
@@ -498,7 +497,6 @@ public class LightSpandStaminaSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
         outlineColor = Color.Yellow;
         useBloom = true;

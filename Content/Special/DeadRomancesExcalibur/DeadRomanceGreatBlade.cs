@@ -103,7 +103,6 @@ public class DeadRomanceGreatBlade : ModProjectile
         bladeSlashes.TrailWidthFunction = GetTrailWidth;
         bladeSlashes.TrailColorFunction = GetTrailColor;
     
-        bladeSlashes.invert = true;
         return bladeSlashes;
     }
 
@@ -139,9 +138,6 @@ public class DeadRomanceGreatBlade : ModProjectile
         bladeSlashes.Shader = slashEffect;
         bladeSlashes.TrailWidthFunction = GetTrailWidth;
         bladeSlashes.TrailColorFunction = GetTrailColor;
-        bladeSlashes.invert = true;
-        if (_invert)
-            bladeSlashes.invert = false;
         return bladeSlashes;
     }
 
