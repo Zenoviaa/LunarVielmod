@@ -47,6 +47,7 @@ public class FrostSlashersSwing : BaseSwingProjectileV2
         SoundStyle swingSound3 = AssetRegistry.Sounds.Melee.SwordSpin1;
         swingSound3.PitchVariance = 0.5f;
         swingSound3.Volume = 0.5f;
+
         Add(new SwordSwing
         {
             baseSwingTime = 60,

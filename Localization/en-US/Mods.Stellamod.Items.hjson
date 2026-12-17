@@ -1324,12 +1324,10 @@ FrostSwing: {
 }
 
 Gutinier: {
-	DisplayName: Gutinier
-	Tooltip:
-		'''
-		Classful weapon!
-			Divergency Inspired!
-		'''
+	DisplayName: Thrusting Gutinier
+	Tooltip: Stab n' Dive
+	BasicSlash: Thrust and bounce off of enemies! Aim downward in the air to dive.
+	StaminaSlash: Corkscrew Thrust
 }
 
 HornedNail: {
