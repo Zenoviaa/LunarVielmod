@@ -866,6 +866,17 @@ public class HeartbreakSwing : ModProjectile
                     },
                     swingTime = 69,
                 });
+                field.Add(new()
+                {
+                    movement = new Swings.OvalMotionSwing
+                    {
+                        arcRadians = 16,
+                        xRadius = 108,
+                        yRadius = 76,
+                        easingFunction = EasingFunction.Anticipation2,
+                    },
+                    swingTime = 69,
+                });
             }
             return field;
         }
@@ -875,7 +886,7 @@ public class HeartbreakSwing : ModProjectile
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-        Projectile.SetTrailCacheLength(16);
+        Projectile.SetTrailCacheLength(8);
     }
     public override void SetDefaults()
     {
@@ -918,6 +929,7 @@ public class HeartbreakSwing : ModProjectile
             
         }
 
+        /*
         if(Projectile.CoolSwingComboIndex == 2 && Projectile.CoolSwingTimer == 36)
         {
             if (this.OwnedByLocalClient())
@@ -929,7 +941,7 @@ public class HeartbreakSwing : ModProjectile
             }
             
             Projectile.Kill();
-        }
+        }*/
         if(Projectile.CoolSwingTimer == 15)
         {
             var slash = AssetReferences.Assets.Sounds.Melee.SlashSlow1.Asset;
@@ -1005,7 +1017,7 @@ public class HeartbreakSwing : ModProjectile
 
 
     
-        return c;
+        return c * 0.4f;
     }
     public float GetExtenderTrailWidth(float ratio)
     {
@@ -1064,7 +1076,7 @@ public class HeartbreakSwing : ModProjectile
     void DrawFaintTrail(GraphicsDevice gDevice)
     {
         var trail = CoolSwingHandler.TrailCacheBuffer;
-        SwingHandler.CalculateTrailingPoints(Projectile, ref trail, 2f);
+        SwingHandler.CalculateTrailingPoints(Projectile, ref trail, 2.24f);
         var pass = AssetReferences.Assets.Effects.Darkspace.HeartbreakSlash.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.outlineColor = Color.DeepPink.ToVector4();
@@ -1085,13 +1097,39 @@ public class HeartbreakSwing : ModProjectile
 
         TrailDrawer.Draw(trail, GetExtenderTrailColor, GetExtenderTrailWidth, pass.Shader, Projectile.PlayerOwner.Center);
     }
+    public Color GetWhiteTrailColor(float ratio)
+    {
+        return Color.Lerp(Color.White, Color.DarkViolet, EasingFunction.InSine(ratio));
+    }
+    public float GetWhiteTrailWidth(float ratio)
+    {
+        return GetTrailWidth(ratio) * 0.5f * EasingFunction.QuadraticBump(ratio);
+    }
+    void DrawWhiteTrail(GraphicsDevice gDevice)
+    {
+        var trail = CoolSwingHandler.TrailCacheBuffer;
+        SwingHandler.CalculateTrailingPoints(Projectile, ref trail, 1.3f);
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
+        pass.Parameters.insideColor = Color.White.ToVector3();
+        pass.Parameters.bloomColor = Color.Pink.ToVector3();
+        //  pass.Parameters.time = Main.GlobalTimeWrappedHourly * 
 
+        var hlsl = new HlslSampler();
+        hlsl.Sampler = SamplerState.LinearWrap;
+        hlsl.Texture = AssetReferences.Assets.LaserTextures.Beamlight.Asset.Value;
+        pass.Parameters.laserSampler = hlsl;
+        pass.Apply();
+
+        TrailDrawer.Draw(trail, GetWhiteTrailColor, GetWhiteTrailWidth, pass.Shader, Projectile.PlayerOwner.Center);
+    }
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Violet, Color.Transparent, 0.2f);
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Violet with {  A = 0 }, Color.Transparent, 1f);
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedTrail, DrawLayer.OverNPCs);
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedTrailGlow, DrawLayer.OverNPCsAdditive);
         PixelationManager.QueuePrimitivesDrawAction(DrawFaintTrail, DrawLayer.OverNPCsAdditive);
+        PixelationManager.QueuePrimitivesDrawAction(DrawWhiteTrail, DrawLayer.OverNPCs);
 
         var trail = CoolSwingHandler.TrailCacheBuffer;
         var rot = new float[trail.Length];
