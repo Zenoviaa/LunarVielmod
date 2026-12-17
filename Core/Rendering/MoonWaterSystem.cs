@@ -637,6 +637,8 @@ outliner.Shader, Main.Transform);
         float targetWaterAlpha = 1f;
         if (Main.LocalPlayer.ZoneDeepBelowCoralways)
             targetWaterAlpha = 0.1f;
+        if (Main.LocalPlayer.ZoneHarmonicCoralways)
+            targetWaterAlpha = 0.2f;
         if (Main.LocalPlayer.ZoneWonder)
             targetWaterAlpha = 0.95f;
         waterAlpha = MathHelper.Lerp(waterAlpha, targetWaterAlpha, 0.1f);

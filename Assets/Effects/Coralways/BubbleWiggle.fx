@@ -15,7 +15,7 @@ float4 PixelShaderFunction(float2 coords : TEXCOORD0, float4 tintColor : COLOR0)
     float4 spriteColor = tex2D(spriteSampler, coords + distortionOffset);
     spriteColor *= tintColor;
     
-    float glowOsc = sin(time * 2.0 + coords.y * 2.0) * 0.5 + 1.2;
+    float glowOsc = sin(time * 2.0 + coords.y * 2.0) * 0.5 + 3.6;
     spriteColor *= glowOsc * spriteColor.a;
     return spriteColor * tintColor * 2.0;
 }

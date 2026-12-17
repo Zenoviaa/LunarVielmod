@@ -102,17 +102,21 @@ public class AuroraEffectRenderer : ModSystem
             _activeTimer++;
             if (!Main.LocalPlayer.ZoneAbyss)
             {
-                if (MoonUtils.Rand.NextBool(12))
+                if(!Main.LocalPlayer.ZoneHarmonicCoralways && !Main.LocalPlayer.ZoneDeepBelowCoralways)
                 {
-                    float xRand = MoonUtils.Rand.NextFloat(-1000, 1000);
-                    float yRand = MoonUtils.Rand.NextFloat(-1000, 1000);
-                    PS.FallingDarkspaceStar.Spawn(new()
+                    if (MoonUtils.Rand.NextBool(12))
                     {
-                        position = Main.LocalPlayer.Center + new Vector2(xRand, yRand),
-                        color = Color.White,
-                        timeLeft = 180
-                    });
+                        float xRand = MoonUtils.Rand.NextFloat(-1000, 1000);
+                        float yRand = MoonUtils.Rand.NextFloat(-1000, 1000);
+                        PS.FallingDarkspaceStar.Spawn(new()
+                        {
+                            position = Main.LocalPlayer.Center + new Vector2(xRand, yRand),
+                            color = Color.White,
+                            timeLeft = 180
+                        });
+                    }
                 }
+   
 
                 if (MoonUtils.Rand.NextBool(9))
                 {

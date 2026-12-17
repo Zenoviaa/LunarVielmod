@@ -18,6 +18,9 @@ public class HarmonicCoralwaysEffects : ModPlayer
         if (!Player.ZoneHarmonicCoralways)
             return;
 
+        if (Player.ZoneDeepBelowCoralways)
+            return;
+
         if (!MRand.NextBool(100))
             return;
 
