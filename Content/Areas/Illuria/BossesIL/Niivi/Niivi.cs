@@ -14,6 +14,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Animations;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
@@ -288,7 +289,7 @@ public partial class Niivi : ScarletBoss,
             {
                 field = new();
                 field.AddPattern(AIState.FrostBreath, 1f);
-                field.AddPattern(AIState.StarBomb, 1f);
+                field.AddPattern(AIState.AsrielLightning, 1f);
                 field.AddPattern(AIState.BlastBreath, 1f);
               //  field.AddPattern(AIState.PingPong, 1f);
             }
@@ -497,7 +498,7 @@ public partial class Niivi : ScarletBoss,
             _pattern++;
         }
 
-        SwitchState(AIState.SUPERPRISMATICRAY);
+       // SwitchState(AIState.SUPERPRISMATICRAY);
     }
 
     void ResetSegments()

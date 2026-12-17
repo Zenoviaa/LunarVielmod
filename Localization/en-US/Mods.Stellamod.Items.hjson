@@ -12468,3 +12468,10 @@ BackFogSpawnerBlock: {
 	DisplayName: Back Fog Spawner Block
 	Tooltip: ""
 }
+
+BangingOctohammer: {
+	DisplayName: Banging Octohammer
+	Tooltip: Octopus!
+	BasicSlash: Releases water waves upon impact
+	StaminaSlash: Grab em and pull em' over here!
+}

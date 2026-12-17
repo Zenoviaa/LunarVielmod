@@ -1297,3 +1297,8 @@ HackedAway: {
 	DisplayName: Hacked Away
 	Description: Mods.Stellamod.Buffs.HackedAway.Description
 }
+
+OctoGrab: {
+	DisplayName: Octo Grab
+	Description: Mods.Stellamod.Buffs.OctoGrab.Description
+}
