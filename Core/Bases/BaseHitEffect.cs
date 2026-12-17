@@ -49,6 +49,8 @@ namespace Stellamod.Core.Bases
                     var vel = Projectile.velocity * 1.5f;
                     vel = vel.RotatedByRandom(0.3F);
                     vel *= MRand.NextFloat(0.5f, 1f);
+                    if (vel.Length() > 12)
+                        vel = vel.Resize(12);
                     var pos = pos2;
                     pos += MRand.NextVector2Circular(12, 12);
                     PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
