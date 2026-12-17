@@ -70,7 +70,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 235,
-            Easing = EasingFunction.InOutExpo,
+            Easing = EasingFunction.SwordSwingAnticipation,
             Sound = s1
         });
 
@@ -80,7 +80,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 235,
-            Easing = EasingFunction.InOutExpo,
+            Easing = EasingFunction.SwordSwingAnticipation,
             Sound = s2
         });
 
@@ -90,7 +90,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.InOutExpo,
+            Easing = EasingFunction.SwordSwingAnticipation,
             Sound = s1
         });
         Add(new OvalSwing
@@ -99,7 +99,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.InOutExpo,
+            Easing = EasingFunction.SwordSwingAnticipation,
             Sound = s2
         });
         Add(new OvalSwing
@@ -108,7 +108,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.InOutExpo,
+            Easing = EasingFunction.SwordSwingAnticipation,
             Sound = s2
         });
         Add(new OvalSwing
@@ -117,7 +117,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.InOutExpo,
+            Easing = EasingFunction.SwordSwingAnticipation,
             Sound = s1
         });
 

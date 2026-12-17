@@ -246,6 +246,12 @@ public class OvalSwing : ISwing
             CalculateXY(easedInterpolant, velocity, out xOffset, out yOffset);
             //Set Offset, now we can take this and offset it more in the projectile
 
+            if (easedInterpolant <= 0.15f)
+            {
+                trailCache[t] = new Vector2(999999);
+                continue;
+            }
+
             Vector2 offset = new Vector2(xOffset, yOffset).RotatedBy(targetRotation);
             trailCache[t] = swingProjectile.Owner.Center + offset;
             trailRotationCache[t] = (trailCache[t] - swingProjectile.Owner.Center).ToRotation() + MathHelper.PiOver4;

@@ -196,6 +196,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
 
         //We're using extra updates to ensure the sword doesn't just pass through things
         Projectile.extraUpdates = EXTRA_UPDATE_COUNT - 1;
+      //  Projectile.extraUpdates = 0;
         hitStopTime = EXTRA_UPDATE_COUNT * 2;
         SetDefaults2();
     }
@@ -507,10 +508,13 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
 
         //We now have the offset so we can apply that to the weapon
         drawCentered = false;
+        AI_OrientHand();
         swing.UpdateSwing(this);
 
+     //   Main.NewText(Projectile.rotation);
         //Set the position of the hand for the swing
-        AI_OrientHand();
+    
+  
         Trailer?.TrailOrigin = Owner.Center;
         
         //Calculate the trailing
@@ -535,6 +539,8 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             point += bigO;
         }
     }
+
+
 
     private void AI_OrientHand()
     {
@@ -595,14 +601,13 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             Init_Rendering();
             _hasInitializedRendering = true;
         }
-
-        if (Timer <= 3)
-            return false;
+ 
+  
         foreach (var addon in MeleeEffectsPlayer.addons)
             addon.PreDrawEffects(this, ref lightColor);
         //Draw the texture, by 
-        if (useAfterImage)
-            DrawAfterImage(ref lightColor, OldCenterPos);
+        if (useAfterImage && Timer > 64)
+            DrawAfterImage(ref lightColor, afterImageCache);
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedSwingTrails, DrawLayer.OverNPCs);
         if (additive)
         {
@@ -757,7 +762,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             Vector2 origin = sourceRectangle.Size() / 2f;
             Color drawColor = GetAfterImageColor(interpolant);
             drawColor *= EasingFunction.QuadraticBump(interpolant);
-            drawColor *= 0.5f;
+            drawColor *= 0.3f;
             float drawScale = 1.15f + growScale;
             Vector2 position = afterImageCache[a];
             float drawRotation = swingRotationCache[a];
