@@ -1,13 +1,15 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Items.Ores;
+using Stellamod.Trailing;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
@@ -47,22 +49,47 @@ public class BeastClawSlash : BaseSwingProjectileV2
         SwingV2Helper.AddKnivesSwingStyle(this);
         useAfterImage = true;
 
-       // swordBeamLength = 90;
-        outlineColor = Color.DarkGray;
-        glowAfterImageColor = Color.Goldenrod * 0.1f;
+
+        SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
+        slashTrailBuilder.baseColor = Color.Silver;
+        slashTrailBuilder.windColor = Color.DarkGray;
+        slashTrailBuilder.lightColor = Color.White;
+        slashTrailBuilder.colorFunction = GetTrailColor;
+        slashTrailBuilder.widthFunction = GetTrailWidth;
+
+        SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
+        Trailer = slashTrailer;
+
+
+        useBloom = true;
+        bloom.innerBloomColor = Color.White;
+        bloom.outerBloomColor = new Color(238, 55, 163);
+        bloom.bloomWidthFunction = GetBloomWidth;
+        bloom.bloomColorFunction = GetBloomColor;
+
+        // swordBeamLength = 90;
+        outlineColor = Color.Silver;
+        glowAfterImageColor = Color.DarkGray * 0.1f;
         hitStopTime = 0;
         bigSwingTrailOffset = -32;
         //      hitStopTime = EXTRA_UPDATE_COUNT * 2;
     }
-
+    private float GetBloomWidth(float ratio)
+    {
+        return MathHelper.SmoothStep(8, 64, ratio) * 1.5f * MathHelper.SmoothStep(1f, 0f, EasingFunction.InExpo(Interpolant));
+    }
+    private Color GetBloomColor(float ratio)
+    {
+        return Color.Lerp(Color.Silver * 0.9f, Color.Transparent, EasingFunction.InExpo(ratio)) * 0.3f;
+    }
 
     private Color GetTrailColor(float completionRatio)
     {
-        return Color.Lerp(Color.White, Color.Black, completionRatio);
+        return Color.Lerp(Color.White, Color.Transparent, completionRatio) * 0.5f;
     }
     private float GetTrailWidth(float completionRatio)
     {
-        return MathHelper.SmoothStep(12, 0, completionRatio) * EasingFunction.QuadraticBump(Interpolant) * EasingFunction.QuadraticBump(completionRatio);
+        return MathHelper.SmoothStep(24, 0, completionRatio) * EasingFunction.QuadraticBump(Interpolant) * EasingFunction.QuadraticBump(completionRatio);
     }
     public override void RenderSwingTrail(ref Color lightColor, Vector2[] points)
     {
@@ -93,7 +120,7 @@ public class BeastClawSlash : BaseSwingProjectileV2
             TrueCloneProjectile();
             _hasSpawnedSecondKnife = true;
         }
-        float strength = 0.15f;
+        float strength = 0.1f;
         foreach (var npc in Main.ActiveNPCs)
         {
             GlobalNPCSucker npcSucker = npc.GetGlobalNPC<GlobalNPCSucker>();
@@ -152,11 +179,27 @@ public class BeastClawStaminaSlash : BaseSwingProjectileV2
     {
         base.DefineCombo();
         ComboBuilder comboBuilder = new ComboBuilder();
-        comboBuilder.AddChakramSpin2(duration: 90, xSwingRadius: 64, ySwingRadius: 64, hitCount: 32, swingDegrees: 1440*2);
+        comboBuilder.AddChakramSpin2(duration: 80, xSwingRadius: 64, ySwingRadius: 64, hitCount: 32, swingDegrees: 1440);
         comboBuilder.AddToProjectile(this);
-        useAfterImage = true;
 
-       // swordBeamLength = 90;
+        SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
+        slashTrailBuilder.baseColor = Color.Silver;
+        slashTrailBuilder.windColor = Color.DarkGray;
+        slashTrailBuilder.lightColor = Color.White;
+        slashTrailBuilder.colorFunction = GetTrailColor;
+        slashTrailBuilder.widthFunction = GetTrailWidth;
+
+        SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
+        Trailer = slashTrailer;
+
+
+        useBloom = true;
+        bloom.innerBloomColor = Color.White;
+        bloom.outerBloomColor = new Color(238, 55, 163);
+        bloom.bloomWidthFunction = GetBloomWidth;
+        bloom.bloomColorFunction = GetBloomColor;
+
+        // swordBeamLength = 90;
         outlineColor = Color.DarkGray;
         glowAfterImageColor = Color.Goldenrod * 0.1f;
         hitStopTime = 0;
@@ -164,6 +207,14 @@ public class BeastClawStaminaSlash : BaseSwingProjectileV2
         //      hitStopTime = EXTRA_UPDATE_COUNT * 2;
     }
 
+    private float GetBloomWidth(float ratio)
+    {
+        return MathHelper.SmoothStep(8, 64, ratio) * 1.5f * MathHelper.SmoothStep(1f, 0f, EasingFunction.InExpo(Interpolant));
+    }
+    private Color GetBloomColor(float ratio)
+    {
+        return Color.Lerp(Color.Silver * 0.9f, Color.Transparent, EasingFunction.InExpo(ratio)) * 0.3f;
+    }
 
     private Color GetTrailColor(float completionRatio)
     {
@@ -264,7 +315,6 @@ public class BeastClawStaminaSlash : BaseSwingProjectileV2
             }
         }
         growScale = MathHelper.Lerp(0f, 0.3f, EasingFunction.QuadraticBump(Interpolant));
-        glowColor = Color.Lerp(Color.Black, Color.Goldenrod, EasingFunction.QuadraticBump(Interpolant));
     }
 
 
