@@ -22,7 +22,7 @@ public class BangingOctohammer : BaseSwingItemV2
     public override void SetDefaults2()
     {
         base.SetDefaults2();
-        Item.damage = 16;
+        Item.damage = 44;
         Item.shoot = ModContent.ProjectileType<BangingOctohammerSwing>();
         staminaProjectileShoot = ModContent.ProjectileType<BangingOctoTentacle>();
         meleeWeaponType = MeleeWeaponType.Hammer;

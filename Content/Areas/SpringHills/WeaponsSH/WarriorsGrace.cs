@@ -256,7 +256,7 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
                     duration: Main.rand.NextFloat(5, 10));
                 particle.Rotation = rot + MathHelper.ToRadians(45);
                 particle.VectorScale.X *= 3f;
-                particle.Duration = 35;
+                particle.Duration = 20;
             }
         }
 

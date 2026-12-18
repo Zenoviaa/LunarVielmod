@@ -929,7 +929,7 @@ public class HeartbreakSwing : ModProjectile
             
         }
 
-        /*
+        
         if(Projectile.CoolSwingComboIndex == 2 && Projectile.CoolSwingTimer == 36)
         {
             if (this.OwnedByLocalClient())
@@ -941,7 +941,7 @@ public class HeartbreakSwing : ModProjectile
             }
             
             Projectile.Kill();
-        }*/
+        }
         if(Projectile.CoolSwingTimer == 15)
         {
             var slash = AssetReferences.Assets.Sounds.Melee.SlashSlow1.Asset;
@@ -953,23 +953,19 @@ public class HeartbreakSwing : ModProjectile
 
         var dir = Projectile.velocity.X > 0 ? 1 : -1;
         Projectile.direction = dir;
-    
+   //     Projectile.spriteDirection = dir;
         Projectile.PlayerOwner.ChangeDir(dir);
-
         SwingHandler.ApplyTo(Projectile, allowKill: true);
 
         if (_whiteTimer > 0)
             _whiteTimer--;
  
     }
+    float Alpha => 0.7F;
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         base.OnHitNPC(target, hit, damageDone);
-        var firer = ProjFirer.From<HeartbreakDragonClawStrike>(Projectile);
-        firer.position = target.Center;
-        firer.velocity = Projectile.velocity;
-        firer.ai1 = 1;
-        firer.New();
+
         _whiteTimer = 30;
         _hitStopTimer = 1;
     }
@@ -991,7 +987,7 @@ public class HeartbreakSwing : ModProjectile
 
 
         c = Color.Lerp(c, Color.Lerp(Color.Red, Color.White, ExtraMath.Osc(0f, 1f, speed: 32)), _whiteTimer / 60F);
-        return c;
+        return c * Alpha * 0.5f;
     }
     public float GetTrailWidthGlow(float ratio)
     {
@@ -1004,6 +1000,7 @@ public class HeartbreakSwing : ModProjectile
 
         c = Color.Lerp(c, Color.Lerp(Color.Red, Color.White, ExtraMath.Osc(0f, 1f, speed: 32)), _whiteTimer / 60F);
         c *= 0.5f;
+        c *= Alpha;
         return c;
     }
     public Color GetTrailColorGlow(float ratio)
@@ -1013,7 +1010,7 @@ public class HeartbreakSwing : ModProjectile
     }
     public Color GetExtenderTrailColor(float ratio)
     {
-        var c = DrawUtilities.InterpolateColorArray(ratio, Color.Transparent, Color.DarkViolet, Color.DarkViolet, Color.DarkViolet, Color.Transparent);
+        var c = DrawUtilities.InterpolateColorArray(ratio, Color.Transparent, Color.DarkViolet, Color.DarkViolet, Color.DarkViolet, Color.Transparent) * Alpha;
 
 
     
@@ -1099,7 +1096,7 @@ public class HeartbreakSwing : ModProjectile
     }
     public Color GetWhiteTrailColor(float ratio)
     {
-        return Color.Lerp(Color.White, Color.DarkViolet, EasingFunction.InSine(ratio));
+        return Color.Lerp(Color.White, Color.DarkViolet, EasingFunction.InSine(ratio)) * Alpha;
     }
     public float GetWhiteTrailWidth(float ratio)
     {
@@ -1108,7 +1105,7 @@ public class HeartbreakSwing : ModProjectile
     void DrawWhiteTrail(GraphicsDevice gDevice)
     {
         var trail = CoolSwingHandler.TrailCacheBuffer;
-        SwingHandler.CalculateTrailingPoints(Projectile, ref trail, 1.3f);
+        SwingHandler.CalculateTrailingPoints(Projectile, ref trail, 1.5f);
         var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.White.ToVector3();
@@ -1125,12 +1122,26 @@ public class HeartbreakSwing : ModProjectile
     }
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Violet with {  A = 0 }, Color.Transparent, 1f);
+
+        for (var i = 0; i < Projectile.oldPos.Length; i++)
+        {
+            ref var pos = ref Projectile.oldPos[i];
+            var oldCenter = pos + Projectile.Size * 0.5f;
+            var drawer = Projectile.CoolSwingDrawer;
+            drawer.rotation = Projectile.oldRot[i];
+            drawer.worldPosition = oldCenter;
+            drawer.color = Color.Lerp(Color.Violet with {  A = 0}, Color.Transparent, i / (float)Projectile.oldPos.Length) ;
+            drawer.color.A = 0;
+            Main.spriteBatch.Draw(drawer);
+        }
+
+
+        //   DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Violet with {  A = 0 }, Color.Transparent, 1f);
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedTrail, DrawLayer.OverNPCs);
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedTrailGlow, DrawLayer.OverNPCsAdditive);
         PixelationManager.QueuePrimitivesDrawAction(DrawFaintTrail, DrawLayer.OverNPCsAdditive);
         PixelationManager.QueuePrimitivesDrawAction(DrawWhiteTrail, DrawLayer.OverNPCs);
-
+        Main.NewText(Projectile.spriteDirection);
         var trail = CoolSwingHandler.TrailCacheBuffer;
         var rot = new float[trail.Length];
         SwingHandler.CalculateTrailingPoints(Projectile, ref trail, ref rot);
@@ -1139,7 +1150,6 @@ public class HeartbreakSwing : ModProjectile
 
 
         var d = Projectile.CoolSwingDrawer;
-
         Main.spriteBatch.Draw(d);
         return false;
     }
