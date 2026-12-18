@@ -26,11 +26,13 @@ public class SmokyPendant : AbstractMeleeAddon
     public override void AI(BaseSwingProjectileV2 projectile)
     {
         base.AI(projectile);
-        _oldSwingRot = projectile.Projectile.rotation;
         _traveledSwingRotation += MathF.Abs(projectile.Projectile.rotation - _oldSwingRot);
-     
+        _oldSwingRot = projectile.Projectile.rotation;
+
+        //Main.NewText("W");
         if (_traveledSwingRotation <= 0.25f)
             return;
+      //
         _traveledSwingRotation = 0f;
         int index = (int)(projectile.Interpolant * projectile.swingTrailCache.Length) % projectile.swingTrailCache.Length;
         Vector2 spawnPos = projectile.swingTrailCache[index];
