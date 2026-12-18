@@ -29,6 +29,7 @@ public class RunicStoneSystem : ModSystem
         _timer++;
         _nextCharInScale = _timer / _parameters.timeBetweenText;
         //For testing purposes remove later
+        /*
         if (Main.mouseRight && Main.mouseRightRelease)
         {
             StartText(
@@ -36,7 +37,7 @@ public class RunicStoneSystem : ModSystem
                 new(LocalizationReferences.Mods.Stellamod.TownDialogue.TestDialogue.GetText().Value, 2),
                 new(LocalizationReferences.Mods.Stellamod.LoadingScreen.Tips.T0.GetText().Value, 2));
         }
-
+        */
         if (string.IsNullOrEmpty(_parameters.localizedText))
             return;
 
