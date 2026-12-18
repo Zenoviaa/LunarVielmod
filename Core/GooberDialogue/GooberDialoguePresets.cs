@@ -165,6 +165,7 @@ public static class GooberDialoguePresets
         startGradientColor = new Color(240, 122, 35),
         endGradientColor = new Color(202, 68, 43),
         outlineColor = new Color(202, 68, 43),
+        innerOutlineColor = Color.White,
         boxStyle = new ZuiDialogueStyle(),
         bigPortraitTextureAsset = AssetReferences.Assets.Textures.UI.Dialogue.Zui.Asset,
         portraitTextureAsset = AssetReferences.Content.GooberPortraits.ZuiMiniPortrait.Asset,
