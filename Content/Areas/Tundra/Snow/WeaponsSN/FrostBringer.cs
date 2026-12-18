@@ -66,58 +66,58 @@ public class FrostBringerSlash : BaseSwingProjectileV2
 
         Add(new OvalSwing
         {
-            Duration = 21,
+            Duration = 26,
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 235,
-            Easing = EasingFunction.SwordSwingAnticipation,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s1
         });
 
         Add(new OvalSwing
         {
-            Duration = 21,
+            Duration = 26,
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 235,
-            Easing = EasingFunction.SwordSwingAnticipation,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s2
         });
 
         Add(new OvalSwing
         {
-            Duration = 18,
+            Duration = 24,
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.SwordSwingAnticipation,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s1
         });
         Add(new OvalSwing
         {
-            Duration = 18,
+            Duration = 24,
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.SwordSwingAnticipation,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s2
         });
         Add(new OvalSwing
         {
-            Duration = 15,
+            Duration = 19,
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.SwordSwingAnticipation,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s2
         });
         Add(new OvalSwing
         {
-            Duration = 15,
+            Duration = 19,
             XSwingRadius = 80,
             YSwingRadius = 48,
             SwingDegrees = 200,
-            Easing = EasingFunction.SwordSwingAnticipation,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s1
         });
 
@@ -127,7 +127,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
             XSwingRadius = 64,
             YSwingRadius = 64,
             SwingDegrees = 700,
-            Easing = EasingFunction.OutExpo,
+            Easing = EasingFunction.SwordSwingAnticipationLarge,
             Sound = s1
         });
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
@@ -158,7 +158,7 @@ public class FrostBringerSlash : BaseSwingProjectileV2
     public override void AI()
     {
         base.AI();
-        if (IsFinishingSwing() && Interpolant > 0.5f)
+        if (IsFinishingSwing() && Interpolant > 0.85f)
         {
             if (this.OwnedByLocalClient())
             {
