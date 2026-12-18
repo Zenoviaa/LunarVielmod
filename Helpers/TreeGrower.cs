@@ -42,14 +42,41 @@ public class TreeGrower2 : ModItem
         Item.autoReuse = false;
     }
 
+    public override bool AltFunctionUse(Player player)
+    {
+        return true;
+    }
     public override bool? UseItem(Player player)
     {
-        int i = (int)Main.MouseWorld.X / 16;
-        int j = (int)Main.MouseWorld.Y / 16;
-        int height = Main.rand.Next(14, 25);
-        //   VeilGen.Place3x3<LushTreeStump>(i, j);
-          VeilGen.PlaceTrees2x2<BigLushTree, BigLushTreeTop>(i, j, height);
-      //  VeilGen.PlaceTrees<LushTree, LushTreeTop>(i, j, 15);
+        if(Main.myPlayer == player.whoAmI)
+        {
+            int i = (int)Main.MouseWorld.X / 16;
+            int j = (int)Main.MouseWorld.Y / 16;
+            int height = Main.rand.Next(14, 25);
+            if(player.altFunctionUse == 2)
+            {
+                VeilGen.PlaceTrees2x2<BigLushTree, BigLushTreeTop>(i, j, height);
+            }
+            else
+            {
+                height = Main.rand.Next(9, 15);
+                VeilGen.PlaceTrees<LushTree, LushTreeTop>(i, j, height);
+            }
+ 
+
+
+            height += 1;
+
+            if(Main.netMode != NetmodeID.SinglePlayer)
+            {
+                Point topLeft = new Point();
+                topLeft.X = i;
+                topLeft.Y = j;
+                NetMessage.SendTileSquare(-1, topLeft.X, topLeft.Y, height, height);
+            }
+        }
+
+      //  
         return true;
     }
 }
