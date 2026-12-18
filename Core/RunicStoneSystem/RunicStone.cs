@@ -60,7 +60,7 @@ public class RunicStoneSystem : ModSystem
 
     static void DrawRunicText(SpriteBatch spriteBatch, RunicStoneText parameters)
     {
-        var pos = new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
+        var pos = new Vector2(Main.screenWidth, Main.screenHeight) *  new Vector2(0.5F, 0.75F);
         pos.Y -= 128;
         pos.X += MathHelper.Lerp(-96, 0, _alpha);
         var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.Textures.UI.RunicTablet.RunicTabletBackground.Asset);

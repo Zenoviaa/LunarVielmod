@@ -298,7 +298,7 @@ public class BellPhone : ModNPC
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
-        var blackCircle = AssetReferences.Assets.GlowMasks.WhiteCircle.Asset;
+        var blackCircle = AssetReferences.Assets.GlowMasks.WhiteCircleSmooth.Asset;
         var blackDrawer = SpritebatchDrawer.FromTextureGetLightingColor(blackCircle, NPC.Center);
         blackDrawer.color = Color.Black;
         blackDrawer.scale *= 1f;
