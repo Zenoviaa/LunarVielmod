@@ -43,7 +43,7 @@ public class PollenSpitRenderer : ModSystem
         }
 
 
-        var pollenMixPass = AssetReferences.Effects.Foresty.PollenMix.CreateBlackPass();
+        var pollenMixPass = AssetReferences.Assets.Effects.Foresty.PollenMix.CreateBlackPass();
         pollenMixPass.Parameters.time = Main.GlobalTimeWrappedHourly;
 
         var noiseTexture = AssetReferences.Assets.NoiseTextures.CloudNoise2.Asset.Value;

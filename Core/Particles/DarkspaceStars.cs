@@ -133,7 +133,7 @@ public class DarkspaceStars : ParticleUpdater<DarkspaceStars.Data>
             */
             spriteBatch.End();
         }
-        var maskPass = AssetReferences.Effects.MaskA.CreatePixelPass();
+        var maskPass = AssetReferences.Assets.Effects.MaskA.CreatePixelPass();
         maskPass.Parameters.maskTexture = maskTarget;
         maskPass.Apply();
         spriteBatch.Begin(oldParameters with { effect = maskPass.Shader, matrix = Matrix.Identity});

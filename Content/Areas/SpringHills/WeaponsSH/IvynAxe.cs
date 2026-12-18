@@ -47,7 +47,6 @@ public class IvynAxeSlash : BaseSwingProjectileV2
         SlashTrailer slashTrailer = TrailPresets.CreateIvynSlashTrail();
         slashTrailer.TrailWidthFunction = GetTrailWidth;
         slashTrailer.TrailColorFunction = GetTrailColor;
-        slashTrailer.invert = SwingDirection == -1;
         Trailer = slashTrailer;
        
         SwingV2Helper.AddHammerSwingStyle(this);

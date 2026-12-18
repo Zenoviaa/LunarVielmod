@@ -79,6 +79,11 @@ namespace Stellamod.Content.Areas.PunkerTown.EnemiesPT
             KindaHomeless = reader.ReadBoolean();
             Fall = reader.ReadBoolean();
         }
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            this.AddToMarsh();
+        }
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -255,14 +260,6 @@ namespace Stellamod.Content.Areas.PunkerTown.EnemiesPT
             npcLoot.Add(ItemDropRule.Common(ItemID.Hive, minimumDropped: 5, maximumDropped: 10));
         }
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-            if (spawnInfo.Player.GetModPlayer<BiomePlayer>().ZoneMarsh)
-            {
-                return 0.1f;
-            }
-            return base.SpawnChance(spawnInfo);
-        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture = TextureAssets.Npc[Type].Value;

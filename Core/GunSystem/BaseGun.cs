@@ -2,7 +2,7 @@
 using Stellamod.Core.Shaders;
 using Stellamod.Core;
 using Stellamod.Effects.Generic;
-using Stellamod.Gores;
+using Stellamod.Content.Gores;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;

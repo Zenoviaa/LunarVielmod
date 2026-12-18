@@ -113,24 +113,8 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
         public override void DefineCombo()
         {
             base.DefineCombo();
-            SwingV2Helper.AddSwordSwingStyle(this);
-            BlackFireShader blackFireShader = new BlackFireShader();
-            blackFireShader.SetDefaults();
-            blackFireShader.InnerEmitColor = Color.Yellow * 0.2f;
-            blackFireShader.OuterEmiteColor = Color.Red;
-            SlashTrailer devilsPeak = new SlashTrailer
-            {
-                Shader = blackFireShader,
-                TrailWidthFunction = (interpolant) =>
-                {
-                    return MathHelper.SmoothStep(8, 64, interpolant);
-                },
-                TrailColorFunction = (interpolant) =>
-                {
-                    return Color.Lerp(Color.White, Color.Transparent, EasingFunction.InExpo(interpolant));
-                }
+            SwingV2Helper.AddSwordSwingStyleV3(this);
 
-            };
 
             outlineColor = Color.Yellow;
 
@@ -140,10 +124,28 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
             bloom.outerBloomColor = Color.Red;
             bloom.bloomWidthFunction = GetBloomWidth;
             bloom.bloomColorFunction = GetBloomColor;
-
+            Projectile.light = 0.6f;
             additive = true;
-            Trailer = devilsPeak;
             useAfterImage = true;
+        }
+
+        float GetTrailWidth(float progress)
+        {
+            return MathHelper.SmoothStep(8, 64, progress);
+        }
+
+        Color GetTrailColor(float progress)
+        {
+            return Color.Lerp(Color.White, Color.Transparent, EasingFunction.InExpo(Interpolant));
+        }
+
+        public override void RenderSwingTrail(ref Color lightColor, Vector2[] points)
+        {
+            base.RenderSwingTrail(ref lightColor, points);
+            BlackFireShader blackFireShader = BlackFireShader.Instance;
+            blackFireShader.InnerEmitColor = Color.Yellow * 0.2f;
+            blackFireShader.OuterEmiteColor = Color.Red;
+            TrailDrawer.Draw(points, GetTrailColor, GetTrailWidth, blackFireShader);
         }
 
         private float GetBloomWidth(float ratio)
@@ -159,7 +161,7 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
         {
             base.AI();
             bloomScale = MathHelper.Lerp(0.12f, 0f, EasingFunction.InExpo(Interpolant));
-            glowColor = Color.Lerp(Color.Transparent, Color.Red * 0.5f, EasingFunction.QuadraticBump(Interpolant));
+          //  glowColor = Color.Lerp(Color.Transparent, Color.Red * 0.5f, EasingFunction.QuadraticBump(Interpolant));
             growScale = MathHelper.Lerp(0f, 0.3f, EasingFunction.QuadraticBump(Interpolant));
             if (Owner.HasBuff<FireFury>())
             {
@@ -308,21 +310,7 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
 
                 });
             }
-            BlackFireShader blackFireShader = new BlackFireShader();
-            blackFireShader.SetDefaults();
-            SlashTrailer devilsPeak = new SlashTrailer
-            {
-                Shader = blackFireShader,
-                TrailWidthFunction = (interpolant) =>
-                {
-                    return MathHelper.SmoothStep(128, 200, interpolant) * MathHelper.Lerp(1f, 0.0f, EasingFunction.InOutSine(Interpolant));
-                },
-                TrailColorFunction = (interpolant) =>
-                {
-                    return Color.Lerp(Color.White, Color.Transparent, EasingFunction.InExpo(interpolant));
-                }
 
-            };
             outlineColor = Color.Yellow;
             useBloom = true;
             bloom.innerBloomColor = Color.OrangeRed;
@@ -330,9 +318,24 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
             bloom.bloomWidthFunction = GetBloomWidth;
             bloom.bloomColorFunction = GetBloomColor;
             additive = true;
-            Trailer = devilsPeak;
+
             useAfterImage = true;
             hitStopTime = EXTRA_UPDATE_COUNT * 4;
+        }
+        float GetTrailWidth(float progress)
+        {
+            return MathHelper.SmoothStep(9, 128, progress);
+        }
+        Color GetTrailColor(float progress)
+        {
+            return Color.Lerp(Color.White, Color.Transparent, EasingFunction.InExpo(Interpolant));
+        }
+
+        public override void RenderSwingTrail(ref Color lightColor, Vector2[] points)
+        {
+            base.RenderSwingTrail(ref lightColor, points);
+            BlackFireShader blackFireShader = BlackFireShader.Instance;
+            TrailDrawer.Draw(points, GetTrailColor, GetTrailWidth, blackFireShader);
         }
         private float GetBloomWidth(float ratio)
         {

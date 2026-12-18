@@ -25,6 +25,6 @@ public class CoralwaysWaterStyle : PixelWaterStyle
         pixelWater.vibrant = true;
         pixelWater.EndGradientColor = Color.Lerp(Color.Aqua, Color.Black, 0.05f);
         pixelWater.ignoreSkyColor = true;
-
+        pixelWater.levels = 32;
     }
 }

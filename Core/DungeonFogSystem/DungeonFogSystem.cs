@@ -42,7 +42,7 @@ public class DungeonFogSystem : ModSystem
         Vector2 texSize = AssetReferences.Assets.NoiseTextures.Clouds.Asset.Size();
         //Render fog here
         //We need our shader
-        var pass = AssetReferences.Effects.Generic.ThickTempleFog.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.ThickTempleFog.CreatePixelPass();
         pass.Parameters.time = -Main.GlobalTimeWrappedHourly * 0.1f;
         pass.Parameters.texelSize = Vector2.One / texSize;
         pass.Parameters.cloudColor = Color.DarkBlue.ToVector4();

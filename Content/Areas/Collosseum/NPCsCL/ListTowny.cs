@@ -1,16 +1,14 @@
-﻿using Stellamod.Core.DialogueTowning;
-using Stellamod.Core.GooberDialogue;
-using Stellamod.Content.Areas.Shop.AccShop;
+﻿using Stellamod.Content.Areas.Shop.AccShop;
 using Stellamod.Content.Dialogue;
-using Stellamod.Content.Vanity.RedFeatherHat;
-using Stellamod.Core;
+using Stellamod.Content.Vanity;
+using Stellamod.Core.DialogueTowning;
+using Stellamod.Core.GooberDialogue;
 using Stellamod.Items.Insources;
 using Stellamod.NPCs;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -40,7 +38,7 @@ public class ListTowny : VeilTownNPC
         NPC.knockBackResist = 0.5f;
         NPC.dontTakeDamageFromHostiles = true;
         NPC.value = Item.buyPrice(silver: 50);
-        
+
         NPC.BossBar = Main.BigBossProgressBar.NeverValid;
         SpawnAtPoint = true;
         HasTownDialogue = true;
@@ -135,7 +133,7 @@ public class ListTowny : VeilTownNPC
         {
             shopCustomPrice = 2,
             shopSpecialCurrency = Stellamod.MedalCurrencyID
-        }); 
+        });
         npcShop.Register(); // Name of this shop t
     }
 }

@@ -16,6 +16,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 {
     public class AcademyChestItem : ModItem
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.AcademyChestItem.KEY;
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Gilded Chest");
@@ -45,6 +46,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class AcademyChest : ModTile
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.AcademyChest.KEY;
 
         public override LocalizedText DefaultContainerName(int frameX, int frameY)
         {

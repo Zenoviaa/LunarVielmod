@@ -10,6 +10,24 @@ public partial class Niivi
     float PrismaticBomb_PrepTime => 100;
     int PrismaticBomb_Damage => 78;
     float PrismaticBomb_AttackTime => 1380;
+    void IdleMovement()
+    {
+        var positionAboutPlayToMoveTo = MyTarget.Center;
+        var inverseXDirection = (positionAboutPlayToMoveTo.X < NPC.Center.X) ? 1 : -1;
+        positionAboutPlayToMoveTo.Y -= Idle_HoverAboveDistance;
+        positionAboutPlayToMoveTo.X += inverseXDirection * Idle_HoverAwayDistance;
+        var sqrDistToTarget = Vector2.DistanceSquared(NPC.Center, positionAboutPlayToMoveTo);
+
+        var oscillatedPositionToMoveTo = positionAboutPlayToMoveTo;
+        oscillatedPositionToMoveTo.Y += MathF.Sin(Timer * 0.04f) * 32;
+        var velToTarget = (oscillatedPositionToMoveTo - NPC.Center).SafeNormalize(Vector2.Zero);
+        var chaseVelocity = velToTarget * MathHelper.Lerp(Idle_HoverTowardSpeed, Idle_HoverTowardSpeed * 2, Vector2.Distance(NPC.Center, MyTarget.Center) / 256F);
+        NPC.velocity = Vector2.Lerp(NPC.velocity, chaseVelocity, 0.045f);
+
+        var lookRotation = (MyTarget.Center - NPC.Center).ToRotation();
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, lookRotation, 0.1f);
+
+    }
     void AI_PrismaticBomb()
     {
         ref Vector2 StartPosition = ref _vec1;
@@ -30,6 +48,7 @@ public partial class Niivi
             NPC.rotation = Utils.AngleLerp(NPC.rotation, Utils.AngleLerp(NPC.rotation, targetRot, 0.2f), 0.04f);
         }
 
+
         switch (AttackCycle)
         {
             case 0:
@@ -41,8 +60,11 @@ public partial class Niivi
                         EndPosition = MyTarget.Center + new Vector2(0, -128);
                         InitialVelocity = NPC.velocity;
                     }
+
                     _isBLACK = true;
-                    HoverInPlace();
+                    _useFK = true;
+                    FK_ArcBody(-0.2f, 0.1f);
+                    IdleMovement();
                     CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, MathHelper.Lerp(0f, 0.5f, EasingFunction.InOutSine(Timer / 45F))));
                     if (Timer >= PrismaticBomb_PrepTime)
                     {

@@ -2227,7 +2227,7 @@ namespace Stellamod.NPCs.Bosses.Zui
                 NPC.NewNPC(entitySource, (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<ZuiDeath>());
             }
 
-            NPC.SetEventFlagCleared(ref DownedBossSystem.downedZuiBoss, -1);
+
             ZuiQuestSystem.QuestsCompleted += 30;
             ZuiQuestSystem.SendCompleteQuestPacket();
         }

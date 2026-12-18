@@ -33,7 +33,6 @@ public class CrystalPointerSlash : BaseSwingProjectileV2
     {
         base.DefineCombo();
         var swingTrailer = TrailPresets.Auroran;
-        swingTrailer.invert = ComboIndex % 2 != 0;
         Trailer = swingTrailer;
 
         SoundStyle spearSlash1 = SoundRegistry.SpearSlash1;

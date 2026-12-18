@@ -1,30 +1,18 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Dusts;
-using Stellamod.Core.Godrays;
-using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
-using Stellamod.TilesNew.RainforestTiles;
 using Stellamod.WorldG;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
-using Terraria.GameContent;
 using Terraria.GameContent.Metadata;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Stellamod.Content.Areas.Terror.TilesTR;
 
@@ -193,11 +181,11 @@ public class DeadTreeTop : ModTile
 public class DeadTree : ModTile
 {
     private UnifiedRandom _random;
-  //  private Asset<Texture2D> _branchTextureAsset;
+    //  private Asset<Texture2D> _branchTextureAsset;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
-    //    _branchTextureAsset = ModContent.Request<Texture2D>(Texture + "_Branches");
+        //    _branchTextureAsset = ModContent.Request<Texture2D>(Texture + "_Branches");
         _random = new UnifiedRandom(0);
         LocalizedText name = CreateMapEntryName();
         TileID.Sets.IsATreeTrunk[Type] = true;
@@ -305,7 +293,7 @@ public class BigDeadTreeTop : ModTile
         Color color = Lighting.GetColor(i, j);
         Rectangle frame = GetTopFrame(_random.Next(0, 1));
 
-       // Main.NewText(frame);
+        // Main.NewText(frame);
         Vector2 offset = new Vector2(-6, 64);
         Vector2 topLeftOffset = new Vector2(-128, -32);
 

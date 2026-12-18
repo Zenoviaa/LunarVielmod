@@ -1,7 +1,4 @@
-﻿using Stellamod.Core.Animations;
-using Stellamod.Core.Particles;
-using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
+﻿using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
@@ -166,7 +163,7 @@ public class PearlbornSlime : ModNPC,
         if (Timer == 1 || !NPC.HasValidTarget)
             NPC.TargetClosest();
 
-  
+
         var sqrDist = Vector2.DistanceSquared(NPC.Center, Main.player[NPC.target].Center);
         if (sqrDist <= ChaseDistance && Timer >= IdleTime)
         {
@@ -362,7 +359,7 @@ public class PearlbornSlime : ModNPC,
         Squish(ratio);
         NPC.velocity *= 0.96f;
         NPC.noTileCollide = false;
-        if(Timer >= 24)
+        if (Timer >= 24)
         {
             _outliner.attacking = true;
         }
@@ -407,13 +404,13 @@ public class PearlbornSlime : ModNPC,
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         Lighting.AddLight(NPC.position, TorchID.Ice);
-        for(var i = 0; i < NPC.oldPos.Length; i+=2)
+        for (var i = 0; i < NPC.oldPos.Length; i += 2)
         {
             var oldPos = NPC.oldPos[i] + NPC.Size * 0.5f;
             var drawer2 = NPC.GetAnimatorDrawInfo(Lighting.GetColor(NPC.position.ToTileCoordinates()));
             Vector2 offset = drawer2.drawOrigin - this.AseAnimator.centerDrawOrigin;
             drawer2.worldPosition = oldPos + offset;
-            drawer2.color = Color.Lerp(Color.SkyBlue, Color.Transparent, (float)i / (float)NPC.oldPos.Length) * 0.05f;
+            drawer2.color = Color.Lerp(Color.SkyBlue, Color.Transparent, i / (float)NPC.oldPos.Length) * 0.05f;
             drawer2.color.A = 0;
             spriteBatch.Draw(drawer2);
         }
@@ -532,7 +529,7 @@ public class PearlbornSpear : ModProjectile,
     {
         base.AI();
         Timer++;
-        if(Timer == 1 && this.OwnedByLocalClient())
+        if (Timer == 1 && this.OwnedByLocalClient())
         {
             Rand = Main.rand.NextFloat(0.5f, 1f);
             Projectile.netUpdate = true;
@@ -543,7 +540,7 @@ public class PearlbornSpear : ModProjectile,
         var time = 24;
         if (Timer >= 25)
             Projectile.hostile = true;
-        if(Timer <= time)
+        if (Timer <= time)
         {
 
             _ease = MathHelper.Lerp(0f, MathHelper.Lerp(0.35f, 0.1f, Timer / time), EasingFunction.OutExpo(Timer / time)) * Rand;
@@ -598,7 +595,7 @@ public class PearlbornSpear : ModProjectile,
             TrailOffset = Vector2.Zero,
             Points = TrailPoints
         });
-        
+
         PearlbornSlimeRenderer.PrepareForRenderingOutline(new()
         {
             GetTrailWidth = GetTrailWidth,

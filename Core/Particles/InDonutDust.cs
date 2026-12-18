@@ -35,7 +35,7 @@ public class InDonutDust : ParticleUpdater<InDonutData>
             return;
         if (_length <= 0)
             return;
-        var pass = AssetReferences.Effects.Generic.InDonut.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.InDonut.CreatePixelPass();
         using (new SpritebatchContext(Main.spriteBatch, SpritebatchParams.InWorldAndZoomed() with { effect = pass.Shader }))
         {
             base.Draw(Main.spriteBatch, Main.screenPosition);

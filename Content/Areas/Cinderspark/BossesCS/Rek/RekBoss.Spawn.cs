@@ -1,6 +1,4 @@
-﻿using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Core.Particles;
-using Stellamod.Core.CameraHelpers;
+﻿using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
@@ -92,7 +90,7 @@ public partial class RekBoss
                     }
                     else
                     {
-                        if(Timer == 65)
+                        if (Timer == 65)
                         {
                             ScreenShaderSystem screenShaderSystem = ModContent.GetInstance<ScreenShaderSystem>();
                             screenShaderSystem.TintScreen(Color.Red, 0.12f, 120);

@@ -6,6 +6,7 @@ namespace Stellamod.Content.Areas.WaterSide.TilesWS;
 
 public class CoralwayGrass : GrassProfile
 {
+    public override string Texture => AssetReferences.Assets.Textures.HarmonicCoralways.Tiles.CoralwayGrass.KEY;
     private UnifiedRandom _random;
     public override void SetStaticDefaults()
     {

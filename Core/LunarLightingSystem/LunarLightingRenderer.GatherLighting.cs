@@ -44,7 +44,7 @@ public partial class LunarLightingRenderer
         if (!LightingHelper.CanRenderPostProcessingEffects)
             return;
 
-        var config = ModContent.GetInstance<LunarVeilClientConfig>();
+        var config = LunarVeilClientConfig.Instance;
         int resolution = 64;
         switch (config.ShadowQuality)
         {

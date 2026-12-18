@@ -1,16 +1,17 @@
 ﻿using ReLogic.Utilities;
-using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.Areas.Collosseum.TilesCL;
 using Stellamod.Content.Areas.Fable.TilesFB;
 using Stellamod.Content.Areas.Junkyard.TilesJY;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Content.Areas.Terror.TilesTR;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
 using Stellamod.Content.Areas.Underground.TilesUG;
 using Stellamod.Content.Areas.WaterSide.TilesWS;
 using Stellamod.Content.Areas.WorldsEnd.TilesWE;
 using Stellamod.Content.CommonMaterials;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Core.RibbonSystem;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.Items.Accessories.AlcadChests;
@@ -26,7 +27,6 @@ using Stellamod.Items.Weapons.Thrown;
 using Stellamod.Tiles;
 using Stellamod.Tiles.Veil;
 using Stellamod.TilesNew.MothlightTiles;
-using Stellamod.TilesNew.RainforestTiles;
 using Stellamod.TilesNew.Virulent;
 using Stellamod.WorldG.MarshJungle;
 using System;
@@ -247,6 +247,9 @@ public partial class StellaWorld : ModSystem
     {
         PassWriter passWriter = new PassWriter(tasks);
         passWriter.DisablePass("Traps");
+        passWriter.DisablePass("Planting Trees");
+        passWriter.SetInsertionIndex("Planting Trees");
+        passWriter.NextPass(new PassLegacy("New Forest Trees", PlantNewTrees));
         // passWriter.DisablePass("Grass");
 
         passWriter.SetInsertionIndex("Ocean Sand");
@@ -1642,6 +1645,43 @@ public partial class StellaWorld : ModSystem
         //Actually, it should be safe to just replace solid tiles, the colosseum doesn't exist yet
         int maxDesertDepth = 150;
         float steps = newDesertRight - newDesertLeft;
+
+        var desertSlopStart = newDesertRight - 200;
+        var desertSlopEnd = newDesertRight;
+        var desertSlopUp = 30;
+
+        var desertSlopSize = (float)(desertSlopEnd - desertSlopStart);
+        for (var dx = desertSlopStart; dx < desertSlopEnd; dx++)
+        {
+            var ratio = (dx - desertSlopStart) / desertSlopSize;
+            var heightAtPosition = MathHelper.Lerp(0, desertSlopUp, EasingFunction.InOutSine(ratio));
+
+            int startY = (int)(Main.worldSurface - 100);
+            for (int k = 0; k < 300; k++)
+            {
+                if (!WorldGen.SolidTile(dx, startY))
+                {
+                    startY++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            //Place along the slop
+            for (var h = 0; h < heightAtPosition; h++)
+            {
+                var tile = Main.tile[dx, startY - h];
+                tile.ClearTile();
+                tile.HasTile = true;
+                tile.TileType = TileID.Sand;
+                tile.TileFrameX = -1;
+                tile.TileFrameY = -1;
+            }
+        }
+
+
         for (int dx = newDesertLeft; dx < newDesertRight; dx++)
         {
             float marker = (dx - newDesertLeft);
@@ -1670,12 +1710,44 @@ public partial class StellaWorld : ModSystem
             {
                 if (WorldGen.SolidTile(tileX, dy))
                 {
-                    WorldGen.PlaceTile(tileX, dy, TileID.Sand);
+                    Tile tile = Main.tile[tileX, dy];
+                    tile.HasTile = true;
+                    tile.TileType = TileID.Sand;
+                    tile.TileFrameX = -1;
+                    tile.TileFrameY = -1;
                 }
 
-                WorldGen.TileRunner(tileX, dy, 3, 10, TileID.Sand);
+                for (var k = 0; k < 2; k++)
+                {
+                    WorldGen.TileRunner(tileX, dy, 3, 24, TileID.Sand);
+                }
             }
         }
+
+        var numSpikes = 40;
+        for (var d = 0; d < numSpikes; d++)
+        {
+            var rand = genRand.NextFloat(0.5f, 1f);
+            var dx = (int)MathHelper.Lerp(desertSlopStart, desertSlopEnd, rand);
+            var heightAtPosition = MathHelper.Lerp(0, desertSlopUp, EasingFunction.InOutSine(rand));
+
+            int startY = (int)(Main.worldSurface - 100);
+            for (int k = 0; k < 300; k++)
+            {
+                if (!WorldGen.SolidTile(dx, startY))
+                {
+                    startY++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            Point spike = new(dx, startY);
+            VeilGen.PlaceSpike(spike, TileID.Stone);
+        }
+
     }
 
     private void WorldGenMarsh(GenerationProgress progress, GameConfiguration configuration)
@@ -2265,8 +2337,9 @@ public partial class StellaWorld : ModSystem
         RandomlyPlaceStructureInSurfaceDesert("Structures/DesertOrgan");
         RandomlyPlaceStructureInSurfaceDesert("Structures/DesertEresh");
 
-        int newDesertLeft = GenVars.desertHiveLeft - Desert_Padding;
-        int newDesertRight = GenVars.desertHiveRight + Desert_Padding;
+        int desertPadding = 100;
+        int newDesertLeft = GenVars.desertHiveLeft - desertPadding;
+        int newDesertRight = GenVars.desertHiveRight + desertPadding;
 
         //Place Houses
         int numHouses = genRand.Next(12, 15);
@@ -2917,8 +2990,11 @@ public partial class StellaWorld : ModSystem
         int fluff = 10;
         int startFloweringY = (int)(Main.worldSurface - 25);
         int startGrassingY = startFloweringY - 600;
+        var size = (double)(Main.maxTilesX - fluff);
+
         for (int x = fluff; x < Main.maxTilesX - fluff; x++)
         {
+            progress.Set((x - fluff) / size);
             for (int y = startGrassingY; y < (int)Main.worldSurface + 600; y++)
             {
                 Tile tile = Main.tile[x, y];
@@ -2930,7 +3006,9 @@ public partial class StellaWorld : ModSystem
                 if ((tile.TileType == TileID.Dirt || tile.TileType == TileID.Stone || tile.TileType == TileID.Grass))
                 {
                     tile.TileType = TileID.Grass;
-                    VeilGen.WallWalker(x, y, genRand.Next(2, 6) * 3, WallID.FlowerUnsafe, 3);
+                    VeilGen.WallWalker(x, y, genRand.Next(6, 18), WallID.FlowerUnsafe, 3);
+                    if (genRand.NextBool(2))
+                        VeilGen.WallWalker(x, y, genRand.Next(6, 18), WallID.LivingLeaf, 3);
                 }
             }
         }
@@ -3681,8 +3759,14 @@ public partial class StellaWorld : ModSystem
         }
 
         FableFarEdgeLocation = fableFalloffEnd;
-
     }
+
+    public void PlantNewTrees(GenerationProgress progress, GameConfiguration configuration)
+    {
+        progress.Message = "Planting Oak Trees";
+        VeilGen.GrowNewTrees();
+    }
+
     public void WorldGenFabiliaRuin(GenerationProgress progress, GameConfiguration configuration)
     {
         progress.Message = "Daedus is Reading Books...";

@@ -1,5 +1,4 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Content.Buffs;
+﻿using Stellamod.Content.Buffs;
 using Stellamod.Content.Rendering.GenericEffects;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;

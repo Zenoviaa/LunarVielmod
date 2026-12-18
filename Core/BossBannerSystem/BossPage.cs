@@ -4,13 +4,13 @@ using Stellamod.Core.RarityRendering;
 using Stellamod.Content.Items.MoonlightMagic;
 using Stellamod.Content.Quests.ZuiQuest;
 using Stellamod.Core;
-using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Core.BossBannerSystem
 {

@@ -309,7 +309,7 @@ public class ViyxlSwordSlash : BaseSwingProjectileV2
 
 
 
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.DarkBlue.ToVector3();
         pass.Parameters.bloomColor = Color.SkyBlue.ToVector3();
@@ -459,7 +459,7 @@ public class VixylFlyingSlash : ModProjectile,
     {
         var maxProgress = EasingFunction.OutExpo(Timer / Time);
         var points = MoonUtils.SwingPoints(Projectile.Center, maxProgress, 64, MathHelper.ToRadians(270), X, Y, Projectile.velocity.ToRotation());
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.DarkBlue.ToVector3();
         pass.Parameters.bloomColor = Color.SkyBlue.ToVector3();

@@ -89,7 +89,7 @@ public class DashMeterUI : UIState
         var _empty = AssetReferences.Assets.Textures.UI.DashMeterEmpty.Asset.Value;
 
         Vector2 vector = texture2D.Size();
-        var config = ModContent.GetInstance<LunarVeilClientConfig>();
+        var config = LunarVeilClientConfig.Instance;
         Vector2 ratioPos = new Vector2(config.DashMeterX, config.DashMeterY);
         if (ratioPos.X < 0f || ratioPos.X > 100f)
         {

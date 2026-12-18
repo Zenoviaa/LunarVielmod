@@ -220,3 +220,9 @@ WoodenCrateTile.MapEntry: Wooden Crate Tile
 RosyQuartzSmall1.MapEntry: Rosy Quartz Small1
 RosyQuartzSmall2.MapEntry: Rosy Quartz Small2
 RosyQuartzSmall3.MapEntry: Rosy Quartz Small3
+LushTree.MapEntry: Lush Tree
+LushTreeTop.MapEntry: Lush Tree Top
+LushTreeStump.MapEntry: Lush Tree Stump
+BigLushTree.MapEntry: Big Lush Tree
+BigLushTreeTop.MapEntry: Big Lush Tree Top
+BackFogSpawnerTile.MapEntry: Back Fog Spawner Tile

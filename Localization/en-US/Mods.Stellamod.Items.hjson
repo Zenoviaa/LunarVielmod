@@ -1324,12 +1324,10 @@ FrostSwing: {
 }
 
 Gutinier: {
-	DisplayName: Gutinier
-	Tooltip:
-		'''
-		Classful weapon!
-			Divergency Inspired!
-		'''
+	DisplayName: Thrusting Gutinier
+	Tooltip: Stab n' Dive
+	BasicSlash: Thrust and bounce off of enemies! Aim downward in the air to dive.
+	StaminaSlash: Corkscrew Thrust
 }
 
 HornedNail: {
@@ -12459,4 +12457,21 @@ HeartbreakScythe: {
 	Tooltip: I'll break your heart
 	BasicSlash: Inflicts heart bleed
 	StaminaSlash: Break and attack to unleash a fury of dragon claws!
+}
+
+SpringViner: {
+	DisplayName: Spring Viner
+	Tooltip: ""
+}
+
+BackFogSpawnerBlock: {
+	DisplayName: Back Fog Spawner Block
+	Tooltip: ""
+}
+
+BangingOctohammer: {
+	DisplayName: Banging Octohammer
+	Tooltip: Octopus!
+	BasicSlash: Releases water waves upon impact
+	StaminaSlash: Grab em and pull em' over here!
 }

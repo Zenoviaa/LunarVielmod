@@ -1,19 +1,16 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.ProjectileHelpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.Generic;
 using Stellamod.Effects.RekFlames;
-using Stellamod.Visual.Particles;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.GameContent.Animations;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -214,7 +211,7 @@ public class LaserBeamBomb : ModProjectile,
         {
             SpritebatchDrawer impactDrawer = SpritebatchDrawer.FromTextureGetLightingColor(BeamTextureAsset, ImpactPoint);
             impactDrawer.color = Color.White;
-        //    impactDrawer.worldPosition -= Projectile.velocity.SafeNormalize(Vector2.Zero) * 144;
+            //    impactDrawer.worldPosition -= Projectile.velocity.SafeNormalize(Vector2.Zero) * 144;
             impactDrawer.scale *= 1.2f * EasingInOut * 0.5f;
             impactDrawer.scale.X *= 1.5f;
             impactDrawer.rotation = Projectile.rotation;
@@ -345,13 +342,13 @@ public class LaserBeamBombBoom : ModProjectile
             float rot = (-Projectile.velocity).ToRotation();
             SpritebatchDrawer sparkleDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetRegistry.GlowMasks.SimpleGlowCircle.Value, Projectile.Center);
             sparkleDrawer.color = Color.OrangeRed * 0.9f * EasingFunction.QuadraticBump(sparkleRatio);
- 
+
             sparkleDrawer.color.A = 0;
             sparkleDrawer.rotation = rot;
             sparkleDrawer.scale = scale * new Vector2(1f, 0.12f);
             Main.spriteBatch.Draw(sparkleDrawer);
-          
-            
+
+
             sparkleDrawer.color = Color.Yellow * 0.9f * EasingFunction.QuadraticBump(sparkleRatio);
 
             sparkleDrawer.color.A = 0;

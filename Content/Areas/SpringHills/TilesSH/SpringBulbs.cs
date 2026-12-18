@@ -34,6 +34,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class HangingBulbSmall : BaseHangingBulbWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingBulbSmall_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -82,6 +83,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingBulbLong : BaseHangingBulbWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingBulbLong_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -130,6 +132,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class HangingBulbLarge : BaseHangingBulbWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingBulbLarge_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

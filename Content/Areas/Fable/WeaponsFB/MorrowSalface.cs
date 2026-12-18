@@ -86,16 +86,7 @@ public class MorrowSalfaceClouds : ModProjectile
     public override void OnKill(int timeLeft)
     {
         base.OnKill(timeLeft);
-        if (this.OwnedByLocalClient())
-        {
-            foreach(PositionVelocity posVel in new CircleOrientation(Projectile.Center, 64, 8))
-            {
-                var firer = ProjFirer.From<MorrowSalfaceClouds>(Projectile);
-                firer.position = posVel.position;
-                firer.velocity = posVel.velocity;
-                firer.New();
-            }
-        }
+
     }
 }
 
@@ -117,6 +108,7 @@ public class MorrowSalfaceBigPotion : ModProjectile
         Projectile.timeLeft = 240;
         Projectile.light = 0.4f;
     }
+
 
     public override void AI()
     {
@@ -147,6 +139,22 @@ public class MorrowSalfaceBigPotion : ModProjectile
         Main.spriteBatch.Draw(drawer);
         return false;
     }
+
+    public override void OnKill(int timeLeft)
+    {
+        base.OnKill(timeLeft);
+        if (this.OwnedByLocalClient())
+        {
+            var firer = ProjFirer.From<MorrowSalfaceClouds>(Projectile);
+            foreach (PositionVelocity posVel in new CircleOrientation(Projectile.Center, 64, 8))
+            {
+        
+                firer.position = posVel.position;
+                firer.velocity = posVel.velocity;
+                firer.New();
+            }
+        }
+    }
 }
 
 public class MorrowSalfacePotion : ModProjectile
@@ -164,9 +172,7 @@ public class MorrowSalfacePotion : ModProjectile
                 return Color.Green;
             case 2:
                 return Color.Red;
-
         }
-        
     }
     public override string Texture => AssetReferences.Assets.Textures.Fable.Items.MorrowSalfacePotion.KEY;
     public override void OnSpawn(IEntitySource source)
@@ -194,7 +200,7 @@ public class MorrowSalfacePotion : ModProjectile
     public override void OnKill(int timeLeft)
     {
         base.OnKill(timeLeft);
-        foreach(PositionVelocity posVel in new CircleOrientation(Projectile.Center, 32, 8))
+        foreach(PositionVelocity posVel in new CircleOrientation(Projectile.Center, 8, 16))
         {
             var pos = posVel.position;
             var vel = posVel.velocity * Main.rand.NextFloat(0.5f, 1f);
@@ -207,6 +213,7 @@ public class MorrowSalfacePotion : ModProjectile
                 timeLeft = 60
             });
         }
+        SoundEngine.PlaySound(SoundID.Shatter with { PitchVariance = 0.6f, Volume = 0.24f }, Projectile.position);
     }
 
     public override void AI()
@@ -215,21 +222,48 @@ public class MorrowSalfacePotion : ModProjectile
         Timer++;
         if(Timer % 6 == 0)
         {
-            var pos = Projectile.Center + Main.rand.NextVector2Circular(32, 32);
+            var pos = Projectile.Center + MRand.NextVector2Circular(32, 32);
             var velocity = Main.rand.NextVector2Circular(2, 2);
-            var d = Dust.NewDustPerfect(pos, DustID.GemDiamond, velocity, Scale: 0.5f);
-            d.noGravity = true;
+            PS.RoughSmoke.Spawn(new()
+            {
+                position = pos,
+                timeLeft = 30,
+                scale = 0.34f,
+                color = GetColor()
+            });
         }
 
+       if(MRand.NextBool(8))
+        {
+            var pos = Projectile.Center;
+            var vel = MRand.NextVector2CircularEdge(1, 1);
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = pos,
+                velocity = vel,
+                innerColor = GetColor().ToVector4(),
+                outerColor = Color.Lerp(GetColor(), Color.Black, 0.5f).ToVector4(),
+                timeLeft = 60
+            });
+        }
         Projectile.frame = (int)Frame;
-        Projectile.velocity.Y += 0.25f;
-        Projectile.rotation += MathF.Sign(Projectile.velocity.X) * 0.04f;
-        Projectile.velocity.X *= 0.98F;
+        Projectile.velocity.Y += 0.18f;
+        Projectile.rotation += MathF.Sign(Projectile.velocity.X) * 0.07f;
     }
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, GetColor(), Color.Transparent, 0.3f);
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, GetColor() with {  A = 0 }, Color.Transparent, 0.15f);
         var drawer = Projectile.Drawer;
+        Main.spriteBatch.Draw(drawer);
+        drawer.color = Color.White * ExtraMath.Osc(0.2f, 0.5f, speed: 12);
+        drawer.color.A = 0;
+        Main.spriteBatch.Draw(drawer);
+
+        drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.ShootingStarGlint.Asset);
+        drawer.color = Color.White * ExtraMath.Osc(0f, 1f, speed: 64);
+        drawer.color.A = 0;
+        drawer.rotation = Main.GlobalTimeWrappedHourly;
+        drawer.worldPosition = Projectile.Center;
         Main.spriteBatch.Draw(drawer);
         return false;
     }
@@ -266,7 +300,7 @@ public class MorrowSalface : BaseCrossbowItem
         for(var i = 0; i < 3; i++)
         {
             float bowDamage = shootParams.damage * shootParams.chargeStrength;
-            Projectile crossShot = Projectile.NewProjectileDirect(source, shootParams.position, fireVelocity.RotatedByRandom(0.6f) * Main.rand.NextFloat(0.5f, 1f),
+            Projectile crossShot = Projectile.NewProjectileDirect(source, shootParams.position, fireVelocity.RotatedByRandom(0.6f) * Main.rand.NextFloat(1.5f, 2f),
                 shootParams.projToShoot, (int)bowDamage, shootParams.knockBack, player.whoAmI, ai0: shootParams.projToShoot);
 
             if (shootParams.projToShoot != ModContent.ProjectileType<MorrowSalfacePotion>())

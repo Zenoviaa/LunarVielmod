@@ -1,18 +1,14 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
 using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.ProjectileHelpers;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;
-using System;
-
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -66,7 +62,7 @@ public class BigVulcanFireball : ModProjectile
         _oldInLava = newInLava;
 
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             var sound = new SoundStyle("Stellamod/Assets/Sounds/RekFireballShoot") with { PitchVariance = 0.3f };
             SoundEngine.PlaySound(sound, Projectile.position);
@@ -110,7 +106,7 @@ public class BigVulcanFireball : ModProjectile
         }
         if (Timer % 16 == 0 && Scale > 0.5f)
         {
-            var p2 =LegacyParticle.NewParticle<GlowDonutParticle>(Projectile.Center, -Projectile.velocity.SafeNormalize(Vector2.Zero), newColor: Color.White);
+            var p2 = LegacyParticle.NewParticle<GlowDonutParticle>(Projectile.Center, -Projectile.velocity.SafeNormalize(Vector2.Zero), newColor: Color.White);
             p2.fadeToColor = Color.DarkRed;
             p2.Scale *= 0.45f;
         }
@@ -157,23 +153,23 @@ public class BigVulcanFireball : ModProjectile
             }
         }
 
-        if(Timer < 15)
+        if (Timer < 15)
         {
             Projectile.velocity *= 1.03f;
-         
+
         }
         else
         {
- 
+
         }
-        if(Projectile.velocity.Y > 0)
+        if (Projectile.velocity.Y > 0)
         {
             Projectile.tileCollide = true;
         }
         Projectile.velocity.Y += 0.4f;
         Projectile.rotation = Projectile.velocity.ToRotation();
         var p = PlayerHelper.FindClosestPlayer(Projectile.Center, 1024);
-        if(p != null && Timer > 15)
+        if (p != null && Timer > 15)
         {
             Projectile.velocity = ProjectileHelper.SimpleHomingVelocity(Projectile, p.Center, degreesToRotate: 0.5f);
         }
@@ -201,7 +197,7 @@ public class BigVulcanFireball : ModProjectile
         }
         Color GetTrailColor(float ratio)
         {
-            return DrawUtilities.InterpolateColorArray(ratio, Color.White, Color.White, Color.OrangeRed,  Color.Red, Color.DarkRed, Color.Black);
+            return DrawUtilities.InterpolateColorArray(ratio, Color.White, Color.White, Color.OrangeRed, Color.Red, Color.DarkRed, Color.Black);
             //    return Color.Lerp(Color.Lerp(Color.White, Color.Yellow, EasingFunction.OutQuad(ratio)), Color.Lerp(Color.Orange, Color.Lerp(Color.Red, Color.Transparent, ratio), EasingFunction.OutQuad(ratio)), EasingFunction.OutExpo(ratio)) * _afterImageAlpha;
         }
 
@@ -214,7 +210,7 @@ public class BigVulcanFireball : ModProjectile
         flameTrailShader.InsideColor = Color.Gold;
         flameTrailShader.BloomColor = Color.Red;
         flameTrailShader.TransformMatrix = TrailDrawer.WorldViewPoint2;
-    
+
 
         flameTrailShader.LaserTexture = AssetManager.LaserTextures.FlameTrail.Value;
         flameTrailShader.Time = Main.GlobalTimeWrappedHourly * 24;
@@ -245,8 +241,8 @@ public class BigVulcanFireball : ModProjectile
             drawer.worldPosition -= Projectile.velocity.SafeNormalize(Vector2.Zero) * 60;
             drawer.scale *= 0.7f * Scale;
             drawer.scale.X *= 1.5f;
-    //            drawer.scale *= 1.2f;
-  //          drawer.scale.Y *= 0.75f * y;
+            //            drawer.scale *= 1.2f;
+            //          drawer.scale.Y *= 0.75f * y;
             spriteBatch.Draw(drawer);
 
             drawer.color = Color.Orange * 0.5f;

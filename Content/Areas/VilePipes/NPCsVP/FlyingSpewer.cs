@@ -611,7 +611,7 @@ public class FlyingSpewer : ModNPC,
      //   quad.vertices[1].TextureCoordinate = quad.vertices[3].TextureCoordinate = Vector2.Zero;
 
 
-        var pass = AssetReferences.Effects.Generic.SightLine.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Generic.SightLine.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.time = -Main.GlobalTimeWrappedHourly * 2;
         pass.Parameters.alpha = 1f - (AngerTimer / AngerTime);

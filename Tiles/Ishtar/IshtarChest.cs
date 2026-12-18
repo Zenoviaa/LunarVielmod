@@ -85,7 +85,8 @@ namespace Stellamod.Tiles.Ishtar
             DustType = dustType;
 
             //Locked until post plant
-            return DownedBossSystem.downedZuiBoss = true;
+            return false;
+            //return DownedBossSystem.downedZuiBoss = true;
         }
 
         public static string MapChestName(string name, int i, int j)

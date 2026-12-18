@@ -2,59 +2,62 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Content.Areas.SpringHills.TilesSH
+namespace Stellamod.Content.Areas.SpringHills.TilesSH;
+
+public class TargetBoard1Item : DecorativeWallItem
 {
-    public class TargetBoard1Item : DecorativeWallItem
-    {
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-            Item.createWall = ModContent.WallType<TargetBoard1>();
-        }
-    }
 
-    public class TargetBoard1 : DecorativeWall
+    public override void SetDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            StructureColor = BackgroundColor;
-        }
+        base.SetDefaults();
+        Item.createWall = ModContent.WallType<TargetBoard1>();
     }
+}
 
-    public class FrontTargetBoardItem : DecorativeWallItem
+public class TargetBoard1 : DecorativeWall
+{
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.TargetBoard1_S.KEY;
+    public override void SetStaticDefaults()
     {
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-            Item.createWall = ModContent.WallType<FrontTargetBoard>();
-        }
+        base.SetStaticDefaults();
+        StructureColor = BackgroundColor;
     }
+}
 
-    public class FrontTargetBoard : DecorativeWall
+public class FrontTargetBoardItem : DecorativeWallItem
+{
+    public override void SetDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            StructureColor = BackgroundColor;
-        }
+        base.SetDefaults();
+        Item.createWall = ModContent.WallType<FrontTargetBoard>();
     }
+}
 
-    public class RedRoseItem : DecorativeWallItem
+public class FrontTargetBoard : DecorativeWall
+{
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.FrontTargetBoard_S.KEY;
+    public override void SetStaticDefaults()
     {
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-            Item.createWall = ModContent.WallType<RedRose>();
-        }
+        base.SetStaticDefaults();
+        StructureColor = BackgroundColor;
     }
+}
 
-    public class RedRose : DecorativeWall
+public class RedRoseItem : DecorativeWallItem
+{
+    public override void SetDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            StructureColor = BackgroundColor;
-        }
+        base.SetDefaults();
+        Item.createWall = ModContent.WallType<RedRose>();
+    }
+}
+
+public class RedRose : DecorativeWall
+{
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.RedRose_S.KEY;
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        StructureColor = BackgroundColor;
     }
 }

@@ -137,7 +137,7 @@ public class PixelTarget
             if (outlineColor.HasValue)
             {
                 //Dunno why we weren't outlining with a shader before but here we go
-                var outlinePass = AssetReferences.Effects.Generic.Outliner.CreatePixelPass();
+                var outlinePass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
                 outlinePass.Parameters.texelSize = halfScreenTarget.Target.GetTexelSize();
                 outlinePass.Apply();
                 spriteBatch.Begin(
@@ -172,7 +172,7 @@ public class PixelTarget
             PrepareContent(screenTarget);
             if (outlineColor.HasValue)
             {
-                var pixelattePass = AssetReferences.Effects.CrystalShaders.PixelateWithOutline.CreatePixelPass();
+                var pixelattePass = AssetReferences.Assets.Effects.CrystalShaders.PixelateWithOutline.CreatePixelPass();
                 pixelattePass.Parameters.width = screenTarget.Width / _downSamples;
                 pixelattePass.Parameters.height = screenTarget.Height / _downSamples;
                 pixelattePass.Parameters.texelSize = screenTarget.Target.GetTexelSize() * 2;
@@ -190,7 +190,7 @@ public class PixelTarget
             }
             else
             {
-                var pixelattePass = AssetReferences.Effects.CrystalShaders.Pixelate.CreatePixelPass();
+                var pixelattePass = AssetReferences.Assets.Effects.CrystalShaders.Pixelate.CreatePixelPass();
                 pixelattePass.Parameters.width = screenTarget.Width / _downSamples;
                 pixelattePass.Parameters.height = screenTarget.Height / _downSamples;
                 pixelattePass.Apply();

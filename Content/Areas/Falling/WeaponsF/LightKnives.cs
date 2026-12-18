@@ -13,6 +13,8 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Trailing;
+using Stellamod.Core.Effects.Trails;
 
 namespace Stellamod.Content.Areas.Falling.WeaponsF;
 
@@ -187,8 +189,29 @@ public class LightKnivesSlash : BaseSwingProjectileV2
         SwingV2Helper.AddKnivesSwingStyle(this);
         useAfterImage = true;
 
+
+        SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
+        slashTrailBuilder.baseColor = Color.LightGoldenrodYellow;
+        slashTrailBuilder.windColor = Color.DarkGoldenrod;
+        slashTrailBuilder.lightColor = Color.White;
+        slashTrailBuilder.colorFunction = GetTrailColor;
+        slashTrailBuilder.widthFunction = GetTrailWidth;
+
+        SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
+        Trailer = slashTrailer;
+
+
+        useBloom = true;
+        bloom.innerBloomColor = Color.White;
+        bloom.outerBloomColor = new Color(238, 55, 163);
+        bloom.bloomWidthFunction = GetBloomWidth;
+        bloom.bloomColorFunction = GetBloomColor;
+
+
+        Projectile.light = 0.7f;
+
         swordBeamLength = 90;
-        outlineColor = Color.DarkGoldenrod;
+        outlineColor = Color.LightGoldenrodYellow * 0.8F;
         glowAfterImageColor = Color.Goldenrod * 0.1f;
         hitStopTime = 0;
         bigSwingTrailOffset = -32;
@@ -199,18 +222,27 @@ public class LightKnivesSlash : BaseSwingProjectileV2
     {
         return TextureRegistry.GlowSword_LightKnives;
     }
+    private float GetBloomWidth(float ratio)
+    {
+        return MathHelper.SmoothStep(8, 64, ratio) * 1.5f * MathHelper.SmoothStep(1f, 0f, EasingFunction.InExpo(Interpolant));
+    }
+    private Color GetBloomColor(float ratio)
+    {
+        return Color.Lerp(Color.LightGoldenrodYellow * 0.9f, Color.Transparent, EasingFunction.InExpo(ratio)) * 0.3f;
+    }
+
     private Color GetTrailColor(float completionRatio)
     {
-        return Color.Lerp(Color.White, Color.Black, completionRatio);
+        return Color.Lerp(Color.White, Color.Transparent, completionRatio) * 0.5f;
     }
     private Color GetTrailColor2(float completionRatio)
     {
-        return Color.Lerp(Color.White, Color.Black, completionRatio) * 0.15f;
+        return Color.Lerp(Color.White, Color.Transparent, completionRatio) * 0.15f;
     }
 
     private float GetTrailWidth(float completionRatio)
     {
-        return MathHelper.SmoothStep(12, 0, completionRatio) * EasingFunction.QuadraticBump(Interpolant) * EasingFunction.QuadraticBump(completionRatio);
+        return MathHelper.SmoothStep(0, 32, completionRatio) * EasingFunction.QuadraticBump(Interpolant) * EasingFunction.QuadraticBump(completionRatio);
     }
     private float GetTrailWidth2(float completionRatio)
     {
@@ -268,7 +300,7 @@ public class LightKnivesSlash : BaseSwingProjectileV2
         }
 
         growScale = MathHelper.Lerp(0f, 0.3f, EasingFunction.QuadraticBump(Interpolant));
-        glowColor = Color.Lerp(Color.Black, Color.Goldenrod, EasingFunction.QuadraticBump(Interpolant));
+       // glowColor = Color.Lerp(Color.Black, Color.Goldenrod, EasingFunction.QuadraticBump(Interpolant));
     }
 
 

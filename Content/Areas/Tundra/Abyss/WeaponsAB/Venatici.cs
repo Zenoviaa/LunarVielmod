@@ -1,13 +1,8 @@
 ﻿using Stellamod.Assets;
+using Stellamod.Core.Bases;
 using Stellamod.Core.GunSystem;
 using Stellamod.Core.Particles;
-using Stellamod.Content.Dusts;
-using Stellamod.Core;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Visual.Particles;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -24,7 +19,7 @@ public class VenaticiBoom : ModProjectile
         base.SetStaticDefaults();
         Main.projFrames[Type] = 30;
     }
-    
+
     public override void SetDefaults()
     {
         base.SetDefaults();
@@ -38,17 +33,17 @@ public class VenaticiBoom : ModProjectile
         Projectile.timeLeft = 120;
     }
 
-  
+
     public override void AI()
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             var starExplosion = AssetReferences.Assets.Sounds.Starexplosion.Asset with { PitchVariance = 1f, Volume = 0.6f };
             SoundEngine.PlaySound(starExplosion, Projectile.position);
 
-            for(float f = 0; f < 16; f++)
+            for (float f = 0; f < 16; f++)
             {
                 Vector2 pos = Projectile.Center;
                 Vector2 vel = Main.rand.NextVector2Circular(16, 16);
@@ -104,12 +99,12 @@ public class VenaticiStarShot : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer % 8 == 0)
+        if (Timer % 8 == 0)
         {
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = Projectile.Center,
-                velocity =-Projectile.velocity.RotatedByRandom(0.5f) * Main.rand.NextFloat(0.2f, 0.8f),
+                velocity = -Projectile.velocity.RotatedByRandom(0.5f) * Main.rand.NextFloat(0.2f, 0.8f),
                 innerColor = Color.White.ToVector4(),
                 outerColor = Color.Pink.ToVector4(),
                 scale = new Vector2(Main.rand.NextFloat(0.3f, 0.8f))
@@ -227,7 +222,7 @@ public class VenaticiStar : ModProjectile
             Projectile.netUpdate = true;
         }
 
-        if(Shot == 1)
+        if (Shot == 1)
         {
             Projectile.penetrate = 1;
             if (Timer % 8 == 0)
@@ -248,7 +243,7 @@ public class VenaticiStar : ModProjectile
         }
 
 
-        if(Timer % 6 == 0)
+        if (Timer % 6 == 0)
         {
             Vector2 spawnPos = Main.rand.NextVector2CircularEdge(164, 164) + Projectile.Center;
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -270,7 +265,7 @@ public class VenaticiStar : ModProjectile
         var sound = AssetReferences.Assets.Sounds.StarKeeper.Asset with { PitchVariance = 0.4f };
         SoundEngine.PlaySound(sound, Projectile.position);
         PixelPrimitiveCircleFactory.CreateGenericBoom(Projectile.Center, Color.White, Color.Pink, 32, 64);
-        for(float f = 0; f < 12; f++)
+        for (float f = 0; f < 12; f++)
         {
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -283,15 +278,15 @@ public class VenaticiStar : ModProjectile
         }
         if (this.OwnedByLocalClient())
         {
-            float numStars =  5;
-       
+            float numStars = 5;
+
 
             for (float f = 0; f < numStars; f++)
             {
                 float alpha = f / numStars;
                 float substract = f * 0.2f;
                 float c = MathHelper.Clamp((_charge - substract) / 0.2f, 0f, 1f);
-                if(c > 0)
+                if (c > 0)
                 {
                     ProjFirer starFirer = ProjFirer.From<VenaticiStarShot>(Projectile);
                     float rot = alpha * MathHelper.TwoPi + Projectile.rotation;
@@ -302,7 +297,7 @@ public class VenaticiStar : ModProjectile
 
             }
         }
-    
+
     }
 
     private void DrawPixelatedStar(SpriteBatch spriteBatch, Vector2 sp)

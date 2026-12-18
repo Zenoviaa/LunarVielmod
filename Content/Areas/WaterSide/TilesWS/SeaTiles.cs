@@ -7,6 +7,7 @@ namespace Stellamod.Content.Areas.WaterSide.TilesWS;
 
 public class DeepSeaTile : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.HarmonicCoralways.Tiles.DeepSeaTile.KEY;
     public override void SetStaticDefaults()
     {
         GrassTileSystem.RegisterGrassyTile<CoralwayGrass>(Type);
@@ -25,6 +26,7 @@ public class DeepSeaTile : ModTile
 
 public class PinkSandTile : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.HarmonicCoralways.Tiles.PinkSandTile.KEY;
     public override void SetStaticDefaults()
     {
 
@@ -40,6 +42,7 @@ public class PinkSandTile : ModTile
 
 public class ReefTile : ModTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.HarmonicCoralways.Tiles.ReefTile.KEY;
     public override void SetStaticDefaults()
     {
 

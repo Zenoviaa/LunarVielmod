@@ -1,14 +1,11 @@
-﻿using Stellamod.Core.DungeonGeneration;
-using Stellamod.Content.Areas.PunkerTown.TilesPT;
-using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
-using Stellamod.Core.ZTileSystem;
+﻿using Stellamod.Content.Areas.PunkerTown.TilesPT;
+using Stellamod.Content.Areas.ThunderForest;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Tiles;
 using Stellamod.Tiles.Veil;
 using Stellamod.TilesNew.MothlightTiles;
-using Stellamod.TilesNew.RainforestTiles;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -41,9 +38,9 @@ public class VeilGenTester : ModItem
     private static void IlluriaUndergroundTest()
     {
         Point mouseTile = Main.MouseWorld.ToTileCoordinates();
-        for(int x = mouseTile.X; x < mouseTile.X + 1300; x++)
+        for (int x = mouseTile.X; x < mouseTile.X + 1300; x++)
         {
-            for(int y = mouseTile.Y; y < mouseTile.Y + 2000; y++)
+            for (int y = mouseTile.Y; y < mouseTile.Y + 2000; y++)
             {
                 Tile tile = Main.tile[x, y];
                 tile.HasTile = true;
@@ -54,7 +51,7 @@ public class VeilGenTester : ModItem
         void SetTile(int tileX, int tileY, Color c)
         {
             Tile tile = Main.tile[tileX, tileY];
-            if(c.R == 255 && c.G == 0 && c.B == 0)
+            if (c.R == 255 && c.G == 0 && c.B == 0)
             {
                 tile.ClearEverything();
             }
@@ -76,7 +73,7 @@ public class VeilGenTester : ModItem
     }
     private static void AbyssTest()
     {
-     ;
+        ;
 
     }
     private static void CaveTest2()
@@ -336,7 +333,7 @@ public class VeilGenTester : ModItem
             int height = heights[heightIndex];
 
             int randY = startTile.Y - height + 10 + genRand.Next(0, 100);
-            randY = (int)MathHelper.Clamp(randY, startTile.Y - height, startTile.Y);
+            randY = MathHelper.Clamp(randY, startTile.Y - height, startTile.Y);
 
             int radius = genRand.Next(8, 20);
             Point point = new Point(randX, randY);

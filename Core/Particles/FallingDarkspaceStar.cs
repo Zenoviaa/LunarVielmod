@@ -60,11 +60,7 @@ public class FallingDarkspaceStar : ParticleUpdater<FallingDarkspaceStar.Data>
             particle.velocity = particle.velocity.RotatedByRandom(0.09f);
             particle.rotation += 0.01f;
 
-            float denom = 180f;
-            if (particle.fast)
-                denom *= 0.25f;
-      
-            particle.color = Color.Lerp(Color.Transparent, Color.White, EasingFunction.QuadraticBump(particle.timer / denom));
+         
             particle.timer++;
             particle.timeLeft--;
         }
@@ -78,6 +74,11 @@ public class FallingDarkspaceStar : ParticleUpdater<FallingDarkspaceStar.Data>
         for (var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];
+            float denom = 180f;
+            if (particle.fast)
+                denom *= 0.25f;
+
+            particle.color = Color.Lerp(Color.Transparent, Color.White, EasingFunction.QuadraticBump(particle.timer / denom));
             drawer.worldPosition = particle.position;
             drawer.rotation = particle.rotation;
             drawer.color = particle.color;

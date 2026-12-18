@@ -43,7 +43,7 @@ public class TornadoLightningBoltParticles : ParticleUpdater<TornadoLightningBol
     }
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Weather.TornadoLightningBolt.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Weather.TornadoLightningBolt.CreatePixelPass();
      //   pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader }))

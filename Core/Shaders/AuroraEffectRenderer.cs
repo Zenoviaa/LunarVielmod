@@ -1,5 +1,4 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Particles;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Rendering.RTs;
@@ -94,6 +93,7 @@ public class AuroraEffectRenderer : ModSystem
         isActive |= Main.LocalPlayer.ZoneMoonspiralTower;
         isActive |= Main.LocalPlayer.ZoneAbyss;
         isActive |= effectTimer > 0;
+
         if (effectTimer > 0)
             effectTimer--;
         //isActive |= Main.LocalPlayer.GetModPlayer<BiomePlayer>().ZoneEdgeoftheMoon;
@@ -102,17 +102,22 @@ public class AuroraEffectRenderer : ModSystem
             _activeTimer++;
             if (!Main.LocalPlayer.ZoneAbyss)
             {
-                if (MoonUtils.Rand.NextBool(5))
+                if(!Main.LocalPlayer.ZoneHarmonicCoralways && !Main.LocalPlayer.ZoneDeepBelowCoralways)
                 {
-                    float xRand = MoonUtils.Rand.NextFloat(-1000, 1000);
-                    float yRand = MoonUtils.Rand.NextFloat(-1000, 1000);
-                    PS.FallingDarkspaceStar.Spawn(new()
+                    if (MoonUtils.Rand.NextBool(12))
                     {
-                        position = Main.LocalPlayer.Center + new Vector2(xRand, yRand),
-                        color = Color.White,
-                        timeLeft = 180
-                    });
+                        float xRand = MoonUtils.Rand.NextFloat(-1000, 1000);
+                        float yRand = MoonUtils.Rand.NextFloat(-1000, 1000);
+                        PS.FallingDarkspaceStar.Spawn(new()
+                        {
+                            position = Main.LocalPlayer.Center + new Vector2(xRand, yRand),
+                            color = Color.White,
+                            timeLeft = 180
+                        });
+                    }
                 }
+   
+
                 if (MoonUtils.Rand.NextBool(9))
                 {
                     Vector2 startPosition = Main.LocalPlayer.Top;

@@ -9,7 +9,7 @@ public class ContrastBrightnessScreenEffect : AScreenEffect
     public override ScreenEffectPriority Priority => ScreenEffectPriority.Very_Late;
     public override void Apply(SpriteBatch spriteBatch, RenderTarget2D src, RenderTarget2D dst)
     {
-        var pass = AssetReferences.Effects.ContrastBrightness.CreateScreenPass();
+        var pass = AssetReferences.Assets.Effects.ContrastBrightness.CreateScreenPass();
         pass.Parameters.brightness = brightness;
         pass.Parameters.contrast = contrast;
         pass.Apply();

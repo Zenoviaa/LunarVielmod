@@ -100,7 +100,6 @@ namespace Stellamod.Content.Areas.Fable.WeaponsFB
 
             SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
             SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-            slashTrailer.invert = ComboIndex % 2 != 0;
             Trailer = slashTrailer;
 
             useBloom = true;

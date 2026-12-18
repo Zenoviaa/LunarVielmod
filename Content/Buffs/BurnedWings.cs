@@ -1,4 +1,4 @@
-﻿using Stellamod.Helpers;
+﻿using Stellamod.Core.BossTracking;
 using Terraria;
 using Terraria.ModLoader;
 

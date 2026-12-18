@@ -38,15 +38,31 @@ public partial class Niivi
         {
             case 0:
                 {
+                    if(Timer == 1)
+                    {
+                        _startHeadRotation = NPC.rotation;
+                    }
+
+                    _outliner.warning = true;
+                    _crystalRotationRadians += MathHelper.Lerp(0F, 0.05F, Timer / GoInvisibleTime);
+                    _crystalCharge = MathHelper.Lerp(0F, 1F, Timer / GoInvisibleTime);
+
                     _invisAlpha = MathHelper.Lerp(1f, 0f, EasingFunction.OutSine(Timer / GoInvisibleTime));
                     _simpleChainRendering = true;
-                    NPC.velocity.X += 0.05f;
-                    NPC.velocity.Y += MathF.Sin(Timer * 0.04f) * 0.032f;
-                    NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.ToRotation(), 0.1f);
+
+                    var dir = (NPC.PlayerImTargeting.Center.X < NPC.Center.X) ? -1 : 1;
+                    NPC.velocity.X += 0.12f * dir;
+                    NPC.velocity.Y += 0.16f;
+                    NPC.rotation = Utils.AngleLerp(_startHeadRotation, NPC.velocity.ToRotation(), EasingFunction.InSine(Timer / GoInvisibleTime));
                     LimpIKTarget();
                     if(Timer >= GoInvisibleTime)
                     {
-                        Teleport(MyTarget.Center + new Vector2(-888, -552));
+                        if (MultiplayerHelper.IsHost)
+                        {
+                            var dirX = MRand.NextBool(2) ? -1 : 1;
+                            Teleport(MyTarget.Center + new Vector2(-888 * dirX, -552));
+                        }
+                     
                         Timer = 0;
                         AttackCycle++;
                     }

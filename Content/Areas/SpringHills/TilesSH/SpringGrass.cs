@@ -47,6 +47,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringGrass : ModTile
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringGrass.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = true;
@@ -103,6 +104,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringGrassBlock : ModItem
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringGrassBlock.KEY;
         public override void SetStaticDefaults()
         {
             // Tooltip.SetDefault("Super silk!");

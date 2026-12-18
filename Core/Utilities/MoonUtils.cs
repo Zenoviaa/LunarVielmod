@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
+using Stellamod.WorldG;
 
 
 namespace Stellamod.Core.Utilities;
@@ -102,6 +103,11 @@ public static class MoonUtils
     public static readonly Random Rand = new Random(1337);
     extension(Vector2)
     {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 TileToWorldOffscreenFix(int x, int y)
+        {
+            return (new Vector2(x, y) + VeilGen.TileAdj) * 16;
+        }
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 TileToWorldCenter(int x, int y)
         {

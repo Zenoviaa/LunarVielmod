@@ -10,7 +10,7 @@ public class ActiveScarletBossGlobalNPC : GlobalNPC
     public override void PostAI(NPC npc)
     {
         base.PostAI(npc);
-        if(npc.ModNPC is ScarletBoss scarletBoss)
+        if(npc.ModNPC is ScarletBoss scarletBoss && npc.boss)
         {
             ActiveBossesTracker.Bosses.Add(scarletBoss);
         }

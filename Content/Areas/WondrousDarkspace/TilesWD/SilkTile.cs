@@ -88,7 +88,7 @@ public class MiracleSilkRenderer : ModSystem
         (Point topLeft, Point bottomRight) = TileUtilities.CameraTileBounds(2048);
         _silkTile ??= ModContent.GetInstance<MiracleSilkTile>();
         Color rgbColor = Color.Lerp(Color.DarkViolet, Color.Pink, MathUtil.Osc(0.5f, 1f, speed: 1));
-        var pass = AssetReferences.Effects.Darkspace.SilkStrand.CreateBlackPass();   
+        var pass = AssetReferences.Assets.Effects.Darkspace.SilkStrand.CreateBlackPass();   
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.bloomColor = rgbColor.ToVector3();
         pass.Parameters.noiseSampler = new()

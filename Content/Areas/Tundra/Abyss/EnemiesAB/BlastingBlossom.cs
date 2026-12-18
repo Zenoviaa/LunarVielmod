@@ -1,14 +1,10 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
@@ -227,8 +223,8 @@ internal class BlastingBlossom : ModNPC, IWaterSilhouette
     {
         base.PostDraw(spriteBatch, screenPos, drawColor);
         Texture2D glowCircle = AssetManager.GlowMask.SimpleGlowCircle.Value;
-        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(glowCircle, NPC.Center + Vector2.UnitX * NPC.direction * 18 );
-        drawer.color = Color.PaleTurquoise * ExtraMath.Osc(0.5f, 1f, speed: 3) * 0.2f ;
+        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(glowCircle, NPC.Center + Vector2.UnitX * NPC.direction * 18);
+        drawer.color = Color.PaleTurquoise * ExtraMath.Osc(0.5f, 1f, speed: 3) * 0.2f;
         drawer.color.A = 0;
         drawer.scale *= 0.5f;
         spriteBatch.Draw(drawer);
@@ -239,7 +235,7 @@ internal class BlastingBlossom : ModNPC, IWaterSilhouette
     {
         base.HitEffect(hit);
         AbyssEnemyCommon.HitAndDeathEffects(NPC);
-        if(NPC.life <= 0 && MultiplayerHelper.IsHost)
+        if (NPC.life <= 0 && MultiplayerHelper.IsHost)
         {
             int leftGore = Mod.Find<ModGore>($"{Name}_Gore_Left").Type;
             int rightGore = Mod.Find<ModGore>($"{Name}_Gore_Right").Type;
@@ -393,7 +389,7 @@ public class BlastingBlossomBeam : ModProjectile
 
                 }
             }
-            SoundStyle sound = AssetReferences.Assets.Sounds.Abyss.MothLaser.Asset with { PitchVariance = 0.3f } ;
+            SoundStyle sound = AssetReferences.Assets.Sounds.Abyss.MothLaser.Asset with { PitchVariance = 0.3f };
             sound.PitchVariance = 0.3f;
             sound.Volume = 0.5f;
             SoundEngine.PlaySound(sound, Projectile.position);
@@ -483,7 +479,7 @@ public class BlastingBlossomBeam : ModProjectile
                 Vector2 pos = BeamPoints[i];
                 Color color = Color.BlueViolet;
                 j++;
-                if(j % 2 == 0)
+                if (j % 2 == 0)
                     color = Color.DarkBlue;
                 color.A = 0;
                 spriteBatch.Draw(glow, pos - screenPos, null, color, 0, drawOrigin, 0.25f * new Vector2(1.5f, 1f) * Projectile.scale, SpriteEffects.None, 0);
@@ -518,7 +514,7 @@ public class BlastingBlossomBeam : ModProjectile
         shader2.OuterColor = Color.DarkBlue;
         shader2.LaserTexture = TrailRegistry.SpikyTrail1;
         TrailDrawer.Draw(Main.spriteBatch, BeamPoints, GetTrailColor, GetTrailWidth, shader2);
-    
+
     }
 
     public override bool PreDraw(ref Color lightColor)

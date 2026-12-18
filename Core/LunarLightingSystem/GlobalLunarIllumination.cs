@@ -39,7 +39,7 @@ namespace Stellamod.Core.LunarLightingSystem
         public override void ModifyLight(int i, int j, int type, ref float r, ref float g, ref float b)
         {
             //We should not be calling the ModContent.Get methods as much as possible, cache them.
-            //var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            //var config = LunarVeilClientConfig.Instance;
             if (!LunarVeilClientConfig.Instance.BeamingLights)
                 return;
             Tile tile = Main.tile[i, j];

@@ -136,7 +136,7 @@ public class InstancedSunShadows
         _instanceBuffer.SetIndices(new ushort[] { 0, 1,3, 0, 2, 3 });
         _instanceBuffer.SetVertices(16, 53, sunDirection.ToRotation() - MathHelper.PiOver2);
         _instanceBuffer.PrepareForDrawing(Main.graphics.GraphicsDevice);
-        var instancedSunShadows = AssetReferences.Effects.CrystalShaders.InstancedSunShadows.CreatePixelPass();
+        var instancedSunShadows = AssetReferences.Assets.Effects.CrystalShaders.InstancedSunShadows.CreatePixelPass();
         instancedSunShadows.Parameters.projection = TrailDrawer.WorldViewPoint2;
         instancedSunShadows.Parameters.shadowColor = (Color.Black * 0.4f * LightingHelper.DayLightEase).ToVector4();
         instancedSunShadows.Apply();
@@ -158,20 +158,128 @@ public class InstancedSunShadows
     }
 }
 
+public readonly record struct Gradient(Color TopColor, Color BottomColor)
+{
+    public static Gradient Lerp(Gradient left, Gradient right, float interpolant)
+    {
+        var topColor = Color.Lerp(left.TopColor, right.TopColor, interpolant);
+        var bottomColor = Color.Lerp(left.BottomColor, right.BottomColor, interpolant);
+        var gradient = new Gradient(topColor, bottomColor);
+        return gradient;
+    }
+}
+
 public partial class LunarLightingRenderer
 {
     private static InstancedSunShadows _instancedSunShadows;
+    public static Gradient[] Gradients
+    {
+        get
+        {
+
+            field = new Gradient[]
+            {
+                GetNightGradient(),
+              GetNightGradient(),
+                         GetSunsetDayGradient(),
+                                       GetDayGradient(),
+                GetDayGradient(),
+                GetSunsetDayGradient(),
+                         GetSunsetDayGradient(),
+                                  GetSunsetDayGradient(),
+                 GetNightGradient()
+            };
+            return field;
+        }
+    }
+
+    public static float GetDayGradientStrength()
+    {
+        if (!Main.dayTime)
+            return 0;
+
+        float t = (float)Main.time;
+        float dayLength = (float)Main.dayLength;
+        float first = dayLength * 0.2f;
+        float end = dayLength * 0.7F;
+        float size = (end - first);
+
+        if (t < first)
+        {
+            return t / first;
+        }
+        else if (t > end)
+        {
+            float endAmount = (float)Main.dayLength - end;
+            endAmount *= 0.15f;
+            float a = MathHelper.Lerp(1f, 0f, (t - end) / endAmount);
+            a = MathHelper.Clamp(a, 0, 1);
+            return a;
+        }
+        else
+        {
+            return 1f;
+        }
+    }
+
+    public static Gradient GetAtmosphereGradient()
+    {
+        float interpolant = DayProgress;
+        if (interpolant >= 1f || !Main.dayTime)
+            return Gradients[0];
+        Gradient interpolatedColor = DrawUtilities.InterpolateGradientArray(interpolant, Gradients);
+        return interpolatedColor;
+    }
+    public static Gradient GetSkyGGradient(float interpolant)
+    {
+        if (interpolant >= 1f)
+            return Gradients[0];
+        Gradient interpolatedColor = DrawUtilities.InterpolateGradientArray(interpolant, Gradients);
+        return interpolatedColor;
+    }
+    public static Color GetSkyGradient(float interpolant)
+    {
+        if (interpolant >= 1f)
+            return DefaultSunColors[0];
+        Color interpolatedColor = DrawUtilities.InterpolateColorArray(interpolant, DefaultSunColors);
+        return interpolatedColor;
+    }
+    public static Gradient GetNightGradient()
+    {
+        var dayGradient = GetDayGradient();
+        return Gradient.Lerp(dayGradient, new Gradient(Color.Black, Color.Black), 0.9f);
+    }
+    public static Gradient GetSunsetDayGradient()
+    {
+        var dayGradient = GetDayGradient();
+        return Gradient.Lerp(dayGradient, new Gradient(Color.DarkRed, Color.DarkRed), 0.1f);
+    }
+    public static Gradient GetDayGradient()
+    {
+        var topColor = new Color(104, 152, 205);
+        topColor = Color.Lerp(topColor, Color.DeepSkyBlue, 0.06f);
+        topColor = Color.Lerp(topColor, Color.White, 0.1F);
+        topColor = Color.Lerp(topColor, Color.Green, 0.1F);
+
+        var bottomColor = new Color(104, 152, 205);
+        bottomColor = Color.Lerp(topColor, Color.DeepSkyBlue, 0.06f);
+        bottomColor = Color.Lerp(topColor, Color.White, 0.1F);
+        bottomColor = Color.Lerp(topColor, Color.DarkBlue, 0.4f);
+
+
+        return new Gradient(topColor, bottomColor);
+    }
     public static Color[] DefaultSunColors
     {
         get
         {
-            field ??= new Color[]
+            field = new Color[]
             {
                     new Color(8, 79, 126).Towards(Color.White, 0.5f),
                   Color.SkyBlue,
 
-                    new Color(255, 173, 63),
-                       new Color(255, 173, 63),
+                     Color.SkyBlue,
+                       Color.SkyBlue,
                                 new Color(255, 173, 63),
                                          new Color(255, 173, 63),
                                             new Color(255, 173, 63),

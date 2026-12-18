@@ -6,7 +6,6 @@ using Stellamod.Core;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -21,6 +20,7 @@ using Terraria.GameContent.Biomes.Desert;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.WaterSide.KingJellyfishBoss;
 

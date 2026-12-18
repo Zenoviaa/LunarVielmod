@@ -1,13 +1,7 @@
-﻿using Stellamod.Assets;
-using Stellamod.Core;
+﻿using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Animations;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
-using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Pixelation;
-using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
@@ -37,7 +31,7 @@ public class SporeShroomClouds : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer % 6 == 0)
+        if (Timer % 6 == 0)
         {
             var pos = Projectile.Center + Main.rand.NextVector2Circular(32, 32);
             PS.RoughSmoke.Spawn(new()
@@ -55,14 +49,14 @@ public class SporeShroomClouds : ModProjectile
             var pos = Projectile.Center + Main.rand.NextVector2Circular(32, 32);
             var d = Dust.NewDustPerfect(pos, DustID.Torch, Vector2.Zero, Scale: 1f);
             d.noGravity = true;
-         }
+        }
         Projectile.velocity.Y -= 0.05f;
     }
 
     public override bool PreDraw(ref Color lightColor)
     {
         return false;
-      //  return base.PreDraw(ref lightColor);
+        //  return base.PreDraw(ref lightColor);
     }
     public override void OnKill(int timeLeft)
     {
@@ -156,7 +150,7 @@ public class SporeWalker : ModNPC,
         Animator.Update();
         NPC.frame.Y = _animator.GetFrameY(frameHeight);
     }
-    
+
 
     public override void AI()
     {
@@ -203,7 +197,7 @@ public class SporeWalker : ModNPC,
         if (Timer == 1)
         {
             NPC.TargetClosest(faceTarget: false);
- 
+
         }
         _squishScale = Vector2.One;
         if (NPC.direction == 0)
@@ -211,7 +205,7 @@ public class SporeWalker : ModNPC,
         NPC.velocity.X *= 0.94f;
         NPC.velocity.Y *= 0.94f;
         Animator.PlayAnimation(Anim_Idle);
-        if(Timer >= 60)
+        if (Timer >= 60)
         {
             SwitchState(AIState.Run);
         }
@@ -220,7 +214,7 @@ public class SporeWalker : ModNPC,
     private void AI_Run()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             NPC.direction *= -1;
             NPC.TargetClosest(faceTarget: false);
@@ -229,13 +223,13 @@ public class SporeWalker : ModNPC,
         float xSpeed = NPC.direction * 1;
         NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, xSpeed, 0.1f);
         Animator.PlayAnimation(Anim_Run);
-        if(Timer >= 360)
+        if (Timer >= 360)
         {
             SwitchState(AIState.Idle);
         }
 
         float distToTarget = Vector2.Distance(Target.Center, NPC.Center);
-        if(distToTarget < 128)
+        if (distToTarget < 128)
         {
             SwitchState(AIState.Hide);
         }
@@ -258,7 +252,7 @@ public class SporeWalker : ModNPC,
     private void AI_Hidden()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             if (MultiplayerHelper.IsHost)
             {
@@ -294,7 +288,7 @@ public class SporeWalker : ModNPC,
         NPC.velocity.X *= 0.9f;
         Animator.PlayAnimation(Anim_Hidden);
 
-        if(MultiplayerHelper.IsHost && Timer % 30 == 0)
+        if (MultiplayerHelper.IsHost && Timer % 30 == 0)
         {
             Vector2 pos = NPC.Center;
             pos += Main.rand.NextVector2Circular(64, 64);
@@ -306,7 +300,7 @@ public class SporeWalker : ModNPC,
 
         _contactDamage = true;
         float distanceToTarget = Vector2.Distance(NPC.Center, Target.Center);
-        if(distanceToTarget > 128)
+        if (distanceToTarget > 128)
         {
             UnHideTimer++;
         }
@@ -314,7 +308,7 @@ public class SporeWalker : ModNPC,
         {
             UnHideTimer = 0;
         }
-        if(UnHideTimer >= 120)
+        if (UnHideTimer >= 120)
         {
             SwitchState(AIState.UnHide);
         }
@@ -344,7 +338,7 @@ public class SporeWalker : ModNPC,
     public override void HitEffect(NPC.HitInfo hit)
     {
         base.HitEffect(hit);
-        if(State != AIState.Hide && State != AIState.Hidden)
+        if (State != AIState.Hide && State != AIState.Hidden)
         {
             SwitchState(AIState.Hide);
         }

@@ -1,9 +1,7 @@
-﻿using Stellamod.Core.Particles;
+﻿using Stellamod.Content.Dusts;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
 using Stellamod.Core.ShockCircleSystem;
-using Stellamod.Content.Areas.Collosseum.BossesCL.CommanderGintzia.Hands;
-using Stellamod.Content.Dusts;
-using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -173,7 +171,7 @@ public class AxeLightningLingering : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             PS.LightningCrackedGround.Spawn(new()
             {
@@ -183,7 +181,7 @@ public class AxeLightningLingering : ModProjectile
                 color = Color.Gold
             });
         }
-        if(Timer % 5 == 0)
+        if (Timer % 5 == 0)
         {
             var pos = Projectile.position;
             pos.X += Main.rand.Next(0, Projectile.width);
@@ -372,7 +370,7 @@ public class AxeLightningCrash : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Style == 1 && Timer == 1)
+        if (Style == 1 && Timer == 1)
         {
             //Create daedus lightning bolts basically
             //lmao
@@ -389,7 +387,7 @@ public class AxeLightningCrash : ModProjectile
                 var firer = ProjFirer.From<AxeLightningLingering>(Projectile);
                 firer.New();
             }
-       
+
         }
 
         if (Timer % 6 == 0)
@@ -802,8 +800,8 @@ public class AxeLightningStrike : ModProjectile
         lightningShader.Time = _lightningTime;
         lightningShader.Power = _lightningPower;
         TrailDrawer.Draw(spriteBatch, BeamPoints, BeamRot, LightningColorFunction, LightningWidthFunction, lightningShader);
-        if(Timer < 15)
-           TrailDrawer.Draw(spriteBatch, BeamPoints, BeamRot, LightningColorFunction, LightningWidthFunction, lightningShader);
+        if (Timer < 15)
+            TrailDrawer.Draw(spriteBatch, BeamPoints, BeamRot, LightningColorFunction, LightningWidthFunction, lightningShader);
 
         return false;
     }

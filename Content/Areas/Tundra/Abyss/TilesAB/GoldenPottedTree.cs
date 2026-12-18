@@ -5,7 +5,7 @@ using Stellamod.Core.Shaders;
 using Stellamod.Core.Godrays;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.ZTileSystem;
-using Stellamod.Gores;
+using Stellamod.Content.Gores;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -21,6 +21,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringPotFlower : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPotFlower_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -45,6 +46,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringPotFlowerBlue : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPotFlowerBlue_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -68,6 +70,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringPotFlowerRed : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPotFlowerRed_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -92,6 +95,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class SpringPotFlowerPink : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringPotFlowerPink_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -115,6 +119,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingSpringPotFlower : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingSpringPotFlower_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -146,6 +151,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingSpringPotFlowerBlue : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingSpringPotFlowerBlue_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -177,6 +183,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingSpringPotFlowerPink : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingSpringPotFlowerPink_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -208,6 +215,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class HangingSpringPotFlowerRed : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.HangingSpringPotFlowerRed_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

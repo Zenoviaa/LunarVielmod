@@ -142,7 +142,7 @@ public class VerliaBouncingMoonShockwave : ModProjectile
                 dp.flickering = true;
             }
 
-            if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects && Strength >= 1)
+            if (LunarVeilClientConfig.Instance.DramaticEffects && Strength >= 1)
             {
                 SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
                 effectsPlayer.darknessCurve = MathHelper.Lerp(0.5f, 0f, EasingFunction.InExpo(Timer / Time));

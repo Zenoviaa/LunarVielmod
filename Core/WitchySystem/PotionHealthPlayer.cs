@@ -9,6 +9,7 @@ public class PotionHealthPlayer : ModPlayer
     public Color darkBloodColor;
     public float hueShift;
     public float maxReserveLife;
+
     public float aggression;
     public float DistSquared => 256 * 256;
     public static float hurtTimer;
@@ -21,6 +22,11 @@ public class PotionHealthPlayer : ModPlayer
         maxReserveLife = Player.ConsumedLifeFruit * 5;
     }
 
+    public float GetReserveManaFillRatio()
+    {
+        //TODO:
+        return 0.3f;
+    }
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         base.OnHitNPC(target, hit, damageDone);

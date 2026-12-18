@@ -7,6 +7,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH;
 
 public class WitchOutpost : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.WitchOutpost.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -16,6 +17,7 @@ public class WitchOutpost : ZTile
 }
 public class WoodenZui : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.WoodenZui.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -31,6 +33,7 @@ public class WoodenZui : ZTile
 }
 public class QueenCalamitous : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.QueenCalamitous.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -46,6 +49,7 @@ public class QueenCalamitous : ZTile
 }
 public class TheGreatDoor : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.TheGreatDoor.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -62,6 +66,7 @@ public class TheGreatDoor : ZTile
 
 public class StoneSword1 : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.StoneSword1.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -78,6 +83,7 @@ public class StoneSword1 : ZTile
 
 public class StoneSword2 : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.StoneSword2.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -95,6 +101,7 @@ public class StoneSword2 : ZTile
 
 public class StoneFurnace : ZTile
 {
+    public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.StoneFurnace.KEY;
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();

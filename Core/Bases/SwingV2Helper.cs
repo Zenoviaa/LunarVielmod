@@ -1288,6 +1288,233 @@ namespace Stellamod.Core.Bases
                 Sound = swingSound3
             });
         }
+        public static void AddSwordSwingStyleV3(ISwingProjectile swings)
+        {
+            SoundStyle swingSound1 = AssetRegistry.Sounds.Melee.NormalSwordSlash1;
+            swingSound1.PitchVariance = 0.25f;
+            swingSound1.Volume = 0.25f;
+
+            SoundStyle swingSound2 = AssetRegistry.Sounds.Melee.NormalSwordSlash2;
+            swingSound2.PitchVariance = 0.25f;
+
+            SoundStyle swingSound3 = AssetRegistry.Sounds.Melee.SwordSpin1;
+            swingSound3.PitchVariance = 0.5f;
+            swingSound3.Volume = 0.5f;
+
+
+            SoundStyle swingSoundAlt1 = AssetRegistry.Sounds.Melee.SwordSwing2;
+            swingSoundAlt1.PitchVariance = 0.25f;
+
+            SoundStyle swingSoundAlt2 = AssetRegistry.Sounds.Melee.SwordSwing3;
+            swingSoundAlt2.PitchVariance = 0.25f;
+
+
+            int style = 0;
+            SoundStyle s1 = style == 0 ? swingSound1 : swingSoundAlt1;
+            SoundStyle s2 = style == 0 ? swingSound2 : swingSoundAlt2;
+            swings.Add(new OvalSwing
+            {
+                Duration = 40,
+                XSwingRadius = 88,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s1,
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 40,
+                XSwingRadius = 88,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s2
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 30,
+                XSwingRadius = 80,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s1
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 30,
+                XSwingRadius = 80,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s2
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 24,
+                XSwingRadius = 80,
+                YSwingRadius = 48,
+                SwingDegrees = 235,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s1
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 24,
+                XSwingRadius = 80,
+                YSwingRadius = 48,
+                SwingDegrees = 235,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s2
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 20,
+                XSwingRadius = 80,
+                YSwingRadius = 48,
+                SwingDegrees = 200,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s1
+            });
+            swings.Add(new OvalSwing
+            {
+                Duration = 20,
+                XSwingRadius = 80,
+                YSwingRadius = 48,
+                SwingDegrees = 200,
+                Easing = EasingFunction.InOutExpo,
+                Sound = s2
+            });
+            swings.Add(new OvalSwing
+            {
+                Duration = 65,
+                XSwingRadius = 90,
+                YSwingRadius = 40,
+                SwingDegrees = 720 + 200,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = swingSound3,
+                HitCount = 2,
+            });
+        }
+        public static void AddSwordSwingStyleV2(ISwingProjectile swings)
+        {
+            SoundStyle swingSound1 = AssetRegistry.Sounds.Melee.NormalSwordSlash1;
+            swingSound1.PitchVariance = 0.25f;
+            swingSound1.Volume = 0.25f;
+
+            SoundStyle swingSound2 = AssetRegistry.Sounds.Melee.NormalSwordSlash2;
+            swingSound2.PitchVariance = 0.25f;
+
+            SoundStyle swingSound3 = AssetRegistry.Sounds.Melee.SwordSpin1;
+            swingSound3.PitchVariance = 0.5f;
+            swingSound3.Volume = 0.5f;
+
+
+            SoundStyle swingSoundAlt1 = AssetRegistry.Sounds.Melee.SwordSwing2;
+            swingSoundAlt1.PitchVariance = 0.25f;
+
+            SoundStyle swingSoundAlt2 = AssetRegistry.Sounds.Melee.SwordSwing3;
+            swingSoundAlt2.PitchVariance = 0.25f;
+
+
+            int style = 0;
+            SoundStyle s1 = style == 0 ? swingSound1 : swingSoundAlt1;
+            SoundStyle s2 = style == 0 ? swingSound2 : swingSoundAlt2;
+            float swingRadius = 85;
+            swings.Add(new OvalSwing
+            {
+                Duration = 32,
+                XSwingRadius = swingRadius,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s1,
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 32,
+                XSwingRadius = swingRadius,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s2
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 26,
+                XSwingRadius = swingRadius * 0.9f,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s1
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 26,
+                XSwingRadius = swingRadius * 0.9f,
+                YSwingRadius = 48,
+                SwingDegrees = 270,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s2
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 21,
+                XSwingRadius = swingRadius * 0.9f,
+                YSwingRadius = 48,
+                SwingDegrees = 235,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s1
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 21,
+                XSwingRadius = swingRadius * 0.9f,
+                YSwingRadius = 48,
+                SwingDegrees = 235,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s2
+            });
+
+            swings.Add(new OvalSwing
+            {
+                Duration = 18,
+                XSwingRadius = swingRadius * 0.9f,
+                YSwingRadius = 48,
+                SwingDegrees = 200,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s1
+            });
+            swings.Add(new OvalSwing
+            {
+                Duration = 18,
+                XSwingRadius = swingRadius * 0.9f,
+                YSwingRadius = 48,
+                SwingDegrees = 200,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = s2
+            });
+            swings.Add(new OvalSwing
+            {
+                Duration = 65,
+                XSwingRadius = 90,
+                YSwingRadius = 40,
+                SwingDegrees = 720 + 200,
+                Easing = EasingFunction.SwordSwingAnticipation,
+                Sound = swingSound3,
+                HitCount = 2,
+            });
+        }
 
         public static void AddSwordSwingStyleVixyl(ISwingProjectile swings)
         {

@@ -22,7 +22,7 @@ public class Test : ModSystem
 
     private void DrawLight(GraphicsDevice graphicsDevice)
     {
-        var waterlightPass = AssetReferences.Effects.Generic.WaterLight.CreatePixelPass();
+        var waterlightPass = AssetReferences.Assets.Effects.Generic.WaterLight.CreatePixelPass();
         waterlightPass.Parameters.transformMatrix = TrailDrawer.UnscaledWorldViewPoint;
         waterlightPass.Apply();
         graphicsDevice.RasterizerState = RasterizerState.CullNone;

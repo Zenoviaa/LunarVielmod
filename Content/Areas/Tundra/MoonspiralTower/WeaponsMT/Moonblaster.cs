@@ -1,13 +1,11 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
+using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
+using Stellamod.Core.Bases;
 using Stellamod.Core.GunSystem;
 using Stellamod.Core.Particles;
-using Stellamod.Core.ShockCircleSystem;
-using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
-using Stellamod.Core;
-using Stellamod.Core.Bases;
-using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Visual.Particles;
 using Terraria;
 using Terraria.Audio;
@@ -43,7 +41,7 @@ public class VerliaMiniMoonFriendlyBoom : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             for (int i = 0; i < 12; i++)
             {
@@ -161,37 +159,37 @@ public class VerliaMiniMoonFriendly : ModProjectile
         }
 
         var closest = NPCHelper.FindClosestNPC(Projectile.position, 1024);
-        if(closest != null)
+        if (closest != null)
         {
             Projectile.velocity = Vector2.Lerp(Projectile.velocity, ProjectileHelper.SimpleHomingVelocity(Projectile, closest.Center, 2), 0.2f);
         }
 
-        if(Timer == 1 && this.OwnedByLocalClient())
+        if (Timer == 1 && this.OwnedByLocalClient())
         {
             _rotationDirection = Main.rand.NextBool(2) ? -1 : 1;
-           
+
             Projectile.netUpdate = true;
         }
         Projectile.velocity *= 1.003f;
-        if(Timer < 36)
+        if (Timer < 36)
         {
             Projectile.velocity = Projectile.velocity.RotatedBy(_rotationDirection * 0.15f);
         }
-        if(this.OwnedByLocalClient() && Timer == 40)
+        if (this.OwnedByLocalClient() && Timer == 40)
         {
             TargetX = Main.MouseWorld.X;
             TargetY = Main.MouseWorld.Y;
             Projectile.netUpdate = true;
         }
 
-        if(Timer >= 40)
+        if (Timer >= 40)
         {
             Vector2 target = new Vector2(TargetX, TargetY);
             Vector2 targetVelocity = (target - Projectile.Center).SafeNormalize(Vector2.Zero);
             targetVelocity *= 12;
             Projectile.velocity = Vector2.Lerp(Projectile.velocity, targetVelocity, 0.2f);
             var dqSquared = Vector2.DistanceSquared(Projectile.Center, target);
-            if(dqSquared < 32 * 32)
+            if (dqSquared < 32 * 32)
             {
                 Projectile.Kill();
             }
@@ -218,7 +216,7 @@ public class VerliaMiniMoonFriendly : ModProjectile
                 sp.gravity = 0;
             }
 
-        
+
         }
     }
 

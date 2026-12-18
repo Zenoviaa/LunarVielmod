@@ -22,6 +22,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlower : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlower_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -54,6 +55,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerBlueBush : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerBlueBush_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -86,6 +88,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerDarkPurple : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerDarkPurple_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -119,6 +122,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerGrass : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerGrass_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -151,6 +155,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerGrassSmall : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerGrassSmall_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -184,6 +189,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerPurpleBush : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerPurpleBush_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -216,6 +222,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerPurpleLeaf : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerPurpleLeaf_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -247,6 +254,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerRedBush : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerRedBush_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -280,6 +288,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerVine : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerVine_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -312,6 +321,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerWhite : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerWhite_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -344,6 +354,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerWhiteBud : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerWhiteBud_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -376,6 +387,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
     }
     public class SpringFlowerWhiteBudSmall : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.SpringFlowerWhiteBudSmall_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

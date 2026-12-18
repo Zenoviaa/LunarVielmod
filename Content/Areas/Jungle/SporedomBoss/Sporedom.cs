@@ -1,8 +1,5 @@
-﻿using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Stellamod.Core.Particles;
-using Stellamod.Content.Areas.Jungle.SporedomBoss.Gores;
+﻿using Stellamod.Content.Areas.Jungle.SporedomBoss.Gores;
 using Stellamod.Content.Areas.Jungle.SporedomBoss.Projectiles;
-using Stellamod.Core;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
@@ -214,7 +211,7 @@ public class Sporedom : ScarletBoss,
         {
             var pos = spitPos + new Vector2(0, -12);
             var sp = FaintSmokeParticle.Spawn(pos, Main.rand.NextVector2Circular(10, 10));
-            sp.Velocity = (NPC.Center -pos).SafeNormalize(Vector2.Zero) * 5;
+            sp.Velocity = (NPC.Center - pos).SafeNormalize(Vector2.Zero) * 5;
             sp.behindLayer = true;
             sp.fadeToColor = Color.Black;
             sp.color = PollenDarkColor;
@@ -246,7 +243,7 @@ public class Sporedom : ScarletBoss,
         {
             case 0:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         NPC.TargetClosest();
                         _attackSide = NPC.XDirectionToTarget;
@@ -258,7 +255,7 @@ public class Sporedom : ScarletBoss,
                     ChargeParticles();
                     _squishScale = Vector2.Lerp(Vector2.One, new Vector2(0.9f, 2f), EasingFunction.InOutSine(Timer / BigShotChargeTime));
                     _outliner.warning = true;
-                    if(Timer >= BigShotChargeTime)
+                    if (Timer >= BigShotChargeTime)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -268,7 +265,7 @@ public class Sporedom : ScarletBoss,
             case 1:
                 {
                     _outliner.attacking = true;
-                    if(Timer == 4)
+                    if (Timer == 4)
                     {
                         SpitEffect();
                     }
@@ -292,7 +289,7 @@ public class Sporedom : ScarletBoss,
                     }
 
                     this.AseAnimator.PlayAnimation(ANIM_SHOOT, AnimationParams.NoLooping);
-                    if(Timer >= BigShotShootTime)
+                    if (Timer >= BigShotShootTime)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -301,7 +298,7 @@ public class Sporedom : ScarletBoss,
                 break;
             case 2:
                 {
-                    if(Timer >= 30)
+                    if (Timer >= 30)
                     {
                         SwitchState(AIState.Idle);
                     }
@@ -492,7 +489,7 @@ public class Sporedom : ScarletBoss,
         }
         var fx = FXUtil.GlowCircleBoom(spitPos, Color.Gold, Color.DarkGoldenrod, Color.DarkOrange, duration: 30, baseSize: 0.2f);
         fx.Scale *= 0.66f;
-        for(var i = 0; i < 6; i++)
+        for (var i = 0; i < 6; i++)
         {
             var up = -Vector2.UnitY * 12;
             up = up.RotatedByRandom(0.6f);
@@ -679,7 +676,7 @@ public class Sporedom : ScarletBoss,
     private bool IsThereASprout()
     {
         var type = ModContent.ProjectileType<CorePellet>();
-        foreach(var proj in Main.ActiveProjectiles)
+        foreach (var proj in Main.ActiveProjectiles)
         {
             if (proj.type == type && proj.ai[0] == NPC.whoAmI)
                 return true;
@@ -786,7 +783,7 @@ public class Sporedom : ScarletBoss,
                         }
                         else
                         {
-                    
+
                         }
                     }
                 }
@@ -829,7 +826,7 @@ public class Sporedom : ScarletBoss,
         {
             SwitchState(AIState.Death);
         }
-        if(State == AIState.Spawn)
+        if (State == AIState.Spawn)
         {
             SwitchState(AIState.Awaken);
         }

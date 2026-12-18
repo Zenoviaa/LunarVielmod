@@ -33,11 +33,9 @@ namespace Stellamod.Content.Areas.PunkerTown
                 {
                     pool.TryAdd(npc, 1f / vanillaNpcs.Count);
                 }
-
-          
-
             }
         }
+
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
             base.EditSpawnRate(player, ref spawnRate, ref maxSpawns);
@@ -54,11 +52,11 @@ namespace Stellamod.Content.Areas.PunkerTown
                 //Normal music
                 if (Main.raining)
                 {
-                    return MusicLoader.GetMusicSlot(Mod, "Assets/Music/Acidic_Terors");
+                    return AssetReferences.Assets.Music.Acidic_Terors.Slot;//MusicLoader.GetMusicSlot(Mod, "Assets/Music/Acidic_Terors");
                 }
                 else if (!Main.dayTime)
                 {
-                    return MusicLoader.GetMusicSlot(Mod, "Assets/Music/Sporulent");
+                    return AssetReferences.Assets.Music.Sporulent.Slot;//MusicLoader.GetMusicSlot(Mod, "Assets/Music/Sporulent");
                 }
                 else
                 {
@@ -76,7 +74,7 @@ namespace Stellamod.Content.Areas.PunkerTown
         public override ModSurfaceBackgroundStyle SurfaceBackgroundStyle => ModContent.GetInstance<RainForestBackgroundStyle>();
 
         public override bool IsBiomeActive(Player player) => (player.ZoneOverworldHeight || player.ZoneDirtLayerHeight) && BiomeTileCounts.InMarsh;
-        public override void OnEnter(Player player) => player.GetModPlayer<BiomePlayer>().ZoneMarsh = true;
-        public override void OnLeave(Player player) => player.GetModPlayer<BiomePlayer>().ZoneMarsh = false;
+        public override void OnEnter(Player player) => player.ZoneMarsh = true;
+        public override void OnLeave(Player player) => player.ZoneMarsh = false;
     }
 }

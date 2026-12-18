@@ -33,7 +33,7 @@ public class FableSky : CustomSky
         if (maxDepth >= 3.40282347E+38f && minDepth < 3.40282347E+38f)
         {
             //Draw Sky visual here
-            var pass = AssetReferences.Effects.Fable.FableSky.CreatePixelPass();
+            var pass = AssetReferences.Assets.Effects.Fable.FableSky.CreatePixelPass();
 
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.noiseSampler = new()

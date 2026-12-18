@@ -24,6 +24,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class StoneUnder : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.StoneUnder_S.KEY;
         public override void SetStaticDefaults()
         {
 
@@ -52,6 +53,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class StoneObelisk : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.StoneObelisk_S.KEY;
         public override void SetStaticDefaults()
         {
 
@@ -79,6 +81,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class StoneTomb : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.StoneTomb_S.KEY;
         public override void SetStaticDefaults()
         {
 
@@ -106,6 +109,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class BrokenCarraige : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.BrokenCarraige_S.KEY;
         public override void SetStaticDefaults()
         {
 

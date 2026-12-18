@@ -4,6 +4,7 @@ using Stellamod.Helpers;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
 
@@ -57,6 +58,8 @@ namespace Stellamod.Content.Areas.Collosseum.NPCsCL
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             if (!Main.dayTime)
+                return 0f;
+            if (spawnInfo.SpawnTileType != TileID.Sand)
                 return 0f;
             float spawnChance = SpawnCondition.Overworld.Chance * (spawnInfo.Player.ZoneDesert ? 3 : 0f);
             return spawnChance;

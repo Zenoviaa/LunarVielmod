@@ -1,9 +1,9 @@
 ﻿using ReLogic.Utilities;
-using Stellamod.Core.DungeonGeneration;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
+using Stellamod.Content.Areas.ThunderForest;
 using Stellamod.Content.Areas.Tundra.Abyss.TilesAB;
-using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.CommonMaterials;
+using Stellamod.Core.DungeonGeneration;
 using Stellamod.Core.ZTileSystem;
 using Stellamod.TilesNew.RainforestTiles;
 using System;
@@ -180,7 +180,7 @@ public partial class VeilGen
     {
         //Walker algorithm looks spiky
         //I want it to look blobby hmm
-        VeilGen.Walker(x, y, WorldGen.genRand.Next(50, 90), tileType, maxDist: 3);
+        VeilGen.Walker(x, y, WorldGen.genRand.Next(66, 110), tileType, maxDist: 2);
     }
 
     public static void Walker(int x, int y, int steps, int tileType, int maxDist)
@@ -852,7 +852,7 @@ public partial class VeilGen
             int height = heights[heightIndex];
 
             int randY = startTile.Y - height + 10 + genRand.Next(0, 100);
-            randY = (int)MathHelper.Clamp(randY, startTile.Y - height, startTile.Y);
+            randY = MathHelper.Clamp(randY, startTile.Y - height, startTile.Y);
 
             int radius = genRand.Next(8, 20);
             Point point = new Point(randX, randY);
@@ -1023,6 +1023,51 @@ public partial class VeilGen
             }
         }
     }
+
+    public static void PlaceTrees2x2<TreeTrunk, TreeTop>(int treex, int treey, int height)
+       where TreeTrunk : ModTile
+       where TreeTop : ModTile
+    {
+
+        if (treey - height < 1)
+            return;
+
+        int size = 2;
+
+        for (int x = -1; x < size; x++)
+        {
+            for (int y = 0; y < (height + 2); y++)
+            {
+                WorldGen.KillTile(treex + x, treey - y);
+            }
+        }
+
+        WorldGen.PlaceTile(treex, treey, ModContent.TileType<TreeTrunk>(), true, true);
+        for (int x = 0; x < size; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                if (y == height - 1 && x == 1)
+                {
+                    WorldGen.PlaceTile(treex + x, treey - (y), ModContent.TileType<TreeTop>(), true, true);
+
+                }
+                else
+                {
+                    WorldGen.PlaceTile(treex + x, treey - (y), ModContent.TileType<TreeTrunk>(), true, true);
+                }
+            }
+        }
+
+        for (int x = -1; x < size; x++)
+        {
+            for (int y = 0; y < (height + 2); y++)
+            {
+                WorldGen.TileFrame(treex + x, treey + y);
+            }
+        }
+    }
+
     public static void PlaceBigTrees<TreeTrunk, TreeTop>(int treex, int treey, int height)
         where TreeTrunk : ModTile
         where TreeTop : ModTile
@@ -1064,6 +1109,35 @@ public partial class VeilGen
             }
         }
     }
+    public static void Place3x3<TreeTrunk>(int treex, int treey)
+        where TreeTrunk : ModTile
+    {
+
+        for (int x = -1; x <= 1; x++)
+        {
+            for (int y = 0; y <= 2; y++)
+            {
+                WorldGen.KillTile(treex + x, treey - y);
+            }
+        }
+
+        for (int x = -1; x <= 1; x++)
+        {
+            for (int y = 0; y <= 2; y++)
+            {
+                WorldGen.PlaceTile(treex + x, treey - y, ModContent.TileType<TreeTrunk>(), true, true);
+            }
+        }
+
+        for (int x = -1; x <= 1; x++)
+        {
+            for (int y = 0; y <= 2; y++)
+            {
+                WorldGen.TileFrame(treex + x, treey - y);
+            }
+        }
+    }
+
     public static void PlaceTrees<TreeTrunk, TreeTop>(int treex, int treey, int height)
         where TreeTrunk : ModTile
         where TreeTop : ModTile

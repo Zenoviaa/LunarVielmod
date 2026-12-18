@@ -111,7 +111,7 @@ public class LightningCrackedGround : ParticleUpdater<LightningCrackedGround.Dat
         }
 
 
-        var maskPass = AssetReferences.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
+        var maskPass = AssetReferences.Assets.Effects.CrystalShaders.MaskCombine.CreatePixelPass();
         maskPass.Parameters.mixTexture = crackMask;
         maskPass.Apply();
         using (new SpritebatchContext(spriteBatch, oldParameters with { effect = maskPass.Shader }))

@@ -14,6 +14,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Animations;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
@@ -54,7 +55,7 @@ public class LineRig
 public partial class Niivi : ScarletBoss,
     IDrawToRenderTarget
 {
-
+    float _prisBeamChargeRatio;
     float _crystalCharge;
     bool _useFK;
     float _pattern;
@@ -64,6 +65,8 @@ public partial class Niivi : ScarletBoss,
     bool _isArmorAura;
     bool _isBLACK;
     bool _isPrismatic;
+    float _eyeFlashScale;
+    float _eyeFlashAlpha;
     float _invisAlpha;
     float _prismaticAlpha;
     float _afAlpha;
@@ -286,7 +289,7 @@ public partial class Niivi : ScarletBoss,
             {
                 field = new();
                 field.AddPattern(AIState.FrostBreath, 1f);
-                field.AddPattern(AIState.StarBomb, 1f);
+                field.AddPattern(AIState.AsrielLightning, 1f);
                 field.AddPattern(AIState.BlastBreath, 1f);
               //  field.AddPattern(AIState.PingPong, 1f);
             }
@@ -304,6 +307,7 @@ public partial class Niivi : ScarletBoss,
             //    field.AddPattern(AIState.SUPERPRISMATICRAY, 1f);
             //    field.AddPattern(AIState.VoidSlash, 1f);
                 field.AddPattern(AIState.PrismBomb, 1f);
+                field.AddPattern(AIState.SUPERPRISMATICRAY, 1f);
             }
             return field;
         }
@@ -390,7 +394,7 @@ public partial class Niivi : ScarletBoss,
         NPC.HitSound = SoundID.DD2_WitherBeastCrystalImpact;
         if (!Main.dedServ)
         {
-            Music = MusicLoader.GetMusicSlot(Mod, "Assets/Music/Niivi");
+            Music = AssetReferences.Assets.Music.DanceNiivi.Slot;
         }
     }
 
@@ -413,7 +417,8 @@ public partial class Niivi : ScarletBoss,
             inSpace = true,
             hoveringPlatform = true,
             hoverPlatformY = _arenaY,
-            noRender = true
+            noRender = true,
+            allowBiomes = true
         });
 
         if(_teleportPosition != Vector2.Zero)
@@ -437,6 +442,8 @@ public partial class Niivi : ScarletBoss,
         _invisAlpha = MathHelper.Lerp(_invisAlpha, 1f, 0.03f);
         _crystalRotationRadians += 0.015f;
         _crystalCharge = MathHelper.Lerp(_crystalCharge, 0f, 0.03f);
+        _eyeFlashAlpha *= 0.96f;
+        _prisBeamChargeRatio = 0;
         switch (State)
         {
             case AIState.AsrielLightning:
@@ -466,6 +473,9 @@ public partial class Niivi : ScarletBoss,
             case AIState.PingPong:
                 AI_PingPong();
                 break;
+            case AIState.SUPERPRISMATICRAY:
+                AI_SuperPrismaticRay();
+                break;
         }
         RotateCrystals(NPC.Center, 100);
         _afAlpha = MathHelper.Lerp(_afAlpha, _isAfterImaging ? 1f : 0f, 0.1f);
@@ -488,7 +498,7 @@ public partial class Niivi : ScarletBoss,
             _pattern++;
         }
 
-        SwitchState(AIState.PrismBomb);
+       // SwitchState(AIState.SUPERPRISMATICRAY);
     }
 
     void ResetSegments()
@@ -560,7 +570,7 @@ public partial class Niivi : ScarletBoss,
             ref var wantedAngle = ref WantedAngles[i];
             if(NPC.direction == -1 && _useFK)
                 wantedAngle = MathHelper.Pi  - wantedAngle;
-            currentAngle = Utils.AngleLerp(currentAngle, wantedAngle, 0.1f);
+            currentAngle = Utils.AngleLerp(currentAngle, wantedAngle, 0.04f);
         }
 
         Vector2 current = NPC.Center;

@@ -51,7 +51,6 @@ public class SwingalingSlash : BaseSwingProjectileV2
         SwingV2Helper.AddSwordSwingStyle(this);
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
         outlineColor = Color.White;
         useAfterImage = true;

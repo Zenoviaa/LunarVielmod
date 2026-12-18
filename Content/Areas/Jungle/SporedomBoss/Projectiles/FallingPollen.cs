@@ -1,5 +1,4 @@
 ﻿using Stellamod.Core.Particles;
-using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;
@@ -22,7 +21,7 @@ public class FallingPollen : ModProjectile
         base.OnSpawn(source);
         RandScale = Main.rand.NextFloat(0.6f, 1f);
     }
-    
+
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -54,7 +53,7 @@ public class FallingPollen : ModProjectile
             p.Scale *= 0.125f;
             p.color = Color.Orange * 0.4f;
         }
-        if(Main.rand.NextBool(8))
+        if (Main.rand.NextBool(8))
         {
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -83,7 +82,7 @@ public class FallingPollen : ModProjectile
             Projectile.velocity *= 0.96f;
         Projectile.velocity.X += MathF.Sin(Timer * 0.03f) * 0.1f;
         var target = PlayerHelper.FindClosestPlayer(Projectile.position, 1024);
-        if(target != null)
+        if (target != null)
         {
             var xDir = target.Center.X < Projectile.Center.X ? -1 : 1;
             Projectile.velocity.X = MathHelper.Lerp(Projectile.velocity.X, xDir * 4, 0.02f);

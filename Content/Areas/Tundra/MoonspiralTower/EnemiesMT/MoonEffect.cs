@@ -40,7 +40,7 @@ public class MoonEffect : AScreenEffect
         }
 
 
-        var pass = AssetReferences.Effects.Generic.MoonAuraMask.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.MoonAuraMask.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.maskSampler = new()
         {

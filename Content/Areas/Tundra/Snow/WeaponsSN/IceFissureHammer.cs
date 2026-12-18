@@ -684,7 +684,7 @@ public class IceFissureHammerSlash : ModProjectile
     {
         var trail = CoolSwingHandler.TrailCacheBuffer;
         SwingHandler.CalculateTrailingPoints(Projectile, ref trail);
-        var pass = AssetReferences.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.insideColor = Color.DarkBlue.ToVector3();
         pass.Parameters.bloomColor = Color.White.ToVector3();
@@ -711,6 +711,8 @@ public class IceFissureHammerSlash : ModProjectile
             var oldCenter = pos + Projectile.Size * 0.5f;
             var drawer = Projectile.CoolSwingDrawer;
             drawer.rotation = Projectile.oldRot[i];
+            if (Projectile.spriteDirection == 1)
+                drawer.rotation -= MathHelper.PiOver2;
             drawer.worldPosition = oldCenter;
             drawer.color = Color.Lerp(Color.White, Color.Transparent, i / (float)Projectile.oldPos.Length) * 0.05f;
             drawer.color.A = 0;

@@ -48,7 +48,6 @@ namespace Stellamod.Items.Weapons.Melee.Swords
             base.DefineCombo();
             SwingV2Helper.AddSwordSwingStyle(this);
             var swingTrailer = TrailPresets.Auroran;
-            swingTrailer.invert = ComboIndex % 2 != 0;
             Trailer = swingTrailer;
 
             useBloom = true;
@@ -168,7 +167,7 @@ namespace Stellamod.Items.Weapons.Melee.Swords
             base.DefineCombo();
             useAfterImage = true;
             var swingTrailer = TrailPresets.Auroran;
-            swingTrailer.invert = ComboIndex % 2 != 0;
+
             Trailer = swingTrailer;
 
             bloomScale = 0.08f;

@@ -47,12 +47,12 @@ public struct SlashTrailBuilder
 
     private float GetTrailWidthDefault(float completionRatio)
     {
-        return MathHelper.SmoothStep(10, 0, completionRatio);
+        return MathHelper.SmoothStep(0, 10, completionRatio);
     }
 
     private Color GetTrailColorDefault(float completionRatio)
     {
-        return Color.Lerp(Color.Transparent, Color.White, EasingFunction.OutCirc(completionRatio));
+        return Color.Lerp(Color.Transparent, Color.White * 0.5f, EasingFunction.OutCirc(completionRatio));
     }
     //public static implicit operator ITrailer(SlashTrailBuilder builder) => builder.Instantiate();
     public static implicit operator SlashTrailer(SlashTrailBuilder builder) => builder.Instantiate();

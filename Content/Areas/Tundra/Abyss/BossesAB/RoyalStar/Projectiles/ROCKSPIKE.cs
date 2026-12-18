@@ -1,7 +1,5 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Gores;
+﻿using Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Gores;
 using Stellamod.Content.Buffs;
-using Stellamod.Core;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
@@ -55,7 +53,7 @@ public class ROCKSPIKE : ModNPC,
         NPC.damage = 35;
         NPC.defense = 9999;
         NPC.HitSound = SoundID.DD2_WitherBeastCrystalImpact with { Volume = 0.5f, PitchVariance = 0.5f };
-      //  NPC.DeathSound = AssetReferences.Assets.Sounds.RockBreak.Asset with { PitchVariance = 0.6f };
+        //  NPC.DeathSound = AssetReferences.Assets.Sounds.RockBreak.Asset with { PitchVariance = 0.6f };
         NPC.dontCountMe = true;
         NPC.dontTakeDamageFromHostiles = true;
         NPC.knockBackResist = 0;
@@ -64,7 +62,7 @@ public class ROCKSPIKE : ModNPC,
     public override void AI()
     {
         base.AI();
-        foreach(var player in Main.ActivePlayers)
+        foreach (var player in Main.ActivePlayers)
         {
             if (player.HasBuff<Stunlocked>())
             {
@@ -72,12 +70,12 @@ public class ROCKSPIKE : ModNPC,
                 NPC.Kill();
                 return;
             }
-      
+
         }
 
 
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             var rockSpikeAsound = AssetReferences.Assets.Sounds.STARR.RockSmash.Asset with { PitchVariance = 1f, Volume = 0.5f };
             SoundEngine.PlaySound(rockSpikeAsound, NPC.position);
@@ -87,7 +85,7 @@ public class ROCKSPIKE : ModNPC,
             {
                 FXUtil.MakeSoilParticle(NPC.Bottom + Main.rand.NextVector2Circular(32, 32), -Vector2.UnitY.RotatedByRandom(0.3f) * Main.rand.NextFloat(0.6f, 1f) * 15);
             }
-            for(int i = 0; i < 5; i++)
+            for (int i = 0; i < 5; i++)
             {
                 MakeRockGore(NPC.Bottom + Main.rand.NextVector2Circular(32, 32), -Vector2.UnitY.RotatedByRandom(0.6f) * Main.rand.NextFloat(10f, 15f));
             }
@@ -187,7 +185,7 @@ public class ROCKSPIKE : ModNPC,
     public override void HitEffect(NPC.HitInfo hit)
     {
         base.HitEffect(hit);
-        if(NPC.life <= 0 && Main.netMode != NetmodeID.Server)
+        if (NPC.life <= 0 && Main.netMode != NetmodeID.Server)
         {
             DeathEffect();
         }
@@ -207,6 +205,6 @@ public class ROCKSPIKE : ModNPC,
 
     public void DrawToRenderTargets()
     {
-        OutlineRenderer.Queue(DrawWhite); 
+        OutlineRenderer.Queue(DrawWhite);
     }
 }

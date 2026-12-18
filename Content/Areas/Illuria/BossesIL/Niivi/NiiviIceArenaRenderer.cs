@@ -43,7 +43,7 @@ public class NiiviIceArenaRenderer : ModSystem
         using (RT.Clear(rt, Color.Transparent))
         {
 
-            var pass = AssetReferences.Effects.Niivi.IceArena.CreatePixelPass();
+            var pass = AssetReferences.Assets.Effects.Niivi.IceArena.CreatePixelPass();
             pass.Parameters.time = Main.GlobalTimeWrappedHourly;
             pass.Parameters.spriteSize = AssetReferences.Assets.Textures.Illuria.NPCs.NiiviIceSpike.Asset.Size();
             pass.Parameters.noiseTexelSize = AssetReferences.Assets.NoiseTextures.CrystalTrail.Asset.Value.GetTexelSize();

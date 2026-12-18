@@ -1,8 +1,6 @@
-﻿using Stellamod.Core.Particles;
-using Stellamod.Core.ShockCircleSystem;
-using Stellamod.Core;
-using Stellamod.Core.Bases;
+﻿using Stellamod.Core.Bases;
 using Stellamod.Core.Particles;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Visual.Particles;
 using System;
@@ -90,7 +88,7 @@ public class VolcantStaminaSlash : BaseSwingProjectileV2
             _frame %= 4;
         }
 
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _hitDir = MathF.Sign(Projectile.velocity.X);
             SwingDirection = _hitDir;
@@ -104,11 +102,11 @@ public class VolcantStaminaSlash : BaseSwingProjectileV2
         var t = Projectile.Bottom.ToTileCoordinates();
 
         Tile tiile = Main.tile[t];
-        if(WorldGen.SolidTile(tiile) || WorldGen.SolidTile(Main.tile[Projectile.Top.ToTileCoordinates()]))
+        if (WorldGen.SolidTile(tiile) || WorldGen.SolidTile(Main.tile[Projectile.Top.ToTileCoordinates()]))
         {
             _grounded = true;
         }
-        if(_grounded && Interpolant >= 0.6f && !_balls )
+        if (_grounded && Interpolant >= 0.6f && !_balls)
         {
             _balls = true;
             if (this.OwnedByLocalClient())
@@ -123,7 +121,7 @@ public class VolcantStaminaSlash : BaseSwingProjectileV2
                 eruptor.velocity = -Vector2.UnitY.RotatedBy(_hitDir * 0.6f);
                 eruptor.New();
             }
-            
+
         }
 
 
@@ -200,7 +198,7 @@ public class VolcantStaminaSlash : BaseSwingProjectileV2
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         base.OnHitNPC(target, hit, damageDone);
-     
+
 
         target.AddBuff(BuffID.OnFire, 120);
     }
@@ -243,7 +241,7 @@ public class VolcantMeteor : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             SoundStyle hitSound = AssetRegistry.Sounds.Melee.Vinger2;
             hitSound.PitchVariance = 0.2f;
@@ -272,7 +270,7 @@ public class VolcantMeteor : ModProjectile
     public override void OnKill(int timeLeft)
     {
         base.OnKill(timeLeft);
-        for(var i = 0; i < 24; i++)
+        for (var i = 0; i < 24; i++)
         {
             var pos = Projectile.Center + Main.rand.NextVector2Circular(24, 24);
             var vel = Main.rand.NextVector2Circular(16, 16);
@@ -329,13 +327,13 @@ public class VolcantEruption : ModProjectile
             var baseDir = Projectile.velocity.SafeNormalize(Vector2.Zero);
             var flameSound = AssetReferences.Assets.Sounds.Fire.FireballShoot.Asset with { PitchVariance = 1f, MaxInstances = 10 };
             SoundEngine.PlaySound(flameSound, Projectile.Bottom);
-            for(var i = 0; i < 2; i++)
+            for (var i = 0; i < 2; i++)
             {
                 FXUtil.MakeSoilParticle(Projectile.Bottom + Main.rand.NextVector2Circular(32, 32), baseDir * Main.rand.NextFloat(5, 15f));
             }
             if (this.OwnedByLocalClient())
             {
-                for(var i =0; i < 8; i++)
+                for (var i = 0; i < 8; i++)
                 {
                     var meteorFirer = ProjFirer.From<VolcantMeteor>(Projectile);
                     meteorFirer.velocity = baseDir * 15 * Main.rand.NextFloat(0.6f, 1.4f);
@@ -344,9 +342,9 @@ public class VolcantEruption : ModProjectile
                     meteorFirer.position += Main.rand.NextVector2Circular(48, 48);
                     meteorFirer.New();
                 }
-  
+
             }
-     
+
 
             for (float f = 0; f < 4; f++)
             {
@@ -538,14 +536,14 @@ public class VolcantThrow : ModProjectile
 
     void AI_Rev()
     {
-        if(Timer == 1)
+        if (Timer == 1)
         {
             var rev = AssetReferences.Assets.Sounds.Melee.ChainSawSwing.Asset with { PitchVariance = 0.6f, Volume = 1f };
             SoundEngine.PlaySound(rev, Projectile.position);
         }
 
         Projectile.extraUpdates = 0;
-        if(Projectile.velocity.Length() > 0.3f)
+        if (Projectile.velocity.Length() > 0.3f)
             Projectile.velocity *= 0.7f;
         if (Main.rand.NextBool(8))
             _wiggle = Main.rand.NextFloat(-0.1f, 0.1f);
@@ -556,13 +554,13 @@ public class VolcantThrow : ModProjectile
     }
     void AI_Back()
     {
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _startPos = Projectile.Center;
             var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.Yellow, Color.Orange, Color.Red);
             fx.Scale *= 1.8f;
             ShockCircles.CreateQuickWhiteFlash(Projectile.Center);
-            for(var i = 0; i < 16; i++)
+            for (var i = 0; i < 16; i++)
             {
                 var pos = Projectile.Center;
                 var vel = Main.rand.NextVector2Circular(15, 15);
@@ -577,7 +575,7 @@ public class VolcantThrow : ModProjectile
 
         var time = 54;
         var ratio = Timer / time;
-        
+
         var outV = Vector2.Lerp(_startPos, Owner.Center, ratio);
         var arcHeight = 212;
         var yUp = MathHelper.Lerp(0, -arcHeight, EasingFunction.OutExpo(ratio));
@@ -587,7 +585,7 @@ public class VolcantThrow : ModProjectile
         Projectile.Center = combinedPos;
         Projectile.velocity *= 0;
         Projectile.rotation += 0.125f;
-        
+
         if (Timer >= time)
         {
             PixelPrimitiveCircleFactory.CreateGenericBoom(Projectile.Center, Color.Yellow, Color.OrangeRed, 18, 64);
@@ -613,7 +611,7 @@ public class VolcantThrow : ModProjectile
             fx.VectorScale.Y *= 0.4f;
         }
         Projectile.velocity = Projectile.velocity.RotatedByRandom(0.03f);
-  
+
         for (var i = 0; i < 4; i++)
         {
             var pos = target.Center + Main.rand.NextVector2Circular(32, 32);

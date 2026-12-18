@@ -115,7 +115,7 @@ public class STARNADO : ModProjectile,
     private void DrawPixelatedTornado(SpriteBatch sb, Vector2 sp)
     {
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelated, DrawLayer.OverNPCsAdditive);
-        var pass = AssetReferences.Effects.Generic.MysteriousWind.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Generic.MysteriousWind.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly * 0.09f;
         pass.Parameters.resolution = new Vector2(Main.screenWidth, Main.screenHeight);
         HlslSampler noiseSampler = new();

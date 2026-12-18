@@ -28,7 +28,6 @@ namespace Stellamod.Projectiles.Magic
     public class AlcadBombProj : ModProjectile
     {
         private float _drawScale;
-        private float _scaleOutMult;
         private List<AlcadBombSuckDraw> _suckDraws = new List<AlcadBombSuckDraw>();
 
         private ref float Timer => ref Projectile.ai[0];
@@ -107,7 +106,6 @@ namespace Stellamod.Projectiles.Magic
                 float easedProgress = Easing.OutExpo(progress);
                 float scale = MathHelper.Lerp(0f, Main.rand.NextFloat(0.95f, 1f), easedProgress);
                 _drawScale = scale;
-                _scaleOutMult = 1f;
             }
 
             if (Die == 0)

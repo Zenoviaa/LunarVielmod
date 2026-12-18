@@ -71,6 +71,35 @@ public class CoolSwingHandler
             p.Kill();
         }
     }
+    public void ApplyTo(Projectile p, float rotationOffset, bool allowKill = true)
+    {
+        float targetRotation = p.velocity.ToRotation();
+        var movement = this[p];
+
+        movement.Offset = movement.Offset.RotatedBy(targetRotation);
+        if (Movements[(int)p.CoolSwingComboIndex].fixRot)
+        {
+            if (p.PlayerOwner.direction == -1)
+            {
+                movement.Offset = movement.Offset.RotatedBy(MathHelper.Pi);
+                movement.Offset *= new Vector2(-1, 1);
+            }
+        }
+
+
+
+        p.friendly = movement.CanHurt;
+        p.Center = p.PlayerOwner.Center + movement.Offset;
+        p.rotation = (p.Center - p.PlayerOwner.Center).ToRotation() + MathHelper.PiOver4 + rotationOffset;
+        if (movement.OverrideRotation.HasValue)
+        {
+            p.rotation = movement.OverrideRotation.Value + targetRotation + MathHelper.PiOver4 + rotationOffset;
+        }
+        if (movement.EasedInterpolant >= 1f && allowKill)
+        {
+            p.Kill();
+        }
+    }
 
     public int Count => Movements.Count;
     public float GetTime(Projectile comboIndex) => this[comboIndex.CoolSwingComboIndex].swingTime * (1f / comboIndex.PlayerOwner.GetTotalAttackSpeed(comboIndex.DamageType));

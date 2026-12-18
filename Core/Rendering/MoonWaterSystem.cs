@@ -14,6 +14,8 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
+using ReLogic.Content;
+using Terraria.Graphics;
 
 namespace Stellamod.Core.Rendering;
 
@@ -64,10 +66,10 @@ public class MoonWaterSystem : ModSystem
     private List<Rectangle> _gradientRects = new();
 
     private float _time;
-    private Effect _waterEffect;
+    Effect _waterEffect => AssetReferences.Assets.Effects.MoonWaters.Asset.Value;
     private Rectangle _drawLocation;
-    private Texture2D _perlinNoise;
-    private Texture2D _waterNoise1;
+    private Texture2D _perlinNoise => AssetReferences.Assets.NoiseTextures.PerlinNoise.Asset.Value;
+    private Texture2D _waterNoise1 => AssetReferences.Assets.NoiseTextures.WaterNoise1.Asset.Value;
     //This will give us a cool pixelation effect
     public int DownSamples => 2;
     public Vector2 Tiling => new Vector2(1.5f, 1.5f) * 0.75f;
@@ -123,7 +125,7 @@ public class MoonWaterSystem : ModSystem
         sb.Draw(particleTarget, Vector2.Zero, Color.White);
         sb.End();
 
-        var outliner = AssetReferences.Effects.Generic.OutlineOnly.CreatePixelPass();
+        var outliner = AssetReferences.Assets.Effects.Generic.OutlineOnly.CreatePixelPass();
         outliner.Parameters.texelSize = particleTarget.Target.GetTexelSize();
         outliner.Apply();
 
@@ -149,7 +151,7 @@ null, Main.Transform);
         sb.Draw(particleTarget, Vector2.Zero, Color.White);
         sb.End();
 
-        var outliner = AssetReferences.Effects.Generic.OutlineOnly.CreatePixelPass();
+        var outliner = AssetReferences.Assets.Effects.Generic.OutlineOnly.CreatePixelPass();
         outliner.Parameters.texelSize = particleTarget.Target.GetTexelSize();
         outliner.Apply();
 
@@ -207,7 +209,7 @@ outliner.Shader, Main.Transform);
 
         using (RT.Clear(reflectionHeightTarget, Color.Transparent))
         {
-            var pass = AssetReferences.Effects.MaskA.CreatePixelPass();
+            var pass = AssetReferences.Assets.Effects.MaskA.CreatePixelPass();
             pass.Parameters.maskTexture = Main.waterTarget;
             pass.Apply();
             sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, pass.Shader);
@@ -238,7 +240,7 @@ outliner.Shader, Main.Transform);
             {
                 //      Main.NewText("yuh");
 
-                var pass = AssetReferences.Effects.StarryShimmerCombine.CreateP0();
+                var pass = AssetReferences.Assets.Effects.StarryShimmerCombine.CreateP0();
                 pass.Parameters.NormalNoiseSampler = new HlslSampler2D()
                 {
                     Texture = coolAssWaterTarget,
@@ -370,7 +372,7 @@ outliner.Shader, Main.Transform);
         /*
         void DrawBlueWaterParticles()
         {
-            var pass = AssetReferences.Effects.MoonWaterParticles.CreateP0();
+            var pass = AssetReferences.Assets.Effects.MoonWaterParticles.CreateP0();
             Vector2 texelSize = waterParticleTarget.GetTexelSize();
             Vector2 screenoffset = Main.screenPosition * texelSize;
             screenoffset *= (1f / 1f);
@@ -413,7 +415,7 @@ outliner.Shader, Main.Transform);
             }
             using (RT.Clear(waterParticleTarget, Color.Transparent))
             {
-                var maskCombine = AssetReferences.Effects.MaskA.CreatePixelPass();
+                var maskCombine = AssetReferences.Assets.Effects.MaskA.CreatePixelPass();
                 maskCombine.Parameters.maskTexture = metaballs;
                 maskCombine.Apply();
                 sb.Begin(SpriteSortMode.Deferred,
@@ -430,7 +432,7 @@ outliner.Shader, Main.Transform);
         */
         void DrawLavaParticles()
         {
-            var pass = AssetReferences.Effects.SuperLavaParticles.CreateP0();
+            var pass = AssetReferences.Assets.Effects.SuperLavaParticles.CreateP0();
             Vector2 texelSize = waterParticleTarget.GetTexelSize();
             Vector2 screenoffset = Main.screenPosition * texelSize;
             screenoffset *= (1f / 1f);
@@ -475,7 +477,7 @@ outliner.Shader, Main.Transform);
             }
             using (RT.Clear(waterParticleTarget, Color.Transparent))
             {
-                var maskCombine = AssetReferences.Effects.LavaParticleMerge.CreateP0();
+                var maskCombine = AssetReferences.Assets.Effects.LavaParticleMerge.CreateP0();
                 maskCombine.Parameters.maskTexture = metaballs;
                 maskCombine.Parameters.width = backWaterTarget.Width / 2;
                 maskCombine.Parameters.height = backWaterTarget.Height / 2;
@@ -500,7 +502,6 @@ outliner.Shader, Main.Transform);
     public override void OnModLoad()
     {
         base.OnModLoad();
-        LoadAssets();
         //Get all of our available pixel water styles and sort them
         _pixelWater = new PixelWater();
         _pixelWaterStyles = ModContent.GetContent<PixelWaterStyle>().ToArray();
@@ -628,26 +629,7 @@ outliner.Shader, Main.Transform);
         graphicsDevice.SetRenderTarget(null);
     }
 
-    private void CopyScreenTargetToSwap()
-    {
-        SpriteBatch spriteBatch = Main.spriteBatch;
-        spriteBatch.GraphicsDevice.SetRenderTarget(Main.screenTargetSwap);
-        spriteBatch.GraphicsDevice.Clear(Color.Transparent);
-        spriteBatch.Begin();
-        spriteBatch.Draw(Main.screenTarget, Vector2.Zero, Color.White);
-        spriteBatch.End();
 
-    }
-    private void CopySwapToScreenTarget()
-    {
-        SpriteBatch spriteBatch = Main.spriteBatch;
-        spriteBatch.GraphicsDevice.SetRenderTarget(Main.screenTarget);
-        spriteBatch.GraphicsDevice.Clear(Color.Transparent);
-        spriteBatch.Begin();
-        spriteBatch.Draw(Main.screenTargetSwap, Vector2.Zero, Color.White);
-        spriteBatch.End();
-
-    }
     public override void PostUpdateTime()
     {
         base.PostUpdateTime();
@@ -655,24 +637,13 @@ outliner.Shader, Main.Transform);
         float targetWaterAlpha = 1f;
         if (Main.LocalPlayer.ZoneDeepBelowCoralways)
             targetWaterAlpha = 0.1f;
+        if (Main.LocalPlayer.ZoneHarmonicCoralways)
+            targetWaterAlpha = 0.2f;
         if (Main.LocalPlayer.ZoneWonder)
             targetWaterAlpha = 0.95f;
         waterAlpha = MathHelper.Lerp(waterAlpha, targetWaterAlpha, 0.1f);
     }
 
-    private Texture2D LoadTexture(string fileName)
-    {
-        return ModContent.Request<Texture2D>($"Stellamod/Assets/NoiseTextures/{fileName}").Value;
-    }
-
-    private void LoadAssets()
-    {
-        if (Main.gameMenu)
-            return;
-
-        _waterNoise1 = LoadTexture("WaterNoise1");
-        _perlinNoise = LoadTexture("PerlinNoise");
-    }
 
     int _renderCountdown;
     int _renderEdgeCountdown;
@@ -681,9 +652,6 @@ outliner.Shader, Main.Transform);
         if (!LunarVeilClientConfig.Instance.LiquidsToggle)
             return;
         if (Main.gameMenu)
-            return;
-        _waterEffect = ModContent.Request<Effect>("Stellamod/Effects/MoonWaters").Value;
-        if (_waterEffect == null)
             return;
         if (!Lighting.UsingNewLighting)
             return;
@@ -751,7 +719,7 @@ outliner.Shader, Main.Transform);
         GraphicsDevice graphicsDevice = spriteBatch.GraphicsDevice;
         if (_pixelWater.starryShimmer)
         {
-            var pass = AssetReferences.Effects.StarryShimmer.CreateP0();
+            var pass = AssetReferences.Assets.Effects.StarryShimmer.CreateP0();
             pass.Parameters.ScreenOffset = CalculateScreenOffset(scale: 2f);
             pass.Parameters.Tiling = Vector2.One * 2 * Tiling * _pixelWater.TilingMultiplier;
             pass.Parameters.Time = Main.GlobalTimeWrappedHourly * 0.8f;
@@ -975,7 +943,6 @@ outliner.Shader, Main.Transform);
 
     private void RenderIntoWaterTextureTarget()
     {
-        LoadAssets();
         _drawLocation = new Rectangle(0, 0, _waterTextureRTSwap.Width, _waterTextureRTSwap.Height);
         SpriteBatch spriteBatch = Main.spriteBatch;
 
@@ -1075,7 +1042,7 @@ outliner.Shader, Main.Transform);
 
         using (RT.Clear(binding, Color.Transparent))
         {
-            var waterlightPass = AssetReferences.Effects.Generic.WaterLight.CreatePixelPass();
+            var waterlightPass = AssetReferences.Assets.Effects.Generic.WaterLight.CreatePixelPass();
             Vector2 pos = -Main.screenPosition;
             pos += new Vector2(Main.offScreenRange);
             Vector3 offset = new Vector3(pos,0);
@@ -1174,7 +1141,7 @@ outliner.Shader, Main.Transform);
 
         using (RT.Clear(binding, Color.Transparent))
         {
-            var waterlightPass = AssetReferences.Effects.Generic.WaterLightGradient.CreatePixelPass();
+            var waterlightPass = AssetReferences.Assets.Effects.Generic.WaterLightGradient.CreatePixelPass();
             Vector2 pos = -Main.screenPosition;
             pos += new Vector2(Main.offScreenRange);
             Vector3 offset = new Vector3(pos, 0);
@@ -1193,7 +1160,7 @@ outliner.Shader, Main.Transform);
             //we just take that and raycast downward until it hits something
 
             /*
-            var waterlightPass = AssetReferences.Effects.Generic.WaterLight.CreatePixelPass();
+            var waterlightPass = AssetReferences.Assets.Effects.Generic.WaterLight.CreatePixelPass();
             Vector2 pos = -Main.screenPosition;
             pos += new Vector2(Main.offScreenRange);
             Vector3 offset = new Vector3(pos, 0);
@@ -1208,13 +1175,11 @@ outliner.Shader, Main.Transform);
         }
     }
 
+
     private void RenderIntoHeightMapTarget()
     {
-        var _waterEffect = ModContent.Request<Effect>("Stellamod/Effects/MoonWaters").Value;
-        if (_waterEffect == null)
-            return;
-
         SpriteBatch spriteBatch = Main.spriteBatch;
+        TileBatch tileBatch = Main.tileBatch;
         GraphicsDevice graphicsDevice = spriteBatch.GraphicsDevice;
         RenderTargetBinding[] binding = new RenderTargetBinding[]
         {
@@ -1228,23 +1193,54 @@ outliner.Shader, Main.Transform);
 
             _waterEffect.CurrentTechnique = _waterEffect.Techniques["HeightDrawing"];
             _waterEffect.Parameters["maxDepth"].SetValue(_pixelWater.maxHeight);
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
-                SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
-            foreach (HeightDraw heightDraw in _heightsToDraw)
+
+            void OldDraw()
             {
-                Point lightTilePoint = heightDraw.tilePoint.ToTileCoordinates();
-                Vector2 drawPosition = heightDraw.tilePoint - Main.screenPosition;
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
+                    SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
+                foreach (HeightDraw heightDraw in _heightsToDraw)
+                {
+                    Point lightTilePoint = heightDraw.tilePoint.ToTileCoordinates();
+                    Vector2 drawPosition = heightDraw.tilePoint - Main.screenPosition;
 
 
-                Vector3 lightColor = Lighting.GetColor(lightTilePoint).ToVector3();
-                if (_pixelWater.noLighting)
-                    lightColor = Vector3.One;
-                Color drawColor = new Color(lightColor.X, lightColor.Y, lightColor.Z, heightDraw.height);
+                    Vector3 lightColor = Lighting.GetColor(lightTilePoint).ToVector3();
+                    if (_pixelWater.noLighting)
+                        lightColor = Vector3.One;
+                    Color drawColor = new Color(lightColor.X, lightColor.Y, lightColor.Z, heightDraw.height);
 
-                spriteBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), drawColor);
+                    spriteBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), drawColor);
+                }
+
+                spriteBatch.End();
             }
+        
+            void NewDraw()
+            {
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
+                    SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
+                tileBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
+    SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, _waterEffect);
+                foreach (HeightDraw heightDraw in _heightsToDraw)
+                {
+                    Point lightTilePoint = heightDraw.tilePoint.ToTileCoordinates();
+                    Vector2 drawPosition = heightDraw.tilePoint - Main.screenPosition;
 
-            spriteBatch.End();
+
+                    Vector3 lightColor = Lighting.GetColor(lightTilePoint).ToVector3();
+                    Lighting.GetCornerColors(lightTilePoint.X, lightTilePoint.Y, out var vertices);
+                    if (_pixelWater.noLighting)
+                        lightColor = Vector3.One;
+                    Color drawColor = new Color(lightColor.X, lightColor.Y, lightColor.Z, heightDraw.height);
+
+         
+                    tileBatch.Draw(heightTile, drawPosition + new Vector2(Main.offScreenRange), vertices);
+                }
+
+                tileBatch.End();
+                spriteBatch.End();
+            }
+            OldDraw();
 
         }
 

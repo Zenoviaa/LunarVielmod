@@ -15,8 +15,7 @@ using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.TriggersSystem.Triggers;
 using Stellamod.Core.Utilities;
-using Stellamod.Gores;
-using Stellamod.Helpers;
+using Stellamod.Content.Gores;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -25,6 +24,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.STARBOMBER;
 
@@ -2908,7 +2908,7 @@ public class STARBOMBERV2 : ScarletBoss,
 
     public bool CanSpawn()
     {
-        return !DownedBossSystem.downedSTARBoss && !NPC.AnyNPCs(Type);
+        return !DownedBossTracker.IsDowned(DownedBossFlag.StarBomber) && !NPC.AnyNPCs(Type);
     }
     #endregion
 }

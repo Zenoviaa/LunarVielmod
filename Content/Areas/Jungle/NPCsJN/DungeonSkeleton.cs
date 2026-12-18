@@ -1,6 +1,4 @@
-﻿using Stellamod.Core;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Astar;
+﻿using Stellamod.Core.Astar;
 using Stellamod.Core.NPCHelpers;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
@@ -266,7 +264,7 @@ public class DungeonSkeleton : ModNPC,
                 AttackCycle++;
                 NPC.netUpdate = true;
             }
-          
+
         }
     }
     void AI_Chase()
@@ -308,7 +306,7 @@ public class DungeonSkeleton : ModNPC,
     {
         _targetAFAlpha = 1;
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             SoundStyle bellHit = AssetRegistry.Sounds.Magic.AutomationHit1;
             bellHit.PitchVariance = 0.2f;
@@ -323,12 +321,12 @@ public class DungeonSkeleton : ModNPC,
             p2.outerColor = Color.DarkGray;
 
             NPC.velocity.Y = -9;
-          
+
             NPC.velocity.X += NPC.direction;
         }
         NPC.noGravity = true;
         NPC.velocity.X *= 0.98f;
-        if(Timer < 30)
+        if (Timer < 30)
         {
             NPC.velocity.Y += 0.2f;
         }
@@ -349,7 +347,7 @@ public class DungeonSkeleton : ModNPC,
         }
         _boneBarrage = 2;
         NPC.rotation = Utils.AngleLerp(0.25f, -0.1f, EasingFunction.InSine(Timer / 30f));
-        if(Timer >= 30 && MoonUtils.IsGrounded(NPC))
+        if (Timer >= 30 && MoonUtils.IsGrounded(NPC))
         {
             SwitchState(AIState.ThrowReady);
         }
@@ -358,7 +356,7 @@ public class DungeonSkeleton : ModNPC,
     void AI_Land()
     {
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             FXUtil.ShakeCamera(NPC.Center, 1024, 8);
             var impact = ParticleUtils.ParticleFactory.FromSmallBurst(NPC.Center, TriColorPalette.Silver, new(5, 15));
@@ -366,7 +364,7 @@ public class DungeonSkeleton : ModNPC,
             ParticleUtils.CreateSwirlingDustCircle(impact);
             var fx = FXUtil.GlowCircleBoom(NPC.Center, Color.White, Color.Silver, Color.Black, 25, 0.16f);
             fx.Scale *= 1.5f;
-            for (var i= 0; i < 8; i++)
+            for (var i = 0; i < 8; i++)
             {
                 var firer = ProjFirer.From<DungeonSkeletonBone>(NPC);
                 firer.damage = Damage_Bone;
@@ -379,7 +377,7 @@ public class DungeonSkeleton : ModNPC,
                 firer.New();
             }
         }
-        if(Timer >= LandTime)
+        if (Timer >= LandTime)
         {
             SwitchState(AIState.Idle);
         }
@@ -392,11 +390,11 @@ public class DungeonSkeleton : ModNPC,
         NPC.PlayAnimationOneShot(ANIM_THROWREADY);
         NPC.SpriteFaceTarget();
         var t = ThrowReadyTime;
-        if(_boneBarrage > 0)
+        if (_boneBarrage > 0)
         {
             t *= 0.5f;
         }
-        if(Timer >= t)
+        if (Timer >= t)
         {
             SwitchState(AIState.Throw);
         }
@@ -431,7 +429,7 @@ public class DungeonSkeleton : ModNPC,
             t *= 0.5f;
         if (Timer >= t)
         {
-            if(_boneBarrage > 0)
+            if (_boneBarrage > 0)
             {
                 _boneBarrage--;
                 SwitchState(AIState.ThrowReady);
@@ -440,7 +438,7 @@ public class DungeonSkeleton : ModNPC,
             {
                 SwitchState(AIState.Idle);
             }
-           
+
         }
     }
 
@@ -481,7 +479,7 @@ public class DungeonSkeleton : ModNPC,
             for (var i = 0; i < NPC.oldPos.Length; i++)
             {
                 var pos = NPC.oldPos[i] + NPC.Size * 0.5f;
-                var color = Color.Lerp(Color.White, Color.Transparent, (float)i / (float)NPC.oldPos.Length) * 0.16f;
+                var color = Color.Lerp(Color.White, Color.Transparent, i / (float)NPC.oldPos.Length) * 0.16f;
                 color *= _afAlpha;
                 color.A = 0;
                 NPC.DrawAnimator(spriteBatch, color, pos);

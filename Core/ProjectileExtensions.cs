@@ -22,6 +22,14 @@ public static class ProjectileExtensions
         ProjectileID.Sets.MinionSacrificable[projectile.type] = true;
         ProjectileID.Sets.CultistIsResistantTo[projectile.type] = true;
     }
+    extension(Player player)
+    {
+        public bool IsGrounded()
+        {
+            return player.velocity.Y == 0;
+        }
+    }
+
     extension(Projectile projectile)
     {
         public int WidthAndHeight

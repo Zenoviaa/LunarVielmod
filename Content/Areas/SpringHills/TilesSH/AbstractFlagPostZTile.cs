@@ -1,0 +1,48 @@
+﻿using ReLogic.Content;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ZTileSystem;
+using Terraria;
+using Terraria.ModLoader;
+
+namespace Stellamod.Content.Areas.SpringHills.TilesSH;
+
+public abstract class AbstractFlagPostZTile : ZTile
+{
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        frameCount = 1;
+        drawOrigin = TileDrawOrigin.BottomUp;
+    }
+
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 drawPosition, Vector2 screenPos, ZTileDrawParams drawParams)
+    {
+        void RenderFlagPost(SpriteBatch spriteBatch, Vector2 screenPos)
+        {
+            Asset<Texture2D> flagTexture = ModContent.Request<Texture2D>(Texture + "_Flag");
+            int segmentCount = 12;
+            int segmentWidth = flagTexture.Width() / segmentCount;
+
+            Vector2 flagPosition = drawPosition;
+            flagPosition.Y += ExtraMath.Osc(0f, 4, speed: 3);
+            Vector2 drawOrigin = new Vector2(0, flagTexture.Height() / 2f);
+            FlagWavingShader wavingShader = FlagWavingShader.Instance;
+            wavingShader.OscStrength = 0.1f;
+            wavingShader.XOffset = 5;
+            wavingShader.Time = Main.GlobalTimeWrappedHourly * 2;
+
+            Asset<Texture2D> tileTextureAsset = ModContent.Request<Texture2D>(Texture);
+            float yOffset = tileTextureAsset.Height() / 2f;
+            flagPosition.Y -= yOffset;
+            flagPosition.Y += flagTexture.Height() / 4f;
+            flagPosition.Y += 8;
+            spriteBatch.Restart(effect: wavingShader.Effect);
+            spriteBatch.Draw(flagTexture.Value, flagPosition, null, drawParams.lightColor, 0, drawOrigin, 1, SpriteEffects.None, 0);
+            spriteBatch.RestartDefaults();
+        }
+
+        PixelationManager.QueueSpritebatchDrawAction(RenderFlagPost, DrawLayer.BehindTiles);
+        return true;
+    }
+}

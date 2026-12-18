@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.Fable.BossesFB.DaedusTheDevoted.Projectiles;
 using Stellamod.Core;
-using Stellamod.Helpers;
 using Stellamod.Trails;
 using System;
 using System.IO;
@@ -12,6 +11,7 @@ using Terraria.Audio;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Fable.BossesFB.DaedusTheDevoted
 {

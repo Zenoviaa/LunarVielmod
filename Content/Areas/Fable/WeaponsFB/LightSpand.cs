@@ -142,7 +142,7 @@ public class LightSpandConstellation : ModProjectile
 
     void DrawPixelated(SpriteBatch sb, Vector2 sp)
     {
-        var pass = AssetReferences.Effects.Fable.FableConstellation.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Fable.FableConstellation.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         var spriteBatch = Main.spriteBatch;
@@ -386,7 +386,6 @@ public class LightSpandSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
         outlineColor = Color.Yellow;
         useBloom = true;
@@ -498,7 +497,6 @@ public class LightSpandStaminaSlash : BaseSwingProjectileV2
 
         SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
         outlineColor = Color.Yellow;
         useBloom = true;

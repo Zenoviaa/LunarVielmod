@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;
@@ -41,17 +42,35 @@ namespace Stellamod.Core.Bases
 
             if (Projectile.ai[0] <= 1)
             {
-                FXUtil.GlowFragmentParticle(Projectile.Center, Main.rand.NextVector2Circular(4, 4), Color.White, Color.LightGray, Color.Black, true);
-
-                for (int i = 0; i < 1; i++)
+                //  FXUtil.GlowFragmentParticle(Projectile.Center, Main.rand.NextVector2Circular(4, 4), Color.White, Color.LightGray, Color.Black, true);
+                var pos2 = Projectile.Center;
+                for (var i = 0; i < 3; i++)
                 {
-                    Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
-                    Vector2 velocity = Main.rand.NextVector2Circular(0, 1);
-                    LegacyParticle.NewParticle<StrikeParticle>(spawnPoint, velocity, Color.White);
-                    LegacyParticle.NewParticle<Strike2Particle>(spawnPoint, velocity, Color.White);
+                    var vel = Projectile.velocity * 1.5f;
+                    vel = vel.RotatedByRandom(0.3F);
+                    vel *= MRand.NextFloat(0.5f, 1f);
+                    if (vel.Length() > 12)
+                        vel = vel.Resize(12);
+                    var pos = pos2;
+                    pos += MRand.NextVector2Circular(12, 12);
+                    PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
+                    {
+                        position = pos,
+                        velocity = vel,
+                        timeLeft = 60,
+                        scale = new Vector2(MRand.NextFloat(1f, 2f)),
+                        color = Color.White.ToVector4(),
+                        innerColor = Color.White.ToVector4(),
+                        outerColor = Color.DarkBlue.ToVector4(),
+                        velocityPerTickMult = 0.9f
+                    });
                 }
 
-                Projectile.rotation = Main.rand.Next(0, 360);
+                Vector2 spawnPoint = pos2 + MRand.NextVector2Circular(8, 8);
+                Vector2 velocity = MRand.NextVector2Circular(0, 1);
+                LegacyParticle.NewParticle<StrikeParticle>(spawnPoint, velocity, Color.White);
+                LegacyParticle.NewParticle<Strike2Particle>(spawnPoint, velocity, Color.White);
+                Projectile.rotation = MRand.NextFloat(0, MathHelper.TwoPi);
             }
 
 
@@ -69,7 +88,7 @@ namespace Stellamod.Core.Bases
             }
             return true;
         }
-        public override bool PreDraw(ref Color lightColor)
+        void DrawPixelated(SpriteBatch sb, Vector2 sp)
         {
             Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
             Vector2 drawPosition = Projectile.Center - Main.screenPosition;
@@ -79,26 +98,20 @@ namespace Stellamod.Core.Bases
             Vector2 origin = new Vector2(width / 2, height / 2);
             int frameSpeed = 3;
             int frameCount = 7;
-            SpriteBatch spriteBatch = Main.spriteBatch;
-            spriteBatch.Draw(texture, drawPosition,
+            sb.Draw(texture, drawPosition,
                 texture.AnimationFrame(ref _frameCounter, ref _frameTick, frameSpeed, frameCount, false),
-                Color.White, Projectile.rotation, origin, 0.3f, SpriteEffects.None, 0f);
+                Color.White, Projectile.rotation, origin, 0.15f, SpriteEffects.None, 0f);
+
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            PixelationManager.QueueSpritebatchDrawAction(DrawPixelated);
             return false;
         }
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
-            {
-                Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.ShimmerSplash, 0, 60, 133);
-            }
 
-            for (int i = 0; i < 5; i++)
-            {
-                Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
-                Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-                LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, Color.White);
-            }
         }
 
         public override Color? GetAlpha(Color lightColor) => Color.White;

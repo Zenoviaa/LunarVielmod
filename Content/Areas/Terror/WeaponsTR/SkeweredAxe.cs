@@ -1,17 +1,15 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Areas.Ishtar.BossesIS.SanguineSingularity;
-using Stellamod.Content.Areas.Underground.WeaponsUG;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
 using Stellamod.Core.Bases;
+using Stellamod.Core.Effects.Trails;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using Stellamod.Items;
+using Stellamod.Trailing;
 using Stellamod.Visual.Particles;
 using System;
 using Terraria;
@@ -74,11 +72,11 @@ public class SkeweredAxeBoom : ModProjectile
             SoundEngine.PlaySound(sound, Projectile.position);
             if (this.OwnedByLocalClient())
             {
-                for(int i = 0; i < 1; i++)
+                for (int i = 0; i < 1; i++)
                 {
                     Vector2 vel = -Vector2.UnitY * 15;
                     vel = vel.RotatedByRandom(MathHelper.ToRadians(45));
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, 
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel,
                         ModContent.ProjectileType<FriendlyBloodyBurst>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                 }
             }
@@ -152,7 +150,7 @@ public class SkeweredAxeStaminaSlash : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             Owner.AddBuff(ModContent.BuffType<SkeweredAxesFury>(), 360);
         }
@@ -287,26 +285,105 @@ public class SkeweredAxesFury : ModBuff
 
 public class SkeweredAxeSlash : BaseSwingProjectileV2
 {
+    bool _bloodSmash;
     private float _hitCount;
     private bool _hit;
     private bool _playSound;
     public override void DefineCombo()
     {
         base.DefineCombo();
-        SwingV2Helper.AddHammerSwingStyle(this);
+        SoundStyle hammerSlash1 = SoundRegistry.HeavySwordSlash1;
+        hammerSlash1.PitchVariance = 0.2f;
+
+        SoundStyle hammerSlash2 = SoundRegistry.HeavySwordSlash2;
+        hammerSlash2.PitchVariance = 0.2f;
+
+        Add(new OvalSwing
+        {
+            Duration = 90,
+            SwingDegrees = 310,
+            XSwingRadius = 64,
+            YSwingRadius = 64,
+            Easing = (float lerpValue) => Easing.InOutBack(lerpValue),
+            Sound = hammerSlash1,
+            HitCount = 2
+        });
+
+        Add(new OvalSwing
+        {
+            Duration = 90,
+            SwingDegrees = 310,
+            XSwingRadius = 64,
+            YSwingRadius = 64,
+            Easing = (float lerpValue) => Easing.InOutBack(lerpValue),
+            Sound = hammerSlash2,
+            HitCount = 2
+        });
+
+        Add(new OvalSwing
+        {
+            Duration = 68,
+            SwingDegrees = 330,
+            XSwingRadius = 96,
+            YSwingRadius = 32,
+            Easing = (float lerpValue) => Easing.InOutBack(lerpValue),
+            Sound = hammerSlash1,
+            HitCount = 2
+        });
+
+        Add(new OvalSwing
+        {
+            Duration = 68,
+            SwingDegrees = 330,
+            XSwingRadius = 96,
+            YSwingRadius = 32,
+            Easing = (float lerpValue) => Easing.InOutBack(lerpValue),
+            Sound = hammerSlash1,
+            HitCount = 2
+        });
+
+
+        SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
+        slashTrailBuilder.baseColor = Color.Red;
+        slashTrailBuilder.windColor = Color.Red;
+        slashTrailBuilder.lightColor = Color.Red;
+        slashTrailBuilder.colorFunction = GetTrailColor;
+        slashTrailBuilder.widthFunction = GetTrailWidth;
+
+        SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
+        Trailer = slashTrailer;
+
+
+        useBloom = true;
+        bloom.innerBloomColor = Color.White;
+        bloom.outerBloomColor = new Color(238, 55, 163);
+        bloom.bloomWidthFunction = GetBloomWidth;
+        bloom.bloomColorFunction = GetBloomColor;
+        outlineColor = Color.IndianRed;
+
+        Projectile.light = 0.7f;
+
         useAfterImage = true;
         hitStopTime = 4 * EXTRA_UPDATE_COUNT;
+    }
+    private float GetBloomWidth(float ratio)
+    {
+        return MathHelper.SmoothStep(8, 64, ratio) * 1.5f * MathHelper.SmoothStep(1f, 0f, EasingFunction.InExpo(Interpolant));
+    }
+    private Color GetBloomColor(float ratio)
+    {
+        return Color.Lerp(Color.DarkRed * 0.9f, Color.Transparent, EasingFunction.InExpo(ratio)) * 0.3f;
     }
 
     private Color GetTrailColor(float completionRatio)
     {
-        return Color.Lerp(Color.White, Color.Black, completionRatio);
+        return Color.Lerp(Color.Transparent, Color.White, completionRatio) * 0.4f;
     }
 
 
     private float GetTrailWidth(float interpolant)
     {
-        return EasingFunction.QuadraticBump(interpolant) * 16;
+        return EasingFunction.QuadraticBump(interpolant) * 24;
     }
 
     public override void AI()
@@ -343,12 +420,19 @@ public class SkeweredAxeSlash : BaseSwingProjectileV2
         Player player = Main.player[Projectile.owner];
         if (_hitCount < 3)
         {
+    
             if (Owner.HasBuff<SkeweredAxesFury>())
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero,
                     ModContent.ProjectileType<SkeweredAxeBoom>(), Projectile.damage, Projectile.knockBack, ai1: ComboProgress);
             }
-
+            if((IsFinishingSwing() && !_bloodSmash))
+            {
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero,
+ModContent.ProjectileType<SkeweredAxeBoom>(), Projectile.damage, Projectile.knockBack, ai1: ComboProgress);
+                _bloodSmash = true;
+            }
+ 
             Bounce(8);
             ShakeScreenPosition.Shake = 2;
             FXUtil.ShakeCamera(target.Center, 1024, 16);

@@ -53,7 +53,6 @@ public class GhetsisKeybladeSlash : BaseSwingProjectileV2
         base.DefineCombo();
         SwingV2Helper.AddSwordSwingStyle(this);
         var swingTrailer = TrailPresets.Auroran;
-        swingTrailer.invert = ComboIndex % 2 != 0;
         Trailer = swingTrailer;
 
         useBloom = true;
@@ -173,7 +172,6 @@ public class GhetsisKeybladeStaminaSlash : BaseSwingProjectileV2
         base.DefineCombo();
         SwingV2Helper.AddSwordSwingStyle(this);
         var swingTrailer = TrailPresets.Auroran;
-        swingTrailer.invert = ComboIndex % 2 != 0;
         Trailer = swingTrailer;
 
         useBloom = true;

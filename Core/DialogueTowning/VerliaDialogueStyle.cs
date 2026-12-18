@@ -74,7 +74,7 @@ public struct VerliaDialogueStyle : IBoxStyle
 
         using (RT.Clear(output, Color.Transparent))
         {
-            var panelPass = AssetReferences.Effects.Dialogue.VerliaPanel.CreatePixelPass();
+            var panelPass = AssetReferences.Assets.Effects.Dialogue.VerliaPanel.CreatePixelPass();
             panelPass.Parameters.time = -Main.GlobalTimeWrappedHourly;
             panelPass.Parameters.backSmokeColor = new Color(18, 21, 59).ToVector4();
             panelPass.Parameters.frontSmokeColor = new Color(69, 59, 117).ToVector4();
@@ -191,7 +191,7 @@ public struct VerliaDialogueStyle : IBoxStyle
         rect = rect.CenterPad(-4);
         using (RT.Clear(output, Color.Transparent))
         {
-            var panelPass = AssetReferences.Effects.Dialogue.VerliaPanel.CreatePixelPass();
+            var panelPass = AssetReferences.Assets.Effects.Dialogue.VerliaPanel.CreatePixelPass();
             panelPass.Parameters.time = -Main.GlobalTimeWrappedHourly;
             panelPass.Parameters.backSmokeColor = new Color(18, 21, 59).ToVector4();
             panelPass.Parameters.frontSmokeColor = new Color(69, 59, 117).ToVector4();

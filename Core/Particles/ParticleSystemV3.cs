@@ -86,6 +86,11 @@ public sealed class PS : ModSystem
     public static readonly DarkspacePotShard DarkspacePot = new();
     public static readonly HarpisFeather HarpisFeather = new();
     public static readonly HarpisEggShell HarpisEggShell = new();
+    public static readonly PrismDust PrismDust = new();
+    public static readonly PrismRingDust PrismRingDust = new();
+    public static readonly IceImpactDust IceImpactDust = new();
+    public static readonly AuroraWaveDust AuroraWaveDust = new();
+    public static readonly HarmonicBubble HarmonicBubble = new();
     public override void Load()
     {
         base.Load();
@@ -150,7 +155,12 @@ public sealed class PS : ModSystem
             HypnoticSparkle,
             DarkspacePot,
             HarpisFeather,
-            HarpisEggShell
+            HarpisEggShell,
+            PrismDust,
+            PrismRingDust,
+            IceImpactDust,
+            AuroraWaveDust,
+            HarmonicBubble
         };
 
         if (Main.netMode == NetmodeID.Server)

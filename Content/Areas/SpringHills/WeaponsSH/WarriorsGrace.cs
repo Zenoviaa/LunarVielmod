@@ -65,7 +65,6 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             base.DefineCombo();
             SlashTrailBuilder slashTrailBuilder = new SlashTrailBuilder();
             SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-            slashTrailer.invert = ComboIndex % 2 != 0;
             Trailer = slashTrailer;
 
             useBloom = true;
@@ -73,15 +72,30 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             bloom.outerBloomColor = Color.DarkGray;
             bloom.bloomWidthFunction = GetBloomWidth;
             bloom.bloomColorFunction = GetBloomColor;       
-            SwingV2Helper.AddSwordSwingStyle(this); 
+            SwingV2Helper.AddSwordSwingStyleV2(this); 
         }
 
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             base.OnHitNPC(target, hit, damageDone);
-            if (!Hit && ComboIndex == 5)
+            if (!Hit && IsFinishingSwing())
             {
+                for (float i = 0; i < 2; i++)
+                {
+                    float progress = i / 2f;
+                    float rot = progress * MathHelper.ToRadians(360);
+                    rot += Main.rand.NextFloat(-0.5f, 0.5f);
+                    Vector2 offset = rot.ToRotationVector2() * 24;
+                    var particle = FXUtil.GlowCircleLongBoom(target.Center,
+                        innerColor: Color.White,
+                        glowColor: Color.LightGray,
+                        outerGlowColor: Color.Black,
+                        baseSize: Main.rand.NextFloat(0.05f, 0.1f),
+                        duration: Main.rand.NextFloat(5, 10));
+                    particle.Rotation = rot + MathHelper.ToRadians(45);
+                    particle.VectorScale.X *= 2f;
+                }
                 FXUtil.ShakeCamera(target.Center, 1024, 4);
                 FXUtil.GlowCircleBoom(target.Center,
                     innerColor: Color.White,
@@ -112,7 +126,7 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             SoundStyle spearHit = AssetRegistry.Sounds.Melee.SpearHit1;
             spearHit.PitchVariance = 0.5f;
             SoundEngine.PlaySound(spearHit, Projectile.position);
-            if (ComboIndex == 5)
+            if (IsFinishingSwing())
             {
                 modifiers.FinalDamage *= 2;
             }
@@ -148,6 +162,16 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
                 }
             }
         }
+        private float GetBloomWidth(float ratio)
+        {
+            return MathHelper.SmoothStep(4, 32, ratio) * 1.15f * MathHelper.Lerp(1f, 0f, EasingFunction.InExpo(Interpolant));
+        }
+
+        private Color GetBloomColor(float ratio)
+        {
+            Color blue = Color.Lerp(Color.Lerp(Color.White, Color.DarkGray, 0.5f), Color.DarkGray, ExtraMath.Osc(0f, 1f, speed: 4));
+            return Color.Lerp(blue * 0.9f, Color.Black, ratio);
+        }
 
         public override void DefineCombo()
         {
@@ -166,39 +190,45 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             SlashTrailer.TrailWidthFunction = GetTrailWidth;
             SlashTrailer.Shader = SlashEffect;
             Trailer = SlashTrailer;
+            useBloom = true;
+            bloom.innerBloomColor = Color.White;
+            bloom.outerBloomColor = Color.DarkGray;
+            bloom.bloomWidthFunction = GetBloomWidth;
+            bloom.bloomColorFunction = GetBloomColor;
 
             SoundStyle swingSound1 = AssetRegistry.Sounds.Melee.HeavySwordSlash1;
             swingSound1.PitchVariance = 1f;
 
-            float deg = 135;
+            float deg = 165;
+            float x = 54;
             Add(new OvalSwing
             {
-                Duration = 18,
-                XSwingRadius = 64 / 1.5f,
+                Duration = 22,
+                XSwingRadius = x ,
                 YSwingRadius = 40 / 1.5f,
                 SwingDegrees = deg,
-                Easing = EasingFunction.InOutExpo,
+                Easing = EasingFunction.SwordSwingAnticipation,
                 Sound = swingSound1
             });
 
             Add(new OvalSwing
             {
-                Duration = 18,
-                XSwingRadius = 64 / 1.5f,
+                Duration = 22,
+                XSwingRadius =x,
                 YSwingRadius = 40 / 1.5f,
                 SwingDegrees = deg,
-                Easing = EasingFunction.InOutExpo,
+                Easing = EasingFunction.SwordSwingAnticipation,
                 Sound = swingSound1
 
             });
 
             Add(new OvalSwing
             {
-                Duration = 18,
-                XSwingRadius = 64 / 1.5f,
+                Duration = 22,
+                XSwingRadius = x,
                 YSwingRadius = 40 / 1.5f,
                 SwingDegrees = deg,
-                Easing = EasingFunction.InOutExpo,
+                Easing = EasingFunction.SwordSwingAnticipation,
                 Sound = swingSound1
             });
         }
@@ -208,7 +238,7 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             base.OnHitNPC(target, hit, damageDone);
             if (!Hit)
             {
-                FXUtil.ShakeCamera(target.Center, 1024, 8f);
+                FXUtil.ShakeCamera(target.Center, 1024, 4f);
                 Hit = true;
             }
 
@@ -225,6 +255,8 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
                     baseSize: Main.rand.NextFloat(0.05f, 0.1f),
                     duration: Main.rand.NextFloat(5, 10));
                 particle.Rotation = rot + MathHelper.ToRadians(45);
+                particle.VectorScale.X *= 3f;
+                particle.Duration = 20;
             }
         }
 
@@ -234,10 +266,12 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
 
             SoundStyle spearHit = AssetRegistry.Sounds.Melee.CrystalHit1;
             spearHit.PitchVariance = 0.5f;
+            spearHit.Volume = 0.28f;
             SoundEngine.PlaySound(spearHit, Projectile.position);
 
             SoundStyle spearHit2 = AssetRegistry.Sounds.Melee.NormalSwordHit1;
             spearHit2.PitchVariance = 0.2f;
+            spearHit2.Volume = 0.28f;
             SoundEngine.PlaySound(spearHit2, Projectile.position);
 
             modifiers.FinalDamage *= 3;
@@ -249,12 +283,21 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
             base.OnKill(timeLeft);
             SwingPlayerV2 comboPlayer = Owner.GetModPlayer<SwingPlayerV2>();
             int combo = ComboIndex + 1;
-            int dir = comboPlayer.ComboDirection;
-            if (ComboIndex < 2 && this.OwnedByLocalClient())
+            float dir = SwingDirection;// comboPlayer.ComboDirection;
+            if (!IsFinishingSwing() && this.OwnedByLocalClient())
             {
+                if (dir == 1)
+                {
+                    dir = -1;
+                }
+                else
+                {
+                    dir = 1;
+                }
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity, Projectile.type, Projectile.damage, Projectile.knockBack,
-                            Owner.whoAmI, ai2: combo, ai1: dir);
+                    Owner.whoAmI, ai2: combo, ai1: dir);
             }
+
         }
     }
 }

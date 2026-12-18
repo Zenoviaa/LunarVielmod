@@ -1,15 +1,12 @@
 ﻿using Stellamod.Assets;
-using Stellamod.Core.Particles;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.ShockCircleSystem;
-using Stellamod.Content.Areas.PunkerTown.ItemsPT;
-using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
-using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;
 using Stellamod.Content.CommonMaterials;
-using Stellamod.Core;
 using Stellamod.Core.Bases;
 using Stellamod.Core.NPCHelpers;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Rendering.RTs;
+using Stellamod.Core.Shaders;
+using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Items;
@@ -18,12 +15,81 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 
+
+
+
+public class MagicalAxeGlobalNPC : GlobalNPC
+{
+    public override void PostAI(NPC npc)
+    {
+        base.PostAI(npc);
+        if (Main.netMode == NetmodeID.Server)
+            return;
+        if (npc.HasBuff(MagiclAxeOutlineRnderer.MagicalPullBuffType))
+        {
+            MagiclAxeOutlineRnderer.IndicesToDraw.Add(npc.whoAmI);
+        }
+    }
+}
+
+[Autoload(Side = ModSide.Client)]
+public class MagiclAxeOutlineRnderer : ModSystem
+{
+    public static List<int> IndicesToDraw = new List<int>();
+    public static int MagicalPullBuffType
+    {
+        get
+        {
+            if (field == 0)
+            {
+                field = ModContent.BuffType<MagicalPull>();
+            }
+            return field;
+        }
+    }
+
+    public bool IsActive => !Main.gameMenu && IndicesToDraw.Count >= 0;
+    public override void Load()
+    {
+        base.Load();
+        On_Main.DrawPlayers_AfterProjectiles += DrawToScreen;
+    }
+    public override void PreUpdateNPCs()
+    {
+        base.PreUpdateNPCs();
+        IndicesToDraw.Clear();
+    }
+
+    private void DrawToScreen(On_Main.orig_DrawPlayers_AfterProjectiles orig, Main self)
+    {
+        orig(self);
+        if (!IsActive)
+            return;
+
+        SpriteBatch spriteBatch = Main.spriteBatch;
+        using var screenTarget = RT.Context(RenderTargets.ScreenTarget);
+        using (RT.Clear(screenTarget, Color.Transparent))
+        {
+
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+            foreach (var index in IndicesToDraw)
+            {
+                Main.instance.DrawNPC(index, false);
+            }
+            spriteBatch.End();
+        }
+        var outlineShader = ShaderContent.GetInstance<WhiteOutlineShader>();
+        outlineShader.TexelSize = Vector2.One / screenTarget.Size() * 2;
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, effect: outlineShader.Effect);
+        spriteBatch.Draw(screenTarget, Vector2.Zero, null, Color.SkyBlue * ExtraMath.Osc(0.5f, 1f, speed: 3), 0, Vector2.Zero, 1, SpriteEffects.None, 0);
+        spriteBatch.End();
+    }
+}
 
 
 public class MagicalAxe : BaseSwingItemV2
@@ -95,7 +161,7 @@ public class MagicalAxeGravity : ModProjectile
         var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.White, Color.SkyBlue, Color.DarkBlue);
         fx.VectorScale.Y *= 2.6f;
         fx.VectorScale.X *= 0.55f;
-        for(var i =0; i < 20; i++)
+        for (var i = 0; i < 20; i++)
         {
             var pos = Projectile.Center + Main.rand.NextVector2Circular(24, 24);
             var vel = Main.rand.NextVector2Circular(24, 24);
@@ -207,7 +273,7 @@ public class MagicalAxeSlamSwing : ModProjectile
         base.AI();
 
         Timer++;
-        if(Timer == 2)
+        if (Timer == 2)
         {
 
             var v = TileUtilities.FallToSolidTile(Owner.Center);
@@ -238,7 +304,7 @@ public class MagicalAxeSlamSwing : ModProjectile
             SoundEngine.PlaySound(hammerSlash1, Projectile.position);
             _swingSound = true;
         }
-        if(!_slammed && this.OwnedByLocalClient() && ease >= 0.8f && _groundedVer)
+        if (!_slammed && this.OwnedByLocalClient() && ease >= 0.8f && _groundedVer)
         {
             var firer = ProjFirer.From<MagicalAxeSlam>(Projectile);
             firer.position.Y += 16;
@@ -250,7 +316,7 @@ public class MagicalAxeSlamSwing : ModProjectile
         {
             Projectile.Kill();
         }
-        Owner.ChangeDir((int)(Projectile.velocity.X < 0 ? -1 : 1));
+        Owner.ChangeDir(Projectile.velocity.X < 0 ? -1 : 1);
 
         if (Projectile.velocity.X < 0)
         {
@@ -283,7 +349,7 @@ public class MagicalAxeSlamSwing : ModProjectile
     {
         var points = new List<Vector2>();
 
-        for(var i = 64; i > 0; i--)
+        for (var i = 64; i > 0; i--)
         {
             var t = Timer;
             t -= i * 0.5f;
@@ -401,18 +467,18 @@ public class MagicalAxeGravityHold : ModProjectile
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             var gravity = AssetReferences.Assets.Sounds.IceyWind.Asset with { Pitch = -0.7f, PitchVariance = 0.5f };
             SoundEngine.PlaySound(gravity, Projectile.position);
         }
 
-        if(Timer == 1 && this.OwnedByLocalClient())
+        if (Timer == 1 && this.OwnedByLocalClient())
         {
-            foreach(var npc in Main.ActiveNPCs)
+            foreach (var npc in Main.ActiveNPCs)
             {
                 var sqrDist = Vector2.DistanceSquared(Projectile.Center, npc.Center);
-                if(sqrDist < GravityRadius  * GravityRadius && npc.HasBuff<MagicalPull>())
+                if (sqrDist < GravityRadius * GravityRadius && npc.HasBuff<MagicalPull>())
                 {
                     var firer = ProjFirer.From<MagicalAxeGravity>(Projectile);
                     firer.ai0 = npc.whoAmI;
@@ -426,7 +492,7 @@ public class MagicalAxeGravityHold : ModProjectile
         _swingOffset = CalculateSwingOffset(Timer);
         Projectile.Center = Owner.Center + _swingOffset;
         Projectile.rotation = (Projectile.Center - Owner.Center).ToRotation() + MathHelper.PiOver4;
-        Owner.ChangeDir((int)(Projectile.velocity.X < 0 ? -1 : 1));
+        Owner.ChangeDir(Projectile.velocity.X < 0 ? -1 : 1);
 
         if (Projectile.velocity.X < 0)
         {
@@ -488,7 +554,7 @@ public class MagicalAxeGravityHold : ModProjectile
 
     public override void OnKill(int timeLeft)
     {
-    
+
         base.OnKill(timeLeft);
         if (this.OwnedByLocalClient())
         {
@@ -539,7 +605,7 @@ public class MagicalAxeThrow : ModProjectile
 
     bool HasNpc(NPC npc)
     {
-        foreach(var caughtNpc in _caughtNPCs)
+        foreach (var caughtNpc in _caughtNPCs)
         {
             if (caughtNpc.npcID == npc.whoAmI)
                 return true;
@@ -556,7 +622,7 @@ public class MagicalAxeThrow : ModProjectile
     {
         base.AI();
         var radiusSquared = PullRadius * PullRadius;
-        foreach(var npc in Main.ActiveNPCs)
+        foreach (var npc in Main.ActiveNPCs)
         {
             if (npc.boss)
                 continue;
@@ -564,7 +630,7 @@ public class MagicalAxeThrow : ModProjectile
                 continue;
 
             var distSquard = Vector2.DistanceSquared(npc.Center, Projectile.Center);
-            if(distSquard <= radiusSquared)
+            if (distSquard <= radiusSquared)
             {
                 if (HasNpc(npc))
                 {
@@ -573,14 +639,14 @@ public class MagicalAxeThrow : ModProjectile
                 AddNpc(npc);
             }
         }
-        foreach(var caught in _caughtNPCs)
+        foreach (var caught in _caughtNPCs)
         {
             var npc = Main.npc[caught.npcID];
             npc.Center = Projectile.Center + caught.offset;
         }
 
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             ShockCircles.CreateQuickWhiteFlash(Projectile.Center);
             var iceyWind = AssetReferences.Assets.Sounds.IceyWind.Asset with { PitchVariance = 0.8f, Volume = 0.5f };
@@ -751,7 +817,7 @@ public class MagicalAxeSlam : ModProjectile
             PS.CrackDust.Spawn(CrackImpactDust.Data.Default with { position = Projectile.Center, scale = 5f, timeLeft = 25, color = Color.DarkOrange });
             ShockCircles.CreateQuickWhiteFlash(Projectile.Center);
             FXUtil.ShakeCamera(Projectile.Center, 1024, 8);
-            for(var i = 0; i < 64; i++)
+            for (var i = 0; i < 64; i++)
             {
                 var pos = Projectile.Center + Main.rand.NextVector2Circular(127, 40);
                 var vel = -Vector2.UnitY * Main.rand.NextFloat(5, 25);
@@ -768,7 +834,7 @@ public class MagicalAxeSlam : ModProjectile
             fx2.VectorScale.Y *= 0.8f;
             fx2.VectorScale *= 1.5f;
             fx2.noRot = true;
-            for (var i =0; i < 100; i++)
+            for (var i = 0; i < 100; i++)
             {
                 var pos = Projectile.Center + Main.rand.NextVector2Circular(40, 40);
                 var vel = Main.rand.NextVector2Circular(48, 48);
@@ -803,7 +869,7 @@ public class MagicalAxeSlam : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-  //      DrawShockwave();
+        //      DrawShockwave();
         return false;
     }
 
@@ -954,9 +1020,9 @@ public class MagicalAxeSwing : BaseSwingProjectileV2
         _hitCount++;
         base.OnHitNPC(target, hit, damageDone);
         target.AddBuff(ModContent.BuffType<MagicalPull>(), 180);
-        if(ComboIndex == 0)
+        if (ComboIndex == 0)
         {
-            if(IsValidForKnockup(target))
+            if (IsValidForKnockup(target))
                 target.velocity.Y = -4;
         }
         if (ComboIndex == 2)
@@ -1006,7 +1072,7 @@ public class MagicalAxeSwing : BaseSwingProjectileV2
         if (!_hit)
         {
 
-       //     comboPlayer.ResetCombo();
+            //     comboPlayer.ResetCombo();
         }
         /*
         if (_hit && ComboIndex == 2)
@@ -1022,7 +1088,7 @@ public class MagicalAxeSwing : BaseSwingProjectileV2
             }
         }*/
 
-        if(ComboIndex == 2)
+        if (ComboIndex == 2)
         {
             //Throw
             if (this.OwnedByLocalClient())

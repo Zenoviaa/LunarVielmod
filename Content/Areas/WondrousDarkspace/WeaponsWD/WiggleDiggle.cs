@@ -4,7 +4,7 @@ using Stellamod.Core.GunSystem;
 using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Pixelation;
-using Stellamod.Gores;
+using Stellamod.Content.Gores;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Trails;

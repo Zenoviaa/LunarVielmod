@@ -7,6 +7,7 @@ using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
 using Stellamod.Content.Areas.Underground;
 using Stellamod.Content.Areas.WaterSide;
 using Stellamod.Content.Areas.WondrousDarkspace;
+using Stellamod.Core.BossTracking;
 using Stellamod.WorldG;
 using System.Collections.Generic;
 using Terraria;
@@ -337,6 +338,8 @@ public class NPCSpawnHelper : GlobalNPC
 
         //No enemies can spawn on this tile
         if (TileID.Sets.CantSpawnEnemies[spawnInfo.SpawnTileType])
+            pool.Clear();
+        if(!DownedBossTracker.IsDowned(DownedBossFlag.StoneGolem))
             pool.Clear();
     }
 }

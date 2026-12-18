@@ -1,13 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Shaders;
-using Stellamod.Core;
-using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.Utilities;
+using Stellamod.Core.Shaders;
 using Stellamod.Effects.RoyalMagic;
-using Stellamod.Helpers;
-using Stellamod.Skies;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
@@ -25,13 +20,13 @@ public class FenixDomain : ModSystem
     }
 
     private bool ShouldRenderPlatforms() => drawFenix;
-    private bool ShouldRenderClouds() => drawFenix && !ModContent.GetInstance<LunarVeilClientConfig>().FocusMode;
+    private bool ShouldRenderClouds() => drawFenix && !LunarVeilClientConfig.Instance.FocusMode;
     private void PrepareDomainContent(RenderTargetHandle domainTarget, RenderTargetHandle domainTargetSwap)
     {
         Rectangle targetRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
         SpriteBatch spriteBatch = Main.spriteBatch;
         spriteBatch.EndOut(out var oldParameters);
-        using(RT.Clear(domainTarget, Color.Transparent))
+        using (RT.Clear(domainTarget, Color.Transparent))
         {
             FenixDomainShader fenixDomainShader = ShaderContent.GetInstance<FenixDomainShader>();
             fenixDomainShader.GradientMap = TextureRegistry.CloudNoise3.Value;
@@ -53,7 +48,7 @@ public class FenixDomain : ModSystem
             spriteBatch.End();
         }
 
-        using(RT.Clear(domainTargetSwap, Color.Transparent))
+        using (RT.Clear(domainTargetSwap, Color.Transparent))
         {
 
             Color outlineColor = new Color(150, 150, 235) * 0.5f;
@@ -93,7 +88,7 @@ public class FenixDomain : ModSystem
             Color drawColor2 = Color.SkyBlue;
             drawColor2 *= ExtraMath.Osc(0.25f, 0.35f, speed: 0.3f);
 
-            var config = ModContent.GetInstance<LunarVeilClientConfig>();
+            var config = LunarVeilClientConfig.Instance;
             spriteBatch.Draw(domainTargetSwap, Vector2.Zero, drawColor2);
             spriteBatch.Draw(domainTargetSwap, Vector2.Zero, null, Color.White * 0.27f, 0, Vector2.Zero, 1f, SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically, 0);
         }

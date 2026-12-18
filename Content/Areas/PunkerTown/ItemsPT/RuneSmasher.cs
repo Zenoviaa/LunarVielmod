@@ -1,35 +1,24 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Players;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Shaders.MagicTrails;
 using Stellamod.Content.Areas.WaterSide.KingJellyfishBoss;
 using Stellamod.Content.Armors.Radianthal;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Gores;
 using Stellamod.Core.Bases;
-using Stellamod.Core.Effects;
 using Stellamod.Core.Effects.Trails;
-using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Trailing;
-using Stellamod.Trails;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Terraria.GameContent.Animations.Actions.Sprites;
 
 
 namespace Stellamod.Content.Areas.PunkerTown.ItemsPT;
@@ -79,8 +68,8 @@ public class RuneSmasherSwing : BaseSwingProjectileV2
         slashTrailBuilder.lightColor = Color.White;
         slashTrailBuilder.colorFunction = GetTrailColor;
         slashTrailBuilder.widthFunction = GetTrailWidth;
+
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
         //Bloom
@@ -94,7 +83,7 @@ public class RuneSmasherSwing : BaseSwingProjectileV2
 
         swordBeamLength = 180;
         useAfterImage = true;
- 
+
         hitStopTime = 4 * EXTRA_UPDATE_COUNT;
     }
     private Color GetTrailColor(float completionRatio)
@@ -284,17 +273,17 @@ public class RuneSmasherSwing : BaseSwingProjectileV2
         {
             Bounce(8);
         }
-        if(LevelOfCharge < 30)
+        if (LevelOfCharge < 30)
         {
             Owner.GetModPlayer<RuneSmasherPlayer>().levelOfCharge++;
-            if(LevelOfCharge >= 30)
+            if (LevelOfCharge >= 30)
             {
                 SoundStyle chargeSound = new SoundStyle("Stellamod/Assets/Sounds/SingularityFragment_Shot") with { PitchVariance = 0.3f };
                 SoundEngine.PlaySound(chargeSound, Projectile.position);
                 FXUtil.GlowCircleBoom(Projectile.Center, Color.White, Color.Gold, Color.DarkGoldenrod, duration: 30, baseSize: 0.2f);
             }
         }
- 
+
         _hitCount++;
         base.OnHitNPC(target, hit, damageDone);
         if (!_hit)
@@ -344,7 +333,6 @@ public class RuneSmasherCharge : BaseSwingProjectileV2
         slashTrailBuilder.colorFunction = GetTrailColor;
         slashTrailBuilder.widthFunction = GetTrailWidth;
         SlashTrailer slashTrailer = slashTrailBuilder.Instantiate();
-        slashTrailer.invert = ComboIndex % 2 != 0;
         Trailer = slashTrailer;
 
 
@@ -462,19 +450,19 @@ public class RuneSmasherCharge : BaseSwingProjectileV2
         SoundEngine.PlaySound(smashSound, Projectile.position);
 
         int numBolts = (int)MathHelper.Lerp(2, 10, LevelOfCharge / 30f);
-        for(int i = 0; i < numBolts; i++)
+        for (int i = 0; i < numBolts; i++)
         {
             Vector2 pos = target.Center - Vector2.UnitY * 384;
             pos += Main.rand.NextVector2Circular(256, 64);
             Vector2 targetPos = target.Center;
             targetPos += Main.rand.NextVector2Circular(129, 64);
-            Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, targetPos - pos, 
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, targetPos - pos,
                 ModContent.ProjectileType<RuneSmasherLightning>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: Main.rand.NextFloat(0, 45));
         }
 
 
         Owner.velocity.Y -= 6;
-        Owner.GetModPlayer<RuneSmasherPlayer>().levelOfCharge=0;
+        Owner.GetModPlayer<RuneSmasherPlayer>().levelOfCharge = 0;
         _hitCount++;
         base.OnHitNPC(target, hit, damageDone);
         if (!_hit)
@@ -546,7 +534,7 @@ public class RuneSmasherSword : ModProjectile,
     {
         base.AI();
         Timer++;
-        if(Timer == 1)
+        if (Timer == 1)
         {
             _randScale = Main.rand.NextFloat(0.7f, 1f);
         }
@@ -584,7 +572,7 @@ public class RuneSmasherSword : ModProjectile,
         sbDrawer.scale *= 0.9f;
         Main.spriteBatch.Draw(sbDrawer);
     }
-    
+
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         base.OnHitNPC(target, hit, damageDone);
@@ -668,7 +656,7 @@ public class RuneSmasherLightning : ModProjectile,
     public override void AI()
     {
         base.AI();
-        if(RandOffset > 0)
+        if (RandOffset > 0)
         {
             RandOffset--;
             Projectile.timeLeft = 30;
@@ -747,7 +735,7 @@ public class RuneSmasherLightning : ModProjectile,
     {
         float ease = EasingFunction.InOutSine(_flashTimer / 30f);
         float w = 20 * _widthMultiplier;
-        float outEasing = EasingFunction.InOutSine((float)Projectile.timeLeft / 30f);
+        float outEasing = EasingFunction.InOutSine(Projectile.timeLeft / 30f);
         return MathHelper.SmoothStep(w * 0.85f, w, EasingFunction.QuadraticBump(ratio)) * outEasing;
     }
 
@@ -768,12 +756,12 @@ public class RuneSmasherLightning : ModProjectile,
         int numPoints = 64;
         List<Vector2> trailPoints = new List<Vector2>(numPoints);
         Vector2 up = Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2);
-        float outEase = EasingFunction.InOutSine((float)Projectile.timeLeft / 30f);
+        float outEase = EasingFunction.InOutSine(Projectile.timeLeft / 30f);
         Vector2 cp1 = Vector2.Lerp(_controlPoint1, _controlPoint3, outEase);
         Vector2 cp2 = Vector2.Lerp(_controlPoint2, _controlPoint4, outEase);
         for (float f = 0; f < numPoints; f++)
         {
-            float ratio = (float)f / (float)numPoints;
+            float ratio = (float)f / numPoints;
             Vector2 startPoint = Projectile.Center;
             Vector2 trailPoint = ExtraMath.CubicBezier(startPoint,
                 cp1, cp2, EndPoint2, ratio);

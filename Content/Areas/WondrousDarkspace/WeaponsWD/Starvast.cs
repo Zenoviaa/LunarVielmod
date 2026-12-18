@@ -43,7 +43,6 @@ public class StarvastSlash : BaseSwingProjectileV2
         base.DefineCombo();
         SwingV2Helper.AddSwordSwingStyle(this);
         var swingTrailer = TrailPresets.Starvast;
-        swingTrailer.invert = ComboIndex % 2 != 0;
         Trailer = swingTrailer;
 
         useBloom = true;

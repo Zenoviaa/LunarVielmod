@@ -1,20 +1,12 @@
 ﻿using Stellamod.Assets;
+using Stellamod.Content.Dusts;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
-using Stellamod.Content.Dusts;
-using Stellamod.Core;
-using Stellamod.Core.Particles;
 using Stellamod.Effects.RekFlames;
 using Stellamod.Visual.Particles;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.Tundra.Abyss.BossesAB.RoyalStar.Projectiles;
@@ -44,7 +36,7 @@ public class STARPUNCH : ModProjectile
         Projectile.hostile = true;
         Projectile.penetrate = -1;
         Projectile.timeLeft = 36;
-       
+
     }
     public override void AI()
     {
@@ -55,7 +47,7 @@ public class STARPUNCH : ModProjectile
             var sound = AssetReferences.Assets.Sounds.STARR.STARRPUNCH.Asset with { PitchVariance = 0.9f };
             SoundEngine.PlaySound(sound, Projectile.position);
             int dustType = ModContent.DustType<StarBitDust>();
-            for(float f =0; f < 10; f++)
+            for (float f = 0; f < 10; f++)
             {
                 Vector2 spawnPosition = Projectile.Center;
                 spawnPosition.X += Main.rand.NextFloat(-64, 64);
@@ -64,7 +56,7 @@ public class STARPUNCH : ModProjectile
                 Vector2 spawnVelocity = Main.rand.NextVector2Circular(16, 16);
                 Dust.NewDustPerfect(spawnPosition, dustType, spawnVelocity);
             }
-            for(float f = 0; f < 3; f++)
+            for (float f = 0; f < 3; f++)
             {
                 Vector2 spawnPosition = Projectile.Center;
                 spawnPosition.X += Main.rand.NextFloat(-64, 64);
@@ -79,7 +71,7 @@ public class STARPUNCH : ModProjectile
 
             FXUtil.ShakeCamera(Projectile.Center, 1024, 8);
             ShakeScreenPosition.Shake = 12;
-            for(float f = 0; f < 32; f++)
+            for (float f = 0; f < 32; f++)
             {
                 PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
                 {
@@ -150,12 +142,12 @@ public class STARPUNCH : ModProjectile
     }
     public override bool PreDraw(ref Color lightColor)
     {
-     //   DrawTorch();
+        //   DrawTorch();
 
         SpritebatchDrawer drawer = SpritebatchDrawer.FromProjectile(Projectile);
         drawer.color = Color.Gold;
         drawer.scale *= 1.1f;
-      //  Main.spriteBatch.Draw(drawer);
+        //  Main.spriteBatch.Draw(drawer);
 
         drawer.scale = Vector2.One;
         drawer.color = Color.White;

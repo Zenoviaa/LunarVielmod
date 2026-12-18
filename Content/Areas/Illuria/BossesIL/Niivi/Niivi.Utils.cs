@@ -1,5 +1,6 @@
 ﻿using Stellamod.Core.Particles;
 using System;
+
 using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
@@ -12,6 +13,28 @@ public partial class Niivi
     static Color DarkGoldenColor => Color.Lerp(Color.DarkGoldenrod, Color.Black, 0.5f);
     Vector2 RandomPositionOnBody => SegmentPositions[Main.rand.Next(SegmentPositions.Length)];
     float _crystalRotationRadians;
+    void PlayGrowSound(int index)
+    {
+        SoundStyle sound;
+        switch (index)
+        {
+            default:
+            case 0:
+                sound = AssetReferences.Assets.Sounds.PrimGrow1.Asset;
+                break;
+            case 1:
+                sound = AssetReferences.Assets.Sounds.PrimGrow1.Asset;
+                break;
+            case 2:
+                sound = AssetReferences.Assets.Sounds.PrimGrow2.Asset;
+                break;
+        }
+
+        sound.Volume = 0.5f;
+
+        SoundEngine.PlaySound(sound);
+
+    }
     void RotateCrystals(Vector2 point, float distanceOffset)
     {
         var offset = -Vector2.UnitY.RotatedBy(_crystalRotationRadians) * distanceOffset;
@@ -22,7 +45,175 @@ public partial class Niivi
 
         offset = offset.RotatedBy(MathHelper.TwoPi / 3f);
         _starCrystalPosition = point + offset;
+    }
 
+    void SuckChargeCircle(Vector2 centerPos, float scale = 1f)
+    {
+        for (var i = 0; i < 30; i++)
+        {
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = centerPos,
+                velocity = MRand.NextVector2Circular(65, 65),
+                innerColor = DrawUtilities.Prismatic.ToVector4(),
+                outerColor = DrawUtilities.Prismatic.ToVector4(),
+                timeLeft = MRand.Next(60, 180),
+                scale = new Vector2(Main.rand.NextFloat(0.3f, 2f))
+            });
+        }
+
+        PixelPrimitiveCircleFactory.CreateGenericInBoom(centerPos, DrawUtilities.Prismatic, Color.White, 24, 777 * scale);
+        PixelPrimitiveCircleFactory.CreateGenericInBoom(centerPos, DrawUtilities.Prismatic, Color.White, 36, 666 * scale);
+    }
+
+    void SuckRainbow(Vector2 centerPos)
+    {
+        //The thing zemmie likes is when there's just a otn of these
+        //Let's mix the bit dust and with the stretch particles and a few swirly particles, that should make it look very dynamic.
+
+        //First stretch particles
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        Vector2 GetStretchSpawnPoint()
+        {
+            var edge = Main.rand.NextFloat(444, 666);
+            return centerPos + Main.rand.NextVector2CircularEdge(edge, edge);
+        }
+
+        if (Timer % 2 == 0)
+        {
+            var pos = GetStretchSpawnPoint();
+            var vel = centerPos - pos;
+            vel *= 0.13f;
+            var fx = FXUtil.GlowStretch(pos, vel);
+            fx.OuterGlowColor = DrawUtilities.Prismatic;
+            fx.InnerColor = DrawUtilities.Prismatic;
+            fx.GlowColor = DrawUtilities.Prismatic;
+            fx.Scale *= 3 * Main.rand.NextFloat(1f, 2f);
+        }
+        {
+            for (var i = 0; i < 4; i++)
+            {
+                var upOffset = Vector2.UnitY * MathHelper.Lerp(1024, 0, Timer / SPR_ChargeTime);
+                upOffset = upOffset.RotatedBy((float)i / 4f * 6.28F);
+                upOffset = upOffset.RotatedBy(Timer / SPR_ChargeTime * 6.28F);
+                var pos = centerPos + upOffset;
+                var vel = Vector2.Zero;
+
+                var color = Color.Red;
+                color.ScrollHue((float)i / 4f * 360F + Main.GlobalTimeWrappedHourly);
+
+                BitDustFactory fac = new();
+                fac.color = Color.White.ToVector4();
+                fac.position = pos;
+                fac.velocity = vel;
+                fac.innerColor = color.ToVector4();
+                fac.outerColor = color.ToVector4();
+                fac.timeLeft = 120;
+                fac.scale = new Vector2(Main.rand.NextFloat(0.3f, 0.8f)) * 3;
+                fac.timeLeft = 120;
+                fac.velocityPerTickMult = 1;
+                PS.BitDust.Spawn(fac);
+
+                if (Main.rand.NextBool(4))
+                {
+                    PS.DiamondSparkle.Spawn(new()
+                    {
+                        position = pos,
+                        velocity = vel,
+                        color = color,
+                        timeLeft = 30
+                    });
+                }
+            }
+        }
+
+        {
+            var pos = GetStretchSpawnPoint();
+            var vel = centerPos - pos;
+            vel *= 0.05f;
+            PS.PrismDust.Spawn(new()
+            {
+                position = pos,
+                velocity = vel,
+                color = Color.White,
+                scale = MRand.NextFloat(0.4f, 1f),
+                timeLeft = 90
+            });
+        }
+
+        {
+            var pos = centerPos;
+            var vel = Main.rand.NextVector2CircularEdge(25, 25);
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = pos,
+                velocity = vel,
+                innerColor = DrawUtilities.Prismatic.ToVector4(),
+                outerColor = DrawUtilities.Prismatic.ToVector4(),
+                scale = new Vector2(Main.rand.NextFloat(0.3f, 0.8f)),
+                timeLeft = Main.rand.Next(30, 60)
+            });
+        }
+    }
+    void SuckInIceDust()
+    {
+        var pos2 = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+        var vel2 = (NPC.Center - pos2) * 0.14f;
+        if (MRand.NextBool(4))
+        {
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.Default with
+            {
+                position = pos2,
+                velocity = vel2,
+                innerColor = Color.White.ToVector4(),
+                outerColor = Color.Cyan.ToVector4(),
+                timeLeft = 45,
+                scale = new Vector2(0.3f)
+            });
+        }
+
+        if (MRand.NextBool(2))
+        {
+            pos2 = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+            vel2 = (NPC.Center - pos2) * 0.1f;
+            PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = pos2,
+                timeLeft = 40,
+                velocity = vel2,
+                innerColor = Color.Cyan.ToVector4(),
+                outerColor = Color.DarkBlue.ToVector4(),
+                scale = new Vector2(0.5F)
+
+            });
+        }
+
+        pos2 = NPC.Center + MRand.NextVector2CircularEdge(164, 164);
+        vel2 = (NPC.Center - pos2) * 0.1f;
+        PS.FaintSmokeDust.Spawn(new()
+        {
+            position = pos2,
+            velocity = vel2,
+            timeleft = 45,
+            color = Color.SkyBlue * 0.14f
+        });
+    }
+    void CreateLightningTeleportEffect(Vector2 pos)
+    {
+        PixelPrimitiveCircleFactory.CreateElectricBoom(pos);
+        PlayLightningSound(pos);
+        for (var i = 0; i < 16; i++)
+        {
+            PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
+            {
+                position = pos,
+                velocity = -Vector2.UnitY.RotatedByRandom(3.4f) * Main.rand.NextFloat(20, 35),
+                timeLeft = 60,
+                innerColor = Vector4.Lerp(Color.Gold.ToVector4(), Vector4.One, 0.65f),
+                outerColor = Color.DarkGoldenrod.ToVector4(),
+                scale = new Vector2(Main.rand.NextFloat(0.3f, 0.8f))
+            });
+        }
     }
     void AmbientSuckingParticles()
     {

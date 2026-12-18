@@ -91,7 +91,7 @@ public class RoyalStarBombBoom : ModProjectile,
             Projectile.hostile = false;
 
         ShakeScreenPosition.Shake = MathHelper.Lerp(6, 0, EasingFunction.InExpo(Timer / Time));
-        if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects)
+        if (LunarVeilClientConfig.Instance.DramaticEffects)
         {
             SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
             effectsPlayer.darknessCurve = MathHelper.Lerp(1.2f, 0f, EasingFunction.InExpo(Timer / (Time / 3f)));

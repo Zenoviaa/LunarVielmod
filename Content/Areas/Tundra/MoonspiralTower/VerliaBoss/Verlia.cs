@@ -17,6 +17,7 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
 
@@ -1859,7 +1860,7 @@ public class Verlia : ScarletBoss,
 
                         FXUtil.ShakeCamera(NPC.Center, 1024, 16);
                     }
-                    if (ModContent.GetInstance<LunarVeilClientConfig>().DramaticEffects)
+                    if (LunarVeilClientConfig.Instance.DramaticEffects)
                     {
                         SpecialEffectsPlayer effectsPlayer = Main.LocalPlayer.GetModPlayer<SpecialEffectsPlayer>();
                         effectsPlayer.darknessCurve = MathHelper.Lerp(0.75f, 0f, EasingFunction.InExpo(Timer / 30f));

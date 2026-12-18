@@ -11,6 +11,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 {
     public class WitchAcademyPosterItem : DecorativeWallItem
     {
+ 
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -20,6 +21,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class WitchAcademyPoster : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.WitchAcademyPoster_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -40,6 +42,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class WitchAcademyBanner : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.WitchAcademyBanner_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -60,6 +63,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 
     public class WitchAcademyBookshelf : DecorativeWall
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.WitchAcademyBookshelf_S.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

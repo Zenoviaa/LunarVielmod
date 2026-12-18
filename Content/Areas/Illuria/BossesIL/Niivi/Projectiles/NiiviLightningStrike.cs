@@ -373,7 +373,7 @@ public class NiiviLightningStrike : ModProjectile
 
         var halfTime = TelegraphTime * 0.5f;
 
-        using (sb.Ctx(sb.Parameters with { blendState = BlendState.Additive }))
+        using (sb.Ctx(sb.Parameters with { blendState = BlendState.AlphaBlend }))
         {
             for (var i = 0; i < NumStrikes; i++)
             {
@@ -410,6 +410,8 @@ public class NiiviLightningStrike : ModProjectile
                 lineDrawer.BottomCenterOrigin();
                 lineDrawer.worldPosition.Y -= 52;
                 lineDrawer.color = scrollingColor * a * osc3 * 0.85F;
+                lineDrawer.color.A = 0;
+
                 // lineDrawer.color.A = 0;
                 lineDrawer.scale.X *= 0.1f;
                 sb.Draw(lineDrawer);
@@ -425,7 +427,7 @@ public class NiiviLightningStrike : ModProjectile
         drawer.drawOrigin = new Vector2(0, 63);
 
         var halfTime = TelegraphTime * 0.5f;
-        var pass = AssetReferences.Effects.Niivi.PrismLightningStrike.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismLightningStrike.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (sb.Ctx(sb.Parameters with { blendState = BlendState.Additive, effect = pass.Shader }))

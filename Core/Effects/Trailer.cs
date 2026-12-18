@@ -1,8 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Helpers;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Terraria;
+
 namespace Stellamod.Core.Effects
 {
     public abstract class Trailer : ITrailer
@@ -19,6 +17,8 @@ namespace Stellamod.Core.Effects
             }
         }
 
+        public Vector2 TrailOrigin { get; set; }
+
         /// <summary>
         /// Value that tells how much progress has been made on whatever is using this trail.
         /// Useful for it the trail is supposed to gradually change over time.
@@ -27,7 +27,6 @@ namespace Stellamod.Core.Effects
         public IShader Shader { get; set; }
         public ITrailer.GetTrailWidth TrailWidthFunction { get; set; }
         public ITrailer.GetTrailColor TrailColorFunction { get; set; }
-        public bool invert;
 
         public void SetTrailingValues(float interpolant)
         {
@@ -36,37 +35,46 @@ namespace Stellamod.Core.Effects
 
         private void CalculateVerticesTris(Vector2[] trailingPoints, List<VertexPositionColorTexture> vertices)
         {
+            Vector2 center = TrailOrigin;
 
             for (int i = 0; i < trailingPoints.Length - 1; i++)
             {
-                float uv = i / (float)trailingPoints.Length;
-                float uv2 = (i + 1) / (float)trailingPoints.Length;
-                Vector2 width = TrailWidthFunction(uv) * Vector2.One;
-                Vector2 width2 = TrailWidthFunction(uv2) * Vector2.One;
+                float currentUv = i / (float)trailingPoints.Length;
+                float nextUv = (i + 1) / (float)trailingPoints.Length;
+                Vector2 width = TrailWidthFunction(currentUv) * Vector2.One;
+                Vector2 width2 = TrailWidthFunction(nextUv) * Vector2.One;
                 Vector2 pos1 = trailingPoints[i];
                 Vector2 pos2 = trailingPoints[i + 1];
 
                 Vector2 off1 = ExtraMath.GetRotation(trailingPoints, i) * width;
                 Vector2 off2 = ExtraMath.GetRotation(trailingPoints, i + 1) * width2;
 
-                Color col1 = TrailColorFunction(uv);
-                Color col2 = TrailColorFunction(uv2);
-                float uvAdd = 0;
-                float uvMultiplier = 1;
-                float coord1 = 0;
-                float coord2 = 1;
+                Color col1 = TrailColorFunction(currentUv);
+                Color col2 = TrailColorFunction(nextUv);
 
-                if (invert)
+                float top = 0;
+                float bottom = 1;
+
+
+                Vector2 nextTop = pos2 + off2;
+                Vector2 nextBottom = pos2 - off2;
+                Vector2 currentTop = pos1 + off1;
+                Vector2 currentBottom = pos1 - off1;
+
+                var bottomDist = Vector2.DistanceSquared(currentBottom, center);
+                var topDist = Vector2.DistanceSquared(currentTop, center);
+                var needsInvert = topDist < bottomDist;
+                if (needsInvert)
                 {
-                    coord1 = 1;
-                    coord2 = 0;
+                    top = 1;
+                    bottom = 0;
                 }
-                vertices.Add(new VertexPositionColorTexture(new Vector3(pos1 + off1, 0f), col1, new Vector2((uv + uvAdd) * uvMultiplier, coord1)));
-                vertices.Add(new VertexPositionColorTexture(new Vector3(pos1 - off1, 0f), col1, new Vector2((uv + uvAdd) * uvMultiplier, coord2)));
-                vertices.Add(new VertexPositionColorTexture(new Vector3(pos2 + off2, 0f), col2, new Vector2((uv2 + uvAdd) * uvMultiplier, coord1)));
-                vertices.Add(new VertexPositionColorTexture(new Vector3(pos2 + off2, 0f), col2, new Vector2((uv2 + uvAdd) * uvMultiplier, coord1)));
-                vertices.Add(new VertexPositionColorTexture(new Vector3(pos2 - off2, 0f), col2, new Vector2((uv2 + uvAdd) * uvMultiplier, coord2)));
-                vertices.Add(new VertexPositionColorTexture(new Vector3(pos1 - off1, 0f), col1, new Vector2((uv + uvAdd) * uvMultiplier, coord2)));
+                vertices.Add(new VertexPositionColorTexture(new Vector3(currentTop, 0f), col1, new Vector2(currentUv, top)));
+                vertices.Add(new VertexPositionColorTexture(new Vector3(currentBottom, 0f), col1, new Vector2(currentUv, bottom)));
+                vertices.Add(new VertexPositionColorTexture(new Vector3(nextTop, 0f), col2, new Vector2(nextUv, top)));
+                vertices.Add(new VertexPositionColorTexture(new Vector3(nextTop, 0f), col2, new Vector2(nextUv, top)));
+                vertices.Add(new VertexPositionColorTexture(new Vector3(nextBottom, 0f), col2, new Vector2(nextUv, bottom)));
+                vertices.Add(new VertexPositionColorTexture(new Vector3(currentBottom, 0f), col1, new Vector2(currentUv, bottom)));
             }
         }
 

@@ -487,6 +487,7 @@ namespace Stellamod.Helpers
         private static void ClearTrees(Point bottomLeft, string path)
         {
             Rectangle rectangle = ReadRectangle(path);
+            rectangle.Height += 32;
             rectangle.Location = bottomLeft - new Point(0, rectangle.Height);
 
             int startX = rectangle.Location.X;
@@ -494,9 +495,7 @@ namespace Stellamod.Helpers
             int startY = rectangle.Location.Y;
             int endY = rectangle.Location.Y + rectangle.Height;
             
-            //Some fluff to get rid of trees
-            startY -= 32;
-
+           
             startX = Math.Clamp(startX, 0, Main.maxTilesX - 1);
             endX = Math.Clamp(endX, 0, Main.maxTilesX - 1);
             startY = Math.Clamp(startY, 0, Main.maxTilesY - 1);
@@ -507,7 +506,8 @@ namespace Stellamod.Helpers
                 for (int y = startY; y < endY; y++)
                 {
                     Tile tile = Main.tile[x, y];
-                    if (TileID.Sets.IsATreeTrunk[tile.TileType])
+                    if (TileID.Sets.IsATreeTrunk[tile.TileType] || (tile.HasTile && 
+                        (tile.TileType == TileID.Trees || tile.TileType == TileID.PalmTree || tile.TileType == TileID.PineTree)))
                     {
                         tile.ClearEverything();
                     }

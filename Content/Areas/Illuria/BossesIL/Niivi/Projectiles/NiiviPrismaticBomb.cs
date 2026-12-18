@@ -95,6 +95,7 @@ public class NiiviPrismaticBomb : ModProjectile
         get => Main.npc[(int)Projectile.ai[2]];
     }
     UnifiedRandom Random => field ??= new();
+    Vector2 Velocity => (Projectile.position - Projectile.oldPosition);
     public override string Texture => ModType.NoTexture;
     public override void SendExtraAI(BinaryWriter writer)
     {
@@ -270,12 +271,12 @@ public class NiiviPrismaticBomb : ModProjectile
             });
         }
 
-
+        var velocity = Velocity;
 
         for (var i = 0; i < 2; i++)
         {
             var pos2 = Projectile.Center + Main.rand.NextVector2Circular(384, 384);
-            var vel2 = -Projectile.velocity.RotatedBy(Projectile.rotation);
+            var vel2 = -velocity.RotatedBy(Projectile.rotation);
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = pos2,
@@ -645,7 +646,7 @@ public class NiiviPrismaticBomb : ModProjectile
             ShakeScreenPosition.Shake = MathHelper.Lerp(0f, 3f, (ratio - 0.5f) / 0.5F);
             for(var i = 0;i < 2; i++)
             {
-                var dir = Projectile.rotation.ToRotationVector2();
+                var dir = Velocity.SafeNormalize(Vector2.Zero);
                 var pos = Projectile.Center + dir * 256 + Main.rand.NextVector2Circular(64, 64);
                 var vel = -dir.RotatedBy(1.54F * (Main.rand.NextBool(2) ? -1 : 1)) * Main.rand.NextFloat(5, 15);
                 PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -659,7 +660,7 @@ public class NiiviPrismaticBomb : ModProjectile
                 });
             }
             {
-                var dir = Projectile.rotation.ToRotationVector2();
+                var dir = Velocity.SafeNormalize(Vector2.Zero);
                 var pos = Projectile.Center + dir * 256 + Main.rand.NextVector2Circular(64, 64);
                 var vel = -dir.RotatedBy(1.14F * (Main.rand.NextBool(2) ? -1 : 1)) * Main.rand.NextFloat(45, 65);
                 var fx = FXUtil.GlowStretch(pos, vel);
@@ -824,7 +825,7 @@ public class NiiviPrismaticBomb : ModProjectile
 
     void DrawPrismaticTrail(GraphicsDevice graphicsDevice)
     {
-        var pass = AssetReferences.Effects.Niivi.PrismBombTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismBombTrail.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.distortionStrength = 0.05f;
@@ -838,7 +839,7 @@ public class NiiviPrismaticBomb : ModProjectile
 
     void DrawPrismaticAura(SpriteBatch sb, Vector2 sp)
     {
-        var pass = AssetReferences.Effects.Niivi.PrismBombAura.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismBombAura.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.outsideColor = Main.DiscoColor.ToVector4();
         pass.Parameters.insideColor = Color.White.ToVector4();
@@ -870,7 +871,7 @@ public class NiiviPrismaticBomb : ModProjectile
             sb.End();
         }
         sb.Begin(oldParameters);
-        var pass = AssetReferences.Effects.Niivi.PrismBomb.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismBomb.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.outsideColor = Main.DiscoColor.ToVector4();
         pass.Parameters.insideColor = Main.DiscoColor.ToVector4();
@@ -1127,7 +1128,7 @@ public class PrismaticBombWave : ModProjectile
     void DrawWavesOld()
     {
         var ditherTex = AssetReferences.Assets.Dithering.Dither8x8DoubleScaled.Asset;
-        var pass = AssetReferences.Effects.Niivi.PrismWave.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismWave.CreatePixelPass();
         pass.Parameters.spriteSize = Projectile.Drawer.Size;
         pass.Parameters.ditherTexelSize = ditherTex.GetTexelSize();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
@@ -1186,7 +1187,7 @@ public class PrismaticBombWave : ModProjectile
 
         var bottomOfWave = Projectile.Bottom;
         var topLeft = bottomOfWave - Projectile.Drawer.Size * 0.5f;
-        var pass = AssetReferences.Effects.Niivi.PrismWaveV2.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismWaveV2.CreatePixelPass();
         pass.Parameters.spriteSize = Projectile.Drawer.Size;
         pass.Parameters.centerPoint = (waveOrigin - topLeft) / Projectile.Drawer.Size;
         pass.Parameters.centerPoint2 = (inverseWaveOrigin - topLeft) / Projectile.Drawer.Size;

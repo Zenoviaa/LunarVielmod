@@ -56,7 +56,7 @@ public class LightningImpact : ParticleUpdater<LightningImpact.Data>
 
     public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-        var pass = AssetReferences.Effects.Electric.SparkImpact.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Electric.SparkImpact.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader }))

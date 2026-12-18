@@ -9,8 +9,7 @@ using Stellamod.Core.Palettes;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Utilities;
-using Stellamod.Gores;
-using Stellamod.Helpers;
+using Stellamod.Content.Gores;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -20,6 +19,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.WaterSide.BossesWS;
 

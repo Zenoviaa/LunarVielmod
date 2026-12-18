@@ -1,14 +1,7 @@
-﻿using Stellamod.Assets.ContentReader.Aseprite;
-using Stellamod.Core.Particles;
-using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
-using Stellamod.Core.CameraHelpers;
+﻿using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
 using Stellamod.Core.Particles;
 using Stellamod.Visual.Particles;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -76,7 +69,7 @@ public partial class RekBoss
                     {
                         Segments[i].isBurningNoWarning = true;
                     }
-                //    CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, ease * 0.5F));
+                    //    CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, ease * 0.5F));
                     var animator = this.GetAnimator();
                     if (Timer < 18)
                     {
@@ -107,7 +100,7 @@ public partial class RekBoss
 
                         if (!_roar)
                         {
-            
+
                             var sound = AssetRegistry.Sounds.Rek.RekBigroar;
                             SoundEngine.PlaySound(sound);
 
@@ -123,11 +116,11 @@ public partial class RekBoss
 
                     //Segments should pop one at a time
                     var localI = 0;
-                    for(int i = Segments.Length - 1; i >= 0; i--)
+                    for (int i = Segments.Length - 1; i >= 0; i--)
                     {
                         var segment = Segments[i];
                         localI++;
-                        if(Timer >= localI * timeBetween)
+                        if (Timer >= localI * timeBetween)
                         {
                             segment.noWorm = true;
                             if (!segment.killed)
@@ -168,10 +161,10 @@ public partial class RekBoss
                                 SoundEngine.PlaySound(SoundID.Item74 with { PitchVariance = 0.6f }, segment.position);
                             }
                         }
-  
+
                     }
 
-                    foreach(var segment in Segments)
+                    foreach (var segment in Segments)
                     {
                         segment.position += segment.velocity;
                         segment.velocity.X *= 0.95f;
@@ -179,7 +172,7 @@ public partial class RekBoss
                         segment.rotation += 0.1f;
                     }
 
-                    if(Timer == 167)
+                    if (Timer == 167)
                     {
                         var deathSound = AssetReferences.Assets.Sounds.Rek.RekDeathHeadExplode.Asset;
                         SoundEngine.PlaySound(deathSound);
@@ -187,7 +180,7 @@ public partial class RekBoss
                     NPC.velocity *= 0.96f;
                     if (Timer >= Segments.Length * timeBetween)
                     {
-   
+
                         if (MultiplayerHelper.IsHost)
                         {
                             ProjFirer firer = ProjFirer.From<SpearBoom>(NPC);

@@ -50,7 +50,6 @@ public class DeadRomancesExcaliburSlash : BaseSwingProjectileV2
         bladeSlashes.Shader = slashEffect;
         bladeSlashes.TrailWidthFunction = GetTrailWidth;
         bladeSlashes.TrailColorFunction = GetTrailColor;
-        bladeSlashes.invert = ComboIndex % 2 != 0;
         return bladeSlashes;
     }
 
@@ -83,7 +82,6 @@ public class DeadRomancesExcaliburSlash : BaseSwingProjectileV2
         bladeSlashes.Shader = slashEffect;
         bladeSlashes.TrailWidthFunction = GetTrailWidth;
         bladeSlashes.TrailColorFunction = GetTrailColor;
-        bladeSlashes.invert = ComboIndex % 2 != 0;
         return bladeSlashes;
     }
 
@@ -110,7 +108,6 @@ public class DeadRomancesExcaliburSlash : BaseSwingProjectileV2
         slashTrailer.Shader = blackFireShader;
         slashTrailer.TrailWidthFunction = GetTrailWidth;
         slashTrailer.TrailColorFunction = GetTrailColor;
-        slashTrailer.invert = ComboIndex % 2 != 0;
         return slashTrailer;
 
     }

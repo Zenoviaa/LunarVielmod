@@ -7,11 +7,12 @@ namespace Stellamod.Content.Areas.Illuria.BossesIL.Niivi;
 
 public partial class Niivi
 {
+    float _startHeadRotation;
     float AsrielLightning_OutTime => 60;
     float AsrielLightning_StrikeTime => MathHelper.Lerp(130, 100, AttackCount / AsrielLightning_StrikeCount);
     float AsrielLightning_StrikeCount => 5;
     float AsrielLightning_SwoopOutTime => 60;
-    float AsrielLightning_ChargeUpTime => 170;
+    float AsrielLightning_ChargeUpTime => 100;
     float AsrielLightning_TeleportInTime => 60;
     int AsrielLightning_Damage => 76;
     void AI_AsrielLightning()
@@ -23,11 +24,12 @@ public partial class Niivi
                 {
                     if (Timer == 1)
                     {
+                        _startHeadRotation = NPC.rotation;
                         NPC.TargetClosest();
                     }
                     _outliner.warning = true;
                     _isBLACK = true;
-                    _useFK = true;
+  
                     _crystalRotationRadians += MathHelper.Lerp(0F, 0.05F, Timer / AsrielLightning_OutTime);
                     _crystalCharge = MathHelper.Lerp(0F, 1F, Timer / AsrielLightning_OutTime);
 
@@ -37,10 +39,12 @@ public partial class Niivi
                         CreateLightningSparks(RandomPositionOnBody);
                     }
 
-                    NPC.velocity.Y += 0.05f;
+                    NPC.velocity.Y -= 0.06f;
                     NPC.velocity.X *= 0.96F;
-                    NPC.rotation = Utils.AngleLerp(NPC.rotation, Angle.Up, 0.1f);
-                    FK_ArcBody(-0.2f * ExtraMath.Osc(0.5f, 1.2f), 0.1f);
+                    NPC.rotation = Utils.AngleLerp(_startHeadRotation, Angle.Up, EasingFunction.InOutSine(Timer / AsrielLightning_OutTime));
+                    _simpleChainRendering = true;
+                    LimpIKTarget();
+                    CameraTargetSystem.AddTarget(Vector2.Lerp(Main.LocalPlayer.Center, NPC.Center, 0.2f));
                     if (Timer >= AsrielLightning_OutTime)
                     {
                         Timer = 0;
@@ -124,7 +128,9 @@ public partial class Niivi
                     {
                         NPC.velocity.X = 0;
                         NPC.velocity.Y = 4;
-                        Teleport(MyTarget.Center + new Vector2(0, 128));
+                        var teleportPos = MyTarget.Center + new Vector2(0, 128);
+                        Teleport(teleportPos);
+                        CreateLightningTeleportEffect(teleportPos);
                     }
 
                     _invisAlpha = MathHelper.Lerp(1f, 0f, Timer / AsrielLightning_TeleportInTime);

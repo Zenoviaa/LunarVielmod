@@ -72,7 +72,7 @@ public class NiiviCometDash : ModProjectile,
             return  Color.Lerp(Color.Transparent, Color.White, EasingFunction.QuadraticBump(ratio)) with { A = 0 };
         }
 
-        var pass = AssetReferences.Effects.Niivi.NiiviCometDash.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.NiiviCometDash.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.noiseSampler = new()
         {

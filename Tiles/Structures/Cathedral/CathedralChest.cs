@@ -1,5 +1,5 @@
-﻿using Stellamod.Content.Dusts;
-using Stellamod.Items.Placeable.Cathedral;
+﻿using Stellamod.Content.Areas.Tundra.MoonspiralTower;
+using Stellamod.Content.Dusts;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

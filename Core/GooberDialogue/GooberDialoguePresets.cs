@@ -88,6 +88,9 @@ public static class GooberDialoguePresets
     public static GooberProfile Mordred => Default with
     {
         bigPortraitTextureAsset = AssetReferences.Assets.Textures.UI.Dialogue.Mordred.Asset,
+        boxStyle = new WitchTownDialogueStyle(),
+        innerOutlineColor = new Color(117, 91, 71),
+        outlineColor = new Color(49, 37, 35),
         portraitTextureAsset = null,
         name = "Mordred"
     };
@@ -149,6 +152,7 @@ public static class GooberDialoguePresets
         startGradientColor = new Color(50, 50, 50),
         endGradientColor = new Color(0, 0, 0),
         outlineColor = Color.Red,
+        innerOutlineColor = Color.White,
         bigPortraitTextureAsset = AssetReferences.Assets.Textures.UI.Dialogue.QuestionMark.Asset,
         portraitTextureAsset = AssetReferences.Content.GooberPortraits.ZuiMiniPortrait.Asset,
         timeBetweenTexts = 2,

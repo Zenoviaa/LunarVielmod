@@ -1,5 +1,4 @@
-﻿using Stellamod.Assets;
-using Stellamod.Content.Biomes;
+﻿using Stellamod.Content.Biomes;
 using Terraria;
 
 namespace Stellamod.Core.Rendering;
@@ -12,7 +11,7 @@ public class JunglePixelWaterStyle : PixelWaterStyle
     private bool _inMarsh;
     public override bool IsActive(Player player)
     {
-        _inMarsh = player.GetModPlayer<BiomePlayer>().ZoneMarsh;
+        _inMarsh = player.ZoneMarsh;
         return player.ZoneJungle || _inMarsh;
     }
 

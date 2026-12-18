@@ -422,7 +422,7 @@ public class NiiviBlastBreath : ModProjectile
         TrailDrawer.PreparePrimitives(points, GetTrailColor2, GetTrailWidth2);
         TrailDrawer.DrawCached(bloomTrailShader);
 
-        var pass = AssetReferences.Effects.Niivi.PrismaticBreath.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismaticBreath.CreatePrimitivesPass();
         pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.distortionStrength = 0.03f;
@@ -466,7 +466,7 @@ public class NiiviBlastBreath : ModProjectile
 
         var noiseDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Noise.PainterlyNoise.Asset, _hitPoint);
         noiseDrawer.color = Color.White;
-        var pass = AssetReferences.Effects.Niivi.PrismBoom.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Niivi.PrismBoom.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Apply();
         using (sb.Ctx(sb.Parameters with { effect = pass.Shader, samplerState = SamplerState.LinearWrap, blendState = BlendState.Additive }))

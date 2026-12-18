@@ -114,14 +114,7 @@ public class DevilsPeakSlash : BaseSwingProjectileV2
         glowAfterImageColor = Color.Red;
     }
 
-    private float GetTrailWidthFunction(float ratio)
-    {
-        return MathHelper.SmoothStep(8, 64, ratio) * 1.5f * MathHelper.SmoothStep(1f, 0f, EasingFunction.InExpo(Interpolant)) * MathF.Sin(ratio * 8);
-    }
-    private Color GetTrailColorFunction(float ratio)
-    {
-        return Color.Lerp(Color.Red * 0.9f, Color.Transparent, EasingFunction.InExpo(ratio));
-    }
+
 
 
     private float GetBloomWidth(float ratio)

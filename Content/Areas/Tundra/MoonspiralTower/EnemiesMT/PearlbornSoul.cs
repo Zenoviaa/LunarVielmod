@@ -403,7 +403,7 @@ public class PearlbornSoulRenderer : ModSystem
         }
 
         var indices = DrawUtilities.PrepareIndicesForDrawing(batch.Count / 4);
-        var pass = AssetReferences.Effects.Generic.SoulTrail.CreatePrimitivesPass();
+        var pass = AssetReferences.Assets.Effects.Generic.SoulTrail.CreatePrimitivesPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.spriteSampler = new()
         {
@@ -455,7 +455,7 @@ public class PearlbornSoulRenderer : ModSystem
             sb.End();
         }
 
-        var outliner = AssetReferences.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
+        var outliner = AssetReferences.Assets.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
         outliner.Parameters.texelSize = temp.Target.GetTexelSize() * 2f;
         outliner.Parameters.threshold = 0.7f;
         outliner.Apply();
@@ -498,7 +498,7 @@ public class PearlbornSoulRenderer : ModSystem
             sb.End();
         }
 
-        var outliner = AssetReferences.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
+        var outliner = AssetReferences.Assets.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
         outliner.Parameters.texelSize = temp.Target.GetTexelSize() * 2f;
         outliner.Parameters.threshold = 0.7f;
         outliner.Apply();
@@ -540,7 +540,7 @@ public class PearlbornSoulRenderer : ModSystem
 
         }
 
-        var outliner = AssetReferences.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
+        var outliner = AssetReferences.Assets.Effects.Generic.OutlinerNoTransparencyThreshold.CreatePixelPass();
         outliner.Parameters.texelSize = temp.Target.GetTexelSize() * 2f;
         outliner.Parameters.threshold = 0.7f;
         outliner.Apply();

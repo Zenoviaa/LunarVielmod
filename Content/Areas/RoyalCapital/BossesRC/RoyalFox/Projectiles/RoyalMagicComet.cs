@@ -25,7 +25,7 @@ public class RoyalMagicCometStarsRenderer : ModSystem
     public override void Load()
     {
         base.Load();
-        _royalSmokeMaskTextureAsset = ModContent.Request<Texture2D>("Stellamod/Effects/RoyalMagic/RoyalSmokeMask");
+        _royalSmokeMaskTextureAsset = ModContent.Request<Texture2D>("Stellamod/Assets/Effects/RoyalMagic/RoyalSmokeMask");
         PrepareRenderTargetDrawsSystem.OnRenderTargetDrawsReady += RenderStars;
     }
     public override void Unload()

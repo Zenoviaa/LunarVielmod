@@ -8,7 +8,7 @@ public class PixelWater
 {
     public PixelWater()
     {
-
+        SetDefaults();
     }
 
     public void SetDefaults()
@@ -17,8 +17,8 @@ public class PixelWater
         EndGradientColor = Color.Lerp(Color.SeaGreen, Color.Black, 0.75f);
         BackgroundColor = Color.CornflowerBlue;
         CausticsColor = Color.SeaGreen * 0.75f;
-        CausticsTexture = LoadTexture("WaterCaustics");
-        NoiseTexture = LoadTexture("WaterNoise2");
+        CausticsTexture = AssetReferences.Assets.NoiseTextures.WaterCaustics.Asset;//LoadTexture("WaterCaustics");
+        NoiseTexture = AssetReferences.Assets.NoiseTextures.WaterNoise2.Asset;
         Palette = null;
         TilingMultiplier = Vector2.One;
         affectsLava = false;
@@ -33,10 +33,6 @@ public class PixelWater
         lightRadius = 212;
     }
 
-    private Asset<Texture2D> LoadTexture(string fileName)
-    {
-        return ModContent.Request<Texture2D>($"Stellamod/Assets/NoiseTextures/{fileName}");
-    }
     public Color StartGradientColor;
     public Color EndGradientColor;
     public Color BackgroundColor;

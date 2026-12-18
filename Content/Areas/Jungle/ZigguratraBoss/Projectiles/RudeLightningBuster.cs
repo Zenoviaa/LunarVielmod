@@ -105,7 +105,7 @@ public class RudeLightningBuster : ModProjectile
     {
 
         var noiseTexture = AssetReferences.Assets.NoiseTextures.PerlinNoise.Asset;
-        var pass = AssetReferences.Effects.Electric.RudeLightningSlash.CreatePixelPass();
+        var pass = AssetReferences.Assets.Effects.Electric.RudeLightningSlash.CreatePixelPass();
         pass.Parameters.time = Main.GlobalTimeWrappedHourly;
         pass.Parameters.spriteSize = TextureAssets.Projectile[Type].Size();
         pass.Parameters.noiseTexelSize = noiseTexture.Value.GetTexelSize();

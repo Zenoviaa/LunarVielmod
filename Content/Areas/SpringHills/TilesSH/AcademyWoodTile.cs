@@ -7,6 +7,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
 {
     public class AcademyWoodTile : ModTile
     {
+        public override string Texture => AssetReferences.Assets.Textures.SpringHills.Tiles.AcademyWoodTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = true;
