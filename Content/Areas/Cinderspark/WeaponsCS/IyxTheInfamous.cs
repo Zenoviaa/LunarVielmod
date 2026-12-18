@@ -113,7 +113,7 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
         public override void DefineCombo()
         {
             base.DefineCombo();
-            SwingV2Helper.AddSwordSwingStyle(this);
+            SwingV2Helper.AddSwordSwingStyleV3(this);
 
 
             outlineColor = Color.Yellow;
