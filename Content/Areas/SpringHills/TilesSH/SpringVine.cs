@@ -214,6 +214,12 @@ public class SpringVineRenderer : ModSystem
     {
         base.Load();
         On_Main.CheckMonoliths += RenderVines;
+        On_Main.DrawBackground += NoBG;
+    }
+
+    private void NoBG(On_Main.orig_DrawBackground orig, Main self)
+    {
+        orig(self);
     }
 
     private void RenderVines(On_Main.orig_CheckMonoliths orig)
@@ -221,6 +227,10 @@ public class SpringVineRenderer : ModSystem
         orig();
         if (Main.gameMenu)
             return;
+     //   Main.worldSurface = 1000;
+       // Main.ugBackTransition = -10;
+      //  Main.ugBackTransition = 0;
+     //   Main.shimmerAlpha = 1F;
         if(Main.GameUpdateCount % 4 == 0)
         {
             SpringVinesToRender.Clear();

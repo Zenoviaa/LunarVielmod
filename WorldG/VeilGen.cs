@@ -902,7 +902,7 @@ public partial class VeilGen
     public static void GenerateMarsh(Point startTile, int length)
     {
         var genRand = WorldGen.genRand;
-
+        Stellamod.Instance.Logger.Info($"MARSH START TILE {startTile}");
         //Generate the terrain
         Point endTile = startTile + new Point(length, 0);
         int mountainHeight = 200;
@@ -917,7 +917,12 @@ public partial class VeilGen
             heights[x - startTile.X] = height;
             for (int y = 0; y < height; y++)
             {
-                WorldGen.PlaceTile(x, startTile.Y - y, grassTileType);
+                var tile = Main.tile[x, startTile.Y - y];
+                tile.HasTile = true;
+                tile.TileFrameX = -1;
+                tile.TileFrameY = -1;
+                tile.TileType = (ushort)grassTileType;
+              //  WorldGen.PlaceTile(x, startTile.Y - y, grassTileType);
             }
         }
     }

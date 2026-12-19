@@ -274,6 +274,8 @@ public partial class StellaWorld : ModSystem
         passWriter.NextPass(new PassLegacy("RoyalCapitalTerrain", WorldGenCapitalTerrain));
         passWriter.NextPass(new PassLegacy("World Gen Cinderspark", WorldGenCinderspark));
         passWriter.NextPass(new PassLegacy("Cinderspark Caves", CindersparkCavesPass));
+        passWriter.NextPass(new SurfaceRootCavesPass());
+
         //   passWriter.NextPass(new PassLegacy("Tree Caves", TreeCavesPass));
 
 
@@ -285,6 +287,7 @@ public partial class StellaWorld : ModSystem
 
         passWriter.SetInsertionIndex("Micro Biomes");
         passWriter.DisablePass("Micro Biomes");
+ 
         passWriter.NextPass(new PassLegacy("World Gen Worlds End", WorldGenWorldsEnd));
         passWriter.NextPass(new PassLegacy("World Gen Ice Ores", WorldGenGlisteningOre));
         passWriter.NextPass(new PassLegacy("World Gen Dragon Ores", WorldGenDragonpieceOre));
@@ -361,7 +364,8 @@ public partial class StellaWorld : ModSystem
         passWriter.NextPass(new PassLegacy("World Gen Xix Village", WorldGenXixVillage));
         passWriter.NextPass(new PassLegacy("World Gen Stone Golem Cave", WorldGenStoneGolemCave));
         passWriter.NextPass(new PassLegacy("Charred Stone Walls", HardWallsPass));
-        passWriter.NextPass(new PassLegacy("Grassing Caves", WorldGenGrassPass));
+        passWriter.NextPass(new SurfacePlantsPass());
+        //    passWriter.NextPass(new PassLegacy("Grassing Caves", WorldGenGrassPass));
     }
 
     private void WorldGen_MoonspiralTower(GenerationProgress progress, GameConfiguration configuration)
@@ -4287,7 +4291,7 @@ public partial class StellaWorld : ModSystem
                 smy++;
             }
 
-            smy += 45;
+            smy += 55;
             Point Loc = new Point(smx, smy + 15);
             Point Loc22 = new Point(smx, smy + 58);
             string path = "Structures/Overworld/StoneGolemCave";

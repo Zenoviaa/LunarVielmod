@@ -53,6 +53,19 @@ public class TreeGrower2 : ModItem
             int i = (int)Main.MouseWorld.X / 16;
             int j = (int)Main.MouseWorld.Y / 16;
             int height = Main.rand.Next(14, 25);
+
+            void PlaceSpringShroom(int x, int y)
+            {
+                var tile = Main.tile[x, y];
+                tile.HasTile = true;
+                tile.TileFrameX = -1;
+                tile.TileFrameY = -1;
+                tile.TileType = (ushort)ModContent.TileType<SpringShroom>();
+                WorldGen.TileFrame(x, y);
+            }
+
+            PlaceSpringShroom(i, j);
+            /*
             if(player.altFunctionUse == 2)
             {
                 VeilGen.PlaceTrees2x2<BigLushTree, BigLushTreeTop>(i, j, height);
@@ -73,10 +86,10 @@ public class TreeGrower2 : ModItem
                 topLeft.X = i;
                 topLeft.Y = j;
                 NetMessage.SendTileSquare(-1, topLeft.X, topLeft.Y, height, height);
-            }
+            }*/
         }
 
-      //  
+        //  
         return true;
     }
 }

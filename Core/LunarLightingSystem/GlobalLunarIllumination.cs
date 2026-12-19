@@ -38,6 +38,11 @@ namespace Stellamod.Core.LunarLightingSystem
     {
         public override void ModifyLight(int i, int j, int type, ref float r, ref float g, ref float b)
         {
+            //TODO: unnecessary in 1.4.6 i think, cause draw black is gone and tile rendering is better
+            r = MathHelper.Clamp(r + 0.01f, 0, 1);
+            g = MathHelper.Clamp(g + 0.01f, 0, 1);
+            b = MathHelper.Clamp(b + 0.01f, 0, 1);
+
             //We should not be calling the ModContent.Get methods as much as possible, cache them.
             //var config = LunarVeilClientConfig.Instance;
             if (!LunarVeilClientConfig.Instance.BeamingLights)
