@@ -1,15 +1,18 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.BackgroundRendering;
 
+
 [Autoload(Side = ModSide.Client)]
 public class BackgroundRenderer : ModSystem
 {
     private ABackground[] _backgrounds;
     private BackgroundDrawing[] _backgroundDrawData;
+    public static event Action OnPostDrawBackground;
     public override void OnModLoad()
     {
         base.OnModLoad();
@@ -26,11 +29,30 @@ public class BackgroundRenderer : ModSystem
                 if (data.opacity <= 0)
                     continue;
                 var background = _backgrounds[i];
+                if (background.IsCaveLayer())
+                    continue;
                 data.areaRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
                 data.cameraMovement += (Main.screenPosition - Main.screenLastPosition);
                 data.lightColor = Main.ColorOfTheSkies;
                 background.Draw(spriteBatch, data);
             }
+
+
+            //Draw Cave Layer Backgrounds
+            for (var i = 0; i < _backgrounds.Length; i++)
+            {
+                ref var data = ref _backgroundDrawData[i];
+                if (data.opacity <= 0)
+                    continue;
+                var background = _backgrounds[i];
+                if (!background.IsCaveLayer())
+                    continue;
+                data.areaRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
+                data.cameraMovement += (Main.screenPosition - Main.screenLastPosition);
+                data.lightColor = Main.ColorOfTheSkies;
+                background.Draw(spriteBatch, data);
+            }
+
         }
         orig(self, spriteBatch, layer, beginSpriteBatch);
 
@@ -67,40 +89,5 @@ public class BackgroundRenderer : ModSystem
             }
             data.opacity = MathHelper.Clamp(data.opacity, 0f, 1f);
         }
-    }
-}
-
-public abstract class ABackground : ModType
-{
-    public sealed override void SetupContent()
-    {
-        base.SetupContent();
-        SetStaticDefaults();
-    }
-
-    protected sealed override void Register()
-    {
-        ModTypeLookup<ABackground>.Register(this);
-    }
-
-    public abstract void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw);
-    public abstract bool IsActive();
-}
-
-
-public struct BackgroundDrawing
-{
-    public Rectangle areaRectangle;
-    public Color lightColor;
-    public Vector2 cameraMovement;
-    public float opacity;
-    public int CalculateXLoops(float width)
-    {
-        return (int)((areaRectangle.Width / width) + 1);
-    }
-
-    public int CalculateYLoops(float height)
-    {
-        return (int)((areaRectangle.Height / height) + 1);
     }
 }

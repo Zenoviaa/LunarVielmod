@@ -1,11 +1,132 @@
 ﻿using ReLogic.Content;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.BackgroundRendering;
+using Stellamod.Core.Shaders;
 using System;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent.Drawing;
+using Terraria.Graphics;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace Stellamod.Content.Areas.SpringHills;
 
+public class SpringHillsCaveWall : ABackground
+{
+    public override bool IsCaveLayer()
+    {
+        return true;
+    }
+
+    public override void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw)
+    {
+
+        spriteBatch.EndOut(out var oldParameters);
+
+        var drawPosition = Main.screenPosition;
+        var tex = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWall.Asset;
+        var xLoops = draw.CalculateXLoops(tex.Width());
+        var yLoops = draw.CalculateYLoops(tex.Height());
+
+        xLoops++;
+        yLoops++;
+        //  WallDrawing
+        //   Main
+            
+        float scale = 1;
+        float parallaxX = 1;
+        float parallaxY = 1;
+        //    Main.NewText(xLoops);
+
+        //I have no clue why the tilebatch is not working, people keep saying to use it, but I just tried and absolutely nothing
+        //so I'm just handling the batching myself and drawing the quads manually
+        //might just make my own batch later
+
+        var batch = new List<VertexPositionColorTexture>();
+        var draws = 0;
+        var primCount = 0;
+        for (var x = -1; x < xLoops; x++)
+        {
+            for (var y = -1; y < yLoops; y++)
+            {
+                primCount += 2;
+                var drawer = SpritebatchDrawer.FromTextureGetLightingColor(tex, drawPosition);
+                drawer.drawOrigin = Vector2.Zero;
+                drawer.scale *= scale;
+
+                var w = drawer.Width;
+                var h = drawer.Height;
+                drawer.worldPosition = drawPosition;
+
+                drawer.worldPosition.X += -draw.cameraMovement.X * parallaxX % (w * scale);
+                drawer.worldPosition.Y += -draw.cameraMovement.Y * parallaxY % (h * scale);
+                drawer.worldPosition.X += w * scale * x;
+                drawer.worldPosition.Y += h * scale * y;
+
+                var tlPosition = drawer.worldPosition;
+                var trPosition = drawer.worldPosition + new Vector2(w, 0);
+                var blPosition = drawer.worldPosition + new Vector2(0, h);
+                var brPosition = drawer.worldPosition + new Vector2(w, h);
+
+                //drawer.sourceRect = new Rectangle((int)tx, (int)ty, 16, 16);
+                Color topLeft = Lighting.GetColor(drawer.worldPosition.ToTileCoordinates());
+                Color topRight = Lighting.GetColor((drawer.worldPosition + new Vector2(w, 0)).ToTileCoordinates());
+                Color bottomLeft = Lighting.GetColor((drawer.worldPosition + new Vector2(0, h)).ToTileCoordinates());
+                Color bottomRight = Lighting.GetColor((drawer.worldPosition + new Vector2(w, h)).ToTileCoordinates());
+
+                var darkeningColor = Color.Gray;
+                topLeft = topLeft.MultiplyRGB(darkeningColor);
+                topRight = topRight.MultiplyRGB(darkeningColor);
+                bottomLeft = bottomLeft.MultiplyRGB(darkeningColor);
+                bottomRight = bottomRight.MultiplyRGB(darkeningColor);
+
+                topLeft *= draw.opacity;
+                topRight *= draw.opacity;
+                bottomLeft *= draw.opacity;
+                bottomRight *= draw.opacity;
+                Color drawColor = Lighting.GetColor(drawer.worldPosition.ToTileCoordinates());
+                drawer.color = drawColor * draw.opacity;
+                var vertexColors = new VertexColors(topLeft, topRight, bottomRight, bottomLeft);
+
+                VertexPositionColorTexture tl = new VertexPositionColorTexture(new(tlPosition, 0), topLeft, new Vector2(0, 0));
+                VertexPositionColorTexture tr = new VertexPositionColorTexture(new(trPosition, 0), topRight, new Vector2(1, 0));
+                VertexPositionColorTexture bl = new VertexPositionColorTexture(new(blPosition, 0), bottomLeft, new Vector2(0, 1));
+                VertexPositionColorTexture br = new VertexPositionColorTexture(new(brPosition, 0), bottomRight, new Vector2(1, 1));
+
+                batch.Add(tl);
+                batch.Add(tr);
+                batch.Add(bl);
+                batch.Add(br);
+                //   tileBatch.Draw(drawer.texture, drawer.worldPosition - Main.screenPosition + new Vector2(Main.offScreenRange, Main.offScreenRange), null, vertexColors, Vector2.Zero, 1f, SpriteEffects.None);
+                //spriteBatch.Draw(drawer);
+                // var colors = Lighting.get
+                //   tileBatch.Draw(drawer.texture, drawer.worldPosition - Main.screenPosition, );
+            }
+
+        }
+        var pass = AssetReferences.Assets.Effects.Generic.CaveBackground.CreatePrimitivesPass();
+        pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
+        pass.Parameters.spriteSampler = new()
+        {
+            Texture = tex.Value,
+            Sampler = SamplerState.PointClamp
+        };
+        pass.Apply();
+        Main.graphics.GraphicsDevice.BlendState = BlendState.AlphaBlend;
+        Main.graphics.GraphicsDevice.Textures[0] = tex.Value;
+        DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, pass.Shader);
+        
+
+
+        spriteBatch.Begin(oldParameters);
+        //throw new NotImplementedException();
+    }
+
+    public override bool IsActive()
+    {
+        return Main.LocalPlayer.ZoneNormalUnderground;
+    }
+}
 public class SpringHillsBackground : ABackground
 {
     float CalculateReferenceY()
