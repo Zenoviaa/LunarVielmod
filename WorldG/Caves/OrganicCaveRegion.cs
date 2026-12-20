@@ -204,6 +204,47 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
         VeilGen.AutomataSmoothErase(parameters.Area, in @params);
 
 
+
+        void PlaceLake(Point start, int width, int maxDepth)
+        {
+            var right = start.X + width;
+            if (right >= Main.maxTilesX)
+                right = Main.maxTilesX - 1;
+
+            var variance = 2;
+            for(var x = start.X; x < right; x++)
+            {
+                var progress = (float)(x - start.X) / (float)width;
+                var d = EasingFunction.QuadraticBump(progress) * maxDepth;
+                d += fnl.GetNoise(x, start.Y) * variance;
+                for(var y = start.Y; y < start.Y + d; y++)
+                {
+                    var tile = Main.tile[x, y];
+                    //if(tile.TileType == TileID.Dirt || tile.TileType == TileID.Grass || tile.TileType == TileID.Stone || tile.TileType == TileID.ClayBlock)
+                    tile.ClearTile();
+                    tile.LiquidAmount = 255;
+                    tile.LiquidType = LiquidID.Water;
+                }
+            }
+        }
+        //place lakes
+        var numLakes = numberOfCaves / 2;
+        var minLakeWidth = 7;
+        var maxLakeWidth = 14;
+        var minLakeDepth = 6;
+        var maxLakeDepth = 12;
+        for(var n = 0; n < numLakes; n++)
+        {
+            var p = nearbyCaves[random.Next(nearbyCaves.Count)];
+            var fallenPoint = TileUtilities.FallToSolidTile(p.Point);
+            var width = random.Next(minLakeWidth, maxLakeWidth);
+            var depth = random.Next(minLakeDepth, maxLakeDepth);
+            PlaceLake(fallenPoint, width, depth);
+        }
+
+    //    WorldGen.GrowLivingTree
+  //      VeilGen.SettleLiquids();
+    //    VeilGen.CreateHalfBlocksOnEdges(parameters.Area);
     }
 }
 
