@@ -35,7 +35,7 @@ public class SpringHillsCaveWall : ABackground
             {
 
                 var tile = Main.tile[ct.TilePosition];
-                if (VeilGen.Density(ct.TilePosition.X, ct.TilePosition.Y, 25) < 0.75f)
+                if (VeilGen.Density(ct.TilePosition.X, ct.TilePosition.Y, 25) < 0.25f)
                 {
                     break;
                 }
@@ -61,15 +61,16 @@ public class SpringHillsCaveWall : ABackground
         {
             for (var i = 0; i < _drawBufferLength; i++)
             {
-                if (MRand.NextBool(4))
+                if (!MRand.NextBool(16))
                     continue;
                 ref var index = ref _drawBuffer[i];
                 ref var ct = ref _cutouts[index];
                 var pos = ct.TilePosition.ToWorldCoordinates();
                 GodrayRenderer godrayRenderer = ModContent.GetInstance<GodrayRenderer>();
                 Vector2 centerPos = pos;
-                centerPos.Y += 128;
-                godrayRenderer.AddGodrayParticle(centerPos + Main.rand.NextVector2Circular(128, 64));
+                centerPos += new Vector2(256, 444);
+              //  centerPos.Y += 128;
+                godrayRenderer.AddGodrayParticle(centerPos + Main.rand.NextVector2Circular(128, 8));
             }
         }
     }

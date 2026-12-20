@@ -85,7 +85,7 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
         void MakeConnection(int startingX, int startingY, Vector2 startingDirection)
         {
             var random = Random.Shared;
-            var steps = random.Next(60, 170);
+            var steps = random.Next(60, 120);
             Vector2 inBetweenTile = new Vector2(startingX, startingY);
             startingDirection = startingDirection.RotatedBy(random.Next(-10, 10) * 0.1f);
             if (startingDirection.Y < 0.2f)
@@ -163,11 +163,7 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
         for (var i = 0; i < nearbyCaves.Count; i++)
         {
             var p = nearbyCaves[i];
-            if (!CanPlaceCaveHere(p.Point.X, p.Point.Y))
-            {
-                continue;
-            }
-            if (random.Next(10) != 0)
+            if (random.Next(8) != 0)
             {
                 continue;
             }
@@ -228,11 +224,11 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
             }
         }
         //place lakes
-        var numLakes = numberOfCaves / 2;
+        var numLakes = numberOfCaves;
         var minLakeWidth = 7;
-        var maxLakeWidth = 14;
+        var maxLakeWidth = 25;
         var minLakeDepth = 6;
-        var maxLakeDepth = 12;
+        var maxLakeDepth = 16;
         for(var n = 0; n < numLakes; n++)
         {
             var p = nearbyCaves[random.Next(nearbyCaves.Count)];

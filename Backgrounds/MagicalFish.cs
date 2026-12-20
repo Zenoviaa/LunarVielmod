@@ -69,7 +69,7 @@ public class HarmonicMagicalFish : ForegroundLayer
     public override bool IsActive()
     {
         return
-            Main.LocalPlayer.GetModPlayer<BiomePlayer>().ZoneHarmonicCoralways;
+            Main.LocalPlayer.ZoneHarmonicCoralways;
     }
 
     public override void SetLayering(ref float zLayer, ref Vector2 parallax)

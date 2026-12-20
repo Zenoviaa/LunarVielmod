@@ -30,6 +30,7 @@ public class ForestOrbs : ParticleUpdater<DarkspaceOrbs.Data>
             return;
         if (_length <= 0)
             return;
+        scale = 1f;
         PixelationManager.QueueSpritebatchDrawAction(Draw, DrawLayer.BehindTiles);
     }
 

@@ -89,6 +89,11 @@ public class SurfacePlantsPass : GenPass
                     Tile tileBelow = Main.tile[x, y + 1];
                     if (!tileBelow.HasTile || tileBelow.TileType != TileID.Grass)
                         continue;
+                    if (tileBelow.Slope != SlopeType.Solid)
+                        continue;
+                    if (tileBelow.IsHalfBlock)
+                        continue;
+
                     var dist = Vector2.Distance(new Vector2(centerX, centerY), new Vector2(x, y));
                     var denom = (int)MathHelper.Lerp(32, 256, dist / maxDist);
                     if (!random.NextBool(denom))
