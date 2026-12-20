@@ -14,7 +14,7 @@ public class SpringHillsCaveWall : ABackground
     int _drawBufferLength;
     int[] _drawBuffer = new int[32];
     Cutout[] _cutouts = new Cutout[1000];
-    public int VariantCount => 5;
+    public int VariantCount => 9;
     public int FrameCount => VariantCount * 2;
     public record struct Cutout(Point TilePosition, int Frame);
     public override bool IsCaveLayer()
@@ -234,7 +234,7 @@ public class SpringHillsCaveWall : ABackground
             for(var i = 0; i < _drawBufferLength; i++)
             {
                 ref var ct = ref _cutouts[_drawBuffer[i]];
-                cutoutDrawer.VerticalFrame(ct.Frame, FrameCount);
+                cutoutDrawer.VerticalFrame(ct.Frame, VariantCount);
                 cutoutDrawer.CenterOrigin();
                 cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
                 spriteBatch.Draw(cutoutDrawer);
