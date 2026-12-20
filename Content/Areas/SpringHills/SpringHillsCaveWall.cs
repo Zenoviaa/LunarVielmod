@@ -14,7 +14,7 @@ public class SpringHillsCaveWall : ABackground
     int _drawBufferLength;
     int[] _drawBuffer = new int[32];
     Cutout[] _cutouts = new Cutout[1000];
-    public int VariantCount => 4;
+    public int VariantCount => 5;
     public int FrameCount => VariantCount * 2;
     public record struct Cutout(Point TilePosition, int Frame);
     public override bool IsCaveLayer()
@@ -242,30 +242,46 @@ public class SpringHillsCaveWall : ABackground
 
             spriteBatch.End();
 
-            cutoutDrawer.color = Color.DarkGreen.Darken(0.85f);
-            spriteBatch.Begin(SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend);
 
-            for (var i = 0; i < _drawBufferLength; i++)
-            {
-                ref var ct = ref _cutouts[_drawBuffer[i]];
-                cutoutDrawer.VerticalFrame(ct.Frame + VariantCount, FrameCount);
-                cutoutDrawer.CenterOrigin();
-                cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
-                spriteBatch.Draw(cutoutDrawer);
-            }
-
-            spriteBatch.End();
-
-
-         
-            
-                
-            
-
-            spriteBatch.Begin(oldParameters);
-            spriteBatch.Draw(rt, Vector2.Zero, Color.White);
+          //  spriteBatch.Draw(rt, Vector2.Zero, Color.White);
         }
-       
+        var outlineColor = Color.DarkGreen.Darken(0.85f);
+        //     cutoutDrawer.color =
+
+        /*
+        spriteBatch.Begin(SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend);
+
+        for (var i = 0; i < _drawBufferLength; i++)
+        {
+            ref var ct = ref _cutouts[_drawBuffer[i]];
+            cutoutDrawer.VerticalFrame(ct.Frame + VariantCount, FrameCount);
+            cutoutDrawer.CenterOrigin();
+            cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
+            spriteBatch.Draw(cutoutDrawer);
+        }
+
+        spriteBatch.End();
+        */
+
+
+
+
+
+        var outlinePass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
+        outlinePass.Parameters.texelSize = rt.Target.GetTexelSize() * 2;
+        outlinePass.Apply();
+
+        spriteBatch.Begin(
+            SpriteSortMode.Deferred,
+            BlendState.AlphaBlend,
+            SamplerState.PointClamp,
+            DepthStencilState.None,
+            Main.Rasterizer,
+            outlinePass.Shader);
+        spriteBatch.Draw(rt, Vector2.Zero, null, outlineColor, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
+        spriteBatch.End();
+
+        spriteBatch.Begin(oldParameters);
         //throw new NotImplementedException();
     }
 
