@@ -1295,6 +1295,38 @@ public struct SpritebatchDrawer
     public int Width => sourceRect.HasValue ? sourceRect.Value.Width : texture.Width;
     public Vector2 Size => new Vector2(Width, Height);
 
+    public (float left, float right, float top, float bottom) GetTexCoords()
+    {
+        (float left, float right, float top, float bottom) coords;
+        coords.left = sourceRect.Value.Left / (float)texture.Width;
+        coords.right = sourceRect.Value.Right / (float)texture.Width;
+        coords.top = sourceRect.Value.Top / (float)texture.Height;
+        coords.bottom = sourceRect.Value.Bottom / (float)texture.Height;
+        return coords;
+    }
+    public (float left, float right, float top, float bottom) GetTexCoordsInterpolate(Vector2 start, Vector2 end)
+    {
+        (float left, float right, float top, float bottom) coords = GetTexCoords();
+
+
+        (float left, float right, float top, float bottom) newCoords;
+        newCoords.left = MathHelper.Lerp(coords.left, coords.right, start.X);
+        newCoords.right = MathHelper.Lerp(coords.left, coords.right, end.Y);
+        newCoords.top = MathHelper.Lerp(coords.top, coords.bottom, start.Y);
+        newCoords.bottom = MathHelper.Lerp(coords.top, coords.bottom, end.Y);
+        return newCoords;
+    }
+
+    public (float left, float right, float top, float bottom) GetTexCoords(Vector2 topLeft, Vector2 size)
+    {
+        (float left, float right, float top, float bottom) coords;
+        coords.left = topLeft.X / (float)texture.Width;
+        coords.right = (topLeft.Y + size.X) / (float)texture.Width;
+        coords.top = topLeft.Y / (float)texture.Height;
+        coords.bottom = (topLeft.Y + size.Y) / (float)texture.Height;
+        return coords;
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Apply(Projectile projectile, OldPosition oldPosition)
     {

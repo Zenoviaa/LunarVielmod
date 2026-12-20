@@ -243,6 +243,7 @@ public class SpringVineRenderer : ModSystem
                 }
             }
         }
+      //  Main.NewText(SpringVinesToRender.Count);
         if (SpringVinesToRender.Count > 0)
         {
             PixelationManager.QueueSpritebatchDrawAction(DrawVines, DrawLayer.BehindTiles);

@@ -388,6 +388,26 @@ public class BiomePlayer : ModPlayer
             }
         }
 
+        if (Player.ZoneNormalUnderground)
+        {
+            if(Main.netMode != NetmodeID.Server)
+            {
+                if (Main.GameUpdateCount % 2 == 0)
+                {
+                    float r = Main.rand.NextFloat();
+                    float a = Main.rand.NextFloat(0.3f, 0.5F);
+                    var color = Color.LightGreen.Towards(Color.Yellow, r);
+                    color.ScrollHue(MathHelper.Lerp(-100, 100, r));
+                    PS.ForestOrbs.Spawn(new()
+                    {
+                        position = DrawUtilities.RandomPositionForParticlesAroundPlayerWide(),
+                        parallax = -Main.rand.NextFloat(0.1f, 0.2f),
+                        timeLeft = 300,
+                        color = color * a
+                    });
+                }
+            }
+        }
         if (Player.ZoneWonder)
         {
 
