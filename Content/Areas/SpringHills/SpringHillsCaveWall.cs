@@ -24,6 +24,11 @@ public class SpringHillsCaveWall : ABackground
     public override void OnEnterWorld()
     {
         base.OnEnterWorld();
+        RerollCutouts();
+    }
+
+    void RerollCutouts()
+    {
         _cutouts = new Cutout[1000];
         for (var i = 0; i < _cutouts.Length; i++)
         {
@@ -31,11 +36,11 @@ public class SpringHillsCaveWall : ABackground
             ct.TilePosition = new Point(
                 MRand.Next(0, Main.maxTilesX),
                 MRand.Next((int)Main.worldSurface, (int)Main.rockLayer));
-            for (var a = 0; a < 16; a++)
+            for (var a = 0; a < 32; a++)
             {
 
                 var tile = Main.tile[ct.TilePosition];
-                if (VeilGen.Density(ct.TilePosition.X, ct.TilePosition.Y, 25) < 0.25f)
+                if (VeilGen.Density(ct.TilePosition.X, ct.TilePosition.Y, 25) <= 0.18f)
                 {
                     break;
                 }
@@ -49,7 +54,6 @@ public class SpringHillsCaveWall : ABackground
             ct.Frame = MRand.Next(0, VariantCount);
         }
     }
-
     public override void Update()
     {
         base.Update();
@@ -100,6 +104,10 @@ public class SpringHillsCaveWall : ABackground
 
     public override void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw)
     {
+        if (Main.mouseRight)
+        {
+            RerollCutouts();
+        }
         spriteBatch.EndOut(out var oldParameters);
         using var rt = RT.Context(RenderTargets.ScreenTarget);
         using (RT.Clear(rt, Color.Transparent))
@@ -141,8 +149,7 @@ public class SpringHillsCaveWall : ABackground
 
 
                             drawer.drawOrigin = Vector2.Zero;
-                            drawer.scale *= scale;
-
+          
                             var w = drawer.Width;
                             var h = drawer.Height;
                             var sw = maxSecSize;
