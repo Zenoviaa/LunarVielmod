@@ -579,6 +579,9 @@ public class PixelationManager : ModSystem
     {
         if (Main.netMode == NetmodeID.Server)
             return;
+        if (Main.mapFullscreen)
+            return;
+
         PixelTarget target = ModContent.GetInstance<PixelationManager>().GetPixelTarget(drawLayer);
         target.QueueSpritebatchDrawAction(drawAction);
     }
@@ -586,6 +589,8 @@ public class PixelationManager : ModSystem
     public static void QueuePrimitivesDrawAction(PixelTarget.PrimitivesDrawAction drawAction, DrawLayer drawLayer = DrawLayer.OverNPCs)
     {
         if (Main.netMode == NetmodeID.Server)
+            return;
+        if (Main.mapFullscreen)
             return;
         PixelTarget target = ModContent.GetInstance<PixelationManager>().GetPixelTarget(drawLayer);
         target.QueuePrimitiveDrawAction(drawAction);
