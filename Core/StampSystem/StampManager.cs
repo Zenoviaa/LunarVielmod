@@ -36,6 +36,24 @@ public class StampManager : ModSystem
         }
         StampSystems = stampSystems.ToArray();
     }
+    public override void SaveWorldData(TagCompound tag)
+    {
+        base.SaveWorldData(tag);
+        for (var i = 0; i < StampSystems.Length; i++)
+        {
+            var stampSystem = StampSystems[i];
+            stampSystem.SaveWorldData(tag);
+        }
+    }
+    public override void LoadWorldData(TagCompound tag)
+    {
+        base.LoadWorldData(tag);
+        for (var i = 0; i < StampSystems.Length; i++)
+        {
+            var stampSystem = StampSystems[i];
+            stampSystem.LoadWorldData(tag);
+        }
+    }
 
     public static void RequestStampDataFromNetwork()
     {
