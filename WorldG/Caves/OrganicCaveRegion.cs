@@ -102,7 +102,7 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
                 VeilGen.Carve((int)inBetweenTile.X, (int)inBetweenTile.Y, 256, size);
                 inBetweenTile += startingDirection * stepSize;
                 float noise = fnl.GetNoise(inBetweenTile.X, inBetweenTile.Y);
-                startingDirection = startingDirection.RotatedBy(noise * 0.05f);
+                startingDirection = startingDirection.RotatedBy(noise * 0.025f);
                 if (!CanContinueCaveHere((int)inBetweenTile.X, (int)inBetweenTile.Y))
                     break;
             }
