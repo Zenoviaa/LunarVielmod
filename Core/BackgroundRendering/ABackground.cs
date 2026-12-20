@@ -15,6 +15,8 @@ public abstract class ABackground : ModType
         ModTypeLookup<ABackground>.Register(this);
     }
 
+    public virtual void OnEnterWorld() { }
+    public virtual void Update() { }
     public abstract void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw);
     public virtual bool IsCaveLayer() => false;
     public abstract bool IsActive();

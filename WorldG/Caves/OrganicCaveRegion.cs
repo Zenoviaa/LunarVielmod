@@ -1,9 +1,7 @@
-﻿using Stellamod.Content.Areas.SpringHills.TilesSH;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace Stellamod.WorldG.Caves;
 
@@ -13,11 +11,18 @@ namespace Stellamod.WorldG.Caves;
 /// <param name="Density"></param>
 public record class OrganicCaveRegion(float Density) : ICaveRegion
 {
+    public record struct CavePoint(Point Point, Vector2 Velocity)
+    {
+        public int X => Point.X;
+        public int Y => Point.Y;
+        public Vector2 ToVector2() => Point.ToVector2();
+    }
+
     public void Generate(CaveRegionParameters parameters)
     {
         //throw new NotImplementedException();f
         var random = WorldGen.genRand;
-        var nearbyCaves = new List<Point>();
+        var nearbyCaves = new List<CavePoint>();
         bool CanPlaceCaveHere(int x, int y)
         {
             var tile = Main.tile[x, y];
@@ -28,7 +33,7 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
             var density = VeilGen.Density(x, y, 45);
             if (density <= 0.4f)
                 return false;
-            
+
             return true;
         }
         bool CanContinueCaveHere(int x, int y)
@@ -48,11 +53,10 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
         void MakeBigCave(int startingX, int startingY)
         {
             var steps = random.Next(50, 100);
-        //    Stellamod.Instance.Logger.Info($"New Big Cave {startingX} {startingY}");
             Vector2 inBetweenTile = new Vector2(startingX, startingY);
             var startingDirection = new Vector2(0, 1);
-            startingDirection = startingDirection.RotatedBy((float)random.Next(-10, 10) * 0.3f);
-            var size = random.Next(12, 25);
+            startingDirection = startingDirection.RotatedBy(random.Next(-10, 10) * 0.3f);
+            var size = random.Next(10, 20);
             var stepSize = 4f;
             var countDown = 6;
             for (var s = 0; s < steps; s++)
@@ -71,21 +75,19 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
                     break;
                 if (s % 3 == 0)
                 {
-                     size -= 1;
-                    nearbyCaves.Add(new Point((int)inBetweenTile.X, (int)inBetweenTile.Y));
+                    size -= 1;
+                    var p = new Point((int)inBetweenTile.X, (int)inBetweenTile.Y);
+                    nearbyCaves.Add(new CavePoint(p, startingDirection));
                 }
             }
         }
 
-        void MakeConnection(int startingX, int startingY)
+        void MakeConnection(int startingX, int startingY, Vector2 startingDirection)
         {
             var random = Random.Shared;
-            var steps = random.Next(30, 100);
+            var steps = random.Next(60, 170);
             Vector2 inBetweenTile = new Vector2(startingX, startingY);
-            var startingDirection = new Vector2(1, 0);
-            if (random.Next(2) == 0)
-                startingDirection = new Vector2(-1, 0);
-            startingDirection = startingDirection.RotatedBy((float)random.Next(-10, 10) * 0.1f);
+            startingDirection = startingDirection.RotatedBy(random.Next(-10, 10) * 0.1f);
             if (startingDirection.Y < 0.2f)
                 startingDirection.Y = 0.15f;
             var size = random.Next(2, 6);
@@ -106,7 +108,7 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
             }
         }
 
-        void ConnectCave(Point start, Point end)
+        void ConnectCave(CavePoint start, CavePoint end)
         {
             var random = Random.Shared;
             var stepSize = 4f;
@@ -114,14 +116,14 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
             var startingDirection = new Vector2(1, 0);
             if (random.Next(2) == 0)
                 startingDirection = new Vector2(-1, 0);
-            startingDirection = startingDirection.RotatedBy((float)random.Next(-10, 10) * 0.1f);
+            startingDirection = startingDirection.RotatedBy(random.Next(-10, 10) * 0.1f);
             if (startingDirection.Y < 0.2f)
                 startingDirection.Y = 0.15f;
             var size = random.Next(2, 6);
             for (var s = 0; s < steps; s++)
             {
                 //sample fnl for 
-                var inBetweenTile = Vector2.Lerp(start.ToVector2(), end.ToVector2(), (float)s / (float)steps);
+                var inBetweenTile = Vector2.Lerp(start.ToVector2(), end.ToVector2(), s / (float)steps);
                 var density = VeilGen.Density((int)inBetweenTile.X, (int)inBetweenTile.Y, 30);
 
                 VeilGen.Carve((int)inBetweenTile.X, (int)inBetweenTile.Y, 256, size);
@@ -151,27 +153,28 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
                 attempts++;
                 continue;
             }
-            nearbyCaves.Add(new Point(randX, randY));
+
             MakeBigCave(randX, randY);
         }
 
         var numOfBranches = numberOfCaves / 2;
         attempts = 0;
         maxAttempts = numOfBranches * 5;
-        for (var i = 0; i < numOfBranches; i++)
+        for (var i = 0; i < nearbyCaves.Count; i++)
         {
-            if (attempts >= maxAttempts)
-                break;
-
-            var rand = random.Next(0, nearbyCaves.Count);
-            var point = nearbyCaves[rand];
-            if (!CanPlaceCaveHere(point.X, point.Y))
+            var p = nearbyCaves[i];
+            if (!CanPlaceCaveHere(p.Point.X, p.Point.Y))
             {
-                i--;
-                attempts++;
                 continue;
             }
-            MakeConnection(point.X, point.Y);
+            if (random.Next(10) != 0)
+            {
+                continue;
+            }
+            var sd = p.Velocity;
+            var d = random.Next(2) == 0 ? -1 : 1;
+            sd = sd.RotatedBy(MathHelper.PiOver2 * d);
+            MakeConnection(p.Point.X, p.Point.Y, sd);
         }
 
         var numOfConnections = numberOfCaves / 8;

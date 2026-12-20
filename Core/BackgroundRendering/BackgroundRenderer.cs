@@ -37,7 +37,6 @@ public class BackgroundRenderer : ModSystem
                 background.Draw(spriteBatch, data);
             }
 
-
             //Draw Cave Layer Backgrounds
             for (var i = 0; i < _backgrounds.Length; i++)
             {
@@ -52,7 +51,6 @@ public class BackgroundRenderer : ModSystem
                 data.lightColor = Main.ColorOfTheSkies;
                 background.Draw(spriteBatch, data);
             }
-
         }
         orig(self, spriteBatch, layer, beginSpriteBatch);
 
@@ -69,6 +67,14 @@ public class BackgroundRenderer : ModSystem
         _backgrounds = ModContent.GetContent<ABackground>().ToArray();
         _backgroundDrawData = new BackgroundDrawing[_backgrounds.Length];
     }
+    public override void ClearWorld()
+    {
+        base.ClearWorld();
+        for(var i = 0; i < _backgrounds.Length; i++)
+        {
+            _backgrounds[i].OnEnterWorld();
+        }
+    }
 
     public override void PostUpdateEverything()
     {
@@ -77,7 +83,8 @@ public class BackgroundRenderer : ModSystem
         {
             var background = _backgrounds[i];
             ref var data = ref _backgroundDrawData[i];
-            if (background.IsActive())
+            var active = background.IsActive();
+            if (active)
             {
                 data.opacity += 0.05f;
             }
@@ -88,6 +95,10 @@ public class BackgroundRenderer : ModSystem
                     data.cameraMovement = Vector2.Zero;
             }
             data.opacity = MathHelper.Clamp(data.opacity, 0f, 1f);
+            if (active)
+            {
+                background.Update();
+            }
         }
     }
 }
