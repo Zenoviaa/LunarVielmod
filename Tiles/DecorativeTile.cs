@@ -184,7 +184,10 @@ public abstract class SpecialDecorativeWall : BaseSpecialWall
     public Color StructureColor { get; set; }
     public override string Texture => (GetType().FullName + "_S").Replace(".", "/");
     public string StructureTexture { get; set; }
+    public static Vector2 FlowerDrawOffset => new Vector2(8, 2);
+
     public DrawOrigin Origin { get; set; } = DrawOrigin.BottomUp;
+    public Vector2 DrawOffset { get; set; }
     public int FrameCount { get; set; } = 1;
     public int HorizontalFrameCount { get; set; } = 1;
     public int VerticalFrameCount { get; set; } = 1;
@@ -301,7 +304,7 @@ public abstract class SpecialDecorativeWall : BaseSpecialWall
         }
 
         Vector2 drawPos = new Vector2(i, j) * 16;
-
+        drawPos += DrawOffset;
         if (gintzeHopping)
         {
             drawPos.Y += ExtraMath.Osc(0f, -8f, speed: 3, offset: i) * gintzeHoppingTimer / 30f;

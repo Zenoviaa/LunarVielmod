@@ -26,6 +26,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -59,6 +60,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -92,6 +94,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -126,6 +129,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -159,6 +163,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -193,6 +198,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -226,6 +232,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -258,6 +265,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -292,6 +300,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -325,6 +334,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -358,6 +368,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
@@ -391,6 +402,7 @@ namespace Stellamod.Content.Areas.SpringHills.TilesSH
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            DrawOffset = DecorativeWall.FlowerDrawOffset;
 
             //idk
             WindSwayOffset = 0f;
