@@ -31,7 +31,7 @@ public class Stellamod : Mod
 {
     public Stellamod()
     {
-        MusicAutoloadingEnabled = false;
+     //   MusicAutoloadingEnabled = false;
     }
 
     // this is alright, and i'll expand it so it can still be used, but really this shouldn't be used
