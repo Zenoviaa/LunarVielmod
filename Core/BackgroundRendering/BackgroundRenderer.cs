@@ -24,7 +24,6 @@ public class BackgroundRenderer : ModSystem
 {
     private ABackground[] _backgrounds;
     private BackgroundDrawing[] _backgroundDrawData;
-    public static event Action OnPostDrawBackground;
     public override void OnModLoad()
     {
         base.OnModLoad();
