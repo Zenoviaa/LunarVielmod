@@ -359,6 +359,7 @@ public partial class LunarLightingRenderer
         Vector2 stepSize = Vector2.One / new Vector2(Main.screenWidth, Main.screenHeight);
         stepSize *= 4 * -LightingGlobals.ShadowDirection;
 
+
         var shader = ShaderContent.GetInstance<SunLightShader>();
         shader.StepSize = stepSize;
         shader.ShadowAlpha = LightingHelper.DayLightEase * sunShadowAlpha;

@@ -2,9 +2,21 @@
 using System.Linq;
 using Terraria;
 using Terraria.Graphics.Effects;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.BackgroundRendering;
+
+public class BackgroundPlayerHelper : ModPlayer
+{
+    public override void OnEnterWorld()
+    {
+        base.OnEnterWorld();
+        if (Main.netMode == NetmodeID.Server)
+            return;
+        ModContent.GetInstance<BackgroundRenderer>().OnEnterWorld();
+    }
+}
 
 
 [Autoload(Side = ModSide.Client)]
@@ -67,10 +79,10 @@ public class BackgroundRenderer : ModSystem
         _backgrounds = ModContent.GetContent<ABackground>().ToArray();
         _backgroundDrawData = new BackgroundDrawing[_backgrounds.Length];
     }
-    public override void ClearWorld()
+
+    public void OnEnterWorld()
     {
-        base.ClearWorld();
-        for(var i = 0; i < _backgrounds.Length; i++)
+        for (var i = 0; i < _backgrounds.Length; i++)
         {
             _backgrounds[i].OnEnterWorld();
         }

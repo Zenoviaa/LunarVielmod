@@ -1,11 +1,14 @@
 ﻿using Stellamod.Core.BackgroundRendering;
 using Stellamod.Core.Godrays;
+using Stellamod.Core.LunarLightingSystem;
+using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
 using Stellamod.WorldG;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
+using static Terraria.ModLoader.PlayerDrawLayer;
 
 namespace Stellamod.Content.Areas.SpringHills;
 
@@ -14,8 +17,9 @@ public class SpringHillsCaveWall : ABackground
     int _drawBufferLength;
     int[] _drawBuffer = new int[32];
     Cutout[] _cutouts = new Cutout[1000];
+
+    public Vector2 GodrayDirection => LightingGlobals.ShadowDirection;
     public int VariantCount => 9;
-    public int FrameCount => VariantCount * 2;
     public record struct Cutout(Point TilePosition, int Frame);
     public override bool IsCaveLayer()
     {
@@ -61,22 +65,15 @@ public class SpringHillsCaveWall : ABackground
         {
             CalculateCutoutsToDraw();
         }
-        if(Main.GameUpdateCount % 15 == 0)
+        for (var i = 0; i < _drawBufferLength; i++)
         {
-            for (var i = 0; i < _drawBufferLength; i++)
-            {
-                if (!MRand.NextBool(16))
-                    continue;
-                ref var index = ref _drawBuffer[i];
-                ref var ct = ref _cutouts[index];
-                var pos = ct.TilePosition.ToWorldCoordinates();
-                GodrayRenderer godrayRenderer = ModContent.GetInstance<GodrayRenderer>();
-                Vector2 centerPos = pos;
-                centerPos += new Vector2(256, 444);
-              //  centerPos.Y += 128;
-                godrayRenderer.AddGodrayParticle(centerPos + Main.rand.NextVector2Circular(128, 8));
-            }
+
+            ref var index = ref _drawBuffer[i];
+            ref var ct = ref _cutouts[index];
+            var pos = ct.TilePosition.ToWorldCoordinates();
+            Lighting.AddLight(pos, new Vector3(1.4f));          
         }
+
     }
 
     void CalculateCutoutsToDraw()
@@ -245,6 +242,8 @@ public class SpringHillsCaveWall : ABackground
 
           //  spriteBatch.Draw(rt, Vector2.Zero, Color.White);
         }
+
+        PixelationManager.QueueSpritebatchDrawAction(DrawGodraysFull, DrawLayer.OverWater);
         var outlineColor = Color.DarkGreen.Darken(0.85f);
         //     cutoutDrawer.color =
 
@@ -265,7 +264,7 @@ public class SpringHillsCaveWall : ABackground
 
 
 
-
+        DrawCutoutHoleSky(spriteBatch, rt);
 
         var outlinePass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
         outlinePass.Parameters.texelSize = rt.Target.GetTexelSize() * 2;
@@ -283,6 +282,172 @@ public class SpringHillsCaveWall : ABackground
 
         spriteBatch.Begin(oldParameters);
         //throw new NotImplementedException();
+    }
+
+   
+    void EmitLightFromCutoutHoles()
+    {
+
+    }
+
+    void DrawCutoutHoleSky(SpriteBatch sb, RenderTargetHandle cutoutTarget)
+    {
+        var pass = AssetReferences.Assets.Effects.Generic.CutoutSky.CreatePixelPass();
+        
+        pass.Apply();
+        using(sb.Ctx(sb.Parameters with { effect = pass.Shader, blendState = BlendState.AlphaBlend }))
+        {
+            sb.Draw(cutoutTarget, Vector2.Zero, AtmosphereOverhaul.ColorOfBackgroundDepthFade);
+        }
+
+        /*
+        var holeCutout = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
+        var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);
+        for (var i = 0; i < _drawBufferLength; i++)
+        {
+            ref var ct = ref _cutouts[_drawBuffer[i]];
+            cutoutDrawer.VerticalFrame(ct.Frame, VariantCount);
+            cutoutDrawer.CenterOrigin();
+            cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
+            sb.Draw(cutoutDrawer);
+        }
+        */
+    }
+
+    void DrawGodrayMask(SpriteBatch sb, RenderTargetHandle rt)
+    {
+        var distance = 128;
+        var steps = distance / 8f;
+        var stepRatios = 1f / steps;
+        var direction = GodrayDirection;
+        var tex = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
+        var drawer = SpritebatchDrawer.FromTextureWhite(tex);
+
+   //     Main.NewText(direction);
+        sb.EndOut(out var oldParameters);
+        using(RT.Clear(rt, Color.Transparent))
+        {
+            sb.Begin();
+            for(var i = 0; i < _drawBufferLength; i++)
+            {
+                ref var ct = ref _cutouts[_drawBuffer[i]];
+                var start = ct.TilePosition.ToWorldCoordinates();
+                var end = start + direction * distance;
+
+                drawer.VerticalFrame(ct.Frame, VariantCount);
+                //drawer.color = Color.White;
+                for (var j = 1f; j >= 0f; j-= stepRatios)
+                {
+                    var inBetween = Vector2.Lerp(start, end, j);                    
+                    drawer.CenterOrigin();
+                    drawer.worldPosition = inBetween;
+                    drawer.color =Color.White * (1f - j) * 0.03f;
+                    sb.Draw(drawer);
+                }
+            }
+            sb.End();
+        }
+        sb.Begin(oldParameters);
+    }
+    void DrawGodrayMaskNoBleed(SpriteBatch sb, RenderTargetHandle rt)
+    {
+        var distance = 128;
+        var steps = distance / 8F;
+        var stepRatios = 1f / steps;
+        var direction = GodrayDirection;
+        var tex = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
+        var drawer = SpritebatchDrawer.FromTextureWhite(tex);
+
+        sb.EndOut(out var oldParameters);
+        using (RT.Clear(rt, Color.Transparent))
+        {
+            sb.Begin();
+            for (var i = 0; i < _drawBufferLength; i++)
+            {
+                ref var ct = ref _cutouts[_drawBuffer[i]];
+                var start = ct.TilePosition.ToWorldCoordinates();
+        
+                drawer.VerticalFrame(ct.Frame, VariantCount);
+                drawer.color = Color.White;
+                drawer.CenterOrigin();
+                drawer.worldPosition = start;
+                sb.Draw(drawer);
+            }
+            
+            sb.End();
+
+            BlendState SubtractSprite = new BlendState
+            {
+                AlphaSourceBlend = Blend.SourceAlpha,
+                AlphaDestinationBlend = Blend.One,
+                AlphaBlendFunction = BlendFunction.ReverseSubtract,
+                ColorSourceBlend = Blend.SourceAlpha,
+                ColorDestinationBlend = Blend.One,
+                ColorBlendFunction = BlendFunction.ReverseSubtract
+            };
+
+            sb.Begin(SpriteSortMode.Deferred, blendState: SubtractSprite);
+            sb.Draw(Main.instance.tileTarget, Main.sceneTilePos - Main.screenPosition, Color.White);
+            sb.End();
+        }
+        sb.Begin(oldParameters);
+    }
+
+    void DrawGodrays(SpriteBatch sb, RenderTargetHandle maskRT)
+    {
+        //actually we don't even need a separate render target for this
+        //we can sample the mask render target based on the screen position of the pixel!
+
+        var pass = AssetReferences.Assets.Effects.Generic.CutoutGodray.CreatePixelPass();
+        pass.Parameters.maskSampler = new()
+        {
+            Texture = maskRT,
+            Sampler = SamplerState.PointClamp
+        };
+        pass.Parameters.screenSize = new Vector2(Main.screenWidth, Main.screenHeight);
+        pass.Apply();
+        using(sb.Ctx(sb.Parameters with {  effect = pass.Shader }))
+        {
+            for(var i = 0; i < _drawBufferLength; i++)
+            {
+                ref var ct = ref _cutouts[_drawBuffer[i]];
+                var start = ct.TilePosition.ToWorldCoordinates();
+                var vel = GodrayDirection;
+                var rot = vel.ToRotation();
+                var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.CutoutGodray.Asset);
+                drawer.worldPosition = start;
+                drawer.rotation = rot;
+                drawer.color = Color.White;
+                sb.Draw(drawer);
+            }
+        }
+    }
+
+    void DrawGodraysMarched(SpriteBatch sb, RenderTargetHandle maskRT)
+    {
+        var pass = AssetReferences.Assets.Effects.Generic.CutoutGodraysMarch.CreatePixelPass();
+        pass.Parameters.maskSampler = new()
+        {
+            Texture = maskRT,
+            Sampler = SamplerState.PointClamp
+        };
+        pass.Parameters.screenSize = new Vector2(Main.screenWidth, Main.screenHeight);
+        pass.Parameters.castTexel = (Vector2.One / new Vector2(Main.screenWidth, Main.screenHeight)) * -6;
+        pass.Apply();
+        using (sb.Ctx(sb.Parameters with { effect = pass.Shader, blendState = BlendState.Additive, samplerState = SamplerState.AnisotropicClamp }))
+        {
+            sb.Draw(maskRT, Vector2.Zero, Color.SkyBlue * 0.6F);
+        }
+    }
+    void DrawGodraysJustTheMask(SpriteBatch sb, RenderTargetHandle maskRT)
+    {
+        sb.Draw(maskRT, Vector2.Zero, AtmosphereOverhaul.ColorOfBackgroundDepthFade);
+    }
+    void DrawGodraysFull(SpriteBatch sb, Vector2 sp)
+    {
+        using var maskRT = RT.Context(RenderTargets.ScreenTarget);
+        DrawGodrayMask(sb, maskRT);
+        DrawGodraysJustTheMask(sb, maskRT);
     }
 
     public override bool IsActive()

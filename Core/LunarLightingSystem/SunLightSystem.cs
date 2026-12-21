@@ -31,7 +31,9 @@ public class SunLightSystem : ModSystem
         {
             _overSunTimer--;
             if (_overSunTimer <= 0)
-                return;
+            {
+                _overSunTimer = 0;
+            }
         }
         else
         {
