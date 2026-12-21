@@ -19,7 +19,9 @@ public class NoBeaches : ModSystem
         if(self.GetModPlayer<BiomePlayer>().ZoneHarmonicCoralways)
         {
             self.ZoneBeach = false;
+            return false;
         }
+
         return orig(self);
     }
 

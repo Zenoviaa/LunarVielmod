@@ -1305,5 +1305,5 @@ OctoGrab: {
 
 GlowingMossed: {
 	DisplayName: Glowing Mossed
-	Description: Mods.Stellamod.Buffs.GlowingMossed.Description
+	Description: You're blue now!
 }

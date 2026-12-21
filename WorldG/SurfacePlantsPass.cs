@@ -75,6 +75,7 @@ public class SurfacePlantsPass : GenPass
             }
         }
 
+        var berryType = ModContent.TileType<IvythornBerryPlant>();
         var springShroomType = ModContent.TileType<SpringShroom>();
         void GrowSpringShroomsHere(Rectangle area, int centerX, int centerY)
         {
@@ -102,6 +103,32 @@ public class SurfacePlantsPass : GenPass
                 }
             }
         }
+        void GrowIvythornBerriesHere(Rectangle area, int centerX, int centerY)
+        {
+            var maxDist = Vector2.Distance(new Vector2(centerX, centerY), area.BottomRight());
+            for (int x = area.Left; x < area.Right; x++)
+            {
+                for (int y = area.Top; y < area.Bottom; y++)
+                {
+                    Tile tile = Main.tile[x, y];
+                    if (tile.HasTile)
+                        continue;
+                    Tile tileBelow = Main.tile[x, y + 1];
+                    if (!tileBelow.HasTile || tileBelow.TileType != TileID.Grass)
+                        continue;
+                    if (tileBelow.Slope != SlopeType.Solid)
+                        continue;
+                    if (tileBelow.IsHalfBlock)
+                        continue;
+
+                    var dist = Vector2.Distance(new Vector2(centerX, centerY), new Vector2(x, y));
+                    var denom = (int)MathHelper.Lerp(32, 256, dist / maxDist);
+                    if (!random.NextBool(denom))
+                        continue;
+                    PlaceBerry(x, y);
+                }
+            }
+        }
 
         void PlaceSpringShroom(int x, int y)
         {
@@ -112,8 +139,36 @@ public class SurfacePlantsPass : GenPass
             tile.TileType = (ushort)springShroomType;
             WorldGen.TileFrame(x, y);
         }
-
+        void PlaceBerry(int x, int y)
+        {
+            var tile = Main.tile[x, y];
+            tile.HasTile = true;
+            tile.TileFrameX = -1;
+            tile.TileFrameY = -1;
+            tile.TileType = (ushort)berryType;
+            WorldGen.TileFrame(x, y);
+        }
         //Just grow some little vanilla shrooms
+
+        for (int x = area.Left; x < area.Right; x++)
+        {
+            for (int y = area.Top; y < area.Bottom; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (tile.HasTile)
+                    continue;
+                Tile tileBelow = Main.tile[x, y + 1];
+                if (tileBelow.HasTile && tileBelow.TileType == TileID.Grass)
+                    continue;
+                if (!random.NextBool(80))
+                    continue;
+
+                var subArea = VeilGen.GetCenteredArea(x, y, 32, 32);
+                GrowIvythornBerriesHere(subArea, x, y);
+            }
+        }
+
+
         for (int x = area.Left; x < area.Right; x++)
         {
             for (int y = area.Top; y < area.Bottom; y++)
@@ -131,7 +186,6 @@ public class SurfacePlantsPass : GenPass
                 GrowShroomsHere(subArea, x, y);
             }
         }
-
 
         //Place the spring shrooms
         for (int x = area.Left; x < area.Right; x++)
@@ -192,7 +246,7 @@ public class SurfacePlantsPass : GenPass
                 Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
                     continue;
-                if (!random.NextBool(32))
+                if (!random.NextBool(24))
                     continue;
 
                 var isNearGrass = NearGrass(x, y);
@@ -207,7 +261,56 @@ public class SurfacePlantsPass : GenPass
                     continue;
 
                 var endingVinePoint = GetVineEndingPoint(startingVinePoint.X, startingVinePoint.Y);
+                var endtingTile = Main.tile[endingVinePoint];
+                if (!endtingTile.HasTile)
+                    continue;
+
+                var dist = Vector2.Distance(startingVinePoint.ToWorldCoordinates(), endingVinePoint.ToWorldCoordinates());
+                if (dist > 800 || dist < 256)
+                    continue;
+
+         
+
                 SpringVines.Instance.PlaceStamp(startingVinePoint, new(startingVinePoint, endingVinePoint));
+            }
+        }
+
+        int numGlowingBerriesToPlace = 125;
+        int a = 0;
+        int max = 2_000_000;
+        for(var n = 0; n < numGlowingBerriesToPlace; n++)
+        {
+            a++;
+            if (a >= max)
+                break;
+
+            var randPoint = new Point(random.Next(area.Left, area.Right), random.Next(area.Top, area.Bottom));
+            randPoint = TileUtilities.FallToSolidTile(randPoint);
+            randPoint.Y -= 2;
+            for(var k = 0; k < 100; k++)
+            {
+                var t = Main.tile[randPoint];
+                if (!t.HasTile)
+                    break;
+                else
+                    randPoint.Y--;
+            }
+
+            if(randPoint.Y < GenVars.worldSurfaceLow + 125)
+            {
+                n--;
+                continue;
+            } 
+
+            var success = WorldGen.PlaceObject(randPoint.X, randPoint.Y, ModContent.TileType<GlowingMossBerry>());
+            if (success)
+            {
+
+            }
+            else
+            {
+                n--;
+                continue;
             }
         }
     }

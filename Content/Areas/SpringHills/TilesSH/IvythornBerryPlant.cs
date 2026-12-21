@@ -23,12 +23,9 @@ public class IvythornBerryPlant : ModTile
         Main.tileLavaDeath[Type] = true;
         Main.tileFrameImportant[Type] = true;
         Main.tileSolid[Type] = false;
+   
         Main.tileBlockLight[Type] = false;
         RegisterItemDrop(ModContent.ItemType<IvythornBerry>());
-
-        TileObjectData.newTile.CopyFrom(TileObjectData.GetTileData(TileID.Sunflower, 0));
-        TileObjectData.newTile.StyleLineSkip = 9; // This needs to be added to work for modded tiles.
-        TileObjectData.addTile(Type);
     }
 
     public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)

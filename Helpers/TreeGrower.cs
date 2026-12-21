@@ -33,12 +33,24 @@ public class TreeGrower : ModItem
         }
         else
         {
+            void PlaceBerryPlant()
+            {
+                var tile = Main.tile[i, j];
+                tile.HasTile = true;
+                tile.TileFrameX = -1;
+                tile.TileFrameY = -1;
+                tile.TileType = (ushort)ModContent.TileType<IvythornBerryPlant>();
+                WorldGen.TileFrame(i, j);
+            }
+
+           // PlaceBerryPlant();
             WorldGen.PlaceObject(i, j, ModContent.TileType<GlowingMossBerry>());
         }
 
    
         return true;
     }
+
 }
 public class TreeGrower2 : ModItem
 {

@@ -20,11 +20,6 @@ public class SpringShroom : ModTile
         Main.tileSolid[Type] = false;
         Main.tileBlockLight[Type] = false;
         RegisterItemDrop(ModContent.ItemType<Mushroom>());
-
-        TileObjectData.newTile.CopyFrom(TileObjectData.GetTileData(TileID.Sunflower, 0));
-        TileObjectData.newTile.StyleLineSkip = 9; // This needs to be added to work for modded tiles.
-     
-        TileObjectData.addTile(Type);
       
     }
 

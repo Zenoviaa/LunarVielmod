@@ -97,10 +97,11 @@ public class SpringHillsCaveWall : ABackground
 
     public override void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw)
     {
+        /*
         if (Main.mouseRight)
         {
             RerollCutouts();
-        }
+        }*/
         spriteBatch.EndOut(out var oldParameters);
         using var rt = RT.Context(RenderTargets.ScreenTarget);
         using (RT.Clear(rt, Color.Transparent))

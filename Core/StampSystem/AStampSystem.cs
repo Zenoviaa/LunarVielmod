@@ -20,6 +20,7 @@ public abstract class AStampSystem<DataType> :
         Instance = this;
     }
 
+
     public override void ClearWorld()
     {
         Data = new Dictionary<Point, DataType>();

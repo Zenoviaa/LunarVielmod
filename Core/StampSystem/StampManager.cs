@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Stubble.Core.Classes;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.ID;
@@ -35,6 +36,15 @@ public class StampManager : ModSystem
             i++;
         }
         StampSystems = stampSystems.ToArray();
+    }
+    public override void ClearWorld()
+    {
+        base.ClearWorld();
+        for (var i = 0; i < StampSystems.Length; i++)
+        {
+            var stampSystem = StampSystems[i];
+            stampSystem.ClearWorld();
+        }
     }
     public override void SaveWorldData(TagCompound tag)
     {

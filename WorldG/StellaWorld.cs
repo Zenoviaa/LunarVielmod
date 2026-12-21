@@ -359,7 +359,7 @@ public partial class StellaWorld : ModSystem
         }));
 
 
-        passWriter.NextPass(new PassLegacy("World Gen Windmills Village", WorldGenWindmills));
+        //passWriter.NextPass(new PassLegacy("World Gen Windmills Village", WorldGenWindmills));
         passWriter.NextPass(new PassLegacy("World Gen Colosseum", WorldGenColosseum));
         passWriter.NextPass(new PassLegacy("World Gen Xix Village", WorldGenXixVillage));
         passWriter.NextPass(new PassLegacy("World Gen Stone Golem Cave", WorldGenStoneGolemCave));
@@ -469,7 +469,7 @@ public partial class StellaWorld : ModSystem
     {
         progress.Message = "Creating an Evil Place...";
         Point startTile = MistyHillEndLocation;
-        startTile.X -= 50;
+        startTile.X += 4;
         startTile.Y -= 300;
         startTile = FallToSolidTile(startTile);
 
@@ -3670,6 +3670,7 @@ public partial class StellaWorld : ModSystem
         endHillTile.Y -= 200;
         endHillTile = FallToSolidTile(endHillTile.X, endHillTile.Y);
         endHillTile.Y += 10;
+        
         MistyHillEndLocation = endHillTile;
 
         float hillHeight = 350;
@@ -3681,6 +3682,24 @@ public partial class StellaWorld : ModSystem
             for (int y = 0; y < height; y++)
             {
                 VeilGen.QuickPlaceTile(x, startHillTile.Y - y, TileID.Dirt);
+            }
+        }
+
+        var topY = endHillTile.Y - 345;
+        var bottomTopY = topY + 52;
+        var leftX = endHillTile.X - 650;
+        var s = endHillTile.X - leftX;
+        for(var x = leftX; x < endHillTile.X; x++)
+        {
+            var r = (float)(x - leftX) / (float)(s);
+            var startY = MathHelper.Lerp(bottomTopY, topY, EasingFunction.InOutSine(r));
+            var ySize = endHillTile.Y - startY;
+            for(var y = (int)startY; y < endHillTile.Y; y++)
+            {
+                var lY = (y - startY);
+                var lRatio = (float)lY / (float)ySize;
+                var newX = (int)MathHelper.Lerp(x, x - 30, r * EasingFunction.QuadraticBump(lRatio));
+                VeilGen.QuickPlaceTile(newX, y, TileID.Dirt);
             }
         }
 
@@ -4693,6 +4712,7 @@ public partial class StellaWorld : ModSystem
 
     private void WorldGenWindmills(GenerationProgress progress, GameConfiguration configuration)
     {
+
         progress.Message = "Adding life to the world!";
         bool placed = false;
         int attempts = 0;
@@ -5939,8 +5959,7 @@ public partial class StellaWorld : ModSystem
     private void WorldGenAbysm(GenerationProgress progress, GameConfiguration configuration)
     {
         progress.Message = "Shifting Shadows deep in the Ice";
-        //Save the snow attributes
-        VeilGen.SetAbyssGenerationParameters();
+
         VeilGen.GenerateAbyss();
     }
 
@@ -5986,9 +6005,15 @@ public partial class StellaWorld : ModSystem
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("STARRHouse");
         Rectangle rect = new Rectangle(starrHousePoint.X, starrHousePoint.Y, prefab.Width, prefab.Height);
         VeilGen.KillZTilesInArea(rect);
-        prefab.PasteErase(starrHousePoint.X, starrHousePoint.Y, PrefabPlacementType.FromTopLeft, PlaceBlock);
+       // prefab.PasteErase(starrHousePoint.X, starrHousePoint.Y, PrefabPlacementType.FromTopLeft, PlaceBlock);
         prefab.PasteErase(starrHousePoint.X, starrHousePoint.Y, PrefabPlacementType.FromTopLeft, SetTile);
         SavedGenerationParameters.StarrHouseRectangle = rect;
+
+        Structurizer.PlaceAndProtect(new()
+        {
+            tile = starrHousePoint + new Point(0, rect.Height),
+            structurePath = "Structures/StarrsRoyalHouse"
+        });
     }
 
     private void WorldGenAurelusTemple(GenerationProgress progress, GameConfiguration configuration)

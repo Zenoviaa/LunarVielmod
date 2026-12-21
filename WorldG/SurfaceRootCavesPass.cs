@@ -17,7 +17,7 @@ public class SurfaceRootCavesPass : GenPass
         progress.Message = "Deep Root Galactic.";
 
         //Carve out the organic caves!
-        var top = (int)GenVars.worldSurfaceLow - 25;
+        var top = (int)GenVars.worldSurfaceLow + 25;
         var bottom = (int)GenVars.rockLayerHigh;
 
         int worldsEndEdge = 3300;

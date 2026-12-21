@@ -23,6 +23,7 @@ public class IvythornBerry : ModItem
     }
     public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
     {
+        velocity = new Vector2(1, 0);
         return base.Shoot(player, source, position, velocity, type, damage, knockback);
     }
 }
@@ -56,7 +57,7 @@ public class EatingIvythornBerry : ModProjectile
         if (Timer % 3 == 0)
         {
             var pos = Projectile.Center;
-            var vel = new Vector2(0, -5);
+            var vel = new Vector2(0, -8);
             vel = vel.RotatedByRandom(0.8F);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -69,6 +70,8 @@ public class EatingIvythornBerry : ModProjectile
                 scale = new Vector2(0.4f)
             });
         }
+        Owner.velocity.X *= 0.1f;
+        Projectile.Center = Owner.Center;
 
         if (Timer >= EatTime)
         {

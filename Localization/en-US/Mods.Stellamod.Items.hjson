@@ -12478,5 +12478,9 @@ BangingOctohammer: {
 
 IvythornBerry: {
 	DisplayName: Ivythorn Berry
-	Tooltip: ""
+	Tooltip:
+		'''
+		Its bitter taste may need a strong will to gulp down...
+		Restores 10 life
+		'''
 }

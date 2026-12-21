@@ -98,6 +98,9 @@ namespace Stellamod.WorldG
                 if (GenVars.snowBottom < tileY)
                     GenVars.snowBottom = tileY;
             }
+
+            //Save the snow attributes
+            VeilGen.SetAbyssGenerationParameters();
         }
     }
 }
