@@ -89,7 +89,7 @@ public class IvynSpearman : ModNPC,
         _pathfinder = new();
         NPC.damage = 32;
         NPC.width = 34;
-        NPC.height = 72;
+        NPC.height = 70;
         NPC.lifeMax = 35;
         NPC.defense = 6;
         NPC.HitSound = SoundID.NPCHit1;
@@ -233,6 +233,7 @@ public class IvynSpearman : ModNPC,
             _outliner.warning = true;
         }
 
+
         if (Timer == 30)
         {
             SoundStyle bellHit = AssetRegistry.Sounds.Magic.AutomationHit1;
@@ -248,6 +249,10 @@ public class IvynSpearman : ModNPC,
 
         }
 
+        if(Timer >= 30)
+        {
+             NPC.noTileCollide = true;
+        } 
         if (Timer >= 45)
         {
 
@@ -313,7 +318,12 @@ public class IvynSpearman : ModNPC,
                 }
             }
         }
-        if (Timer >= 40 && NPC.collideY && NPC.velocity.Y > 0)
+
+        if(NPC.Bottom.Y >= NPC.PlayerImTargeting.Top.Y - 16)
+        {
+            NPC.noTileCollide = false;
+        }
+        if (Timer >= 30 && NPC.collideY && NPC.velocity.Y > 0 && !NPC.noTileCollide)
         {
             SwitchState(AIState.Slam);
         }
