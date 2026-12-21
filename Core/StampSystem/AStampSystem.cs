@@ -81,9 +81,6 @@ public abstract class AStampSystem<DataType> :
 
     public override void SaveWorldData(TagCompound tag)
     {
-        if (Data.Count <= 0)
-            return;
-
         tag[$"{SaveKey}_Keys"] = Data.Keys.ToList();
         tag[$"{SaveKey}_Values"] = Data.Values.ToList();
     }
