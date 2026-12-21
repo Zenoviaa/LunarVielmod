@@ -10,6 +10,7 @@ using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.GameContent;
 
 namespace Stellamod.Content.Areas.SpringHills.NPCsSH;
 
@@ -196,7 +197,7 @@ public class IvynthornRunner : ModNPC
             SwitchState(AIState.Turn);
         }
 
-        NPC.TargetClosest();
+        NPC.TargetClosest(false);
         if (NPC.HasValidTarget)
         {
             Player target = Main.player[NPC.target];
@@ -252,7 +253,7 @@ public class IvynthornRunner : ModNPC
         {
             Player target = Main.player[NPC.target];
             float distanceToTarget = Vector2.Distance(NPC.Center, target.Center);
-            if (distanceToTarget > ChaseRange)
+            if (distanceToTarget > ChaseRange || Timer >= 120)
             {
                 SwitchState(AIState.Idle);
             }
@@ -292,7 +293,7 @@ public class IvynthornRunner : ModNPC
 
         NPC.velocity.X *= 0.9f;
         NPC.rotation = 0;
-        if (Timer > 10 && NPC.collideY)
+        if ((Timer > 10 && NPC.velocity.Y == 0))
         {
             SwitchState(AIState.Chase);
         }
@@ -300,7 +301,7 @@ public class IvynthornRunner : ModNPC
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
-        Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+        Texture2D texture = TextureAssets.Npc[Type].Value;//ModContent.Request<Texture2D>(Texture).Value;
         Vector2 drawPos = NPC.position - screenPos + NPC.Size / 2 + new Vector2(0f, NPC.gfxOffY);
         drawPos.Y -= 5;
         float outlineOffset = 2;
