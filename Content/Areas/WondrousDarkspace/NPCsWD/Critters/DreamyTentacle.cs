@@ -125,10 +125,10 @@ public class DreamyTentacle : ModNPC
             Lighting.AddLight(pos, new Vector3(0.5F));
         }
 
-        if (MRand.NextBool(32))
+        if (Rnd.NextBool(32))
         {
             var top = Positions[Positions.Length - 1];
-            var randPos = top + MRand.NextVector2Circular(64);
+            var randPos = top + Rnd.NextVector2Circular(64);
             PS.HypnoticSparkle.Spawn(new()
             {
                 position = randPos,

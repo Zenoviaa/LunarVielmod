@@ -21,8 +21,8 @@ public class CoolerStars : ParticleUpdater<CoolerStars.Data>
     public override void OnSpawn(ref Data particle, in int index)
     {
         base.OnSpawn(ref particle, index);
-        particle.frame = (byte)MRand.Next(0, 5);
-        particle.rotationOffset = MRand.NextFloat(0, 65);
+        particle.frame = (byte)Rnd.Next(0, 5);
+        particle.rotationOffset = Rnd.NextFloat(0, 65);
     }
     public override int GetPoolSize()
     {

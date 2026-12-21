@@ -21,7 +21,7 @@ public class HarmonicCoralwaysEffects : ModPlayer
         if (Player.ZoneDeepBelowCoralways)
             return;
 
-        if (!MRand.NextBool(100))
+        if (!Rnd.NextBool(100))
             return;
 
         Rectangle spawnRect = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
@@ -33,7 +33,7 @@ public class HarmonicCoralwaysEffects : ModPlayer
             position = pos,
             velocity = new Vector2(0, -1.2f),
             color = Color.White,
-            scale = MRand.NextFloat(0.2f, 0.9f),
+            scale = Rnd.NextFloat(0.2f, 0.9f),
             timeLeft = 360
         });
         /*

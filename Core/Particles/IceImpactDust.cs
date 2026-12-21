@@ -23,7 +23,7 @@ public class IceImpactDust : ParticleUpdater<IceImpactDust.Data>
     public override void OnSpawn(ref Data particle, in int index)
     {
         base.OnSpawn(ref particle, index);
-        particle.frame = (byte)(MRand.Next(0, 3));
+        particle.frame = (byte)(Rnd.Next(0, 3));
     }
 
     private void DrawParticles(On_Main.orig_DrawDust orig, Main self)

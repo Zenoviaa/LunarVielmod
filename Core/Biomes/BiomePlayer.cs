@@ -538,6 +538,9 @@ public class BiomePlayer : ModPlayer
         //Only do this in spring hills
         if (!ZoneSpringHills && !Player.ZoneForest)
             return;
+        //TODO: Remove THIS WTH
+        //We're gonna get the weather rework 
+    
         _windCounter--;
         if (_windCounter <= 0)
         {

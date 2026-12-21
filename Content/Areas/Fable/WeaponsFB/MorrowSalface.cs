@@ -222,7 +222,7 @@ public class MorrowSalfacePotion : ModProjectile
         Timer++;
         if(Timer % 6 == 0)
         {
-            var pos = Projectile.Center + MRand.NextVector2Circular(32, 32);
+            var pos = Projectile.Center + Rnd.NextVector2Circular(32, 32);
             var velocity = Main.rand.NextVector2Circular(2, 2);
             PS.RoughSmoke.Spawn(new()
             {
@@ -233,10 +233,10 @@ public class MorrowSalfacePotion : ModProjectile
             });
         }
 
-       if(MRand.NextBool(8))
+       if(Rnd.NextBool(8))
         {
             var pos = Projectile.Center;
-            var vel = MRand.NextVector2CircularEdge(1, 1);
+            var vel = Rnd.NextVector2CircularEdge(1, 1);
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = pos,

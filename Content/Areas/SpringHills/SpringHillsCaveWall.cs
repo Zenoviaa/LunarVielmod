@@ -35,8 +35,8 @@ public class SpringHillsCaveWall : ABackground
         {
             ref var ct = ref _cutouts[i];
             ct.TilePosition = new Point(
-                MRand.Next(0, Main.maxTilesX),
-                MRand.Next((int)Main.worldSurface, (int)Main.rockLayer));
+                Rnd.Next(0, Main.maxTilesX),
+                Rnd.Next((int)Main.worldSurface, (int)Main.rockLayer));
             for (var a = 0; a < 32; a++)
             {
 
@@ -48,11 +48,11 @@ public class SpringHillsCaveWall : ABackground
                 else
                 {
                     ct.TilePosition = new Point(
-                        MRand.Next(0, Main.maxTilesX),
-                        MRand.Next((int)Main.worldSurface, (int)Main.rockLayer));
+                        Rnd.Next(0, Main.maxTilesX),
+                        Rnd.Next((int)Main.worldSurface, (int)Main.rockLayer));
                 }
             }
-            ct.Frame = MRand.Next(0, VariantCount);
+            ct.Frame = Rnd.Next(0, VariantCount);
         }
     }
     public override void Update()

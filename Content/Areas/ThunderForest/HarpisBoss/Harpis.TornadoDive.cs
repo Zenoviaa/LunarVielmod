@@ -65,24 +65,24 @@ public partial class Harpis
     }
     void MakeTornadoParticles()
     {
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
             var pos = NPC.Bottom;
-            pos.X += MRand.NextFloat(-24, 24);
+            pos.X += Rnd.NextFloat(-24, 24);
             var vel = -Vector2.UnitY * 5;
             var fx = FXUtil.GlowStretch(pos, vel);
           //  fx.VectorScale.Y *= 0.4f;
         }
 
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
-            var pos = NPC.Center + MRand.NextVector2Circular(32, 32);
+            var pos = NPC.Center + Rnd.NextVector2Circular(32, 32);
             HarpisCommon.MakeFeatherParticle(pos, -Vector2.UnitY);
         }
 
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
-            var pos = NPC.Center + MRand.NextVector2Circular(32, 32);
+            var pos = NPC.Center + Rnd.NextVector2Circular(32, 32);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = pos,
@@ -117,15 +117,15 @@ public partial class Harpis
 
                     //Ok so what we need to do is make her ready up and fly above the player, then she comes down
                     //So this is the fly above state
-                    if (MRand.NextBool(32))
+                    if (Rnd.NextBool(32))
                     {
-                        var pos = NPC.Center + MRand.NextVector2Circular(12, 12);
-                        HarpisCommon.MakeFeatherParticle(pos, MRand.NextVector2Circular(1, 1));
+                        var pos = NPC.Center + Rnd.NextVector2Circular(12, 12);
+                        HarpisCommon.MakeFeatherParticle(pos, Rnd.NextVector2Circular(1, 1));
                     }
                     
-                    if (MRand.NextBool(32))
+                    if (Rnd.NextBool(32))
                     {
-                        var pos = NPC.Center + MRand.NextVector2Circular(32, 32);
+                        var pos = NPC.Center + Rnd.NextVector2Circular(32, 32);
                         Dust.NewDustPerfect(pos, DustID.GemDiamond, Scale: 0.7F);
                     }
 
@@ -168,15 +168,15 @@ public partial class Harpis
 
                     //Ok so what we need to do is make her ready up and fly above the player, then she comes down
                     //So this is the fly above state
-                    if (MRand.NextBool(32))
+                    if (Rnd.NextBool(32))
                     {
-                        var pos = NPC.Center + MRand.NextVector2Circular(12, 12);
-                        HarpisCommon.MakeFeatherParticle(pos, MRand.NextVector2Circular(1, 1));
+                        var pos = NPC.Center + Rnd.NextVector2Circular(12, 12);
+                        HarpisCommon.MakeFeatherParticle(pos, Rnd.NextVector2Circular(1, 1));
                     }
 
-                    if (MRand.NextBool(32))
+                    if (Rnd.NextBool(32))
                     {
-                        var pos = NPC.Center + MRand.NextVector2Circular(32, 32);
+                        var pos = NPC.Center + Rnd.NextVector2Circular(32, 32);
                         Dust.NewDustPerfect(pos, DustID.GemDiamond, Scale: 0.7F);
                     }
 

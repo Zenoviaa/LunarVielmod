@@ -50,7 +50,7 @@ public struct Targeter
 }
 
 
-public static class MRand
+public static class Rnd
 {
     static Random _random => MoonUtils.Rand;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

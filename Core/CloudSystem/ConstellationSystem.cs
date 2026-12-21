@@ -32,7 +32,7 @@ public class ConstellationSystem : ModSystem
         List<ConstellationData> constellations = new();
         for(var n = 0; n < num; n++)
         {
-            constellations.Add(Constellations[MRand.Next(0, Constellations.Count)]);
+            constellations.Add(Constellations[Rnd.Next(0, Constellations.Count)]);
         }
         return constellations;
     }

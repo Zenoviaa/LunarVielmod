@@ -23,7 +23,7 @@ public class CoolerClouds : ParticleUpdater<CoolerClouds.Data>
     public override void OnSpawn(ref Data particle, in int index)
     {
         base.OnSpawn(ref particle, index);
-        particle.frame = (byte)MRand.Next(0, 4);
+        particle.frame = (byte)Rnd.Next(0, 4);
     }
     public override int GetPoolSize()
     {

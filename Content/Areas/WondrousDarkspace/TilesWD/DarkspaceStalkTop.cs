@@ -79,7 +79,7 @@ public class DarkspaceShroomBouncePlayer : ModPlayer
         _bounceDelay = MathHelper.Lerp(64, 37, bounceHeight / BounceSpeed);
         _shroomBounceTimer = _bounceDelay;
         Player.velocity.Y = -bounceHeight;
-        var rand = MRand.NextBool(2) ? 0 : 1;
+        var rand = Rnd.NextBool(2) ? 0 : 1;
         SoundStyle s;
         if (rand == 0)
         {

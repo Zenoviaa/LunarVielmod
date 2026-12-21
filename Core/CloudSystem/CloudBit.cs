@@ -19,7 +19,7 @@ public class CloudBit : ParticleUpdater<CloudBit.Data>
     public override void OnSpawn(ref Data particle, in int index)
     {
         base.OnSpawn(ref particle, index);
-        particle.frame = (byte)MRand.Next(0, 3);
+        particle.frame = (byte)Rnd.Next(0, 3);
     }
     public override int GetPoolSize()
     {

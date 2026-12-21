@@ -21,14 +21,14 @@ public class LeviathanHornBubblePlayer : ModPlayer
         {
             Vector2 pos = Player.Center;
             pos.X += Player.direction * 24;
-            pos += MRand.NextVector2Circular(32, 32);
+            pos += Rnd.NextVector2Circular(32, 32);
 
             PS.HarmonicBubble.Spawn(new()
             {
                 position = pos,
                 color = Color.White * 0.7F,
                 timeLeft = 360,
-                scale = MRand.NextFloat(0.3f, 0.6f),
+                scale = Rnd.NextFloat(0.3f, 0.6f),
                 velocity = new Vector2(0, -9.2f)
             });
         }

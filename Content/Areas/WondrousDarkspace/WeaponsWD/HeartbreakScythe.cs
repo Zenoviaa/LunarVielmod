@@ -79,7 +79,7 @@ public class HackedAway : ModBuff
     {
         base.Update(npc, ref buffIndex);
         npc.lifeRegen -= 30;
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
             var pos = npc.RandomPositionInNPCRect();
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -99,9 +99,9 @@ public class HackedAway : ModBuff
     {
         base.Update(player, ref buffIndex);
         player.GetModPlayer<HeartbreakPlayer>().fadingTimer+=0.5F;
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
-            var pos = player.Center + MRand.NextVector2Circular(32, 32);
+            var pos = player.Center + Rnd.NextVector2Circular(32, 32);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = pos,
@@ -314,7 +314,7 @@ public class HeartbreakDragonClawStrike : ModProjectile
 
     void MakeHackyParticle()
     {
-        var pos = Projectile.Center + MRand.NextVector2Circular(32, 32);
+        var pos = Projectile.Center + Rnd.NextVector2Circular(32, 32);
         PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
         {
             position = pos,
@@ -462,7 +462,7 @@ public class HeartbreakDragonClawAttack : ModProjectile
 
     void MakeHackyParticle()
     {
-        var pos = Projectile.Center + MRand.NextVector2Circular(32, 32);
+        var pos = Projectile.Center + Rnd.NextVector2Circular(32, 32);
         PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
         {
             position = pos,
@@ -470,7 +470,7 @@ public class HeartbreakDragonClawAttack : ModProjectile
             innerColor = Color.DarkViolet.ToVector4(),
             outerColor = Color.DarkBlue.ToVector4(),
             timeLeft = 30,
-            velocity = MRand.NextVector2Circular(1, 1),
+            velocity = Rnd.NextVector2Circular(1, 1),
             scale = new Vector2(0.6F)
         });
     }
@@ -582,7 +582,7 @@ public class HeartbreakDragonClaw : ModProjectile
 
     void MakeHackyParticle()
     {
-        var pos = Projectile.Center + MRand.NextVector2Circular(32, 32);
+        var pos = Projectile.Center + Rnd.NextVector2Circular(32, 32);
         PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
         {
             position = pos,
@@ -590,7 +590,7 @@ public class HeartbreakDragonClaw : ModProjectile
             innerColor = Color.DarkViolet.ToVector4(),
             outerColor = Color.DarkBlue.ToVector4(),
             timeLeft = 30,
-            velocity = MRand.NextVector2Circular(1, 1),
+            velocity = Rnd.NextVector2Circular(1, 1),
             scale = new Vector2(0.6F)
         });
     }
@@ -721,7 +721,7 @@ public class HeartbreakBreak : ModProjectile
         PixelPrimitiveCircleFactory.CreateGenericBoom(Projectile.Center, Color.Pink, Color.DarkRed, 14, 252);
         for(var i = 0; i < 16; i++)
         {
-            var pos = Projectile.Center + MRand.NextVector2Circular(96, 96);
+            var pos = Projectile.Center + Rnd.NextVector2Circular(96, 96);
             var vel = (pos - Projectile.Center);
             vel *= 0.18f;
             var fx2 = FXUtil.GlowStretch(pos, vel);
@@ -754,7 +754,7 @@ public class HeartbreakBreak : ModProjectile
 
     void MakeSparkle()
     {
-        var pos = Projectile.Center + MRand.NextVector2Circular(100, 100);
+        var pos = Projectile.Center + Rnd.NextVector2Circular(100, 100);
         PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
         {
             position = pos,

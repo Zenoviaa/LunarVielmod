@@ -254,7 +254,7 @@ public partial class Harpis : ScarletBoss
         NPC.SpriteFaceTarget();
         if (MoonUtils.Rand.NextBool(16))
         {
-            HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(1, 1));
+            HarpisCommon.MakeFeatherParticle(NPC.Center + Rnd.NextVector2Circular(32, 32), Rnd.NextVector2Circular(1, 1));
         }
 
         if (Timer >= SpawnTime)
@@ -293,7 +293,7 @@ public partial class Harpis : ScarletBoss
             Idle_InitialVelocity = NPC.velocity;
             if (MultiplayerHelper.IsHost)
             {
-                _idleDir = MRand.NextBool(2) ? -1 : 1;
+                _idleDir = Rnd.NextBool(2) ? -1 : 1;
                 NPC.netUpdate = true;
             }
         }
@@ -301,7 +301,7 @@ public partial class Harpis : ScarletBoss
         if(Timer % 16 == 0)
         {
             var pos = NPC.Center + new Vector2(0, -48).RotatedBy(NPC.rotation);
-            pos += MRand.NextVector2Circular(16, 16);
+            pos += Rnd.NextVector2Circular(16, 16);
             HarpisCommon.CreateMusicNoteOverHead(pos);
         }
 
@@ -311,7 +311,7 @@ public partial class Harpis : ScarletBoss
             var frame = NPC.GetAnimator().Frame;
             if (frame == 3 && _canPlaySound)
             {
-                if (MRand.NextBool(2))
+                if (Rnd.NextBool(2))
                 {
                     HarpisCommon.PlayFlappingSound2(NPC.Center);
                 }
@@ -373,9 +373,9 @@ public partial class Harpis : ScarletBoss
             NPC.rotation *= 0.96F;
             NPC.PlayAnimationOneShot(ANIM_TORNADOSPINREADY);
 
-            if (MRand.NextBool(2))
+            if (Rnd.NextBool(2))
             {
-                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var pos = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
                 var vel = (NPC.Center - pos) * 0.12f;
                 var fx = FXUtil.GlowStretch(pos, vel);
                 fx.VectorScale.Y *= 0.3f;
@@ -397,9 +397,9 @@ public partial class Harpis : ScarletBoss
             NPC.rotation *= 0.96F;
             NPC.PlayAnimationLooped(ANIM_ANNOYED);
 
-            if (MRand.NextBool(2))
+            if (Rnd.NextBool(2))
             {
-                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var pos = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
                 var vel = (NPC.Center - pos) * 0.12f;
                 var fx = FXUtil.GlowStretch(pos, vel);
                 fx.VectorScale.Y *= 0.3f;
@@ -426,9 +426,9 @@ public partial class Harpis : ScarletBoss
             NPC.AnimationSpeed = MathHelper.Lerp(0.1f, 4f, (Timer - DeathReadyAnnoyedTime) / 120F);
             NPC.PlayAnimationLooped(ANIM_TORNADODIVESPIN);
             NPC.SpriteFaceTarget();
-            if (MRand.NextBool(8))
+            if (Rnd.NextBool(8))
             {
-                HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(1, 1));
+                HarpisCommon.MakeFeatherParticle(NPC.Center + Rnd.NextVector2Circular(32, 32), Rnd.NextVector2Circular(1, 1));
             }
             if (Timer >= DeathTime)
             {
@@ -447,9 +447,9 @@ public partial class Harpis : ScarletBoss
     public override void HitEffect(NPC.HitInfo hit)
     {
         base.HitEffect(hit);
-        if (MRand.NextBool(16))
+        if (Rnd.NextBool(16))
         {
-            HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(32, 32), MRand.NextVector2Circular(4, 4));
+            HarpisCommon.MakeFeatherParticle(NPC.Center + Rnd.NextVector2Circular(32, 32), Rnd.NextVector2Circular(4, 4));
         }
         if (NPC.life <= 0)
         {

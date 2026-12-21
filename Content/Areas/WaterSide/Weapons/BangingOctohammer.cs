@@ -65,14 +65,14 @@ public class OctoWave : ModProjectile
         if (Timer % 4 == 0)
         {
             Vector2 pos = Projectile.Center;
-            pos += MRand.NextVector2Circular(32, 32);
+            pos += Rnd.NextVector2Circular(32, 32);
 
             PS.HarmonicBubble.Spawn(new()
             {
                 position = pos,
                 color = Color.White * 0.7F,
                 timeLeft = 45,
-                scale = MRand.NextFloat(0.3f, 0.6f),
+                scale = Rnd.NextFloat(0.3f, 0.6f),
                 velocity = new Vector2(0, -9.2f)
             });
         }
@@ -90,13 +90,13 @@ public class OctoWave : ModProjectile
         if (Timer % 2 == 0)
         {
             var pos = Projectile.Bottom;
-            pos.X += MRand.NextFloat(-36, 36);
+            pos.X += Rnd.NextFloat(-36, 36);
             var vel = new Vector2(0, -8);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = pos,
                 velocity = vel,
-                scale = new Vector2(MRand.NextFloat(0.6f, 1f)),
+                scale = new Vector2(Rnd.NextFloat(0.6f, 1f)),
                 color = Color.White.ToVector4(),
                 innerColor = Color.SkyBlue.ToVector4(),
                 outerColor = Color.DarkSeaGreen.ToVector4(),
@@ -258,7 +258,7 @@ public class BangingOctohammerSwing : BaseSwingProjectileV2
             spawnVelocity = spawnVelocity.SafeNormalize(Vector2.Zero);
             spawnVelocity *= 4;
 
-            if (MRand.NextBool(2))
+            if (Rnd.NextBool(2))
             {
                 PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
                 {
@@ -267,7 +267,7 @@ public class BangingOctohammerSwing : BaseSwingProjectileV2
                     color = Color.White.ToVector4(),
                     innerColor = Color.SkyBlue.ToVector4(),
                     outerColor = Color.DarkSeaGreen.ToVector4(),
-                    scale = new Vector2(MRand.NextFloat(0.15f, 0.3f)),
+                    scale = new Vector2(Rnd.NextFloat(0.15f, 0.3f)),
                     timeLeft = 45
                 });
             }
@@ -291,7 +291,7 @@ public class BangingOctohammerSwing : BaseSwingProjectileV2
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         float pitch = MathHelper.Clamp(_hitCount * 0.05f, 0f, 1f);
-        SoundStyle smashSound = MRand.NextBool(2) ? SoundRegistry.HammerHit1 : SoundRegistry.HammerHit2;
+        SoundStyle smashSound = Rnd.NextBool(2) ? SoundRegistry.HammerHit1 : SoundRegistry.HammerHit2;
         smashSound.PitchVariance = 0.3f;
         SoundEngine.PlaySound(smashSound, Projectile.position);
 
@@ -403,7 +403,7 @@ public class OctoGrab : ModBuff
             color = Color.White.ToVector4(),
             innerColor = Color.DarkGray.ToVector4(),
             outerColor = Color.DarkBlue.ToVector4(),
-            scale = new Vector2(MRand.NextFloat(0.5f, 0.9f)),
+            scale = new Vector2(Rnd.NextFloat(0.5f, 0.9f)),
             timeLeft = 30
         });
     }
@@ -572,14 +572,14 @@ public class BangingOctoTentacle : ModProjectile
         for (var i = 0; i < 2; i++)
         {
             Vector2 pos = Projectile.Center;
-            pos += MRand.NextVector2Circular(32, 32);
+            pos += Rnd.NextVector2Circular(32, 32);
 
             PS.HarmonicBubble.Spawn(new()
             {
                 position = pos,
                 color = Color.White * 0.7F,
                 timeLeft = 80,
-                scale = MRand.NextFloat(0.3f, 0.6f),
+                scale = Rnd.NextFloat(0.3f, 0.6f),
                 velocity = new Vector2(0, -9.2f)
             });
         }
@@ -598,14 +598,14 @@ public class BangingOctoTentacle : ModProjectile
         for (var i = 0; i < 12; i++)
         {
             Vector2 pos = Projectile.Center;
-            pos += MRand.NextVector2Circular(32, 32);
-            Vector2 vel = MRand.NextVector2Circular(6, 6);
+            pos += Rnd.NextVector2Circular(32, 32);
+            Vector2 vel = Rnd.NextVector2Circular(6, 6);
             PS.HarmonicBubble.Spawn(new()
             {
                 position = pos,
                 color = Color.White * 0.7F,
                 timeLeft = 55,
-                scale = MRand.NextFloat(0.3f, 0.6f),
+                scale = Rnd.NextFloat(0.3f, 0.6f),
                 velocity = vel
             });
         }

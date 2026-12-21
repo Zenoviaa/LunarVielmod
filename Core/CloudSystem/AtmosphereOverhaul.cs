@@ -175,15 +175,15 @@ public class AtmosphereOverhaul : ModSystem
     Vector2 NextCloudSpawnPosition()
     {
         var pos = Vector2.Zero;
-        pos.X = MRand.NextFloat(0f, Main.screenWidth);
-        pos.Y = MRand.NextFloat(0f, Main.screenHeight);
+        pos.X = Rnd.NextFloat(0f, Main.screenWidth);
+        pos.Y = Rnd.NextFloat(0f, Main.screenHeight);
         return pos;
     }
     Vector2 NextConstellationPosition()
     {
         var pos = Vector2.Zero;
-        pos.X = MRand.NextFloat(0f, Main.screenWidth);
-        pos.Y = MRand.NextFloat(0f, Main.screenHeight * 0.5F);
+        pos.X = Rnd.NextFloat(0f, Main.screenWidth);
+        pos.Y = Rnd.NextFloat(0f, Main.screenHeight * 0.5F);
         return pos;
     }
     public override void PostUpdateDusts()
@@ -202,7 +202,7 @@ public class AtmosphereOverhaul : ModSystem
             {
                 position = NextCloudSpawnPosition(),
                 timeLeft = 1200,
-                depth = MRand.NextFloat(0.1f, 0.3f)
+                depth = Rnd.NextFloat(0.1f, 0.3f)
             });
         }
         if (Main.GameUpdateCount % 8 == 0)
@@ -211,7 +211,7 @@ public class AtmosphereOverhaul : ModSystem
             {
                 position = NextCloudSpawnPosition(),
                 timeLeft = 1200,
-                depth = MRand.NextFloat(0.05f, 0.1f)
+                depth = Rnd.NextFloat(0.05f, 0.1f)
             });
         }
         if (!Main.dayTime && Main.GameUpdateCount % 1 == 0)
@@ -319,7 +319,7 @@ public class AtmosphereOverhaul : ModSystem
         {
             position = rootWorldPosition,
             velocity = velocity,
-            scale = new Vector2(MRand.NextFloat(0.5f, 1f)),
+            scale = new Vector2(Rnd.NextFloat(0.5f, 1f)),
             timeLeft = 90,
         });
     }
@@ -329,9 +329,9 @@ public class AtmosphereOverhaul : ModSystem
         Instance._mistyClouds.Spawn(new()
         {
             position = rootWorldPosition,
-            scale = new Vector2(MRand.NextFloat(0.6f, 1f), MRand.NextFloat(0.6f, 1f)),
+            scale = new Vector2(Rnd.NextFloat(0.6f, 1f), Rnd.NextFloat(0.6f, 1f)),
             timeLeft = 480,
-            depth = MRand.NextFloat(0f, 1f),
+            depth = Rnd.NextFloat(0f, 1f),
         });
     }
     public static void NewBackMist(Vector2 rootWorldPosition)
@@ -339,9 +339,9 @@ public class AtmosphereOverhaul : ModSystem
         Instance._mistyCloudsBack.Spawn(new()
         {
             position = rootWorldPosition,
-            scale = new Vector2(MRand.NextFloat(0.6f, 1f), MRand.NextFloat(0.6f, 1f)),
+            scale = new Vector2(Rnd.NextFloat(0.6f, 1f), Rnd.NextFloat(0.6f, 1f)),
             timeLeft = 480,
-            depth = MRand.NextFloat(0f, 1f),
+            depth = Rnd.NextFloat(0f, 1f),
         });
     }
 

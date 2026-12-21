@@ -457,7 +457,7 @@ public class StarrVeriplant : ScarletBoss,
             {
                 position = pos,
                 timeLeft = 52,
-                color = DrawUtilities.InterpolateColorArray(MRand.NextFloat(0f, 1f), Color.DarkGray, Color.White, Color.DarkSlateGray, Color.RosyBrown),
+                color = DrawUtilities.InterpolateColorArray(Rnd.NextFloat(0f, 1f), Color.DarkGray, Color.White, Color.DarkSlateGray, Color.RosyBrown),
                 scale = Main.rand.NextFloat(0.5f, 0.8f),
                 rotation = Main.rand.NextFloat(6f)
             });
@@ -469,8 +469,8 @@ public class StarrVeriplant : ScarletBoss,
         if(Timer % 2 == 0)
         {
             var pos = NPC.Bottom;
-            pos.X += MRand.NextBool(2) ? -32 : 32;
-            pos.X += MRand.NextFloat(-8f, 8f);
+            pos.X += Rnd.NextBool(2) ? -32 : 32;
+            pos.X += Rnd.NextFloat(-8f, 8f);
             var fx = FXUtil.GlowStretch(pos, -Vector2.UnitY);
             fx.VectorScale.Y *= 0.4f;
         }
@@ -485,7 +485,7 @@ public class StarrVeriplant : ScarletBoss,
             {
                 position = pos,
                 timeLeft = 52,
-                color = DrawUtilities.InterpolateColorArray(MRand.NextFloat(0f, 1f), Color.DarkGray, Color.White, Color.DarkSlateGray, Color.RosyBrown),
+                color = DrawUtilities.InterpolateColorArray(Rnd.NextFloat(0f, 1f), Color.DarkGray, Color.White, Color.DarkSlateGray, Color.RosyBrown),
                 scale = Main.rand.NextFloat(0.5f, 0.8f),
                 rotation = Main.rand.NextFloat(6f)
             });

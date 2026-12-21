@@ -26,8 +26,8 @@ public class HarpisTornadoDiveSlice : ModProjectile
         if(Timer % 6 == 0)
         {
             HarpisCommon.MakeWindSliceParticle(
-                Projectile.Center + MRand.NextVector2Circular(64, 64), 
-                MRand.NextVector2Circular(1, 1));
+                Projectile.Center + Rnd.NextVector2Circular(64, 64), 
+                Rnd.NextVector2Circular(1, 1));
         }
         Projectile.rotation = Projectile.velocity.ToRotation();
     }

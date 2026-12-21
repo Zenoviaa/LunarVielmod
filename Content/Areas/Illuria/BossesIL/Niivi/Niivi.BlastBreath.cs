@@ -59,7 +59,7 @@ public partial class Niivi
                     {
                         if (MultiplayerHelper.IsHost)
                         {
-                            var dirX = MRand.NextBool(2) ? -1 : 1;
+                            var dirX = Rnd.NextBool(2) ? -1 : 1;
                             Teleport(MyTarget.Center + new Vector2(-888 * dirX, -552));
                         }
                      

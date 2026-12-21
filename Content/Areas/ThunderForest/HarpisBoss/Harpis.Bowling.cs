@@ -69,7 +69,7 @@ public partial class Harpis
                         if (MultiplayerHelper.IsHost)
                         {
                             var offset = Bowling_StartOffset;
-                            offset.X *= MRand.NextBool(2) ? -1 : 1;
+                            offset.X *= Rnd.NextBool(2) ? -1 : 1;
                             _opp = MathF.Sign(offset.X);
                             Bowling_PosStart = NPC.PlayerImTargeting.Center + offset;
                             NPC.netUpdate = true;
@@ -121,9 +121,9 @@ public partial class Harpis
                         PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.SkyBlue, 20, 90, 7);
                     }
 
-                    if (MRand.NextBool(2))
+                    if (Rnd.NextBool(2))
                     {
-                        var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                        var pos = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
                         var v = (NPC.Center - pos) * 0.12f;
                         var fx = FXUtil.GlowStretch(pos, v);
                         fx.VectorScale.Y *= 0.3f;

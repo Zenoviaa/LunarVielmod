@@ -48,17 +48,17 @@ namespace Stellamod.Core.Bases
                 {
                     var vel = Projectile.velocity * 1.5f;
                     vel = vel.RotatedByRandom(0.3F);
-                    vel *= MRand.NextFloat(0.5f, 1f);
+                    vel *= Rnd.NextFloat(0.5f, 1f);
                     if (vel.Length() > 12)
                         vel = vel.Resize(12);
                     var pos = pos2;
-                    pos += MRand.NextVector2Circular(12, 12);
+                    pos += Rnd.NextVector2Circular(12, 12);
                     PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
                     {
                         position = pos,
                         velocity = vel,
                         timeLeft = 60,
-                        scale = new Vector2(MRand.NextFloat(1f, 2f)),
+                        scale = new Vector2(Rnd.NextFloat(1f, 2f)),
                         color = Color.White.ToVector4(),
                         innerColor = Color.White.ToVector4(),
                         outerColor = Color.DarkBlue.ToVector4(),
@@ -66,11 +66,11 @@ namespace Stellamod.Core.Bases
                     });
                 }
 
-                Vector2 spawnPoint = pos2 + MRand.NextVector2Circular(8, 8);
-                Vector2 velocity = MRand.NextVector2Circular(0, 1);
+                Vector2 spawnPoint = pos2 + Rnd.NextVector2Circular(8, 8);
+                Vector2 velocity = Rnd.NextVector2Circular(0, 1);
                 LegacyParticle.NewParticle<StrikeParticle>(spawnPoint, velocity, Color.White);
                 LegacyParticle.NewParticle<Strike2Particle>(spawnPoint, velocity, Color.White);
-                Projectile.rotation = MRand.NextFloat(0, MathHelper.TwoPi);
+                Projectile.rotation = Rnd.NextFloat(0, MathHelper.TwoPi);
             }
 
 

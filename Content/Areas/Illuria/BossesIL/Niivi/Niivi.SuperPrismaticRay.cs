@@ -43,7 +43,7 @@ public partial class Niivi
                         _startHeadRotation = NPC.rotation;
                         if (MultiplayerHelper.IsHost)
                         {
-                            Side = MRand.NextBool(2) ? -1 : 1;
+                            Side = Rnd.NextBool(2) ? -1 : 1;
                             NPC.netUpdate = true;
                         }
                         InitialVelocity = NPC.velocity;

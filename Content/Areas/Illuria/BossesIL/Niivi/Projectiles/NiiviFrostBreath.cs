@@ -94,13 +94,13 @@ public class NiiviFrostBreath : ModProjectile
 
         Vector2 RandLaserPoint()
         {
-            var rand1 = MRand.NextFloat(0f, 1f);
-            var rand2 = MRand.NextFloat(0f, 1f);
+            var rand1 = Rnd.NextFloat(0f, 1f);
+            var rand2 = Rnd.NextFloat(0f, 1f);
             Vector2 top1 = Vector2.Lerp(_leftStart, _leftImpactPoint, rand1);
             Vector2 bottom1 = Vector2.Lerp(_rightStart, _rightImpactPoint, rand2);
 
-            var rand3 = MRand.NextFloat(0f, 1f);
-            var rand4 = MRand.NextFloat(0f, 1f);
+            var rand3 = Rnd.NextFloat(0f, 1f);
+            var rand4 = Rnd.NextFloat(0f, 1f);
 
             Vector2 pos = new();
             pos.X = MathHelper.Lerp(top1.X, bottom1.X, rand3);
@@ -111,7 +111,7 @@ public class NiiviFrostBreath : ModProjectile
 
         void MakeImpactSmoke()
         {
-            var ratio = MRand.NextFloat(0.2f, 0.8f);
+            var ratio = Rnd.NextFloat(0.2f, 0.8f);
             var pos = Vector2.Lerp(_leftImpactPoint, _rightImpactPoint, ratio);
 
             PS.FaintSmokeDust.Spawn(new()
@@ -124,7 +124,7 @@ public class NiiviFrostBreath : ModProjectile
         }
         void MakeIceBit()
         {
-            var ratio = MRand.NextFloat(0.2f, 0.8f);
+            var ratio = Rnd.NextFloat(0.2f, 0.8f);
             var pos = Vector2.Lerp(_leftImpactPoint, _rightImpactPoint, ratio);
             var vel2 = Vector2.Lerp(leftVelocity, rightVelocity, ratio);
             vel2 *= -1;
@@ -133,14 +133,14 @@ public class NiiviFrostBreath : ModProjectile
                 position = pos,
                 velocity = vel2,
                 timeLeft = 90,
-                rotation = MRand.NextFloat(0f, 7f),
+                rotation = Rnd.NextFloat(0f, 7f),
                 color = Color.White,
-                scale = new Vector2(MRand.NextFloat(0.55f, 1f))
+                scale = new Vector2(Rnd.NextFloat(0.55f, 1f))
             });
 
             //var vel2 = Vector2.Lerp(leftVelocity, rightVelocity, ratio);
         }
-        if(MRand.NextBool(3))
+        if(Rnd.NextBool(3))
             MakeImpactSmoke();
         MakeIceBit();
         void MakeIceSpikeParticles()

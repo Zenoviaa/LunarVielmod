@@ -40,9 +40,9 @@ public class HarpisEggShell : ParticleUpdater<HarpisEggShell.Data>
     public override void OnSpawn(ref Data particle, in int index)
     {
         base.OnSpawn(ref particle, index);
-        particle.rotation = MRand.NextFloat(0F, 12F);
-        particle.scale = MRand.NextFloat(0.7f, 1f);
-        particle.offset = MRand.NextFloat(0f, 6.28f);
+        particle.rotation = Rnd.NextFloat(0F, 12F);
+        particle.scale = Rnd.NextFloat(0.7f, 1f);
+        particle.offset = Rnd.NextFloat(0f, 6.28f);
     }
 
     private void DrawParticles(On_Main.orig_DrawDust orig, Main self)

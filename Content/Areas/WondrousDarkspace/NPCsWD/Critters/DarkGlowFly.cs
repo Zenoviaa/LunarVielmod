@@ -157,10 +157,10 @@ public class DarkGlowFly : ModNPC
                 }
                 break;
         }
-        if (MRand.NextBool(64))
+        if (Rnd.NextBool(64))
         {
             var top = NPC.Center;
-            var randPos = top + MRand.NextVector2Circular(64);
+            var randPos = top + Rnd.NextVector2Circular(64);
             PS.HypnoticSparkle.Spawn(new()
             {
                 position = randPos,

@@ -76,9 +76,9 @@ public class NiiviFrostSpike : ModProjectile,
             }
         }
 
-        if (MRand.NextBool(30))
+        if (Rnd.NextBool(30))
         {
-            var pos = Projectile.Bottom + MRand.NextVector2Circular(64, 64);
+            var pos = Projectile.Bottom + Rnd.NextVector2Circular(64, 64);
             pos.Y -= 128;
 
             PS.FaintSmokeDust.Spawn(new()
@@ -110,7 +110,7 @@ public class NiiviFrostSpike : ModProjectile,
         for(var i = 0; i < 64; i++)
         {
             var pos = Projectile.Center;
-            pos += MRand.NextVector2Circular(32, 128);
+            pos += Rnd.NextVector2Circular(32, 128);
             var vel = -Vector2.UnitY * 6;
             vel = vel.RotatedByRandom(1.5F);
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with

@@ -69,8 +69,8 @@ public class NiiviPrisblastBreath : ModProjectile,
         }
         for (var i = 0; i < 2; i++)
         {
-            MakeDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
-            MakeSwirlDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
+            MakeDust(Projectile.Center + Rnd.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
+            MakeSwirlDust(Projectile.Center + Rnd.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
         }
 
         if (Timer % 8 == 0)
@@ -88,20 +88,20 @@ public class NiiviPrisblastBreath : ModProjectile,
         {
             if (this.OwnedByLocalClient())
             {
-                var pos = Vector2.Lerp(Projectile.Center, Projectile.Center + Projectile.velocity, MRand.NextFloat(0f, 0.2f));
+                var pos = Vector2.Lerp(Projectile.Center, Projectile.Center + Projectile.velocity, Rnd.NextFloat(0f, 0.2f));
                 var projFirer = ProjFirer.From<PrismaticLightningZap>(Projectile);
                 projFirer.position = pos;
                 projFirer.velocity = Projectile.velocity.Resize(1024);
 
-                var rot = MRand.NextBool(2) ? -1f : 1f;
-                projFirer.velocity = projFirer.velocity.RotatedBy(rot * MRand.NextFloat(0.05f, 0.5f));
+                var rot = Rnd.NextBool(2) ? -1f : 1f;
+                projFirer.velocity = projFirer.velocity.RotatedBy(rot * Rnd.NextFloat(0.05f, 0.5f));
                 projFirer.New();
             }
         }
 
         for (var i = 0; i < 6; i++)
         {
-            MakeBitDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
+            MakeBitDust(Projectile.Center + Rnd.NextVector2Circular(64, 64), Projectile.velocity.RotatedByRandom(0.2f).Resize(1));
         }
 
         Projectile.Center = Parent.Center +  Parent.rotation.ToRotationVector2() * 164;
@@ -120,7 +120,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             }
             PS.AuroraWaveDust.Spawn(new()
             {
-                position = new Vector2(MRand.NextFloat(0, Main.screenWidth), -200),
+                position = new Vector2(Rnd.NextFloat(0, Main.screenWidth), -200),
                 scale = new Vector2(1f, 1f),
                 timeLeft = 100
             });
@@ -139,7 +139,7 @@ public class NiiviPrisblastBreath : ModProjectile,
                 return;
 
 
-            var pos = palyer.Bottom + new Vector2(MRand.NextFloat(-1000f, 1000f), 256);
+            var pos = palyer.Bottom + new Vector2(Rnd.NextFloat(-1000f, 1000f), 256);
             var firer = ProjFirer.From<NiiviButterfly>(Projectile);
             firer.damage /= 2;
             firer.position = pos;
@@ -170,26 +170,26 @@ public class NiiviPrisblastBreath : ModProjectile,
             var perpVelocityLeft = -perpVelocityRight;
             var perpRight = pos + perpVelocityRight;
             var perpLeft = pos + perpVelocityLeft;
-            var randPos = Vector2.Lerp(perpLeft, perpRight, MRand.NextFloat(0f, 1f));
+            var randPos = Vector2.Lerp(perpLeft, perpRight, Rnd.NextFloat(0f, 1f));
             return randPos;
         }
         Vector2 GetRandomImpactVelocity()
         {
             var upVelocity = -Projectile.velocity.SafeNormalize(Vector2.Zero);
-            upVelocity = upVelocity.RotatedBy(MRand.NextFloat(-0.3f, 0.3f));
-            upVelocity *= MRand.NextFloat(15, 25);
+            upVelocity = upVelocity.RotatedBy(Rnd.NextFloat(-0.3f, 0.3f));
+            upVelocity *= Rnd.NextFloat(15, 25);
             return upVelocity;
         }
 
 
-        if (MRand.NextBool(2))
+        if (Rnd.NextBool(2))
         {
             PS.PrismDust.Spawn(new()
             {
                 position = GetRandomImpactPoint(),
                 velocity = GetRandomImpactVelocity(),
                 timeLeft = 60,
-                scale = MRand.NextFloat(0.9f, 1.6f),
+                scale = Rnd.NextFloat(0.9f, 1.6f),
                 color = Color.White
             });
         }
@@ -203,7 +203,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             innerColor = Color.White.ToVector4(),
             outerColor = DrawUtilities.Prismatic.ToVector4(),
             color = Color.White.ToVector4(),
-            scale = new Vector2(MRand.NextFloat(0.6f, 1f))
+            scale = new Vector2(Rnd.NextFloat(0.6f, 1f))
         });
 
         PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -214,7 +214,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             innerColor = Color.White.ToVector4(),
             outerColor = DrawUtilities.Prismatic.ToVector4(),
             color = Color.White.ToVector4(),
-            scale = new Vector2(MRand.NextFloat(0.6f, 1f))
+            scale = new Vector2(Rnd.NextFloat(0.6f, 1f))
         });
     }
     void MakePrismRingDust(Vector2 pos, Vector2 vel)
@@ -234,7 +234,7 @@ public class NiiviPrisblastBreath : ModProjectile,
 
     void MakeBitDust(Vector2 pos, Vector2 vel)
     {
-        vel *= MRand.NextFloat(16, 25);
+        vel *= Rnd.NextFloat(16, 25);
         var glow = Color.Red;
         glow.ScrollHue(Main.rand.NextFloat(0, 360f));
         PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
@@ -244,13 +244,13 @@ public class NiiviPrisblastBreath : ModProjectile,
             timeLeft = 60,
             innerColor = Color.White.ToVector4(),
             outerColor = glow.ToVector4(),
-            scale = new Vector2(MRand.NextFloat(0.5f, 1f))
+            scale = new Vector2(Rnd.NextFloat(0.5f, 1f))
         });
     }
 
     void MakeSwirlDust(Vector2 pos, Vector2 vel)
     {
-        vel *= MRand.NextFloat(16, 45);
+        vel *= Rnd.NextFloat(16, 45);
         vel = vel.RotatedByRandom(0.25f);
         var glow = Color.Red;
         glow.ScrollHue(Main.rand.NextFloat(0, 360f));
@@ -261,15 +261,15 @@ public class NiiviPrisblastBreath : ModProjectile,
             timeLeft = 60,
             innerColor = Color.White.ToVector4(),
             outerColor = glow.ToVector4(),
-            scale = new Vector2(MRand.NextFloat(0.5f, 1f))
+            scale = new Vector2(Rnd.NextFloat(0.5f, 1f))
         });
     }
 
     void MakeDustPerfect(Vector2 pos, Vector2 vel)
     {
         int timeLeft = 90;
-        timeLeft += MRand.Next(0, 30);
-        var scale = MRand.NextFloat(0.5f, 1f);
+        timeLeft += Rnd.Next(0, 30);
+        var scale = Rnd.NextFloat(0.5f, 1f);
         PS.PrismDust.Spawn(new()
         {
             position = pos,
@@ -279,7 +279,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             scale = scale
         });
 
-        if (MRand.NextBool(8))
+        if (Rnd.NextBool(8))
         {
             PS.PrismDust.Spawn(new()
             {
@@ -296,10 +296,10 @@ public class NiiviPrisblastBreath : ModProjectile,
     void MakeDust(Vector2 pos, Vector2 vel)
     {
         int timeLeft = 90;
-        timeLeft += MRand.Next(0, 30);
-        vel *= MRand.NextFloat(16, 45);
+        timeLeft += Rnd.Next(0, 30);
+        vel *= Rnd.NextFloat(16, 45);
         vel = vel.RotatedByRandom(0.25f);
-        var scale = MRand.NextFloat(0.5f, 1f);
+        var scale = Rnd.NextFloat(0.5f, 1f);
         PS.PrismDust.Spawn(new()
         {
             position = pos,
@@ -309,7 +309,7 @@ public class NiiviPrisblastBreath : ModProjectile,
             scale = scale
         });
 
-        if (MRand.NextBool(8))
+        if (Rnd.NextBool(8))
         {
             PS.PrismDust.Spawn(new()
             {
@@ -372,7 +372,7 @@ public class NiiviPrisblastBreath : ModProjectile,
         FXUtil.CreateRipple(Projectile.Center);
         for (var i = 0; i < 128; i++)
         {
-            MakeDust(Projectile.Center + MRand.NextVector2Circular(64, 64), Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(0.8f));
+            MakeDust(Projectile.Center + Rnd.NextVector2Circular(64, 64), Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(0.8f));
         }
 
         for (var i = 0; i < 32; i++)
@@ -385,8 +385,8 @@ public class NiiviPrisblastBreath : ModProjectile,
 
         for (var i = 0; i < 6; i++)
         {
-            var vel = Projectile.velocity.SafeNormalize(Vector2.Zero).Resize(MRand.NextFloat(16, 42));
-            FXUtil.GlowStretch(Projectile.Center + MRand.NextVector2Circular(48, 48), vel);
+            var vel = Projectile.velocity.SafeNormalize(Vector2.Zero).Resize(Rnd.NextFloat(16, 42));
+            FXUtil.GlowStretch(Projectile.Center + Rnd.NextVector2Circular(48, 48), vel);
         }
     }
     void DrawCircles(SpriteBatch sb, Vector2 screenPos)

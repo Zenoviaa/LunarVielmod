@@ -431,7 +431,7 @@ public class HarpisEggBoom : ModProjectile
             ParticleUtils.CreateSwirlingDustCircle(fac);
             for (var i = 0; i < 16; i++)
             {
-                var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
+                var pos = Projectile.Center + Rnd.NextVector2Circular(64, 64);
                 var vel = (pos - Projectile.Center).SafeNormalize(Vector2.Zero) * 6;
                 HarpisCommon.MakeFeatherParticle(pos, vel);
             }
@@ -506,7 +506,7 @@ public class HarpisEggBird : ModProjectile,
         Timer++;
         if (Timer % 15 == 0)
         {
-            HarpisCommon.MakeFeatherParticle(Projectile.Center, MRand.NextVector2Circular(2, 2));
+            HarpisCommon.MakeFeatherParticle(Projectile.Center, Rnd.NextVector2Circular(2, 2));
         }
 
         if (Timer < 60)
@@ -697,9 +697,9 @@ public class HarpisEgg : ModProjectile,
         }
 
         Projectile.frame = Frame;
-        if (MRand.NextBool(32))
+        if (Rnd.NextBool(32))
         {
-            HarpisCommon.MakeEggParticle(Projectile.Center + MRand.NextVector2Circular(32, 32), -Projectile.velocity.SafeNormalize(Vector2.Zero));
+            HarpisCommon.MakeEggParticle(Projectile.Center + Rnd.NextVector2Circular(32, 32), -Projectile.velocity.SafeNormalize(Vector2.Zero));
         }
 
         var dir = MathF.Sign(_endThrow.X - _startThrow.X);
@@ -736,9 +736,9 @@ public class HarpisEgg : ModProjectile,
     void AI_NormalVelocity()
     {
         Timer++;
-        if (MRand.NextBool(32))
+        if (Rnd.NextBool(32))
         {
-            HarpisCommon.MakeEggParticle(Projectile.Center + MRand.NextVector2Circular(32, 32), -Projectile.velocity.SafeNormalize(Vector2.Zero));
+            HarpisCommon.MakeEggParticle(Projectile.Center + Rnd.NextVector2Circular(32, 32), -Projectile.velocity.SafeNormalize(Vector2.Zero));
         }
         Projectile.hostile = true;
         Projectile.frame = Frame;
@@ -752,7 +752,7 @@ public class HarpisEgg : ModProjectile,
         SoundEngine.PlaySound(SoundID.DD2_WyvernHurt, Projectile.Center);
         for (var i = 0; i < 16; i++)
         {
-            var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
+            var pos = Projectile.Center + Rnd.NextVector2Circular(64, 64);
             var vel = (pos - Projectile.Center) * 0.04f;
             HarpisCommon.MakeFeatherParticle(pos, vel);
         }
@@ -781,9 +781,9 @@ public class HarpisEgg : ModProjectile,
             num += 4;
         for (var i = 0; i < num; i++)
         {
-            var pos = Projectile.Center + MRand.NextVector2Circular(16, 16);
+            var pos = Projectile.Center + Rnd.NextVector2Circular(16, 16);
             var vel = (pos - Projectile.Center);
-            vel = vel.SafeNormalize(Vector2.Zero) * MRand.NextFloat(2, 6);
+            vel = vel.SafeNormalize(Vector2.Zero) * Rnd.NextFloat(2, 6);
             vel.Y -= 7;
             HarpisCommon.MakeEggShellParticle(pos, vel, IsFake);
         }

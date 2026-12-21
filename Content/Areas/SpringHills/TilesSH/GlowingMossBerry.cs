@@ -98,11 +98,11 @@ public class GlowingMossed : ModBuff
             player.DelBuff(buffIndex);
         }
         Lighting.AddLight(player.Center, new Vector3(0.4f, 0.4f, 2f));
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
             var pos = player.position;
-            pos.X += MRand.Next(0, player.width);
-            pos.Y += MRand.Next(0, player.height);
+            pos.X += Rnd.Next(0, player.width);
+            pos.Y += Rnd.Next(0, player.height);
             PS.MossDrop.Spawn(new()
             {
                 position = pos,
@@ -151,10 +151,10 @@ public class GlowingMossBerry : ModTile
     public override void EmitParticles(int i, int j, Tile tile, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
     {
         base.EmitParticles(i, j, tile, tileFrameX, tileFrameY, tileLight, visible);
-        if (visible && MRand.NextBool(32))
+        if (visible && Rnd.NextBool(32))
         {
             var pos = Vector2.TileToWorldCenter(i, j);
-            pos += MRand.NextVector2Circular(4);
+            pos += Rnd.NextVector2Circular(4);
             pos.X -= 24;
             PS.MossDrop.Spawn(new()
             {

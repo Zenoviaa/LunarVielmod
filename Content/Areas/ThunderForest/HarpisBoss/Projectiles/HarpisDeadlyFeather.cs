@@ -87,11 +87,11 @@ public class HarpisDeadlyFeather : ModProjectile,
         Timer++;
         if(Timer == 1 && this.OwnedByLocalClient())
         {
-            Projectile.ai[1] = MRand.Next(0, Main.projFrames[Type]);
+            Projectile.ai[1] = Rnd.Next(0, Main.projFrames[Type]);
             Projectile.netUpdate = true;
         }
 
-        if (MRand.NextBool(8))
+        if (Rnd.NextBool(8))
         {
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -105,7 +105,7 @@ public class HarpisDeadlyFeather : ModProjectile,
                 
             });
         }
-        if (MRand.NextBool(64))
+        if (Rnd.NextBool(64))
         {
             HarpisCommon.MakeFeatherParticle(Projectile.Center, Projectile.velocity * 0.6F);
         }

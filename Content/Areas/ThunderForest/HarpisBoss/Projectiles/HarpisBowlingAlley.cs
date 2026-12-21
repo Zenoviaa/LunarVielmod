@@ -142,7 +142,7 @@ public class HarpisBowlingBall : ModProjectile
         SoundEngine.PlaySound(SoundID.DD2_WyvernHurt, Projectile.Center);
         for (var i = 0; i < 16; i++)
         {
-            var pos = Projectile.Center + MRand.NextVector2Circular(64, 64);
+            var pos = Projectile.Center + Rnd.NextVector2Circular(64, 64);
             var vel = (pos - Projectile.Center) * 0.04f;
             HarpisCommon.MakeFeatherParticle(pos, vel);
         }
@@ -190,9 +190,9 @@ public class HarpisBowlingBall : ModProjectile
             for (var n = 0F; n < NumSwarm; n++)
             {
                 var vel = dir;
-                vel.X *= MRand.NextFloat(-1.6f, 1.6f);
+                vel.X *= Rnd.NextFloat(-1.6f, 1.6f);
                 firer.velocity = vel;
-                firer.velocity.Y -= MRand.NextFloat(0f, 6F);
+                firer.velocity.Y -= Rnd.NextFloat(0f, 6F);
                 //firer.velocity.Y -= 6;
                 firer.New();
             }

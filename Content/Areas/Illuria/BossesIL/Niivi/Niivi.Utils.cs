@@ -54,10 +54,10 @@ public partial class Niivi
             PS.SwirlingFlameDust.Spawn(BitDustFactory.SlowingOverTime with
             {
                 position = centerPos,
-                velocity = MRand.NextVector2Circular(65, 65),
+                velocity = Rnd.NextVector2Circular(65, 65),
                 innerColor = DrawUtilities.Prismatic.ToVector4(),
                 outerColor = DrawUtilities.Prismatic.ToVector4(),
-                timeLeft = MRand.Next(60, 180),
+                timeLeft = Rnd.Next(60, 180),
                 scale = new Vector2(Main.rand.NextFloat(0.3f, 2f))
             });
         }
@@ -136,7 +136,7 @@ public partial class Niivi
                 position = pos,
                 velocity = vel,
                 color = Color.White,
-                scale = MRand.NextFloat(0.4f, 1f),
+                scale = Rnd.NextFloat(0.4f, 1f),
                 timeLeft = 90
             });
         }
@@ -157,9 +157,9 @@ public partial class Niivi
     }
     void SuckInIceDust()
     {
-        var pos2 = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+        var pos2 = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
         var vel2 = (NPC.Center - pos2) * 0.14f;
-        if (MRand.NextBool(4))
+        if (Rnd.NextBool(4))
         {
             PS.SwirlingFlameDust.Spawn(BitDustFactory.Default with
             {
@@ -172,9 +172,9 @@ public partial class Niivi
             });
         }
 
-        if (MRand.NextBool(2))
+        if (Rnd.NextBool(2))
         {
-            pos2 = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+            pos2 = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
             vel2 = (NPC.Center - pos2) * 0.1f;
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -188,7 +188,7 @@ public partial class Niivi
             });
         }
 
-        pos2 = NPC.Center + MRand.NextVector2CircularEdge(164, 164);
+        pos2 = NPC.Center + Rnd.NextVector2CircularEdge(164, 164);
         vel2 = (NPC.Center - pos2) * 0.1f;
         PS.FaintSmokeDust.Spawn(new()
         {

@@ -159,10 +159,10 @@ public class DarkButterfly : ModNPC
             WanderTimer = 120;
             NPC.netUpdate = true;
         }
-        if (MRand.NextBool(100))
+        if (Rnd.NextBool(100))
         {
             var top = NPC.Center;
-            var randPos = top + MRand.NextVector2Circular(64);
+            var randPos = top + Rnd.NextVector2Circular(64);
             PS.HypnoticSparkle.Spawn(new()
             {
                 position = randPos,

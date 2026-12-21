@@ -48,7 +48,7 @@ public static class HarpisCommon
     public static void PlayHarpisBounce(Vector2 pos)
     {
         var harpisBounce = AssetReferences.Assets.Sounds.Harpis.HarpisBounce.Asset;
-        var rand = MRand.Next(0, 3);
+        var rand = Rnd.Next(0, 3);
         switch (rand)
         {
             case 0:
@@ -128,13 +128,13 @@ public static class HarpisCommon
         ParticleUtils.CreateSwirlingDustBurst2(burst);
         for(var n = 0; n < 8; n++)
         {
-            var v = velocity.RotatedBy(MRand.NextFloat(-0.3f, 0.3F)) * MRand.NextFloat(0.6f, 1f);
-            var p = pos + MRand.NextVector2Circular(32, 32);
+            var v = velocity.RotatedBy(Rnd.NextFloat(-0.3f, 0.3F)) * Rnd.NextFloat(0.6f, 1f);
+            var p = pos + Rnd.NextVector2Circular(32, 32);
             PS.HarpisFeather.Spawn(new()
             {
                 position = p,
                 velocity = v,
-                timeLeft = 120 + MRand.Next(-30, 0),
+                timeLeft = 120 + Rnd.Next(-30, 0),
             });
         }
     }
@@ -154,7 +154,7 @@ public static class HarpisCommon
     {
         
         var sound = AssetReferences.Assets.Sounds.Harpis.SmallBirdFlapClose.Asset;
-        if(MRand.NextBool(2))
+        if(Rnd.NextBool(2))
             sound = AssetReferences.Assets.Sounds.Harpis.SmallBirdFlapClose2.Asset;
         SoundEngine.PlaySound(sound, pos);
     }
@@ -197,7 +197,7 @@ public static class HarpisCommon
     {
         for(var n = 0; n < 16; n ++)
         {
-            var pos2 = pos + MRand.NextVector2CircularEdge(16, 4);
+            var pos2 = pos + Rnd.NextVector2CircularEdge(16, 4);
             var vel = (pos2 - pos) * 0.2f;
             PS.MusicNote.Spawn(new()
             {
@@ -216,7 +216,7 @@ public static class HarpisCommon
             {
                 position = pos,
                 velocity = velocity,
-                frame = MRand.Next(8, 12),
+                frame = Rnd.Next(8, 12),
                 timeLeft = 120,
             });
         }
@@ -226,7 +226,7 @@ public static class HarpisCommon
             {
                 position = pos,
                 velocity = velocity,
-                frame = MRand.Next(4, 8),
+                frame = Rnd.Next(4, 8),
                 timeLeft = 120,
             });
         }
@@ -244,7 +244,7 @@ public static class HarpisCommon
         {
             position = pos,
             velocity = velocity,
-            timeLeft = 120 + MRand.Next(-30, 0),
+            timeLeft = 120 + Rnd.Next(-30, 0),
         });
     }
 

@@ -103,7 +103,7 @@ public class GutinierCorkscrew : ModProjectile,
         if(Timer % 6 == 0)
         {
             var pos2 = Projectile.Center;
-            pos2 += MRand.NextVector2Circular(36, 36);
+            pos2 += Rnd.NextVector2Circular(36, 36);
             var vel = -Projectile.velocity.SafeNormalize(Vector2.Zero);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -113,7 +113,7 @@ public class GutinierCorkscrew : ModProjectile,
                 innerColor = Color.LightGray.ToVector4(),
                 outerColor = Color.DarkGray.ToVector4(),
                 timeLeft= 90,
-                scale = new Vector2(MRand.NextFloat(0.4f, 1.3f))
+                scale = new Vector2(Rnd.NextFloat(0.4f, 1.3f))
             });
         }
         _progress = Timer / ScrewTime;
@@ -239,9 +239,9 @@ public class GutinierShockwave : ModProjectile
             for (var i = 0; i < 16; i++)
             {
                 var pos = Projectile.Center;
-                pos += MRand.NextVector2Circular(32, 32);
+                pos += Rnd.NextVector2Circular(32, 32);
 
-                var vel = -Vector2.UnitY * MRand.NextFloat(10, 30);
+                var vel = -Vector2.UnitY * Rnd.NextFloat(10, 30);
                 vel = vel.RotatedByRandom(2.5f);
                 var fx = FXUtil.GlowStretch(pos, vel);
                 fx.VectorScale.X *= 1.5f;
@@ -311,7 +311,7 @@ public class GutinierDive : ModProjectile
         if (Timer % 4 == 0)
         {
             var pos = Projectile.Center;
-            pos += MRand.NextVector2Circular(36, 36);
+            pos += Rnd.NextVector2Circular(36, 36);
             var vel = -Projectile.velocity.SafeNormalize(Vector2.Zero);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {

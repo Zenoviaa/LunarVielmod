@@ -44,7 +44,7 @@ public partial class Niivi
                             var firer = ProjFirer.From<NiivChargingStreak>(NPC);
                             firer.ai1 = pos.X;
                             firer.ai2 = pos.Y;
-                            firer.velocity = MRand.NextVector2CircularEdge(25, 25);
+                            firer.velocity = Rnd.NextVector2CircularEdge(25, 25);
                             firer.New();
                         }
                     }

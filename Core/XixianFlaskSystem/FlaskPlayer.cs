@@ -102,7 +102,7 @@ public class FlaskPlayer : ModPlayer
                 echoStacks--;
                 if (Player.whoAmI == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center + MRand.NextVector2Circular(32, 32), Vector2.Zero,
+                    Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center + Rnd.NextVector2Circular(32, 32), Vector2.Zero,
                         ModContent.ProjectileType<EchoBoom>(), Player.GetModPlayer<ClassReworkPlayer>().ScalingWeaponDamage() * 2, 1, Player.whoAmI);
                 }
             }

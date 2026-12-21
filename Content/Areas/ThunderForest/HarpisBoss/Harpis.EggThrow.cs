@@ -69,9 +69,9 @@ public partial class Harpis
             NPC.velocity *= 0.96F;
             NPC.rotation = Utils.AngleLerp(NPC.rotation, NPC.velocity.X * 0.04F, 0.1F);
             NPC.SpriteFaceTarget();
-            if (MRand.NextBool(2))
+            if (Rnd.NextBool(2))
             {
-                var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                var pos = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
                 var vel = (NPC.Center - pos) * 0.12f;
                 var fx = FXUtil.GlowStretch(pos, vel);
                 fx.VectorScale.Y *= 0.3f;
@@ -114,7 +114,7 @@ public partial class Harpis
                         NPC.TargetClosest();
                         if (MultiplayerHelper.IsHost)
                         {
-                            FeatherThrow_SideToGoOn = GetFeatherThrowSideOffset(MRand.NextBool(2) ? -1 : 1);
+                            FeatherThrow_SideToGoOn = GetFeatherThrowSideOffset(Rnd.NextBool(2) ? -1 : 1);
                             NPC.netUpdate = true;
                         }
                         FeatherThrow_InitialVelocity = NPC.velocity;
@@ -165,9 +165,9 @@ public partial class Harpis
 
                     }
 
-                    if (MRand.NextBool(4))
+                    if (Rnd.NextBool(4))
                     {
-                        var pos = NPC.Center + MRand.NextVector2CircularEdge(256, 256);
+                        var pos = NPC.Center + Rnd.NextVector2CircularEdge(256, 256);
                         var vel = (NPC.Center - pos) * 0.12f;
                         var fx = FXUtil.GlowStretch(pos, vel);
                         fx.VectorScale.Y *= 0.3f;
@@ -208,7 +208,7 @@ public partial class Harpis
 
     
                             var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X);
-                            var skipLow = MRand.Next(2, 6);
+                            var skipLow = Rnd.Next(2, 6);
                             var skipEnd = skipLow + 4;
                             var halfSpread = EggThrow_Spread * 0.5F;
                             for (var f = 0F; f < numProjs; f++)
@@ -279,8 +279,8 @@ public partial class Harpis
   
                                 var ratio = f / numProjs;
                                 firer.velocity.X = playerOffset;
-                                firer.velocity.X += MRand.NextFloat(-100, 100);
-                                firer.velocity.Y = 252 + MRand.NextFloat(-100, 0);
+                                firer.velocity.X += Rnd.NextFloat(-100, 100);
+                                firer.velocity.Y = 252 + Rnd.NextFloat(-100, 0);
                                 firer.New();
                             }
                         }
@@ -337,7 +337,7 @@ public partial class Harpis
                             var firer = ProjFirer.From<HarpisEgg>(NPC);
                             firer.damage = EggThrow_Damage;
                             firer.ai1 = 1;
-                            var offset = MRand.NextFloat(-2, 2);
+                            var offset = Rnd.NextFloat(-2, 2);
                             var playerOffset = (NPC.PlayerImTargeting.Center.X - NPC.Center.X);
                             firer.velocity.X += playerOffset + offset;
                             firer.velocity.Y = 252;

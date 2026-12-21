@@ -25,13 +25,13 @@ public class FogSpawnerTile : ModTile
         if (Main.gameInactive)
             return;
 
-        if (MRand.NextBool(8))
+        if (Rnd.NextBool(8))
         {
-            AtmosphereOverhaul.NewMist(Vector2.TileToWorldCenter(i, j) + MRand.NextVector2Circular(256, 256));
+            AtmosphereOverhaul.NewMist(Vector2.TileToWorldCenter(i, j) + Rnd.NextVector2Circular(256, 256));
         }
-        if (MRand.NextBool(8))
+        if (Rnd.NextBool(8))
         {
-            AtmosphereOverhaul.NewBit(Vector2.TileToWorldCenter(i, j) + MRand.NextVector2Circular(256, 256), MRand.NextVector2Circular(2, 2) + new Vector2(0, -2));
+            AtmosphereOverhaul.NewBit(Vector2.TileToWorldCenter(i, j) + Rnd.NextVector2Circular(256, 256), Rnd.NextVector2Circular(2, 2) + new Vector2(0, -2));
         }
     }
 }
@@ -67,9 +67,9 @@ public class BackFogSpawnerTile : ModTile
         base.DrawEffects(i, j, spriteBatch, ref drawData);
         if (Main.gameInactive)
             return;
-        if (MRand.NextBool(8))
+        if (Rnd.NextBool(8))
         {
-            AtmosphereOverhaul.NewBackMist(Vector2.TileToWorldCenter(i, j) + MRand.NextVector2Circular(256, 256));
+            AtmosphereOverhaul.NewBackMist(Vector2.TileToWorldCenter(i, j) + Rnd.NextVector2Circular(256, 256));
         }
     }
 }

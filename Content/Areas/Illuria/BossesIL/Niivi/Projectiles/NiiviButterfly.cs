@@ -110,7 +110,7 @@ public class NiiviButterfly : ModProjectile,
         _inTimer++;
         if(Timer % 8 == 0)
         {
-            MakePrismaticParticle(Projectile.Center, MRand.NextVector2Circular(1, 1));
+            MakePrismaticParticle(Projectile.Center, Rnd.NextVector2Circular(1, 1));
         }
         _telegraphAlpha *= 0.96f;
         switch (State)
@@ -135,7 +135,7 @@ public class NiiviButterfly : ModProjectile,
             position = pos,
             velocity = velocity,
             color = Color.White,
-            scale = MRand.NextFloat(0.3f, 0.5f),
+            scale = Rnd.NextFloat(0.3f, 0.5f),
             timeLeft = 60,
         });
     }
@@ -297,8 +297,8 @@ public class NiiviButterfly : ModProjectile,
             PS.PrismDust.Spawn(new()
             {
                 position = Projectile.Center,
-                velocity = MRand.NextVector2Circular(15, 15),
-                scale = MRand.NextFloat(0.2f, 0.5f),
+                velocity = Rnd.NextVector2Circular(15, 15),
+                scale = Rnd.NextFloat(0.2f, 0.5f),
                 timeLeft = 54,
                 color = Color.White
             });

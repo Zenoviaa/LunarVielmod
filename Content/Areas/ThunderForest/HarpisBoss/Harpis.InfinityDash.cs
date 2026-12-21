@@ -85,7 +85,7 @@ public partial class Harpis
                 InfinityDash_InitialVelocity = NPC.velocity;
                 if (MultiplayerHelper.IsHost)
                 {
-                    InfinityDash_CenterPoint.X = MRand.NextBool(2) ? -1 : 1;
+                    InfinityDash_CenterPoint.X = Rnd.NextBool(2) ? -1 : 1;
                 }
             }
 
@@ -186,9 +186,9 @@ public partial class Harpis
                     RotateToButAlwaysUp(InfinityDash_InitialVelocity, InfinityDash_CenterPoint);
                     NPC.PlayAnimationLooped(ANIM_LONGDASHLOOP);
 
-                    if (MRand.NextBool(2))
+                    if (Rnd.NextBool(2))
                     {
-                        HarpisCommon.MakeFeatherParticle(NPC.Center + MRand.NextVector2Circular(64, 64), MRand.NextVector2Circular(1, 1));
+                        HarpisCommon.MakeFeatherParticle(NPC.Center + Rnd.NextVector2Circular(64, 64), Rnd.NextVector2Circular(1, 1));
                     }
                     _outliner.attacking = true;
                     if (reachedDest <= 86)

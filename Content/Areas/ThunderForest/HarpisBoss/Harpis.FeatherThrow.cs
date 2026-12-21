@@ -90,7 +90,7 @@ public partial class Harpis
                         {
                             PS.MusicNote.Spawn(new()
                             {
-                                position = NPC.Top + MRand.NextVector2Circular(64, 64),
+                                position = NPC.Top + Rnd.NextVector2Circular(64, 64),
                                 timeLeft = 60,
                                 velocity = -Vector2.UnitY,
                                 color = Color.Orange,
@@ -129,7 +129,7 @@ public partial class Harpis
                             var numFeathers = FeatherThrow_NumFeathersToThrow;
                             var halfSpread = FeatherThrow_Spread * 0.5F;
                             var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
-                            dir = dir.RotatedBy(MRand.NextFloat(-1f, 1f));
+                            dir = dir.RotatedBy(Rnd.NextFloat(-1f, 1f));
                             for (var f = 0F; f < numFeathers; f++)
                             {
                                 var ratio = f / numFeathers;
@@ -191,7 +191,7 @@ public partial class Harpis
                             var numFeathers = FeatherThrow_NumFeathersToThrow;
                             var halfSpread = FeatherThrow_Spread * 0.5F;
                             var dir = NPC.velocity.SafeNormalize(Vector2.Zero);
-                            dir = dir.RotatedBy(MRand.NextFloat(-1f, 1f));
+                            dir = dir.RotatedBy(Rnd.NextFloat(-1f, 1f));
                             for (var f = 0F; f < numFeathers; f++)
                             {
                                 var ratio = f / numFeathers;
