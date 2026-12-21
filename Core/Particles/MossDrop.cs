@@ -44,7 +44,7 @@ public class MossDrop : ParticleUpdater<MossDrop.Data>
             return;
         if (_length <= 0)
             return;
-        PixelationManager.QueueSpritebatchDrawAction(Draw, DrawLayer.OverPlayers);
+        PixelationManager.QueueSpritebatchDrawAction(Draw, DrawLayer.BehindTiles);
     }
 
     public override int GetPoolSize()

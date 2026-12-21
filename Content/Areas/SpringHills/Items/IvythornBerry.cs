@@ -21,8 +21,10 @@ public class IvythornBerry : ModItem
         Item.rare = ItemRarityID.Blue;
         Item.shoot = ModContent.ProjectileType<EatingIvythornBerry>();
     }
+
     public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
     {
+        position = player.Center;
         velocity = new Vector2(1, 0);
         return base.Shoot(player, source, position, velocity, type, damage, knockback);
     }

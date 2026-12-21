@@ -3689,11 +3689,15 @@ public partial class StellaWorld : ModSystem
         var bottomTopY = topY + 52;
         var leftX = endHillTile.X - 650;
         var s = endHillTile.X - leftX;
-        for(var x = leftX; x < endHillTile.X; x++)
+
+        bottomTopY = TileUtilities.FallToSolidTile(new Point(leftX, bottomTopY)).Y;
+        for (var x = leftX; x < endHillTile.X; x++)
         {
             var r = (float)(x - leftX) / (float)(s);
             var startY = MathHelper.Lerp(bottomTopY, topY, EasingFunction.InOutSine(r));
+        
             var ySize = endHillTile.Y - startY;
+
             for(var y = (int)startY; y < endHillTile.Y; y++)
             {
                 var lY = (y - startY);

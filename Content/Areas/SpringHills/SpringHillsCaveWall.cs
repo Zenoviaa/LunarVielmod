@@ -313,7 +313,7 @@ public class SpringHillsCaveWall : ABackground
 
     void DrawGodrayMask(SpriteBatch sb, RenderTargetHandle rt)
     {
-        var distance = 128;
+        var distance = 180;
         var steps = distance / 8f;
         var stepRatios = 1f / steps;
         var direction = GodrayDirection;

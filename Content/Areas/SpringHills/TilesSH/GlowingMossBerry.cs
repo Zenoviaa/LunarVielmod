@@ -1,4 +1,5 @@
 ﻿using Stellamod.Core.Particles;
+using Stellamod.Core.Pixelation;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -96,7 +97,7 @@ public class GlowingMossed : ModBuff
         {
             player.DelBuff(buffIndex);
         }
-        Lighting.AddLight(player.Center, new Vector3(0.2f, 0.2f, 2f));
+        Lighting.AddLight(player.Center, new Vector3(0.4f, 0.4f, 2f));
         if (MRand.NextBool(4))
         {
             var pos = player.position;
@@ -142,9 +143,9 @@ public class GlowingMossBerry : ModTile
     public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
     {
         base.ModifyLight(i, j, ref r, ref g, ref b);
-        r += 0.1f;
-        g += 0.1f;
-        b += 0.3f;
+        r += 1f;
+        g += 1f;
+        b += 1f;
     }
 
     public override void EmitParticles(int i, int j, Tile tile, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
@@ -153,7 +154,8 @@ public class GlowingMossBerry : ModTile
         if (visible && MRand.NextBool(32))
         {
             var pos = Vector2.TileToWorldCenter(i, j);
-            pos += MRand.NextVector2Circular(8);
+            pos += MRand.NextVector2Circular(4);
+            pos.X -= 24;
             PS.MossDrop.Spawn(new()
             {
                 position = pos,
@@ -185,15 +187,7 @@ public class GlowingMossBerry : ModTile
 
     public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
     {
-        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.Textures.SpringHills.Tiles.GlowingMossBerry_Bulb.Asset);
-        drawer.color = Lighting.GetColor(i, j);
-        drawer.TopCenterOrigin();
-        drawer.rotation = ExtraMath.Osc(-0.05f, 0.05f, offset: i);
-        drawer.worldPosition = Vector2.TileToWorldOffscreenFix(i, j);
-        drawer.worldPosition += new Vector2(12, 4);
-        spriteBatch.Draw(drawer);
-
-        drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset);
+        var  drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.SimpleGlowCircle.Asset);
         drawer.color = Lighting.GetColor(i, j);
         drawer.CenterOrigin();
         drawer.rotation = ExtraMath.Osc(-0.05f, 0.05f, offset: i);
@@ -203,5 +197,18 @@ public class GlowingMossBerry : ModTile
         drawer.color = Color.Blue * 0.35f;
         drawer.color.A = 0;
         spriteBatch.Draw(drawer);
+
+        drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.Textures.SpringHills.Tiles.GlowingMossBerry_Bulb.Asset);
+
+        drawer.color = Lighting.GetColor(i, j);
+        drawer.TopCenterOrigin();
+        drawer.rotation = ExtraMath.Osc(-0.05f, 0.05f, offset: i);
+        drawer.worldPosition = Vector2.TileToWorldOffscreenFix(i, j);
+        drawer.worldPosition += new Vector2(12, 4);
+        spriteBatch.Draw(drawer);
+
     }
+
+
+
 }
