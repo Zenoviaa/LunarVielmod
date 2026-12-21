@@ -1,5 +1,4 @@
 ﻿using Stellamod.Core.BackgroundRendering;
-using Stellamod.Core.Godrays;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
@@ -7,8 +6,6 @@ using Stellamod.Core.Shaders;
 using Stellamod.WorldG;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.ModLoader;
-using static Terraria.ModLoader.PlayerDrawLayer;
 
 namespace Stellamod.Content.Areas.SpringHills;
 
@@ -71,7 +68,7 @@ public class SpringHillsCaveWall : ABackground
             ref var index = ref _drawBuffer[i];
             ref var ct = ref _cutouts[index];
             var pos = ct.TilePosition.ToWorldCoordinates();
-            Lighting.AddLight(pos, new Vector3(1.4f));          
+            Lighting.AddLight(pos, new Vector3(1.4f));
         }
 
     }
@@ -85,7 +82,6 @@ public class SpringHillsCaveWall : ABackground
         tileScreenPosition -= new Point(fluff, fluff);
         bottomTileScreenPosition += new Point(fluff, fluff);
         _drawBufferLength = 0;
-        var t = 0;
         var tileScreenRect = new Rectangle(tileScreenPosition.X, tileScreenPosition.Y, bottomTileScreenPosition.X - tileScreenPosition.X, bottomTileScreenPosition.Y - tileScreenPosition.Y);
         for (var i = 0; i < _cutouts.Length; i++)
         {
@@ -146,7 +142,7 @@ public class SpringHillsCaveWall : ABackground
 
 
                             drawer.drawOrigin = Vector2.Zero;
-          
+
                             var w = drawer.Width;
                             var h = drawer.Height;
                             var sw = maxSecSize;
@@ -182,10 +178,10 @@ public class SpringHillsCaveWall : ABackground
                             bottomLeft *= draw.opacity;
                             bottomRight *= draw.opacity;
 
-                            var leftTex = (float)tx / (float)tw;
-                            var rightTex = (float)(tx + maxSecSize) / (float)tw;
-                            var topTex = (float)ty / (float)th;
-                            var bottomTex = (float)(ty + maxSecSize) / (float)th;
+                            var leftTex = tx / (float)tw;
+                            var rightTex = (tx + maxSecSize) / (float)tw;
+                            var topTex = ty / (float)th;
+                            var bottomTex = (ty + maxSecSize) / (float)th;
 
                             VertexPositionColorTexture tl = new VertexPositionColorTexture(new(tlPosition, 0), topLeft, new Vector2(leftTex, topTex));
                             VertexPositionColorTexture tr = new VertexPositionColorTexture(new(trPosition, 0), topRight, new Vector2(rightTex, topTex));
@@ -228,7 +224,7 @@ public class SpringHillsCaveWall : ABackground
             var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);
 
 
-            for(var i = 0; i < _drawBufferLength; i++)
+            for (var i = 0; i < _drawBufferLength; i++)
             {
                 ref var ct = ref _cutouts[_drawBuffer[i]];
                 cutoutDrawer.VerticalFrame(ct.Frame, VariantCount);
@@ -240,7 +236,7 @@ public class SpringHillsCaveWall : ABackground
             spriteBatch.End();
 
 
-          //  spriteBatch.Draw(rt, Vector2.Zero, Color.White);
+            //  spriteBatch.Draw(rt, Vector2.Zero, Color.White);
         }
 
         PixelationManager.QueueSpritebatchDrawAction(DrawGodraysFull, DrawLayer.OverWater);
@@ -284,7 +280,7 @@ public class SpringHillsCaveWall : ABackground
         //throw new NotImplementedException();
     }
 
-   
+
     void EmitLightFromCutoutHoles()
     {
 
@@ -293,9 +289,9 @@ public class SpringHillsCaveWall : ABackground
     void DrawCutoutHoleSky(SpriteBatch sb, RenderTargetHandle cutoutTarget)
     {
         var pass = AssetReferences.Assets.Effects.Generic.CutoutSky.CreatePixelPass();
-        
+
         pass.Apply();
-        using(sb.Ctx(sb.Parameters with { effect = pass.Shader, blendState = BlendState.AlphaBlend }))
+        using (sb.Ctx(sb.Parameters with { effect = pass.Shader, blendState = BlendState.AlphaBlend }))
         {
             sb.Draw(cutoutTarget, Vector2.Zero, AtmosphereOverhaul.ColorOfBackgroundDepthFade);
         }
@@ -323,12 +319,12 @@ public class SpringHillsCaveWall : ABackground
         var tex = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
         var drawer = SpritebatchDrawer.FromTextureWhite(tex);
 
-   //     Main.NewText(direction);
+        //     Main.NewText(direction);
         sb.EndOut(out var oldParameters);
-        using(RT.Clear(rt, Color.Transparent))
+        using (RT.Clear(rt, Color.Transparent))
         {
             sb.Begin();
-            for(var i = 0; i < _drawBufferLength; i++)
+            for (var i = 0; i < _drawBufferLength; i++)
             {
                 ref var ct = ref _cutouts[_drawBuffer[i]];
                 var start = ct.TilePosition.ToWorldCoordinates();
@@ -336,12 +332,12 @@ public class SpringHillsCaveWall : ABackground
 
                 drawer.VerticalFrame(ct.Frame, VariantCount);
                 //drawer.color = Color.White;
-                for (var j = 1f; j >= 0f; j-= stepRatios)
+                for (var j = 1f; j >= 0f; j -= stepRatios)
                 {
-                    var inBetween = Vector2.Lerp(start, end, j);                    
+                    var inBetween = Vector2.Lerp(start, end, j);
                     drawer.CenterOrigin();
                     drawer.worldPosition = inBetween;
-                    drawer.color =Color.White * (1f - j) * 0.03f;
+                    drawer.color = Color.White * (1f - j) * 0.03f;
                     sb.Draw(drawer);
                 }
             }
@@ -366,14 +362,14 @@ public class SpringHillsCaveWall : ABackground
             {
                 ref var ct = ref _cutouts[_drawBuffer[i]];
                 var start = ct.TilePosition.ToWorldCoordinates();
-        
+
                 drawer.VerticalFrame(ct.Frame, VariantCount);
                 drawer.color = Color.White;
                 drawer.CenterOrigin();
                 drawer.worldPosition = start;
                 sb.Draw(drawer);
             }
-            
+
             sb.End();
 
             BlendState SubtractSprite = new BlendState
@@ -406,9 +402,9 @@ public class SpringHillsCaveWall : ABackground
         };
         pass.Parameters.screenSize = new Vector2(Main.screenWidth, Main.screenHeight);
         pass.Apply();
-        using(sb.Ctx(sb.Parameters with {  effect = pass.Shader }))
+        using (sb.Ctx(sb.Parameters with { effect = pass.Shader }))
         {
-            for(var i = 0; i < _drawBufferLength; i++)
+            for (var i = 0; i < _drawBufferLength; i++)
             {
                 ref var ct = ref _cutouts[_drawBuffer[i]];
                 var start = ct.TilePosition.ToWorldCoordinates();

@@ -19,12 +19,24 @@ public class TreeGrower : ModItem
         Item.useStyle = ItemUseStyleID.Shoot;
         Item.autoReuse = false;
     }
-
+    public override bool AltFunctionUse(Player player)
+    {
+        return true;
+    }
     public override bool? UseItem(Player player)
     {
         int i = (int)Main.MouseWorld.X / 16;
         int j = (int)Main.MouseWorld.Y / 16;
-        WorldGen.GrowTree(i, j);
+        if (player.altFunctionUse == 2)
+        {
+            WorldGen.GrowTree(i, j);
+        }
+        else
+        {
+            WorldGen.PlaceObject(i, j, ModContent.TileType<GlowingMossBerry>());
+        }
+
+   
         return true;
     }
 }

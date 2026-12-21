@@ -1302,3 +1302,8 @@ OctoGrab: {
 	DisplayName: Octo Grab
 	Description: Mods.Stellamod.Buffs.OctoGrab.Description
 }
+
+GlowingMossed: {
+	DisplayName: Glowing Mossed
+	Description: Mods.Stellamod.Buffs.GlowingMossed.Description
+}

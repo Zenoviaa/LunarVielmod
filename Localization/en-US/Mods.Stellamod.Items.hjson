@@ -12475,3 +12475,8 @@ BangingOctohammer: {
 	BasicSlash: Releases water waves upon impact
 	StaminaSlash: Grab em and pull em' over here!
 }
+
+IvythornBerry: {
+	DisplayName: Ivythorn Berry
+	Tooltip: ""
+}
