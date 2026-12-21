@@ -15,8 +15,8 @@ public class HarmonicWaterStyle : ModWaterStyle
 
     public override void LightColorMultiplier(ref float r, ref float g, ref float b)
     {
-        r = 0.5f;
-        g = 0.5f;
+        r = 0.25f;
+        g = 0.25f;
         b = 1f;
     }
 }

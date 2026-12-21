@@ -348,7 +348,7 @@ outliner.Shader, Main.Transform);
     {
         orig(self);
         RenderFancyWaters();
-        if (!Main.LocalPlayer.ZoneAbyss)
+        if (!Main.LocalPlayer.ZoneAbyss && !Main.LocalPlayer.ZoneNormalUnderground)
             return;
         RenderIntoEdgeShadeMap();
     }
@@ -642,7 +642,10 @@ outliner.Shader, Main.Transform);
         else if (Main.LocalPlayer.ZoneWonder)
             targetWaterAlpha = 0.95f;
         else if (Main.LocalPlayer.ZoneNormalUnderground)
-            targetWaterAlpha = 0.5f;
+        {
+            targetWaterAlpha = 1f;
+        }
+            
         waterAlpha = MathHelper.Lerp(waterAlpha, targetWaterAlpha, 0.1f);
     }
 
@@ -688,7 +691,7 @@ outliner.Shader, Main.Transform);
         }
 
         //V2 Gradientizing
-        if (Main.LocalPlayer.ZoneAbyss || _pixelWater.affectsLava || _pixelWater.starryShimmer)
+        if (Main.LocalPlayer.ZoneAbyss || _pixelWater.affectsLava || _pixelWater.starryShimmer || Main.LocalPlayer.ZoneNormalUnderground)
         {
             V2HeightGradient();
         }

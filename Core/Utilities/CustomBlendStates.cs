@@ -4,6 +4,15 @@ namespace Stellamod.Core.Utilities;
 
 public static class CustomBlendStates
 {
+    public static readonly BlendState SubtractSprite = new BlendState
+    {
+        AlphaSourceBlend = Blend.SourceAlpha,
+        AlphaDestinationBlend = Blend.One,
+        AlphaBlendFunction = BlendFunction.ReverseSubtract,
+        ColorSourceBlend = Blend.SourceAlpha,
+        ColorDestinationBlend = Blend.One,
+        ColorBlendFunction = BlendFunction.ReverseSubtract
+    };
     public static readonly BlendState Brightest = new BlendState
     {
         AlphaSourceBlend = Blend.DestinationAlpha,

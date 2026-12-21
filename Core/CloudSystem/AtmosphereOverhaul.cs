@@ -365,22 +365,27 @@ public class AtmosphereOverhaul : ModSystem
 
         if (!Main.gameMenu && LunarVeilClientConfig.Instance.SkiesToggle)
         {
-            _coolerCloudsSmall.Draw(Main.spriteBatch, Main.screenPosition);
-            _coolerClouds.Draw(Main.spriteBatch, Main.screenPosition);
-            if (_coolerStars.Length > 0)
-                _coolerStars.Draw(Main.spriteBatch, Main.screenPosition);
-            if (_constellationStars.Length > 0)
-                _constellationStars.Draw(Main.spriteBatch, Main.screenPosition);
-            PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f * LunarLightingRenderer.GetDayGradientStrength());
-            var gDevice = Main.spriteBatch.GraphicsDevice;
-            gDevice.RasterizerState = RasterizerState.CullNone;
-            var pass = AssetReferences.Assets.Effects.Generic.VertexGradient.CreatePrimitivesPass();
-            pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
-            pass.Apply();
-            gDevice.DrawUserIndexedPrimitives(PrimitiveType.TriangleList, _gradientVertices, 0, 4, _gradientIndices, 0, 2);
+            DrawTheNewSky();
         }
 
         orig(self);
+    }
+
+    public void DrawTheNewSky()
+    {
+        _coolerCloudsSmall.Draw(Main.spriteBatch, Main.screenPosition);
+        _coolerClouds.Draw(Main.spriteBatch, Main.screenPosition);
+        if (_coolerStars.Length > 0)
+            _coolerStars.Draw(Main.spriteBatch, Main.screenPosition);
+        if (_constellationStars.Length > 0)
+            _constellationStars.Draw(Main.spriteBatch, Main.screenPosition);
+        PrepareGradient(Main.ColorOfTheSkies * 0f, Color.White * 0.25f * LunarLightingRenderer.GetDayGradientStrength());
+        var gDevice = Main.spriteBatch.GraphicsDevice;
+        gDevice.RasterizerState = RasterizerState.CullNone;
+        var pass = AssetReferences.Assets.Effects.Generic.VertexGradient.CreatePrimitivesPass();
+        pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
+        pass.Apply();
+        gDevice.DrawUserIndexedPrimitives(PrimitiveType.TriangleList, _gradientVertices, 0, 4, _gradientIndices, 0, 2);
     }
 
     private void RemoveClouds(On_Cloud.orig_UpdateClouds orig)

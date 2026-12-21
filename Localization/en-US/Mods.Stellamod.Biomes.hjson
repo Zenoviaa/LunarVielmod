@@ -252,3 +252,8 @@ NoMusicBiome: {
 	DisplayName: No Music Biome
 	TownNPCDialogueName: the No Music Biome
 }
+
+SpringCavesBiome: {
+	DisplayName: Spring Caves Biome
+	TownNPCDialogueName: the Spring Caves Biome
+}

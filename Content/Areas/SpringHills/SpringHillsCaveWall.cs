@@ -1,14 +1,17 @@
-﻿using Stellamod.Core.BackgroundRendering;
+﻿using Stellamod.Content.Biomes;
+using Stellamod.Core.BackgroundRendering;
+using Stellamod.Core.Backgrounds;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
 using Stellamod.WorldG;
+using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.ID;
 
 namespace Stellamod.Content.Areas.SpringHills;
-
 public class SpringHillsCaveWall : ABackground
 {
     int _drawBufferLength;
@@ -210,17 +213,26 @@ public class SpringHillsCaveWall : ABackground
             Main.graphics.GraphicsDevice.Textures[0] = tex.Value;
             DrawUtilities.DrawUserIndexedPrimitivesWithEffect(batch.ToArray(), DrawUtilities.Indices, primCount, pass.Shader);
 
-            BlendState SubtractSprite = new BlendState
-            {
-                AlphaSourceBlend = Blend.SourceAlpha,
-                AlphaDestinationBlend = Blend.One,
-                AlphaBlendFunction = BlendFunction.ReverseSubtract,
-                ColorSourceBlend = Blend.SourceAlpha,
-                ColorDestinationBlend = Blend.One,
-                ColorBlendFunction = BlendFunction.ReverseSubtract
-            };
 
-            spriteBatch.Begin(SpriteSortMode.Deferred, blendState: SubtractSprite);
+            spriteBatch.Begin(SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend);
+            var holeCutoutOutliner = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutoutOutliner.Asset;
+            var cutoutDrawer2 = SpritebatchDrawer.FromTextureWhite(holeCutoutOutliner);
+
+            var outlineColor = Color.DarkGreen.Darken(0.85f);
+         //   outlineColor = Color.Red;
+            cutoutDrawer2.color = outlineColor;
+
+            for (var i = 0; i < _drawBufferLength; i++)
+            {
+                ref var ct = ref _cutouts[_drawBuffer[i]];
+                cutoutDrawer2.VerticalFrame(ct.Frame, VariantCount);
+                cutoutDrawer2.CenterOrigin();
+                cutoutDrawer2.worldPosition = ct.TilePosition.ToWorldCoordinates();
+                spriteBatch.Draw(cutoutDrawer2);
+            }
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, blendState: CustomBlendStates.SubtractSprite);
             var holeCutout = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
             var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);
 
@@ -241,7 +253,7 @@ public class SpringHillsCaveWall : ABackground
         }
 
         PixelationManager.QueueSpritebatchDrawAction(DrawGodraysFull, DrawLayer.OverWater);
-        var outlineColor = Color.DarkGreen.Darken(0.85f);
+
         //     cutoutDrawer.color =
 
         /*
@@ -263,18 +275,20 @@ public class SpringHillsCaveWall : ABackground
 
         DrawCutoutHoleSky(spriteBatch, rt);
 
+        /*
         var outlinePass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
-        outlinePass.Parameters.texelSize = rt.Target.GetTexelSize() * 2;
+        outlinePass.Parameters.texelSize = rt.Target.GetTexelSize()  ;
         outlinePass.Apply();
-
+        */
         spriteBatch.Begin(
             SpriteSortMode.Deferred,
             BlendState.AlphaBlend,
             SamplerState.PointClamp,
             DepthStencilState.None,
             Main.Rasterizer,
-            outlinePass.Shader);
-        spriteBatch.Draw(rt, Vector2.Zero, null, outlineColor, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
+            null,
+            oldParameters.matrix);
+        spriteBatch.Draw(rt, Vector2.Zero, null, Color.White, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
         spriteBatch.End();
 
         spriteBatch.Begin(oldParameters);
@@ -296,7 +310,12 @@ public class SpringHillsCaveWall : ABackground
         {
             sb.Draw(cutoutTarget, Vector2.Zero, AtmosphereOverhaul.ColorOfBackgroundDepthFade);
         }
+        AtmosphereOverhaul.Instance.DrawTheNewSky();
+        if (sb.beginCalled)
+            sb.End();
+        /*
 
+        */
         /*
         var holeCutout = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
         var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);

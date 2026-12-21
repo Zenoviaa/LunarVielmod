@@ -1044,7 +1044,11 @@ public static class SpriteBatchExtensions
     public static void EndOut(this SpriteBatch spriteBatch, out SpritebatchParams parameters)
     {
         parameters = spriteBatch.Parameters;
-        spriteBatch.End();
+        if (spriteBatch.beginCalled)
+        {
+            spriteBatch.End();
+        }
+        
 
     }
 
