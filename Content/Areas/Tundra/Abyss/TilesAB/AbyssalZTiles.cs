@@ -1,6 +1,8 @@
 ﻿using Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 using Stellamod.Content.Areas.Tundra.Abyss.EnemiesAB;
+using Stellamod.Core.Atlassing;
 using Stellamod.Core.ZTileSystem;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -27,13 +29,20 @@ file static class AbyssalZTileUtilties
         Color color = Color.SkyBlue;
         Lighting.AddLight(new Vector2(i, j).ToWorldCoordinates(), color.ToVector3());
     }
-    public static void DrawAbyssFlowerGlow(ZTile zTile, SpriteBatch spriteBatch, in ZTileDrawData drawData, in ZTileDrawParams drawParams)
+    public static void DrawAbyssFlowerGlow(SpriteBatch spriteBatch,
+        in ZTileDrawData drawData, in ZTileDrawParams drawParams, SubAtlas subAtlas)
     {
-        var glowAsset = ModContent.Request<Texture2D>(zTile.Texture + "_Glow");//AssetReferences.Content.Areas.Tundra.Abyss.TilesAB.AbyssalFlower_Glow.Asset;
-        SpritebatchDrawer drawer = SpritebatchDrawer.FromZTileDraw(glowAsset, drawData);
+        DrawAbyssFlowerGlow(spriteBatch, drawData, drawParams, subAtlas.Atlas.AtlasTexture, subAtlas.ExtraAtlasSourceRectangles[drawParams.tileData.frameNumber]);
+    }
+
+    public static void DrawAbyssFlowerGlow(SpriteBatch spriteBatch,
+        in ZTileDrawData drawData, in ZTileDrawParams drawParams, Texture2D atlasTexture, Rectangle glowFrame)
+    {
+        SpritebatchDrawer drawer = SpritebatchDrawer.FromZTileDraw(atlasTexture, drawData);
         drawer.color = DrawUtilities.InterpolateColorArray(ExtraMath.Osc(0f, 1f, speed: 3, offset: drawParams.tilePosition.x * drawParams.tilePosition.y), Color.White, Color.SkyBlue, Color.Pink);
-        drawer.color *= 0.35f;
+        drawer.color *= 0.4f;
         drawer.color.A = 0;
+        drawer.sourceRect = glowFrame;
         spriteBatch.Draw(drawer);
     }
 
@@ -64,8 +73,17 @@ public class AbyssalPillar : ZTile
     }
 }
 
-public class AbyssalFlower : ZTile
+public class AbyssalFlower : ZTile,
+    IAtlassed
 {
+    public IEnumerable<ExtraTexture> GetTexturesForAtlas()
+    {
+        yield return new(Texture + "_Glow", frameCount);
+    }
+
+    SubAtlas SubAtlas => field ??= new SubAtlas(Atlas, $"{Texture}_Glow", frameCount);
+
+
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -83,7 +101,7 @@ public class AbyssalFlower : ZTile
     public override void PostDraw(SpriteBatch spriteBatch, in ZTileDrawData drawData, in ZTileDrawParams drawParams)
     {
         base.PostDraw(spriteBatch, drawData, drawParams);
-        AbyssalZTileUtilties.DrawAbyssFlowerGlow(this, spriteBatch, drawData, drawParams);
+        AbyssalZTileUtilties.DrawAbyssFlowerGlow(spriteBatch, drawData, drawParams, SubAtlas);
     }
 
     public override void ModifyDraw(ref ZTileDrawData drawData)
@@ -91,10 +109,19 @@ public class AbyssalFlower : ZTile
         base.ModifyDraw(ref drawData);
         AbyssalZTileUtilties.FadeOutDuringWhispering(ref drawData);
     }
+
+
 }
 
-public class AbyssalReed : ZTile
+public class AbyssalReed : ZTile,
+    IAtlassed
 {
+    public IEnumerable<ExtraTexture> GetTexturesForAtlas()
+    {
+        yield return new(Texture + "_Glow", frameCount);
+    }
+    SubAtlas SubAtlas => field ??= new SubAtlas(Atlas, $"{Texture}_Glow", frameCount);
+
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -103,6 +130,7 @@ public class AbyssalReed : ZTile
 
         AbyssalZTileUtilties.SetAbyssFlowerWindDefaults(this);
     }
+
 
     public override void Update(int i, int j)
     {
@@ -114,7 +142,7 @@ public class AbyssalReed : ZTile
     public override void PostDraw(SpriteBatch spriteBatch, in ZTileDrawData drawData, in ZTileDrawParams drawParams)
     {
         base.PostDraw(spriteBatch, drawData, drawParams);
-        AbyssalZTileUtilties.DrawAbyssFlowerGlow(this, spriteBatch, drawData, drawParams);
+        AbyssalZTileUtilties.DrawAbyssFlowerGlow(spriteBatch, drawData, drawParams, SubAtlas);
     }
     public override void ModifyDraw(ref ZTileDrawData drawData)
     {
@@ -122,8 +150,15 @@ public class AbyssalReed : ZTile
         AbyssalZTileUtilties.FadeOutDuringWhispering(ref drawData);
     }
 }
-public class AbyssalOrbFlower : ZTile
+public class AbyssalOrbFlower : ZTile,
+    IAtlassed
 {
+    public IEnumerable<ExtraTexture> GetTexturesForAtlas()
+    {
+        yield return new(Texture + "_Glow", frameCount);
+    }
+    SubAtlas SubAtlas => field ??= new SubAtlas(Atlas, $"{Texture}_Glow", frameCount);
+
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -131,6 +166,7 @@ public class AbyssalOrbFlower : ZTile
         drawOrigin = TileDrawOrigin.BottomUp;
         AbyssalZTileUtilties.SetAbyssFlowerWindDefaults(this);
     }
+
 
     public override void Update(int i, int j)
     {
@@ -141,7 +177,7 @@ public class AbyssalOrbFlower : ZTile
     public override void PostDraw(SpriteBatch spriteBatch, in ZTileDrawData drawData, in ZTileDrawParams drawParams)
     {
         base.PostDraw(spriteBatch, drawData, drawParams);
-        AbyssalZTileUtilties.DrawAbyssFlowerGlow(this, spriteBatch, drawData, drawParams);
+        AbyssalZTileUtilties.DrawAbyssFlowerGlow(spriteBatch, drawData, drawParams, SubAtlas);
     }
 
     public override void ModifyDraw(ref ZTileDrawData drawData)

@@ -10,6 +10,8 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Core.Pixelation;
+using Stellamod.Core.Atlassing;
 
 namespace Stellamod.Content.Biomes;
 
@@ -535,6 +537,7 @@ public class BiomePlayer : ModPlayer
 
     private void SpringHillsForegroundBackground()
     {
+
         //Only do this in spring hills
         if (!ZoneSpringHills && !Player.ZoneForest)
             return;

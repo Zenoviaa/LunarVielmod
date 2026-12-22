@@ -370,8 +370,25 @@ public class ZTileMap : ModSystem
             }
             tile.Draw(spriteBatch, Main.screenPosition, drawParams);
         }
-    //    watch.Stop();
-     //   Main.NewText($"{watch.ElapsedTicks} ticks");
+        foreach (var zTile in drawingData)
+        {
+            ZTilePosition tilePosition = zTile.position;
+            ZTileInstanceData tileData = zTile.instanceData;
+
+            //Get the z tile
+            ZTile tile = zTileLoader.GetTile(tileData.type);
+            var lightColor = Lighting.GetColor(tilePosition.x, tilePosition.y);
+            ZTileDrawParams drawParams = new ZTileDrawParams
+            {
+                tilePosition = tilePosition,
+                tileData = tileData,
+                lightColor = lightColor
+            };
+
+            tile.PostDraw(spriteBatch, Main.screenPosition, drawParams);
+        }
+        //    watch.Stop();
+        //   Main.NewText($"{watch.ElapsedTicks} ticks");
     }
    
 

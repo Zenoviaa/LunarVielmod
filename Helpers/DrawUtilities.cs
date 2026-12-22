@@ -1467,10 +1467,23 @@ public struct SpritebatchDrawer
             drawOrigin = new Vector2(texture.Width * 0.5f, texture.Height * 0.5f);
         }
     }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static SpritebatchDrawer FromZTileDraw(Texture2D textureAsset, ZTileDrawData drawData)
+    {
 
+        SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(textureAsset, drawData.drawPosition + Main.screenPosition);
+        drawer.sourceRect = drawData.frame;
+        drawer.color = drawData.drawColor;
+        drawer.rotation = drawData.drawRotation;
+        drawer.drawOrigin = drawData.drawOrigin;
+        drawer.scale = drawData.drawScale;
+        drawer.spriteEffects = drawData.spriteEffects;
+        return drawer;
+    }
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static SpritebatchDrawer FromZTileDraw(Asset<Texture2D> textureAsset, ZTileDrawData drawData)
     {
+ 
         SpritebatchDrawer drawer = SpritebatchDrawer.FromTextureGetLightingColor(textureAsset, drawData.drawPosition + Main.screenPosition);
         drawer.sourceRect = drawData.frame;
         drawer.color = drawData.drawColor;

@@ -1,12 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using ReLogic.Threading;
-using Stellamod.Core.DungeonGeneration;
+﻿using ReLogic.Content;
 using Stellamod.Core.Pixelation;
-using Stellamod.Helpers;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
@@ -22,7 +16,7 @@ public class ForegroundParticles
         position = new Vector2[maxLength];
         velocity = new Vector2[maxLength];
         active = new bool[maxLength];
-        type = new int[maxLength];  
+        type = new int[maxLength];
         scale = new float[maxLength];
         timer = new float[maxLength];
         rotation = new float[maxLength];
@@ -76,6 +70,9 @@ public class ForegroundParticleRenderer : ModSystem
     private void DrawForegroundGores(On_Main.orig_DrawDust orig, Main self)
     {
         orig(self);
+        if (Main.gameMenu)
+            return;
+
         PixelationManager.QueueSpritebatchDrawAction(DrawPixelatedForeground, DrawLayer.OverPlayers);
     }
 
@@ -96,7 +93,7 @@ public class ForegroundParticleRenderer : ModSystem
     /// <param name="type"></param>
     private void SpawnParticle(int index, int type)
     {
-      //  Main.NewText("Test");
+        //  Main.NewText("Test");
         _particles.active[index] = true;
         _particles.velocity[index] = Vector2.Zero;
         _particles.rotation[index] = 0;
@@ -147,12 +144,12 @@ public class ForegroundParticleRenderer : ModSystem
 
     private void DrawPixelatedForeground(SpriteBatch spriteBatch, Vector2 screenPos)
     {
-  
+
         for (int i = 0; i < Max_Particle_Count; i++)
         {
             if (!_particles.active[i])
                 continue;
-        
+
             Vector2 drawPosition = _particles.position[i] - Main.screenPosition;
             Vector2 drawOrigin = GetDrawOrigin(i);
             Color lightColour = Lighting.GetColor((int)(drawPosition.X / 16f), (int)(drawPosition.Y / 16f));
@@ -166,7 +163,7 @@ public class ForegroundParticleRenderer : ModSystem
             //Main.NewText(alpha);
             drawColor *= alpha;
             Texture2D textureAsset = _particleTextureAssets[_particles.type[i]];
-            spriteBatch.Draw(textureAsset, drawPosition, _particles.frame[i], drawColor, _particles.rotation[i], drawOrigin, _particles.scale[i], 
+            spriteBatch.Draw(textureAsset, drawPosition, _particles.frame[i], drawColor, _particles.rotation[i], drawOrigin, _particles.scale[i],
                 SpriteEffects.None, 0);
         }
     }
@@ -183,7 +180,7 @@ public class ForegroundParticleRenderer : ModSystem
         ForegroundParticleRenderer renderer = ModContent.GetInstance<ForegroundParticleRenderer>();
         int steps = 0;
 
-   
+
         //Starting from the last search index and looping around for a small performance boost
         int index = _lastIndex;
         int maxSteps = Max_Particle_Count;
@@ -191,7 +188,7 @@ public class ForegroundParticleRenderer : ModSystem
         {
             index++;
             index = index % Max_Particle_Count;
- 
+
             if (!renderer._particles.active[index])
             {
                 T t = ModContent.GetInstance<T>();
@@ -214,14 +211,14 @@ public class ForegroundParticleRenderer : ModSystem
     public static void NewParticle<T>() where T : ForegroundGore
     {
 
-      //  Main.NewText("G");
+        //  Main.NewText("G");
         //DebugHelper.NewTextOnlyInTesting("E");
         float xPosition = Main.rand.Next(-(int)(Main.screenWidth * 0.52f), (int)(Main.screenWidth * 0.52f));
         if (xPosition < 0)
             xPosition -= Main.screenWidth / 2f;
         else
             xPosition += Main.screenWidth / 2f;
-            float yPosition = Main.rand.NextFloat(-Main.screenHeight * 0.52f, 0);
+        float yPosition = Main.rand.NextFloat(-Main.screenHeight * 0.52f, 0);
         Vector2 pos = Main.LocalPlayer.Center + new Vector2(xPosition, yPosition);
         NewParticle<T>(pos);
     }

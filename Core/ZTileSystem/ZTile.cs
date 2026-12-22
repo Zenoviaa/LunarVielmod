@@ -1,33 +1,9 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
+﻿using ReLogic.Content;
 using System;
-using System.Text;
 using Terraria;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.ZTileSystem;
-
-public struct ZTileDrawParams
-{
-    public ZTilePosition tilePosition;
-    public ZTileInstanceData tileData;
-    public Color lightColor;
-}
-
-
-public struct ZTileDrawData
-{
-    public Rectangle frame;
-    public Color drawColor;
-    public Vector2 drawPosition;
-    public Vector2 drawOrigin;
-    public Vector2 drawScale;
-    public SpriteEffects spriteEffects;
-    public float drawRotation;
-}
 
 /// <summary>
 /// Base class for a purely decorative tile asset
@@ -55,7 +31,7 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
             return LangText.ZTile(this, "DisplayName");
         }
     }
-    
+
 
     protected override void Register()
     {
@@ -81,14 +57,19 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
         this.GetLocalization(nameof(DisplayName), () => RegexHelper.SplitByCapital(Name));
     }
 
+    public string GetAtlasKey(int frame)
+    {
+        return $"{Texture}_{frame}";
+    }
+
 
     public void DrawIcon(SpriteBatch spriteBatch, Vector2 iconCenterPos, float maxSize)
     {
-        _tileTextureAsset  ??= ModContent.Request<Texture2D>(Texture);
+        _tileTextureAsset ??= ModContent.Request<Texture2D>(Texture);
         Rectangle? frame = new Rectangle(0, 0, _tileTextureAsset.Width(), _tileTextureAsset.Height() / frameCount);
         Rectangle rect = frame.Value;
-        float xMultiplier = maxSize / (float)rect.Width;
-        float yMultiplier = maxSize / (float)rect.Height;
+        float xMultiplier = maxSize / rect.Width;
+        float yMultiplier = maxSize / rect.Height;
         Vector2 scale = new Vector2(xMultiplier, yMultiplier);
         spriteBatch.Draw(_tileTextureAsset.Value, iconCenterPos, frame, Color.White, 0, frame.Value.Size() / 2f, scale, SpriteEffects.None, 0);
     }
@@ -129,6 +110,36 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
         return drawRotation;
 
     }
+    protected static ZTileAtlas Atlas
+    {
+        get
+        {
+            if (field == null)
+            {
+                field = ModContent.GetInstance<ZTileAtlas>();
+            }
+            return field;
+        }
+    }
+    Rectangle[] AtlasSourceRectangles
+    {
+        get
+        {
+            if (field == null)
+            {
+                var atlas = Atlas;
+                field = new Rectangle[frameCount];
+                for (var i = 0; i < field.Length; i++)
+                {
+                    ref var rectangle = ref field[i];
+                    rectangle = atlas.GetSourceRectangle(GetAtlasKey(i));
+                }
+
+
+            }
+            return field;
+        }
+    }
     public void DrawSilhouette(SpriteBatch spriteBatch, Vector2 screenPos, ZTileDrawParams drawParams)
     {
         _tileTextureAsset ??= ModContent.Request<Texture2D>(Texture);
@@ -162,7 +173,7 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
 
         //Since it's gonne default to 0 on old worlds
         //We'll make 255 be black
-        Color valueColor = Color.Lerp(Color.White, Color.Black, (float)drawParams.tileData.value / 255f);
+        Color valueColor = Color.Lerp(Color.White, Color.Black, drawParams.tileData.value / 255f);
         Color drawColor = drawParams.lightColor.MultiplyRGB(valueColor);
 
         float drawRotation;
@@ -244,6 +255,11 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
         int yOffset = frameHeight * drawParams.tileData.frameNumber;
         Rectangle frame = new Rectangle(0, yOffset, frameWidth, frameHeight);
 
+
+        frame = AtlasSourceRectangles[drawParams.tileData.frameNumber];
+        var texture = Atlas.AtlasTexture;
+
+
         //Calculate hte draworigin
         Vector2 drawOrigin = new Vector2(frame.Width / 2, frame.Height / 2);
         Vector2 drawOffset = Vector2.Zero;
@@ -268,7 +284,7 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
 
         //Since it's gonne default to 0 on old worlds
         //We'll make 255 be black
-        Color valueColor = Color.Lerp(Color.White, Color.Black, (float)drawParams.tileData.value / 255f);
+        Color valueColor = Color.Lerp(Color.White, Color.Black, drawParams.tileData.value / 255f);
         Color drawColor = drawParams.lightColor.MultiplyRGB(valueColor);
 
         float drawRotation;
@@ -289,13 +305,13 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
                 break;
         }
 
-        if(rotateSpeed > 0)
+        if (rotateSpeed > 0)
         {
             drawRotation += Main.GlobalTimeWrappedHourly * rotateSpeed * 24;
         }
 
         //Calculate wind if any
-        if(windSwayMagnitude > 0)
+        if (windSwayMagnitude > 0)
         {
             drawRotation += GetLeafSway(windSwayOffset + drawParams.tilePosition.x, windSwayMagnitude, windSwaySpeed);
         }
@@ -331,23 +347,27 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
 
         {
             ModifyDraw(ref drawData);
-            spriteBatch.Draw(_tileTextureAsset.Value,
+            spriteBatch.Draw(texture,
                 drawData.drawPosition,
-                drawData.frame, 
+                drawData.frame,
                 drawData.drawColor,
                 drawData.drawRotation,
                 drawData.drawOrigin,
-                drawData.drawScale,  
+                drawData.drawScale,
                 drawData.spriteEffects, 0);
         }
-  
+
         PostDraw(spriteBatch, drawPosition + drawOffset, screenPos, drawParams);
-        
         PostDraw(spriteBatch, drawData, drawParams);
     }
 
     public virtual void ModifyDraw(ref ZTileDrawData drawData) { }
     public virtual void Update(int i, int j) { }
+
+    public void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, ZTileDrawParams drawParams)
+    {
+
+    }
 
     public virtual void PostDraw(SpriteBatch spriteBatch, in ZTileDrawData drawData, in ZTileDrawParams drawParams)
     {
@@ -384,7 +404,7 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
 
         //Since it's gonne default to 0 on old worlds
         //We'll make 255 be black
-       // Color valueColor = Color.Lerp(Color.White, Color.Black, (float)drawParams.tileData.value / 255f);
+        // Color valueColor = Color.Lerp(Color.White, Color.Black, (float)drawParams.tileData.value / 255f);
         Color drawColor = Color.White;
         drawColor *= (int)ExtraMath.Osc(0f, 3f, speed: 12);
         float drawRotation;
@@ -452,7 +472,7 @@ public abstract class ZTile : ModTexturedType, ILocalizedModType
 
     }
 
-    public virtual (int,int) GetBounds()
+    public virtual (int, int) GetBounds()
     {
         return (0, 0);
     }

@@ -72,7 +72,10 @@ public class RenderTargets : ModSystem
     {
         return RenderTargetParameters.DefaultScreenTarget with { Width = Main.instance.tileTarget.Width, Height = Main.instance.tileTarget.Height };
     });
-
+    public static readonly RenderTargetPool WaterTargetSwap = new RenderTargetPool(() =>
+    {
+        return RenderTargetParameters.DefaultScreenTarget with { Width = Main.waterTarget.Width, Height = Main.waterTarget.Height * 2};
+    });
     public static readonly RenderTargetPool WaterTarget = new RenderTargetPool(() =>
     {
         return RenderTargetParameters.DefaultScreenTarget with { Width = Main.waterTarget.Width, Height = Main.waterTarget.Height };
