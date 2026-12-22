@@ -93,6 +93,7 @@ public sealed class PS : ModSystem
     public static readonly HarmonicBubble HarmonicBubble = new();
     public static readonly ForestOrbs ForestOrbs = new();
     public static readonly MossDrop MossDrop = new();
+    public static readonly TreasureSparkle TreasureSparkle = new();
     public override void Load()
     {
         base.Load();
@@ -164,7 +165,8 @@ public sealed class PS : ModSystem
             AuroraWaveDust,
             HarmonicBubble,
             ForestOrbs,
-            MossDrop
+            MossDrop,
+            TreasureSparkle
         };
 
         if (Main.netMode == NetmodeID.Server)

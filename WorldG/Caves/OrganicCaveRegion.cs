@@ -224,11 +224,11 @@ public record class OrganicCaveRegion(float Density) : ICaveRegion
             }
         }
         //place lakes
-        var numLakes = numberOfCaves;
+        var numLakes = numberOfCaves * 2;
         var minLakeWidth = 7;
-        var maxLakeWidth = 25;
-        var minLakeDepth = 6;
-        var maxLakeDepth = 16;
+        var maxLakeWidth = 35;
+        var minLakeDepth = 12;
+        var maxLakeDepth = 28;
         for(var n = 0; n < numLakes; n++)
         {
             var p = nearbyCaves[random.Next(nearbyCaves.Count)];

@@ -44,7 +44,7 @@ public class TreeGrower : ModItem
             }
 
            // PlaceBerryPlant();
-            WorldGen.PlaceObject(i, j, ModContent.TileType<GlowingMossBerry>());
+            WorldGen.PlaceObject(i, j, ModContent.TileType<TreasurePile>());
         }
 
    

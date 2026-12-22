@@ -79,12 +79,10 @@ public class WorldExtenderer : ModSystem
             int newSizeY = Math.Max(chunkY * Main.sectionHeight, 2400);
 
             Main.Map = new WorldMap(newSizeX, newSizeY);
-
-            ConstructorInfo constructorInfo = typeof(Tilemap).GetConstructor(
-                BindingFlags.NonPublic | BindingFlags.Instance, new[] { typeof(ushort), typeof(ushort) })!;
-            Main.tile = (Tilemap)constructorInfo.Invoke(new object?[] { (ushort)newSizeX, (ushort)newSizeY });
+            Main.tile = new Tilemap((ushort)newSizeX, (ushort)newSizeY);
         }
 #nullable disable
+
         int newWidth = Main.maxTilesX / Main.textureMaxWidth + 2;
         int newHeight = Main.maxTilesY / Main.textureMaxHeight + 2;
         if (newWidth > Main.mapTargetX || newHeight > Main.mapTargetY)

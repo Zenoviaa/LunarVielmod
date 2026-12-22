@@ -275,43 +275,49 @@ public class SurfacePlantsPass : GenPass
             }
         }
 
-        int numGlowingBerriesToPlace = 125;
-        int a = 0;
-        int max = 2_000_000;
-        for(var n = 0; n < numGlowingBerriesToPlace; n++)
+        void PlaceObjects(int numToPlace, int maxAttempts, int tileType)
         {
-            a++;
-            if (a >= max)
-                break;
-
-            var randPoint = new Point(random.Next(area.Left, area.Right), random.Next(area.Top, area.Bottom));
-            randPoint = TileUtilities.FallToSolidTile(randPoint);
-            randPoint.Y -= 2;
-            for(var k = 0; k < 100; k++)
+            int numGlowingBerriesToPlace = numToPlace;
+            int a = 0;
+            int max = maxAttempts;
+            for (var n = 0; n < numGlowingBerriesToPlace; n++)
             {
-                var t = Main.tile[randPoint];
-                if (!t.HasTile)
+                a++;
+                if (a >= max)
                     break;
+
+                var randPoint = new Point(random.Next(area.Left, area.Right), random.Next(area.Top, area.Bottom));
+                randPoint = TileUtilities.FallToSolidTile(randPoint);
+                randPoint.Y -= 2;
+                for (var k = 0; k < 100; k++)
+                {
+                    var t = Main.tile[randPoint];
+                    if (!t.HasTile)
+                        break;
+                    else
+                        randPoint.Y--;
+                }
+
+                if (randPoint.Y < GenVars.worldSurfaceLow + 125)
+                {
+                    n--;
+                    continue;
+                }
+
+                var success = WorldGen.PlaceObject(randPoint.X, randPoint.Y, tileType);
+                if (success)
+                {
+
+                }
                 else
-                    randPoint.Y--;
-            }
-
-            if(randPoint.Y < GenVars.worldSurfaceLow + 125)
-            {
-                n--;
-                continue;
-            } 
-
-            var success = WorldGen.PlaceObject(randPoint.X, randPoint.Y, ModContent.TileType<GlowingMossBerry>());
-            if (success)
-            {
-
-            }
-            else
-            {
-                n--;
-                continue;
+                {
+                    n--;
+                    continue;
+                }
             }
         }
+
+        PlaceObjects(numToPlace: 128, maxAttempts: 2_000_000, ModContent.TileType<GlowingMossBerry>());
+        PlaceObjects(numToPlace: 64, maxAttempts: 2_000_000, ModContent.TileType<TreasurePile>());
     }
 }

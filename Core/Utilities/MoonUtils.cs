@@ -56,11 +56,25 @@ public static class Rnd
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool NextBool(int denom) => _random.NextBool(denom);
 
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static float NextFloat()
+    {
+        return _random.NextSingle();
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static float NextFloat(float min, float max)
     {
         return (_random.NextSingle() * (max - min)) + min;
     }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static int Next(int max)
+    {
+        return _random.Next(0, max);
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int Next(int min, int max)
     {
