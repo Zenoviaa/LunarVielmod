@@ -279,11 +279,17 @@ public class NPCSpawnHelper : GlobalNPC
         base.EditSpawnPool(pool, spawnInfo);
         if (spawnInfo.Player.ZoneNormalUnderground)
         {
+            pool[0] = 0;
+        }
+        if (spawnInfo.Player.ZoneNormalUnderground)
+        {
             pool.TryAdd(NPCID.Butterfly, 1f);
             pool.TryAdd(NPCID.Bird, 1f);
         }
+     
         if (spawnInfo.Player.ZoneForest || spawnInfo.Player.ZonePurity || spawnInfo.Player.InModBiome<SpringHillsBiome>())
         {
+    
             AddEnemiesFromSpawnSet(SpawnSets.SpringEnemy, pool, spawnInfo);
         }
 

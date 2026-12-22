@@ -99,7 +99,7 @@ public class MoonWaterSystem : ModSystem
         using(RT.Clear(maskRT, Color.Transparent))
         {
             spriteBatch.Begin();
-            spriteBatch.Draw(Main.instance.tileTarget, Main.sceneTilePos - Main.screenPosition, Color.White);
+            spriteBatch.Draw(Main.instance.tileTarget, Main.sceneTilePos - Main.screenPosition + new Vector2(Main.offScreenRange), Color.White);
             spriteBatch.End();
         }
 
@@ -112,6 +112,7 @@ public class MoonWaterSystem : ModSystem
     {
         var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WaterSurfaceLine.Asset);
         var spriteBatch = Main.spriteBatch;
+        //Main.NewText(_surfaceLiquidPointsLength);
         using (RT.Clear(target1, Color.Transparent))
         {
             spriteBatch.Begin();
@@ -121,7 +122,7 @@ public class MoonWaterSystem : ModSystem
                 var pos2 = new Vector2(pos.X, pos.Y);
                 pos2.X += 8;
                 pos2.Y += 8;
-
+                pos2 += new Vector2(Main.offScreenRange);
                 var size = pos.Z;
                 drawer.worldPosition = pos2;
                 drawer.color = Color.White * pos.Z;
@@ -255,7 +256,7 @@ outliner.Shader, Main.Transform);
             return;
         if (_waterEffect == null)
             return;
-      //  PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverWater);
+        //PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverWater);
        
         var sb = Main.spriteBatch;
         Vector2 pos = Main.sceneWaterPos - Main.screenPosition;
@@ -1157,7 +1158,7 @@ outliner.Shader, Main.Transform);
             var pass = AssetReferences.Assets.Effects.Generic.SpriteWaterLight.CreatePixelPass();
             pass.Apply();
             sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, effect: pass.Shader);
-            sb.Draw(output, new Vector2(Main.offScreenRange), Color.White);
+            sb.Draw(output, Vector2.Zero, Color.White);
             sb.End();
         }
     }
