@@ -1,5 +1,6 @@
 ﻿using Stellamod.Core.Particles;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -20,6 +21,7 @@ public class IvythornBerry : ModItem
         Item.consumable = true;
         Item.rare = ItemRarityID.Blue;
         Item.shoot = ModContent.ProjectileType<EatingIvythornBerry>();
+        Item.noUseGraphic = true;
     }
 
     public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
@@ -35,6 +37,7 @@ public class EatingIvythornBerry : ModProjectile
     float EatTime => 180;
     Player Owner => Main.player[Projectile.owner];
     ref float Timer => ref Projectile.ai[0];
+    ref float TargetScale => ref Projectile.ai[1];
     public override string Texture => ModType.NoTexture;
     public override void SetDefaults()
     {
@@ -59,7 +62,7 @@ public class EatingIvythornBerry : ModProjectile
         if (Timer % 3 == 0)
         {
             var pos = Projectile.Center;
-            var vel = new Vector2(0, -8);
+            var vel = new Vector2(0, 2);
             vel = vel.RotatedByRandom(0.8F);
             PS.BitDust.Spawn(BitDustFactory.SlowingOverTime with
             {
@@ -69,11 +72,53 @@ public class EatingIvythornBerry : ModProjectile
                 color = Color.DarkRed.ToVector4(),
                 innerColor = Color.DarkRed.ToVector4(),
                 outerColor = Color.Black.ToVector4(),
-                scale = new Vector2(0.4f)
+                scale = new Vector2(1f)
             });
         }
         Owner.velocity.X *= 0.1f;
-        Projectile.Center = Owner.Center;
+        var startPos = Owner.Center;
+        var start = startPos + new Vector2(Owner.direction * 32, 0);
+        var end = startPos + new Vector2(Owner.direction * 16, 0);
+
+        var progress = Timer / EatTime;
+        var posToMoveTo = Vector2.Lerp(start, end, progress);
+        posToMoveTo.Y -= 4;
+        posToMoveTo.Y -= ExtraMath.Osc(-4f, 4f, 10);
+        Projectile.Center = posToMoveTo;
+        float rotation = Projectile.rotation;
+
+        if(Timer < 60)
+        {
+            TargetScale = 1f;
+        } else if (Timer < 120)
+        {
+            TargetScale = 0.75f;
+        }
+        else
+        {
+            TargetScale = 0.25f;
+        }
+        if(Timer == 60 || Timer == 120)
+        {
+            var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, TriColorPalette.Bloody, new Vector2(3, 10));
+            fac.scaleRange *= 0.6f;
+            ParticleUtils.CreateSwirlingDustCircle(fac);
+            var eastSound = SoundID.Item2;
+            SoundEngine.PlaySound(eastSound, Projectile.position);
+        }
+
+        Projectile.scale = MathHelper.Lerp(Projectile.scale, TargetScale, 0.1f);
+
+        //  Owner.GetModPlayer<SwingPlayerV2>().isSwinging = true;
+        var rot = (posToMoveTo - Owner.Center).ToRotation();
+        Projectile.rotation = rot;
+        Owner.itemRotation = rotation * Owner.direction;
+        Owner.itemTime = 2;
+        Owner.itemAnimation = 2;
+        // Set composite arm allows you to set the rotation of the arm and stretch of the front and back arms independently
+        Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, rot - MathHelper.ToRadians(90));// set arm position (90 degree offset since arm starts lowered)
+        Owner.heldProj = Projectile.whoAmI;
+        //Projectile.Center = Owner.Center;
 
         if (Timer >= EatTime)
         {
@@ -84,6 +129,15 @@ public class EatingIvythornBerry : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
+        var tex = AssetReferences.Assets.Textures.SpringHills.Items.IvythornBerry.Asset;
+        var drawer = SpritebatchDrawer.FromTextureGetLightingColor(tex, Projectile.Center);
+        drawer.rotation = Projectile.rotation;
+        if(Owner.direction == -1)
+        {
+            drawer.rotation += MathHelper.Pi;
+        }
+        drawer.scale = new Vector2(Projectile.scale);
+        Main.spriteBatch.Draw(drawer);
         return false;
     }
 }
