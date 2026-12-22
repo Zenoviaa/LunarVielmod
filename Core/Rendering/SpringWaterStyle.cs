@@ -20,9 +20,10 @@ public class SpringWaterStyle : PixelWaterStyle
         pixelWater.CausticsTexture = AssetReferences.Assets.NoiseTextures.WaterCaustics.Asset;
         pixelWater.TilingMultiplier = Vector2.One;
         pixelWater.Palette = PaletteAssets.FromPaletteFile(PaletteAssets.SPRINGWATER).Value;
-     //   pixelWater.vibrant = true;
-     //   pixelWater.ignoreSkyColor = true;
-       //pixelWater.noLighting = true;
+        //   pixelWater.vibrant = true;
+        //   pixelWater.ignoreSkyColor = true;
+        //pixelWater.noLighting = true;
+        pixelWater.glossy = true;
         pixelWater.reflectionAlpha = 0.5f;
         pixelWater.maxHeight = 15;
         pixelWater.levels = 17;

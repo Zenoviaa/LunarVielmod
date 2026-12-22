@@ -452,9 +452,35 @@ float4 CombinePalettePS(VertexShaderOutput input) : COLOR
     float4 finalColor = fancyWaterColor * baseWaterColor.a * (1.0 - lavaMult) + baseWaterColor * lavaMult;
     float a = heightMapColor.r;
     a *= a;
-    return finalColor * input.Color * a * 1.5;
-}
+    
 
+    return finalColor * input.Color * a * 1.5 ;
+}
+float4 CombinePaletteGlossyPS(VertexShaderOutput input) : COLOR
+{
+    float2 coords = input.TextureCoordinates;
+    float edgeMap = tex2D(EdgeTextureSampler, coords).r;
+    float4 baseWaterColor = tex2D(SpriteTextureSampler, coords);
+    
+    //Don't want to write if statements in a shader if possible
+    //Branchless programming is best for multi-threading
+    float lavaMult = baseWaterColor.r > baseWaterColor.b;
+    
+    //Add the water gradient to our fancy color
+    //Hopefully this looks the way I want it to, I think it's gonna go to white though instead of alpha blend :sob:
+    float4 fancyWaterColor = tex2D(WaterTextureSampler, coords);
+    fancyWaterColor.rgb *= 0.99;
+    fancyWaterColor *= 1.0 - edgeMap;
+    float4 colorToMapTo = tex3D(ColorSpectrumTextureSampler, fancyWaterColor.rgb);
+    fancyWaterColor = colorToMapTo * fancyWaterColor.a;
+    float4 heightMapColor = tex2D(HeightMapTextureSampler, coords);
+    float4 finalColor = fancyWaterColor * baseWaterColor.a * (1.0 - lavaMult) + baseWaterColor * lavaMult;
+    float a = heightMapColor.r;
+    a *= a;
+    
+    float glossiness = lerp(1.0, 4.5, pow(heightMapColor.r, 7.0));
+    return finalColor * input.Color * a * 1.5 * glossiness;
+}
 
 float4 CombineALLPS(VertexShaderOutput input) : COLOR
 {
@@ -594,5 +620,12 @@ technique CombineRTAllDrawing
     pass P12
     {
         PixelShader = compile PS_SHADERMODEL CombineALLPS();
+    }
+};
+technique CombinePaletteRTGlossyDrawing
+{
+    pass P13
+    {
+        PixelShader = compile PS_SHADERMODEL CombinePaletteGlossyPS();
     }
 };

@@ -284,7 +284,15 @@ outliner.Shader, Main.Transform);
             {
                 if (_pixelWater.Palette != null)
                 {
-                    _waterEffect.CurrentTechnique = _waterEffect.Techniques["CombinePaletteRTDrawing"];
+                    if (_pixelWater.glossy)
+                    {
+                        _waterEffect.CurrentTechnique = _waterEffect.Techniques["CombinePaletteRTGlossyDrawing"];
+                    }
+                    else
+                    {
+                        _waterEffect.CurrentTechnique = _waterEffect.Techniques["CombinePaletteRTDrawing"];
+                    }
+                 
                     _waterEffect.Parameters["ColorSpectrumTexture"].SetValue(_pixelWater.Palette.ColorAtlas);
                     _waterEffect.Parameters["EdgeTexture"].SetValue(_waterEdgeShadingRT);
                 }

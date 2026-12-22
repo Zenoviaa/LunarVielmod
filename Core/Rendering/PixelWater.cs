@@ -31,6 +31,7 @@ public class PixelWater
         maxHeight = 32;
         levels = 10;
         lightRadius = 212;
+        glossy = false;
     }
 
     public Color StartGradientColor;
@@ -51,4 +52,5 @@ public class PixelWater
     public int levels;
     public float lightRadius;
     public bool starryShimmer;
+    public bool glossy;
 }
