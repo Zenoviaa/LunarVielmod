@@ -80,6 +80,87 @@ public class MoonWaterSystem : ModSystem
         On_Main.DrawDust += CopyScreenTarget;
         On_Main.RenderWater += RenderCoolWaters;
     }
+    void DrawPixelated(SpriteBatch sb, Vector2 sp)
+    {
+        sb.EndOut(out var oldParameters);
+        var output = _waterLightMapRT;//DrawWaterSurfaceBlur();
+
+        sb.Begin(oldParameters);
+        sb.Draw(output, Main.sceneWaterPos - Main.screenPosition, Color.White);
+    }
+
+    public RenderTarget2D DrawWaterSurfaceBlur()
+    {
+        using var rt1 = RT.Context(RenderTargets.WaterTarget);
+        using var rt2 = RT.Context(RenderTargets.WaterTarget);
+        using var maskRT = RT.Context(RenderTargets.WaterTarget);
+
+        var spriteBatch = Main.spriteBatch;
+        using(RT.Clear(maskRT, Color.Transparent))
+        {
+            spriteBatch.Begin();
+            spriteBatch.Draw(Main.instance.tileTarget, Main.sceneTilePos - Main.screenPosition, Color.White);
+            spriteBatch.End();
+        }
+
+        DrawWaterSurfaceLines(rt1.Target);
+        ApplyGradientBlur(rt1.Target, rt2.Target, maskRT.Target);
+        return rt1.Target;
+    }
+
+    public void DrawWaterSurfaceLines(RenderTarget2D target1)
+    {
+        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WaterSurfaceLine.Asset);
+        var spriteBatch = Main.spriteBatch;
+        using (RT.Clear(target1, Color.Transparent))
+        {
+            spriteBatch.Begin();
+            for(var i = 0; i < _surfaceLiquidPointsLength; i++)
+            {
+                ref var pos = ref _surfaceLiquidPointsBuffer[i];
+                var pos2 = new Vector2(pos.X, pos.Y);
+                pos2.X += 8;
+                pos2.Y += 8;
+
+                var size = pos.Z;
+                drawer.worldPosition = pos2;
+                drawer.color = Color.White * pos.Z;
+                spriteBatch.Draw(drawer);
+            }
+            spriteBatch.End();
+        }
+    }
+
+    public void ApplyGradientBlur(RenderTarget2D target1, RenderTarget2D target2, RenderTarget2D maskTarget)
+    {
+        var pass = AssetReferences.Assets.Effects.Generic.WaterGradientBlur.CreatePixelPass();
+        pass.Parameters.tileSampler = new HlslSampler2D()
+        {
+            Texture = maskTarget,
+            Sampler = SamplerState.PointClamp
+        };
+        pass.Parameters.texelSize = target1.GetTexelSize() * 4;
+        pass.Apply();
+        var loops = 64;
+        var src = target1;
+        var dst = target2;
+        var spriteBatch = Main.spriteBatch;
+        var alpha = 0.97F;
+        for(var n = 0; n < loops; n++)
+        {
+            using(RT.Clear(dst, Color.Transparent))
+            {
+                var parameters = SpritebatchParams.InWorldAndZoomed() with { matrix = Matrix.Identity, effect = pass.Shader };
+                spriteBatch.Begin(parameters);
+                spriteBatch.Draw(src, Vector2.Zero, Color.White * alpha);
+                spriteBatch.End();
+            }
+
+            var temp = src;
+            src = dst;
+            dst = temp;
+        }
+    }
 
     private void DrawOverWaterTarget(ILContext il)
     {
@@ -174,7 +255,7 @@ outliner.Shader, Main.Transform);
             return;
         if (_waterEffect == null)
             return;
-
+      //  PixelationManager.QueueSpritebatchDrawAction(DrawPixelated, DrawLayer.OverWater);
        
         var sb = Main.spriteBatch;
         Vector2 pos = Main.sceneWaterPos - Main.screenPosition;
@@ -651,7 +732,7 @@ outliner.Shader, Main.Transform);
             targetWaterAlpha = 0.95f;
         else if (Main.LocalPlayer.ZoneNormalUnderground)
         {
-            targetWaterAlpha = 1f;
+            targetWaterAlpha = 0.4f;
         }
             
         waterAlpha = MathHelper.Lerp(waterAlpha, targetWaterAlpha, 0.1f);
@@ -697,9 +778,28 @@ outliner.Shader, Main.Transform);
             RenderIntoHeightMapTargetV2();
             RenderIntoReflectionHeightMap();
         }
+        void V3HeightGradient()
+        {
+            //_waterSurfacePointLightMap = new();
+            if (_renderCountdown <= 0)
+            {
 
+                WaterSurfaceScanner.Scan(TileUtilities.CameraTileRectangle(384), ref _surfaceLiquidPointsBuffer, ref _surfaceLiquidPointsLength);
+                _waterSurfacePointLightMap.SetCastSize(_pixelWater.lightRadius);
+                _waterSurfacePointLightMap.ApplyWaterSurfacePoints(_surfaceLiquidPointsBuffer, _surfaceLiquidPointsLength);
+                _renderCountdown = 3;
+                CalculateGradientVertices();
+            }
+
+            RenderIntoHeightMapTargetV3();
+            RenderIntoReflectionHeightMap();
+        }
         //V2 Gradientizing
-        if (Main.LocalPlayer.ZoneAbyss || _pixelWater.affectsLava || _pixelWater.starryShimmer || Main.LocalPlayer.ZoneNormalUnderground)
+        if (Main.LocalPlayer.ZoneNormalUnderground)
+        {
+            V3HeightGradient();
+        }
+        else if (Main.LocalPlayer.ZoneAbyss || _pixelWater.affectsLava || _pixelWater.starryShimmer)
         {
             V2HeightGradient();
         }
@@ -897,11 +997,6 @@ outliner.Shader, Main.Transform);
         spriteBatch.End();
     }
 
-    private void DrawPosterizationNoUpscale(RenderTarget2D target, SpriteBatch spriteBatch)
-    {
-     
-    }
-
     private void DrawPosterization(RenderTarget2D target, SpriteBatch spriteBatch)
     {
         _drawLocation = new Rectangle(0, 0, _waterHeightMapRT.Width, _waterHeightMapRT.Height);
@@ -961,6 +1056,7 @@ outliner.Shader, Main.Transform);
 
         UpdatePixelWater();
         DrawWaterBase(spriteBatch);
+     //   DrawWaterSurfaceBlur();
 
     }
 
@@ -1038,6 +1134,32 @@ outliner.Shader, Main.Transform);
         spriteBatch.Begin();
         spriteBatch.Draw(rt, Vector2.Zero, Color.White * 0.4F);
         spriteBatch.End();
+    }
+
+    void RenderIntoHeightMapTargetV3()
+    {
+        //For soem reason we need to apply the tile offset afterwards and can't just do it on the original draw??
+        //I'm so confused ngl
+        //I'll look again at this later since it feels like an unnecessary render target use, wait,
+        //Make we could just translate it after it projects?
+        GraphicsDevice graphicsDevice = Main.graphics.GraphicsDevice;
+        RenderTargetBinding[] binding = new RenderTargetBinding[]
+        {
+            new RenderTargetBinding(_waterHeightMapRT),
+            new RenderTargetBinding(_waterLightMapRT)
+        };
+
+
+        var output = DrawWaterSurfaceBlur();
+        var sb = Main.spriteBatch;
+        using (RT.Clear(binding, Color.Transparent))
+        {
+            var pass = AssetReferences.Assets.Effects.Generic.SpriteWaterLight.CreatePixelPass();
+            pass.Apply();
+            sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, effect: pass.Shader);
+            sb.Draw(output, new Vector2(Main.offScreenRange), Color.White);
+            sb.End();
+        }
     }
 
     private void RenderIntoHeightMapTargetV2()

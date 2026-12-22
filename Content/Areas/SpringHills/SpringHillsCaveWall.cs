@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.SpringHills;
 public class SpringHillsCaveWall : ABackground

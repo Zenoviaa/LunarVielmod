@@ -28,7 +28,7 @@ public class SpringWaterfalls : ModSystem
         Waterfalls.Clear();
         if (!Main.LocalPlayer.ZoneNormalUnderground)
             return;
-        var rect = TileUtilities.CameraTileRectangle(384);
+        var rect = TileUtilities.CameraTileRectangle(768);
         foreach(Point point in rect.Points)
         {
             var tile = Main.tile[point];

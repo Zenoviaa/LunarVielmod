@@ -318,6 +318,6 @@ public class SurfacePlantsPass : GenPass
         }
 
         PlaceObjects(numToPlace: 128, maxAttempts: 2_000_000, ModContent.TileType<GlowingMossBerry>());
-        PlaceObjects(numToPlace: 64, maxAttempts: 2_000_000, ModContent.TileType<TreasurePile>());
+        PlaceObjects(numToPlace: 128, maxAttempts: 2_000_000, ModContent.TileType<TreasurePile>());
     }
 }

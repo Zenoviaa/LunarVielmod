@@ -476,9 +476,9 @@ float4 CombinePaletteGlossyPS(VertexShaderOutput input) : COLOR
     float4 heightMapColor = tex2D(HeightMapTextureSampler, coords);
     float4 finalColor = fancyWaterColor * baseWaterColor.a * (1.0 - lavaMult) + baseWaterColor * lavaMult;
     float a = heightMapColor.r;
-    a *= a;
+  //  a *= a;
     
-    float glossiness = lerp(1.0, 4.5, pow(heightMapColor.r, 7.0));
+    float glossiness = lerp(1.0, 4.5, a);
     return finalColor * input.Color * a * 1.5 * glossiness;
 }
 
