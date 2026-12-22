@@ -206,6 +206,26 @@ public partial class VeilGen
         }
         return countingTiles / maxTiles;
     }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static float DensityPleaseNoWater(int x, int y, int size) => DensityPleaseNoWater(x, y, size, size);
+    public static float DensityPleaseNoWater(int x, int y, int width, int height)
+    {
+        var area = GetCenteredArea(x, y, width, height);
+        var maxTiles = (float)(area.Width * area.Height);
+        var countingTiles = 0F;
+        for (var tx = area.Left; tx < area.Right; tx++)
+        {
+            for (var ty = area.Top; ty < area.Bottom; ty++)
+            {
+                //var t = Tiles[tx, ty];
+                if (IsSolid(tx, ty))
+                    countingTiles++;
+                if (Main.tile[tx, ty].LiquidAmount > 0)
+                    countingTiles++;
+            }
+        }
+        return countingTiles / maxTiles;
+    }
 
     public static void CreateSpike(int startingX, int startingY, Vector2 startingDirection, int spikeStartWidth, int spikeEndWidth, ushort tileType, int steps)
     {

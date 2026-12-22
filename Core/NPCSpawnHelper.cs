@@ -279,7 +279,7 @@ public class NPCSpawnHelper : GlobalNPC
         base.EditSpawnPool(pool, spawnInfo);
         if (spawnInfo.Player.ZoneNormalUnderground)
         {
-            pool[0] = 0;
+            pool[0] = 0.01f;
         }
         if (spawnInfo.Player.ZoneNormalUnderground)
         {

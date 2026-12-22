@@ -45,7 +45,7 @@ public class SpringHillsCaveWall : ABackground
             {
 
                 var tile = Main.tile[ct.TilePosition];
-                if (VeilGen.Density(ct.TilePosition.X, ct.TilePosition.Y, 25) <= 0.18f)
+                if (VeilGen.DensityPleaseNoWater(ct.TilePosition.X, ct.TilePosition.Y, 25) <= 0.18f)
                 {
                     break;
                 }
