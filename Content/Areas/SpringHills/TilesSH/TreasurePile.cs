@@ -1,4 +1,5 @@
 ﻿using Stellamod.Content.Areas.SpringHills.Items;
+using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Currencies;
 using Stellamod.Core.Particles;
 using System.Collections.Generic;
@@ -96,6 +97,8 @@ public class TreasurePile : ModTile
             yield return new Item(ItemID.Waterleaf, rand.Next(1, 4));
         if (rand.NextBool(2))
             yield return new Item(ItemID.Blinkroot, rand.Next(1, 4));
+        if (rand.NextBool(2))
+            yield return new Item(ModContent.ItemType<Ivythorn>(), rand.Next(1, 4));
     }
 
     public override void EmitParticles(int i, int j, Tile tile, short tileFrameX, short tileFrameY, Color tileLight, bool visible)

@@ -24,7 +24,7 @@ public class SpringWaterStyle : PixelWaterStyle
      //   pixelWater.ignoreSkyColor = true;
        //pixelWater.noLighting = true;
         pixelWater.reflectionAlpha = 0.5f;
-        pixelWater.maxHeight = 2;
+        pixelWater.maxHeight = 15;
         pixelWater.levels = 17;
     }
     public override bool IsActive(Player player)
