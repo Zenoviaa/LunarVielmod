@@ -51,7 +51,7 @@ public class SpringWaterfalls : ModSystem
             var top = goToCeiling.Item1.ToWorldCoordinates();
             var bottom = point.ToWorldCoordinates();
             var d = Vector2.Distance(top, bottom);
-            Waterfalls.Add(new(goToCeiling.Item1, d + 4));
+            Waterfalls.Add(new(goToCeiling.Item1, d));
         }
     }
 

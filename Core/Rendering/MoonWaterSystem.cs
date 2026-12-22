@@ -108,6 +108,7 @@ public class MoonWaterSystem : ModSystem
         return rt1.Target;
     }
 
+
     public void DrawWaterSurfaceLines(RenderTarget2D target1)
     {
         var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WaterSurfaceLine.Asset);
@@ -132,8 +133,20 @@ public class MoonWaterSystem : ModSystem
         }
     }
 
+    public void ApplyGradientBlur(RenderTarget2D target, RenderTarget2D maskTarget)
+    {
+
+
+    }
+
     public void ApplyGradientBlur(RenderTarget2D target1, RenderTarget2D target2, RenderTarget2D maskTarget)
     {
+        //TODO:
+        //The issue is this is not batched, it's doing 64 texture swaps for this effect every time the water renders
+        //The optimize this there's a few ideas I have
+        //A: Batch the texture swapping by swapping between two source rectangles on the same render target, the blur shader just outputs the next line since it's overlapping itself
+        //B: Split the work across multiple frames, so we store 1 extra render target for the active water gradient, it then schedules how many blurs it wants, and it does a few each frame. After it reaches 0, it outputs to another render target and it renders that until it gets the next frame.
+      
         var pass = AssetReferences.Assets.Effects.Generic.WaterGradientBlur.CreatePixelPass();
         pass.Parameters.tileSampler = new HlslSampler2D()
         {
