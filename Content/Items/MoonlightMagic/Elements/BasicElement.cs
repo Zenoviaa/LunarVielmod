@@ -61,7 +61,13 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
 
                 Color color = Color.Lerp(Color.Black, Color.White, 0.5f);
 
-                LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, color, Scale: MagicProj.ScaleMultiplier);
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity,
+                    color = color,
+                    scale = MagicProj.ScaleMultiplier
+                });
             }
 
             for (float f = 0f; f < 1f; f += 0.2f)
@@ -74,7 +80,13 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
 
                 Color color = Color.Lerp(Color.Black, Color.White, 0.5f);
 
-                LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, color, Scale: MagicProj.ScaleMultiplier);
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity,
+                    color = color,
+                    scale = MagicProj.ScaleMultiplier
+                });
             }
             float boomSize = Main.rand.NextFloat(0.05f, 0.07f);
             FXUtil.GlowCircleBoom(Projectile.Center,

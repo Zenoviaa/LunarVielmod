@@ -92,8 +92,14 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 else
                 {
                     Color color = ColorFunctions.UvilisLightBlue;
-                    color.A = 0;
-                    LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity, color);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = color
+                    });
+
                     LegacyParticle.NewBlackParticle<WaterSparkleParticle>(spawnPoint, velocity, new Color(255, 255, 255, 0));
                 }
             }
@@ -114,8 +120,14 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 {
 
                     Color color = Color.White;
-                    color.A = 0;
-                    LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity * 0.2f, color);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity * 0.2f,
+                        color = color
+                    });
+
                     LegacyParticle.NewBlackParticle<WaterSparkleParticle>(spawnPoint, velocity, new Color(255, 255, 255, 0));
                 }
             }

@@ -87,8 +87,14 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                     Color color = Color.Orange;
                     if (Main.rand.NextBool(2))
                         color = Color.Purple;
-                    color.A = 0;
-                    LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity, color, Scale: 0.5f);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = color,
+                        scale = 0.5f
+                    });
                 }
             }
         }
@@ -112,8 +118,14 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 Color color = Color.Orange;
                 if (Main.rand.NextBool(2))
                     color = Color.Purple;
-                color.A = 0;
-                LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity * 0.2f, color);
+
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity * 0.2f,
+                    color = color,
+                    scale = MagicProj.ScaleMultiplier
+                });
             }
 
             for (float f = 0f; f < 1f; f += 0.2f)
@@ -125,8 +137,14 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 Color color = Color.Orange;
                 if (Main.rand.NextBool(2))
                     color = Color.Purple;
-                color.A = 0;
-                LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity * 0.2f, color);
+
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity * 0.2f,
+                    color = color,
+                    scale = MagicProj.ScaleMultiplier
+                });
             }
         }
 

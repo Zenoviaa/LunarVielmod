@@ -88,8 +88,14 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 spawnPoint += offset;
 
                 Color color = Color.Lerp(Color.White, Color.Turquoise, 0.5f);
-                //  color.A = 0;
-                LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, color, Scale: MagicProj.ScaleMultiplier * scaleFactor);
+
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity,
+                    color = color
+                });
+               
             }
             if (MagicProj.orb)
             {

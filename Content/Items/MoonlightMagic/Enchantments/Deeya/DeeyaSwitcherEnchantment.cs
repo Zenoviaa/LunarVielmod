@@ -4,6 +4,7 @@ using Stellamod.Content.Items.MoonlightMagic.Elements;
 using Stellamod.Core.Particles;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
+
 using Terraria;
 using Terraria.ModLoader;
 
@@ -32,7 +33,13 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Deeya
                 {
                     Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
                     Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-                    LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, Color.White);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = Color.White
+                    });
                 }
 
                 MagicProj.PrimaryElement = new DeeyaElement();

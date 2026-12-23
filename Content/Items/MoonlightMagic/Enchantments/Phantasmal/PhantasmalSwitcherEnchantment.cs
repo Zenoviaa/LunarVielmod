@@ -31,7 +31,13 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Phantasmal
                 {
                     Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
                     Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-                    LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, Color.Turquoise);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = Color.Turquoise
+                    });
                 }
 
                 MagicProj.PrimaryElement = new PhantasmalElement();

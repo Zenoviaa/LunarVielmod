@@ -110,10 +110,15 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 Vector2 velocity = rot.ToRotationVector2() * Main.rand.NextFloat(0f, 4f);
 
                 Color color = Color.White;
-                color.A = 0;
                 if (Main.rand.NextBool(2))
                     LegacyParticle.NewParticle<SparkleWindParticle>(spawnPoint, velocity.RotatedByRandom(MathHelper.TwoPi), color);
-                LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity, color);
+
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity,
+                    color = color
+                });
             }
         }
 

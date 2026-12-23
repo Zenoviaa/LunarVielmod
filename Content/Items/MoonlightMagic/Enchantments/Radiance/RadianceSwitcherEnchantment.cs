@@ -31,7 +31,12 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Radiance
                 {
                     Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
                     Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-                    LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, Color.OrangeRed);
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = Color.OrangeRed
+                    });
                 }
 
                 MagicProj.PrimaryElement = new RadianceElement();

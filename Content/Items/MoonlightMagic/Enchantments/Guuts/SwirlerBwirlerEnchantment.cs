@@ -28,7 +28,13 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Guuts
                 {
                     Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
                     Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-                    LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity, Color.White);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = Color.White
+                    });
                 }
 
                 Projectile.velocity = Projectile.velocity.RotatedByRandom(MathHelper.TwoPi);

@@ -96,6 +96,7 @@ public sealed class PS : ModSystem
     public static readonly TreasureSparkle TreasureSparkle = new();
     public static readonly BloodMist BloodMist = new();
     public static readonly CircleStep CircleStep = new();
+    public static readonly GlowParticleOld GlowParticleOld = new();
     public override void Load()
     {
         base.Load();
@@ -170,7 +171,8 @@ public sealed class PS : ModSystem
             MossDrop,
             TreasureSparkle,
             BloodMist,
-            CircleStep
+            CircleStep,
+            GlowParticleOld
         };
 
         if (Main.netMode == NetmodeID.Server)

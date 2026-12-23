@@ -486,7 +486,6 @@ namespace Stellamod.Helpers
 
         private static void ClearTrees(Point bottomLeft, string path)
         {
-            return;
             Rectangle rectangle = ReadRectangle(path);
             rectangle.Height += 32;
             rectangle.Location = bottomLeft - new Point(0, rectangle.Height);

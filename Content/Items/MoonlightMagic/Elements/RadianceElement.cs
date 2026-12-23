@@ -233,8 +233,14 @@ public class RadianceElement : BaseElement
                 else
                 {
                     Color color = ColorFunctions.RadianceYellow;
-                    color.A = 0;
-                    LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity, color);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity,
+                        color = color
+                    });
+
                     LegacyParticle.NewBlackParticle<FireHeatParticle>(spawnPoint, velocity, new Color(255, 255, 255, 0));
                 }
             }
@@ -261,7 +267,14 @@ public class RadianceElement : BaseElement
                     if (Main.rand.NextBool(2))
                         color = Color.OrangeRed;
 
-                    LegacyParticle.NewParticle<GlowParticle>(spawnPoint, velocity * 0.2f, color);
+
+                    PS.GlowParticleOld.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = velocity * 0.2f,
+                        color = color
+                    });
+
                     LegacyParticle.NewParticle<FireHeatParticle>(spawnPoint, velocity, new Color(255, 255, 255, 0));
                 }
             }

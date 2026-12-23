@@ -265,7 +265,7 @@ namespace Stellamod.Items.Weapons.Melee.Spears
             if (!Hit)
             {
                 FXUtil.ShakeCamera(target.Center, 1024, 8f);
-                LegacyParticle.NewParticle<GlowParticle>(target.Center, Vector2.Zero, Color.LightPink);
+               // LegacyParticle.NewParticle<GlowParticle>(target.Center, Vector2.Zero, Color.LightPink);
 
                 Vector2 direction = Projectile.velocity.SafeNormalize(Vector2.Zero);
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero,

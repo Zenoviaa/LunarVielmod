@@ -120,8 +120,13 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 Vector2 velocity = rot.ToRotationVector2() * Main.rand.NextFloat(0f, 4f);
 
                 Color color = ColorFunctions.DeeyaPink;
-                color.A = 0;
-                LegacyParticle.NewBlackParticle<GlowParticle>(spawnPoint, velocity * 0.5f, color);
+
+                PS.GlowParticleOld.Spawn(new()
+                {
+                    position = spawnPoint,
+                    velocity = velocity * 0.5f,
+                    color = color,
+                });
             }
         }
 
