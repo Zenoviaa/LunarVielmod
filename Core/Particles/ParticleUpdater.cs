@@ -44,9 +44,23 @@ public abstract class ParticleUpdater<ParticleStructType> :
         {
             _particleTextureAsset = ModContent.Request<Texture2D>(FrameData.Texture);
             LoadSafe();
+            if(PixelatingLayer != DrawLayer.None)
+            {
+                On_Main.DrawDust += ReadyDraws;
+            }
         });
 
     }
+
+    void ReadyDraws(On_Main.orig_DrawDust orig, Main self)
+    {
+        orig(self);
+        if (Main.gameMenu || _length <= 0)
+            return;
+        
+        PixelationManager.QueueSpritebatchDrawAction(Draw, PixelatingLayer);
+    }
+
     public void Unload()
     {
         Main.QueueMainThreadAction(() =>
@@ -75,6 +89,12 @@ public abstract class ParticleUpdater<ParticleStructType> :
         return (_particleTextureAsset.Value, frame);
     }
 
+    public virtual bool UsePixelationDrawLayer(out DrawLayer PixelationDrawLayer)
+    {
+        PixelationDrawLayer = DrawLayer.OverNPCs;
+        return false;
+    }
+    public virtual DrawLayer PixelatingLayer => DrawLayer.None;
     public virtual DrawLayer PixelationDrawLayer => DrawLayer.OverNPCsAdditive;
     public virtual int GetPoolSize() => 200;
     public void Update()

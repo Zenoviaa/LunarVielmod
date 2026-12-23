@@ -24,9 +24,17 @@ namespace Stellamod.Content.Areas.Ishtar.BossesIS.SanguineSingularity
             {
                 Vector2 pos = NPC.Bottom + new Vector2(Main.rand.NextFloat(-32f, 32f), 0);
                 pos.Y += 40;
-                var circleStep = LegacyParticle.NewParticle<CircleStepParticle>(pos, Vector2.UnitY);
-                circleStep.color = Color.Red;
-                circleStep.Rotation = NPC.rotation;
+
+                PS.CircleStep.Spawn(new()
+                {
+                    position = pos,
+                    velocity = Vector2.UnitY,
+                    rotation = NPC.rotation,
+                    scale = 1f,
+                    color = Color.Red,
+                    timeLeft = 120
+                });
+
                 _stepDistance = 0;
             }
         }

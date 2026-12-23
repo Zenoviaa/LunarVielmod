@@ -646,10 +646,16 @@ public class Verlia : ScarletBoss,
         {
             Vector2 pos = NPC.Bottom + new Vector2(Main.rand.NextFloat(-16, 16), 0);
             pos.Y += 0;
-            var circleStep = LegacyParticle.NewParticle<CircleStepParticle>(pos, Vector2.UnitY);
-            circleStep.color = Color.White;
-            circleStep.Rotation = NPC.rotation;
-            circleStep.Scale *= 0.5f;
+            PS.CircleStep.Spawn(new()
+            {
+                position = pos,
+                velocity = Vector2.UnitY,
+                rotation = NPC.rotation,
+                scale = 0.5f,
+                color = Color.White,
+                timeLeft = 120
+            });
+
             _stepDistance = 0;
         }
     }
