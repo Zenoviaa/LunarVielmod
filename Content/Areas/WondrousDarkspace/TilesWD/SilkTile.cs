@@ -255,7 +255,13 @@ public class MiracleSilkTile : ModTile
                 for (int s = 0; s < 15; s++)
                 {
                     Vector2 spawnPoint = point + Main.rand.NextVector2Circular(32, 32);
-                    LegacyParticle.NewParticle<SilkParticle>(spawnPoint, Vector2.Zero, Color.Transparent);
+                    PS.SilkParticle.Spawn(new()
+                    {
+                        position = spawnPoint,
+                        velocity = Vector2.Zero,
+                        timeLeft = 180
+                    });
+                    
                 }
             }
         }

@@ -100,6 +100,7 @@ public sealed class PS : ModSystem
     public static readonly CircleStep CircleStep = new();
     public static readonly GlowParticleOld GlowParticleOld = new();
     public static readonly WaxParticle WaxParticle = new();
+    public static readonly SilkParticle SilkParticle = new();
     public override void Load()
     {
         base.Load();
@@ -176,7 +177,8 @@ public sealed class PS : ModSystem
             BloodMist,
             CircleStep,
             GlowParticleOld,
-            WaxParticle
+            WaxParticle,
+            SilkParticle
         };
 
         if (Main.netMode == NetmodeID.Server)
