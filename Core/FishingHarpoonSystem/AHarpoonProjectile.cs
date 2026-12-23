@@ -22,6 +22,9 @@ public abstract class AHarpoonProjectile : ModProjectile
         ReelBack
     }
 
+    float _shakeTimer;
+    Vector2 _shakeOffset;
+    Vector2 _reelbackOffset;
     bool _isWet;
     bool _hasFailed;
     float _shineTimer;
@@ -242,7 +245,18 @@ public abstract class AHarpoonProjectile : ModProjectile
             }
         }
 
-        Projectile.Center = Owner.Center + Projectile.velocity * 8;
+        if (_chargeLevels >= MaxCharge)
+        {
+            _shakeTimer++;
+            if(_shakeTimer >= 4)
+            {
+                _shakeOffset = Rnd.NextVector2Circular(4, 4);
+                _shakeTimer = 0;
+            }
+        }
+        var targetOffset = (Owner.Center - Projectile.velocity.Resize(_chargeLevels * 15));
+        _reelbackOffset = _reelbackOffset.MoveTowards(targetOffset, MathHelper.SmoothStep(0, 6, Timer / 30F));
+        Projectile.Center = Owner.Center + Projectile.velocity * 8 + _reelbackOffset;
         if (this.OwnedByLocalClient())
         {
             Projectile.velocity = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.Zero);
@@ -495,6 +509,8 @@ public abstract class AHarpoonProjectile : ModProjectile
     {
         var d = Projectile.Drawer;
         d.rotation += MathHelper.PiOver4;
+        if(State == AIState.Charge)
+            d.worldPosition += _shakeOffset;
         sb.Draw(d);
     }
 
