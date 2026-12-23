@@ -13,26 +13,21 @@ public abstract class ASimpleFish : ModNPC,
     enum AIState
     {
         Swim,
-        PanicSwim
+        PanicSwim,
+        HookSwim,
     }
-    Vector2 _swimDirection;
-    float PanicSpeed => 13;
-    ref float Timer => ref NPC.ai[0];
+
+
+    float _pullBackSpeed;
+    protected ref float Timer => ref NPC.ai[0];
     AIState State
     {
         get => (AIState)NPC.ai[1];
         set => NPC.ai[1] = (float)value;
     }
-    public override void SendExtraAI(BinaryWriter writer)
-    {
-        base.SendExtraAI(writer);
-        writer.WriteVector2(_swimDirection);
-    }
-    public override void ReceiveExtraAI(BinaryReader reader)
-    {
-        base.ReceiveExtraAI(reader);
-        _swimDirection = reader.ReadVector2();
-    }
+
+    ref float TooStrong => ref NPC.ai[2];
+    Player PullingPlayer => Main.player[(int)NPC.ai[3]];
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -67,9 +62,17 @@ public abstract class ASimpleFish : ModNPC,
     public override void AI()
     {
         base.AI();
-        if (_swimDirection == default(Vector2))
+
+        if(_pullBackSpeed > 0)
         {
-            _swimDirection = new Vector2(1, 0);
+            _pullBackSpeed *= 0.85f;
+            var pullingPlayer = PullingPlayer;
+            var harpooningPlayer = pullingPlayer.GetModPlayer<HarpooningPlayer>();
+            ref var harpoonedPosition = ref harpooningPlayer.harpoonedPosition;
+            var dirToPlayer = (PullingPlayer.Center - NPC.Center);
+            dirToPlayer = dirToPlayer.SafeNormalize(Vector2.Zero);
+            dirToPlayer = -dirToPlayer;
+            harpoonedPosition = harpoonedPosition.MoveTowards(NPC.Center + dirToPlayer * 8, _pullBackSpeed);
         }
 
         switch (State)
@@ -79,6 +82,9 @@ public abstract class ASimpleFish : ModNPC,
                 break;
             case AIState.PanicSwim:
                 AI_PanicSwim();
+                break;
+            case AIState.HookSwim:
+                AI_HookSwim();
                 break;
         }
     }
@@ -91,10 +97,12 @@ public abstract class ASimpleFish : ModNPC,
             State = state;
             NPC.netUpdate = true;
         }
-
     }
 
     public abstract IEnumerable<Item> GetFishingLoot();
+    public virtual void SwimmingAI() { }
+    public virtual void PanickingAI() { }
+    public virtual void HookSwimmingAI() { }
 
     bool IsDangerNearby()
     {
@@ -111,26 +119,43 @@ public abstract class ASimpleFish : ModNPC,
         }
         return false;
     }
+    protected void Pull(float pullAmount)
+    {
+        var pullingPlayer = PullingPlayer;
+
+        var dist = Vector2.Distance(NPC.Center, pullingPlayer.Center);
+        if(dist < 384)
+            _pullBackSpeed = pullAmount;
+        else
+        {
+            BreakLine();
+        }
+    }
+    void BreakLine()
+    {
+        TooStrong = 1;
+        SwitchState(AIState.Swim);
+     
+    }
+
+    void AI_HookSwim()
+    {
+        Timer++;
+        if(NPC.wet)
+            HookSwimmingAI();
+        NPC.spriteDirection = NPC.Center.X < PullingPlayer.Center.X ? -1 : 1;
+        var harpooningPlayer = PullingPlayer.GetModPlayer<HarpooningPlayer>();
+        if (harpooningPlayer.harpooningTimer <= 0)
+        {
+            SwitchState(AIState.Swim);
+        }
+    }
     void AI_Swim()
     {
 
         Timer++;
-        NPC.velocity = Vector2.Lerp(NPC.velocity, _swimDirection, 0.1f);
-        if(NPC.velocity.X < 0)
-        {
-            NPC.spriteDirection = -1;
-        }
-        else
-        {
-            NPC.spriteDirection = 1;
-        }
-        NPC.rotation = 0;
-        if (NPC.collideX && Timer >= 10)
-        {
-            Timer = 0;
-            _swimDirection.X *= -1;
-            NPC.netUpdate = true;
-        }
+        
+        SwimmingAI();
         if (IsDangerNearby())
         {
             SwitchState(AIState.PanicSwim);
@@ -153,27 +178,13 @@ public abstract class ASimpleFish : ModNPC,
                 velocity = -NPC.velocity.SafeNormalize(Vector2.Zero)
             });
         }
-
-        NPC.velocity = Vector2.Lerp(NPC.velocity, _swimDirection * PanicSpeed, 0.1f);
-        if (NPC.velocity.X < 0)
-        {
-            NPC.spriteDirection = -1;
-        }
-        else
-        {
-            NPC.spriteDirection = 1;
-        }
-        NPC.rotation = 0;
-        if (NPC.collideX && Timer >= 10)
-        {
-            Timer = 0;
-            _swimDirection.X *= -1;
-            NPC.netUpdate = true;
-        }
+        PanickingAI();
         if (!IsDangerNearby())
         {
             SwitchState(AIState.Swim);
         }
+        if (TooStrong == 2)
+            SwitchState(AIState.HookSwim);
     }
 
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

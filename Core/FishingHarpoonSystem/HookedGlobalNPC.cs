@@ -16,8 +16,7 @@ public class HookedGlobalNPC : GlobalNPC
     }
     public override bool PreAI(NPC npc)
     {
-        if (npc.HasBuff(HookedBuffType))
-            return false;
+
         return base.PreAI(npc);
     }
 }

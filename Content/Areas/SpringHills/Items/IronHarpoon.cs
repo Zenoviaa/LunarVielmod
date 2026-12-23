@@ -10,6 +10,7 @@ public class IronHarpoon : ModItem
     {
         Item.DefaultToFishingHarpoon(ModContent.ProjectileType<IronHarpoonHook>(), 60, 16 * 24);
         Item.shoot = ModContent.ProjectileType<IronHarpoonHook>();
+        Item.autoReuse = false;
     }
 }
 

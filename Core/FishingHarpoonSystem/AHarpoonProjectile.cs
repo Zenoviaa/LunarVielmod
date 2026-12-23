@@ -2,6 +2,7 @@
 using Stellamod.Core.Particles;
 using System;
 using System.IO;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -22,6 +23,7 @@ public abstract class AHarpoonProjectile : ModProjectile
         ReelBack
     }
 
+    bool _canClickAgain;
     float _shakeTimer;
     Vector2 _shakeOffset;
     Vector2 _reelbackOffset;
@@ -212,8 +214,8 @@ public abstract class AHarpoonProjectile : ModProjectile
     {
         var degrees = State == AIState.Charge ? 135 : 90;
         var rot = (Projectile.Center - Owner.Center).ToRotation();
-        Owner.itemTime = 2;
-        Owner.itemAnimation = 2;
+        Owner.itemTime = 32;
+        Owner.itemAnimation = 32;
         // Set composite arm allows you to set the rotation of the arm and stretch of the front and back arms independently
         Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, rot - MathHelper.ToRadians(degrees));// set arm position (90 degree offset since arm starts lowered)
         Owner.heldProj = Projectile.whoAmI;
@@ -228,13 +230,15 @@ public abstract class AHarpoonProjectile : ModProjectile
             if (Rnd.NextBool(4))
             {
                 var pos = TipPoint;
-                pos += Rnd.NextVector2CircularEdge(192, 192);
+                pos += Rnd.NextVector2CircularEdge(128, 128);
                 var vel = (TipPoint - pos) * 0.1f;
 
                 var fx = FXUtil.GlowStretch(pos, vel);
                 fx.VectorScale.Y *= 0.5f;
                 fx.Scale *= 0.4f;
-                fx.Duration = 25;
+                fx.VectorScale *= 0.5f;
+                fx.VectorScale.X *= 0.5f;
+                fx.Duration = 12;
             }
 
             _chargeTimer++;
@@ -255,7 +259,7 @@ public abstract class AHarpoonProjectile : ModProjectile
                 _shakeTimer = 0;
             }
         }
-        var targetOffset = (Owner.Center - Projectile.velocity.Resize(_chargeLevels * 15));
+        var targetOffset = ( - Projectile.velocity.Resize(_chargeLevels * 15)) + Projectile.velocity.Resize(36);
         _reelbackOffset = _reelbackOffset.MoveTowards(targetOffset, MathHelper.SmoothStep(0, 6, Timer / 30F));
         Projectile.Center = Owner.Center + Projectile.velocity * 8 + _reelbackOffset;
         if (this.OwnedByLocalClient())
@@ -282,6 +286,8 @@ public abstract class AHarpoonProjectile : ModProjectile
         _traveledDistance += Vector2.Distance(Projectile.position, Projectile.oldPosition);
         if (Timer == 1)
         {
+            var sound = AssetReferences.Assets.Sounds.AssassinsSlashProj2.Asset with { PitchVariance = 0.5f };
+            SoundEngine.PlaySound(sound, Projectile.position);
             if (this.OwnedByLocalClient())
             {
                 Projectile.velocity = (Main.MouseWorld - Projectile.Center).Resize((_chargeLevels / MaxCharge) * 16);
@@ -289,7 +295,7 @@ public abstract class AHarpoonProjectile : ModProjectile
             } 
         }
 
-        if(Timer % 4 == 0)
+      
         {
             var pos = Projectile.Center;
             pos += Rnd.NextVector2Circular(24, 24);
@@ -304,6 +310,7 @@ public abstract class AHarpoonProjectile : ModProjectile
                 scale = new Vector2(0.7F),
             });
         }
+
         Projectile.velocity.Y += 0.25f;
         Projectile.rotation = Projectile.velocity.ToRotation();
         if (_traveledDistance >= _maxThrowDistance)
@@ -325,7 +332,8 @@ public abstract class AHarpoonProjectile : ModProjectile
             _endRot = Projectile.rotation + WiggleRange;
 
         }
-
+        ref var harpoonedPosition = ref Owner.GetModPlayer<HarpooningPlayer>().harpoonedPosition;
+        harpoonedPosition = Projectile.Center;
         Projectile.velocity = Vector2.Zero;
 
         var midRot = _startRot + _endRot;
@@ -403,8 +411,10 @@ public abstract class AHarpoonProjectile : ModProjectile
             _startRot = Projectile.rotation - WiggleRange;
             _endRot = Projectile.rotation + WiggleRange;
             CreateHookEffect();
+            Owner.GetModPlayer<HarpooningPlayer>().harpoonedPosition = Projectile.Center;
         }
 
+        Owner.GetModPlayer<HarpooningPlayer>().harpooningPullSpeed = 0;
         Projectile.velocity = Vector2.Zero;
 
         var midRot = _startRot + _endRot;
@@ -417,15 +427,78 @@ public abstract class AHarpoonProjectile : ModProjectile
         }
     }
 
+
     void AI_ReelBack()
     {
+        ref var harpoonedPosition = ref Owner.GetModPlayer<HarpooningPlayer>().harpoonedPosition;
+        ref var harpooningPullSpeed = ref Owner.GetModPlayer<HarpooningPlayer>().harpooningPullSpeed;
+
         Timer++;
+        
+        if(HookedNpc != -1)
+        {
+            var npc = Main.npc[HookedNpc];
+            npc.ai[3] = Owner.whoAmI;
+            if (npc.ai[2] == 1)
+            {
+                CreateHookEffect();
+                harpooningPullSpeed += 16;
+                npc.ai[2] = 0;
+                HookedNpc = -1;
+            }
+            else
+            {
+                npc.ai[2] = 2;
+            }
+       
+        }
+
+        if ((Owner.controlUseItem && _canClickAgain) || !IsWet())
+        {
+            if (_canClickAgain)
+            {
+                if(HookedNpc != -1)
+                {
+                    harpooningPullSpeed += 12;
+                }
+                else
+                {
+                    harpooningPullSpeed += 4;
+                }
+         
+            }
+            else
+            {
+                harpooningPullSpeed += 4;
+            }
+            _canClickAgain = false;
+      
+           
+        }
+        if (!Owner.controlUseItem)
+        {
+            _canClickAgain = true;
+        }
+        if(HookedNpc == -1)
+        {
+            _canClickAgain = true;
+        }
+
         Projectile.extraUpdates = 0;
         Projectile.velocity = Vector2.Lerp(Projectile.velocity, Vector2.Zero, 0.02f);
 
+
         var d = (Projectile.Center - Owner.Center).ToRotation();
         Projectile.rotation = Utils.AngleLerp(Projectile.rotation, d, 0.01f);
-        Projectile.Center = Projectile.Center.MoveTowards(Owner.Center, MathHelper.Lerp(0, 32, EasingFunction.InSine(Timer / 60F)));
+
+
+        harpoonedPosition = harpoonedPosition.MoveTowards(Owner.Center, harpooningPullSpeed);
+        harpooningPullSpeed *= 0.5f;
+
+
+        Projectile.Center = harpoonedPosition;
+
+
         var dist = Vector2.Distance(Projectile.Center, Owner.Center);
         if (dist <= 8)
         {
@@ -468,6 +541,10 @@ public abstract class AHarpoonProjectile : ModProjectile
     public override bool OnTileCollide(Vector2 oldVelocity)
     {
 
+        if(State == AIState.Charge)
+        {
+            return false;
+        }
         if (!_hasFailed)
         {
             _hasFailed = true;
