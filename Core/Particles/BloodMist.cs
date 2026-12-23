@@ -53,7 +53,7 @@ public class BloodMist : ParticleUpdater<BloodMist.Data>
             ref var particle = ref _particles[k];
             var framing = GetParticleFrame(0);
             var drawer = SpritebatchDrawer.FromTextureGetLightingColor(framing.texture, particle.position);
-            drawer.color = Color.DarkRed * EasingFunction.InOutSine(particle.timeLeft / 60F) * 0.15f;
+            drawer.color = Color.Lerp(Color.DarkRed, Color.Black, 0.3f) * EasingFunction.InOutSine(particle.timeLeft / 60F) * 0.15f;
             drawer.sourceRect = framing.frame;
             drawer.CenterOrigin();
             drawer.scale = new Vector2(particle.scale) * MathHelper.Lerp(2f, 0.3f, EasingFunction.InOutSine(particle.timeLeft / 120F));

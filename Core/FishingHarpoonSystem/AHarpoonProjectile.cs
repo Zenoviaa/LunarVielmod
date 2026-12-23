@@ -1,6 +1,7 @@
 ﻿using Stellamod.Core.InverseKinematics;
 using Stellamod.Core.Particles;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using Terraria;
@@ -79,6 +80,13 @@ public abstract class AHarpoonProjectile : ModProjectile
         Projectile.light = 0.3f;
         Projectile.ignoreWater = true;
         Projectile.LocalHitOnce = true;
+        Projectile.hide = true;
+    }
+    public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+    {
+        base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
+        behindNPCs.Add(index);
+
     }
     public override void OnSpawn(IEntitySource source)
     {
@@ -218,7 +226,7 @@ public abstract class AHarpoonProjectile : ModProjectile
         Owner.itemAnimation = 32;
         // Set composite arm allows you to set the rotation of the arm and stretch of the front and back arms independently
         Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, rot - MathHelper.ToRadians(degrees));// set arm position (90 degree offset since arm starts lowered)
-        Owner.heldProj = Projectile.whoAmI;
+      //  Owner.heldProj = Projectile.whoAmI;
     }
 
     void AI_Charge()

@@ -43,6 +43,14 @@ public class SpringWaterFish : ASimpleFish
         {
             Pull(5);
         }
+
+        if(Timer % 4 == 0)
+        {
+            MakeBubble();
+        }
+
+        var rot = (NPC.Center - PullingPlayer.Center).ToRotation();
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, rot, 0.1f);
     }
 
     public override void SwimmingAI()
@@ -57,7 +65,7 @@ public class SpringWaterFish : ASimpleFish
         {
             NPC.spriteDirection = 1;
         }
-        NPC.rotation = 0;
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.1f);
         if (NPC.collideX && Timer >= 10)
         {
             Timer = 0;
@@ -78,7 +86,7 @@ public class SpringWaterFish : ASimpleFish
         {
             NPC.spriteDirection = 1;
         }
-        NPC.rotation = 0;
+        NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.1f);
         if (NPC.collideX && Timer >= 10)
         {
             Timer = 0;

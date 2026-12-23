@@ -1,4 +1,6 @@
-﻿using Stellamod.Core.Particles;
+﻿using Newtonsoft.Json.Linq;
+using Stellamod.Content.Areas.WaterSide.NPCsWS;
+using Stellamod.Core.Particles;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -27,7 +29,7 @@ public abstract class ASimpleFish : ModNPC,
     }
 
     ref float TooStrong => ref NPC.ai[2];
-    Player PullingPlayer => Main.player[(int)NPC.ai[3]];
+    public Player PullingPlayer => Main.player[(int)NPC.ai[3]];
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -87,6 +89,7 @@ public abstract class ASimpleFish : ModNPC,
                 AI_HookSwim();
                 break;
         }
+        Lighting.AddLight(NPC.Center, new Vector3(0.8F));
     }
 
     void SwitchState(AIState state)
@@ -131,6 +134,19 @@ public abstract class ASimpleFish : ModNPC,
             BreakLine();
         }
     }
+    protected void MakeBubble()
+    {
+        var pos = NPC.Center;
+        pos += Rnd.NextVector2Circular(24, 24);
+        PS.HarmonicBubble.Spawn(new()
+        {
+            position = pos,
+            scale = 0.27f,
+            color = Color.White,
+            timeLeft = 60,
+            velocity = -NPC.velocity.SafeNormalize(Vector2.Zero)
+        });
+    }
     void BreakLine()
     {
         TooStrong = 1;
@@ -172,7 +188,7 @@ public abstract class ASimpleFish : ModNPC,
             PS.HarmonicBubble.Spawn(new()
             {
                 position = pos,
-                scale = 0.7f,
+                scale = 0.3f,
                 color = Color.White,
                 timeLeft = 60,
                 velocity = -NPC.velocity.SafeNormalize(Vector2.Zero)
@@ -187,10 +203,17 @@ public abstract class ASimpleFish : ModNPC,
             SwitchState(AIState.HookSwim);
     }
 
-    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    void Draw(SpriteBatch sb)
     {
         var drawer = SpritebatchDrawer.FromNPC(NPC);
-        spriteBatch.Draw(drawer);
+        if (NPC.spriteDirection == -1 && State == AIState.HookSwim)
+            drawer.rotation -= MathHelper.Pi;
+        sb.Draw(drawer);
+    }
+
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        ModContent.GetInstance<HarmonicFishRenderer>().QueueDraw(Draw);
         return false;
     }
     public void ReelIn()
