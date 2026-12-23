@@ -1,12 +1,5 @@
 ﻿using Stellamod.Core.Pixelation;
-using Stellamod.Core.ZTileSystem;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace Stellamod.Core.Particles;
 
@@ -53,9 +46,9 @@ public class SilkParticle : ParticleUpdater<SilkParticle.Data>
     }
     public override DrawLayer PixelatingLayer => DrawLayer.OverNPCsAdditive;
     public override ParticleFrameData FrameData => base.FrameData with
-    { 
-        FrameCount = 1, 
-        Texture = AssetReferences.Assets.Textures.Particle.SilkParticle.KEY 
+    {
+        FrameCount = 1,
+        Texture = AssetReferences.Assets.Textures.Particle.SilkParticle.KEY
     };
 
     public override void OnSpawn(ref Data particle, in int index)
@@ -68,7 +61,7 @@ public class SilkParticle : ParticleUpdater<SilkParticle.Data>
     protected override void UpdateParticles()
     {
         base.UpdateParticles();
-        for(var i = 0; i < _length;i++)
+        for (var i = 0; i < _length; i++)
         {
             ref var particle = ref _particles[i];
             particle.position += particle.velocity;
@@ -88,7 +81,7 @@ public class SilkParticle : ParticleUpdater<SilkParticle.Data>
         var drawer = SpritebatchDrawer.FromTextureWhite(framing.texture);
         drawer.sourceRect = framing.frame;
         drawer.CenterOrigin();
-        drawer.color = Color.Lerp(Color.White * 0.5f, Color.Transparent, EasingFunction.QuadraticBump((float)particle.timeLeft / 180f));
+        drawer.color = Color.Lerp(Color.White * 0.5f, Color.Transparent, EasingFunction.QuadraticBump(particle.timeLeft / 180f));
         drawer.scale = new Vector2(particle.scale);
         drawer.rotation = particle.rotation;
         spriteBatch.Draw(drawer);

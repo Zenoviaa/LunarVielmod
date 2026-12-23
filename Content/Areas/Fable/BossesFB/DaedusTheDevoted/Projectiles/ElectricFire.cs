@@ -134,7 +134,15 @@ namespace Stellamod.Content.Areas.Fable.BossesFB.DaedusTheDevoted.Projectiles
             }
             if(Timer == 30)
             {
-                LegacyParticle.NewParticle<SkullParticle>(Projectile.Center, Vector2.Zero, Color.Red);
+                PS.SkullParticle.Spawn(new()
+                {
+                    position = Projectile.Center,
+                    velocity = Vector2.Zero,
+                    color = Color.Red,
+                    scale = 1f,
+                    timeLeft = 60
+                });
+             //   LegacyParticle.NewParticle<SkullParticle>(Projectile.Center, Vector2.Zero, Color.Red);
             }
             if (Timer == 70)
             {
