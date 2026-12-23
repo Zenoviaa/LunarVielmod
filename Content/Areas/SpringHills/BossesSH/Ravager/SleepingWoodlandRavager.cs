@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Stellamod.Core.BossTracking;
+using Terraria.GameContent;
 
 namespace Stellamod.Content.Areas.SpringHills.BossesSH.Ravager
 {
@@ -51,7 +52,7 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Ravager
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+            Texture2D texture = TextureAssets.Npc[Type].Value;
             Vector2 drawPos = NPC.position - screenPos + NPC.Size / 2 + new Vector2(0f, NPC.gfxOffY);
             drawPos.Y -= 50;
 
@@ -69,7 +70,8 @@ namespace Stellamod.Content.Areas.SpringHills.BossesSH.Ravager
             Timer++;
             if (Timer % 30 == 0)
             {
-                LegacyParticle.NewParticle<SleepParticle>(NPC.TopRight - new Vector2(30, 60), -Vector2.UnitY, Color.White);
+                ParticleUtils.Generic.CreateOldSleepParticle(NPC.TopRight - new Vector2(30, 60), -Vector2.UnitY);
+                //LegacyParticle.NewParticle<SleepParticle>(NPC.TopRight - new Vector2(30, 60), -Vector2.UnitY, Color.White);
             }
             _squishScale = Vector2.Lerp(new Vector2(1.05f, 0.95f), new Vector2(0.95f, 1.05f), MathUtil.Osc(0f, 1f));
             NPC.spriteDirection = -NPC.direction;

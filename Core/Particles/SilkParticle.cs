@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 using Terraria;
 
 namespace Stellamod.Core.Particles;
-
 /*
  * 
  *     public class SilkParticle : LegacyParticle

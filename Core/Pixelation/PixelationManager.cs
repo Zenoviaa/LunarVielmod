@@ -1,7 +1,4 @@
-﻿using Microsoft.Xna.Framework.Input;
-using Stellamod.Core.Shaders;
-using Stellamod.Core.Rendering.RTs;
-using Stellamod.Core.ZTileSystem;
+﻿using Stellamod.Core.Rendering.RTs;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -95,7 +92,7 @@ public class PixelTarget
 
     private void PreparePixelatedContent(RenderTargetHandle screenTarget, RenderTargetHandle halfScreenTarget)
     {
-  
+
         SpriteBatch spriteBatch = Main.spriteBatch;
         GraphicsDevice graphicsDevice = spriteBatch.graphicsDevice;
         using (RT.Clear(screenTarget, Color.Transparent))
@@ -207,7 +204,7 @@ public class PixelTarget
             }
         }
         DrawPixelated2();
-      //  Main.NewText("Old");
+        //  Main.NewText("Old");
 
         /*
         if (Main.mouseLeft)
@@ -252,7 +249,7 @@ public class PixelTarget
         PreparePixelatedContent(screenTarget, halfScreenTarget);
         spriteBatch.Begin(oldParaemeters);
         spriteBatch.Draw(halfScreenTarget, Vector2.Zero, null, Color.White, 0, Vector2.Zero, _downSamples, SpriteEffects.None, 0);
-       
+
     }
 
 }
@@ -396,12 +393,12 @@ public class PixelationManager : ModSystem
         On_Main.DrawDust += RenderOverDust;
         On_Main.DrawCachedNPCs += RenderBehindEverything;
         //On_Main.DrawCachedProjs += RenderLater;
-     //   ZTileMap.OnRenderForeground += RenderLater;
+        //   ZTileMap.OnRenderForeground += RenderLater;
     }
 
     private void RenderBehindEverything(On_Main.orig_DrawCachedNPCs orig, Main self, List<int> npcCache, bool behindTiles)
     {
-        if(npcCache == Main.instance.DrawCacheNPCsBehindNonSolidTiles && behindTiles)
+        if (npcCache == Main.instance.DrawCacheNPCsBehindNonSolidTiles && behindTiles)
         {
             if (_superBehindTilesPixelTarget.HasRenders)
             {
@@ -455,22 +452,22 @@ public class PixelationManager : ModSystem
     public override void OnModLoad()
     {
         base.OnModLoad();
-        _overNPCsPixelTarget = new PixelTarget( downSamples: 2, BlendState.AlphaBlend);
-        _overNPCsPixelTargetWithOutline = new PixelTarget( downSamples: 2, BlendState.AlphaBlend);
+        _overNPCsPixelTarget = new PixelTarget(downSamples: 2, BlendState.AlphaBlend);
+        _overNPCsPixelTargetWithOutline = new PixelTarget(downSamples: 2, BlendState.AlphaBlend);
         _overNPCsPixelTargetWithOutline.outlineColor = Color.Black;
 
         _behindNPCsPixelTargetWithOutline = new PixelTarget(downSamples: 2, BlendState.AlphaBlend);
         _behindNPCsPixelTargetWithOutline.outlineColor = Color.Black;
 
-        _overNPCsPixelTargetAdditive = new PixelTarget( downSamples: 2, BlendState.Additive);
+        _overNPCsPixelTargetAdditive = new PixelTarget(downSamples: 2, BlendState.Additive);
 
-        _frontGrassPixelTarget = new PixelTarget( downSamples: 2, BlendState.AlphaBlend, true);
+        _frontGrassPixelTarget = new PixelTarget(downSamples: 2, BlendState.AlphaBlend, true);
         _frontGrassPixelTarget.outlineColor = Color.Lerp(Color.Goldenrod, Color.Black, 0.7f);
 
-        _backGrassPixelTarget = new PixelTarget( downSamples: 2, BlendState.AlphaBlend, true);
+        _backGrassPixelTarget = new PixelTarget(downSamples: 2, BlendState.AlphaBlend, true);
         _backGrassPixelTarget.outlineColor = Color.Lerp(Color.Goldenrod, Color.Black, 0.7f);
 
-        _overPlayersPixelTarget = new PixelTarget( downSamples: 2, BlendState.AlphaBlend);
+        _overPlayersPixelTarget = new PixelTarget(downSamples: 2, BlendState.AlphaBlend);
 
 
         _behindTilesPixelTarget = new PixelTarget(downSamples: 2, BlendState.AlphaBlend);
@@ -514,7 +511,7 @@ public class PixelationManager : ModSystem
 
     private void RenderBehindTiles(On_Main.orig_DoDraw_DrawNPCsBehindTiles orig, Main self)
     {
-    
+
         _backGrassPixelTarget.DrawToScreen();
         orig(self);
     }

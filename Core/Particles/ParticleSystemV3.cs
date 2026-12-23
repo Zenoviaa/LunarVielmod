@@ -102,6 +102,7 @@ public sealed class PS : ModSystem
     public static readonly WaxParticle WaxParticle = new();
     public static readonly SilkParticle SilkParticle = new();
     public static readonly SkullParticle SkullParticle = new();
+    public static readonly SleepParticle SleepParticleOld = new();
     public override void Load()
     {
         base.Load();
@@ -180,7 +181,8 @@ public sealed class PS : ModSystem
             GlowParticleOld,
             WaxParticle,
             SilkParticle,
-            SkullParticle
+            SkullParticle,
+            SleepParticleOld
         };
 
         if (Main.netMode == NetmodeID.Server)
