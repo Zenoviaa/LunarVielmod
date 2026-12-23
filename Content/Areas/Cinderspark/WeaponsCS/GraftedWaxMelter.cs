@@ -99,8 +99,17 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
                 for (float n = 0; n < numDust; n++)
                 {
                     Vector2 velocity = Main.rand.NextVector2Circular(6, 6);
-                    WaxParticle w = WaxParticle.SpawnInAlphaLayer(Projectile.Center, velocity, Color.White, Scale: Main.rand.NextFloat(0.75f, 1f));
-                    
+                    //WaxParticle w = WaxParticle.SpawnInAlphaLayer(Projectile.Center, velocity, Color.White,
+                    //Scale: Main.rand.NextFloat(0.75f, 1f));
+
+                    PS.WaxParticle.Spawn(new()
+                    {
+                        position = Projectile.Center,
+                        timeLeft = 120,
+                        velocity = velocity,
+                        color = Color.White,
+                        scale = Rnd.NextFloat(0.75f, 1f)
+                    });
                 }
 
                 numDust = 12;
@@ -203,14 +212,15 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
                     outerColor = Color.Red,
                     scaleRange = new Vector2(1.5f, 2f) * Projectile.scale
                 };
+
                 var dp = DustParticle.Spawn(Projectile.Center, -Vector2.UnitY.RotatedByRandom(1.5f), spawnParams);
                 dp.parent = Projectile;
-
-                if (Main.rand.NextBool(3))
+                if (Rnd.NextBool(3))
                 {
                     DustParticle.Spawn(Projectile.Center, -Vector2.UnitY.RotatedByRandom(1.5f), spawnParams);
                 }
-                if (Main.rand.NextBool(6))
+
+                if (Rnd.NextBool(6))
                 {
                     SmokeParticle sp = SmokeParticle.Spawn(Projectile.Center, -Vector2.UnitY.RotatedByRandom(1.5f), Scale: Main.rand.NextFloat(0.25f, 0.5f));
                     sp.initialColor = Color.Lerp(Color.Red, Color.Black, 0.75f);
@@ -218,9 +228,15 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
                 }
             }
 
-            if (Main.rand.NextBool(12))
+            if (Rnd.NextBool(12))
             {
-                WaxParticle.SpawnInAlphaLayer(Projectile.Center + Main.rand.NextVector2Circular(32, 32), Vector2.Zero, Color.White, Main.rand.NextFloat(0.5f, 1f));
+                PS.WaxParticle.Spawn(new()
+                {
+                    position = Projectile.Center + Rnd.NextVector2Circular(32),
+                    velocity = Vector2.Zero,
+                    color = Color.White,
+                    scale = Rnd.NextFloat(0.5f, 1f)
+                });
             }
 
             Projectile.rotation = Projectile.velocity.X * -0.05f;
