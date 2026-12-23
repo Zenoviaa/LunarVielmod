@@ -17,6 +17,8 @@ public class FishingHarpoonGlobalItem : GlobalItem
     public bool isAHarpoon;
     public override bool CanShoot(Item item, Player player)
     {
+        if (isAHarpoon && player.wet)
+            return false;
         return base.CanShoot(item, player);
     }
 

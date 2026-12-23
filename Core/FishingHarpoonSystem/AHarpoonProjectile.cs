@@ -154,6 +154,10 @@ public abstract class AHarpoonProjectile : ModProjectile
             }
         }
 
+        if (Owner.wet)
+        {
+            Projectile.Kill();
+        }
         Owner.GetModPlayer<HarpooningPlayer>().harpooningTimer = 3;
         Owner.GetModPlayer<HarpooningPlayer>().isUsingHarpoon = true;
         HandleHookedNPC();
