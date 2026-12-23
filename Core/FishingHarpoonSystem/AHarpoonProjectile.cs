@@ -233,6 +233,7 @@ public abstract class AHarpoonProjectile : ModProjectile
 
                 var fx = FXUtil.GlowStretch(pos, vel);
                 fx.VectorScale.Y *= 0.5f;
+                fx.Scale *= 0.4f;
                 fx.Duration = 25;
             }
 
