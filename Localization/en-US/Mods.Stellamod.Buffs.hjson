@@ -1307,3 +1307,8 @@ GlowingMossed: {
 	DisplayName: Glowing Mossed
 	Description: You're blue now!
 }
+
+Hooked: {
+	DisplayName: Hooked
+	Description: Mods.Stellamod.Buffs.Hooked.Description
+}

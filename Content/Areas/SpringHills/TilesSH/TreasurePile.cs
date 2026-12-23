@@ -86,19 +86,33 @@ public class TreasurePile : ModTile
     public override IEnumerable<Item> GetItemDrops(int i, int j)
     {
         var rand = Main.rand;
-        if (rand.NextBool(2))
-            yield return new Item(ModContent.ItemType<RuinMedal>(), rand.Next(1, 3));
+        yield return new Item(ModContent.ItemType<RuinMedal>(), rand.Next(1, 3));
         yield return new Item(ModContent.ItemType<IvythornBerry>(), rand.Next(1, 3));
-        if (rand.NextBool(2))
-            yield return new Item(ItemID.Daybloom, rand.Next(1, 4));
-        if (rand.NextBool(2))
-            yield return new Item(ItemID.Moonglow, rand.Next(1, 4));
-        if (rand.NextBool(2))
-            yield return new Item(ItemID.Waterleaf, rand.Next(1, 4));
-        if (rand.NextBool(2))
-            yield return new Item(ItemID.Blinkroot, rand.Next(1, 4));
-        if (rand.NextBool(2))
+        if (rand.NextBool(5))
             yield return new Item(ModContent.ItemType<Ivythorn>(), rand.Next(1, 4));
+        if (rand.NextBool(10))
+        {
+            var randIndex = rand.Next(4);
+            switch (randIndex)
+            {
+                case 0:
+                    yield return new Item(ItemID.Daybloom, rand.Next(1, 3));
+                    break;
+                case 1:
+                    yield return new Item(ItemID.Moonglow, rand.Next(1, 4));
+                    break;
+                case 2:
+                    yield return new Item(ItemID.Waterleaf, rand.Next(1, 4));
+                    break;
+                case 3:
+                    yield return new Item(ItemID.Blinkroot, rand.Next(1, 4));
+                    break;
+            }
+
+
+
+        }
+
     }
 
     public override void EmitParticles(int i, int j, Tile tile, short tileFrameX, short tileFrameY, Color tileLight, bool visible)

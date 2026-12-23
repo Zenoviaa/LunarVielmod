@@ -54,11 +54,13 @@ public class SpawnSets : ModSystem
         StarrTempleEnemy = new();
         HiveKingdomEnemy = new();
         DarkspaceEnemy = new();
+        SpringFish = new();
     }
     public static List<int> DarkspaceEnemy;
     public static List<int> VilePipesEnemy;
     public static List<int> UndergroundEnemy;
     public static List<int> SpringEnemy;
+    public static List<int> SpringFish;
     public static List<int> HarmonicEnemy;
     public static List<int> MarshEnemy;
     public static List<int> AegislavSurfaceEnemy;
@@ -113,6 +115,10 @@ public static class NPCSpawnExtensions
     public static void AddToSpringHills(this ModNPC npc)
     {
         SpawnSets.SpringEnemy.Add(npc.Type);
+    }
+    public static void AddToSpringCavesFish(this ModNPC npc)
+    {
+        SpawnSets.SpringFish.Add(npc.Type);
     }
     public static void AddToDarkspace(this ModNPC npc)
     {
@@ -285,6 +291,7 @@ public class NPCSpawnHelper : GlobalNPC
         {
             pool.TryAdd(NPCID.Butterfly, 1f);
             pool.TryAdd(NPCID.Bird, 1f);
+            AddEnemiesFromSpawnSet(SpawnSets.SpringFish, pool, spawnInfo);
         }
      
         if (spawnInfo.Player.ZoneForest || spawnInfo.Player.ZonePurity || spawnInfo.Player.InModBiome<SpringHillsBiome>())

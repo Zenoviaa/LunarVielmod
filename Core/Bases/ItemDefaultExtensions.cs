@@ -11,6 +11,7 @@ namespace Stellamod.Core.Bases
 {
     public static class ItemDefaultExtensions
     {
+
         public static void DefaultToCustomChanneledWeapon<T>(this Item item) where T : ModProjectile
         {
             item.DamageType = DamageClass.Ranged;

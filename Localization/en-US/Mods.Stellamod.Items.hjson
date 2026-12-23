@@ -12484,3 +12484,13 @@ IvythornBerry: {
 		Restores 10 life
 		'''
 }
+
+IronHarpoon: {
+	DisplayName: Iron Harpoon
+	Tooltip: ""
+}
+
+SpringWaterFishItem: {
+	DisplayName: Spring Water Fish Item
+	Tooltip: ""
+}
