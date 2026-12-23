@@ -112,7 +112,7 @@ public class Fireball : ScarletProjectile
         if (Timer % 6 == 0)
         {
             Vector2 vel = Vector2.Zero;
-            Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(8, 8), DustID.Torch, vel, Scale: 1);
+            Dust d = Dust.NewDustPerfect(Projectile.Center + Rnd.NextVector2Circular(8, 8), DustID.Torch, vel, Scale: 1);
             d.noGravity = true;
         }
 
@@ -130,14 +130,7 @@ public class Fireball : ScarletProjectile
         }
         if (Timer == 30)
         {
-            PS.SkullParticle.Spawn(new()
-            {
-                position = Projectile.Center,
-                velocity = Vector2.Zero,
-                color = Color.Red,
-                scale = 1f,
-                timeLeft = 60
-            });
+            ParticleUtils.Generic.CreateSkull(Projectile.Center, Vector2.Zero, Color.Red);
         }
         if (Timer == 70)
         {

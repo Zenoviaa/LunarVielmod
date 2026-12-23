@@ -1,4 +1,5 @@
 ﻿using Stellamod.Core.Pixelation;
+using System.Runtime.CompilerServices;
 
 namespace Stellamod.Core.Particles;
 
@@ -68,5 +69,24 @@ public class SkullParticle : ParticleUpdater<SkullParticle.Data>
     public override int GetPoolSize()
     {
         return 32;
+    }
+}
+
+public static partial class ParticleUtils
+{
+    public static partial class Generic
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void CreateSkull(Vector2 position, Vector2 velocity, Color color)
+        {
+            PS.SkullParticle.Spawn(new()
+            {
+                position = position,
+                velocity = velocity,
+                color = color,
+                timeLeft = 60,
+                scale = 1f
+            });
+        }
     }
 }

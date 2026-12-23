@@ -113,6 +113,7 @@ namespace Stellamod.Content.Areas.PunkerTown.BossesPT.DescendingTwins.Projectile
 
             if (Timer < 30 && Timer % 5 == 0)
             {
+                
                 FXUtil.GlowCircleBoom(Projectile.Center,
                   innerColor: twinColor,
                   glowColor: Color.Lerp(twinColor, Color.Black, 0.5f),
@@ -120,14 +121,7 @@ namespace Stellamod.Content.Areas.PunkerTown.BossesPT.DescendingTwins.Projectile
             }
             if (Timer == 30)
             {
-                PS.SkullParticle.Spawn(new()
-                {
-                    position = Projectile.Center,
-                    velocity = Vector2.Zero,
-                    color = Color.Red,
-                    scale = 1f,
-                    timeLeft = 60
-                });
+                ParticleUtils.Generic.CreateSkull(Projectile.Center, Vector2.Zero, Color.Red);
             }
             if (Timer == 70)
             {

@@ -1,4 +1,5 @@
 ﻿using Stellamod.Core.Pixelation;
+using System.Runtime.CompilerServices;
 using Terraria;
 
 namespace Stellamod.Core.Particles;
@@ -90,5 +91,24 @@ public class SilkParticle : ParticleUpdater<SilkParticle.Data>
     public override int GetPoolSize()
     {
         return 128;
+    }
+}
+
+public static partial class ParticleUtils
+{
+    public static partial class Darkspace
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void CreateSilk(Vector2 position, Vector2 velocity, float scale, float rotation, float timeLeft)
+        {
+            PS.SilkParticle.Spawn(new()
+            {
+                position = position,
+                velocity = velocity,
+                scale = scale,
+                rotation = rotation,
+                timeLeft = timeLeft
+            });
+        }
     }
 }
