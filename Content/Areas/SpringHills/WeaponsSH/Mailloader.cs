@@ -134,8 +134,7 @@ public class Letterbomb : ModProjectile
 
         if (Timer % 15 == 0)
         {
-            LetterParticle.SpawnInAlphaLayer(Projectile.Center, Vector2.Zero,
-                Scale: Main.rand.NextFloat(0.4f, 0.8f));
+            ParticleUtils.Generic.CreateLetterParticle(Projectile.Center, Vector2.Zero, Rnd.NextFloat(0.4f, 0.8f));
         }
 
         if (Bounced)
@@ -162,7 +161,7 @@ public class Letterbomb : ModProjectile
             Vector2 fireVelocity = -Vector2.UnitY;
             fireVelocity *= Main.rand.NextFloat(2f, 5f);
             fireVelocity = fireVelocity.RotateRandom(MathHelper.ToRadians(35));
-            LetterParticle.SpawnInAlphaLayer(Projectile.Center, fireVelocity, Scale: Main.rand.NextFloat(0.6f, 1.2f));
+            ParticleUtils.Generic.CreateLetterParticle(Projectile.Center, fireVelocity, scale: Rnd.NextFloat(0.6f, 1.2f));
         }
     }
 
@@ -356,8 +355,7 @@ public class Mailbomb : ModProjectile
         Timer++;
         if (Timer % 15 == 0)
         {
-            LetterParticle.SpawnInAlphaLayer(Projectile.Center, Vector2.Zero,
-                Scale: Main.rand.NextFloat(0.4f, 0.8f));
+            ParticleUtils.Generic.CreateLetterParticle(Projectile.Center, Vector2.Zero, Rnd.NextFloat(0.4f, 0.8f));
         }
 
 
