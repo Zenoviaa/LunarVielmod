@@ -12494,3 +12494,8 @@ SpringWaterFishItem: {
 	DisplayName: Spring Water Fish Item
 	Tooltip: ""
 }
+
+GrassySwingHook: {
+	DisplayName: Grassy Swing Hook
+	Tooltip: Swing around!
+}

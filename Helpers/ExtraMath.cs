@@ -1,13 +1,21 @@
-﻿using Microsoft.Xna.Framework;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.ID;
-using static Terraria.ModLoader.BackupIO;
 namespace Stellamod.Helpers
 {
     public static class ExtraMath
     {
+        public static float MoveTowards(this float currentPosition, float targetPosition, float maxAmountAllowedToMove)
+        {
+            float v = targetPosition - currentPosition;
+            if (MathF.Abs(v) < maxAmountAllowedToMove)
+            {
+                return targetPosition;
+            }
+
+            return currentPosition + MathF.Sign(v) * maxAmountAllowedToMove;
+        }
+
         /// <summary>
         /// Goes up to a point, but does not go through walls, useful for laser calculations
         /// </summary>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Stellamod.Core.Utilities;
 
@@ -17,10 +18,34 @@ public class Chain
         }
         this.pinned = new bool[numPoints];
     }
+    public Chain(Vector2 startPosition, Vector2 endPosition, float pointLength)
+    {
+        List<Vector2> points = new List<Vector2>();
+        float distance = Vector2.Distance(startPosition, endPosition);
+        int numPoints = (int)MathF.Floor(distance / pointLength / 2f) * 2;
+
+
+        for (int i = 0; i < numPoints; i++)
+        {
+  
+            float completionRatio = (float)i / (float)numPoints;
+
+            points.Add(Vector2.Lerp(startPosition, endPosition, completionRatio));
+        }
+        segmentLength = pointLength;
+        this.points = points.ToArray();
+        this.pinned = new bool[this.points.Length];
+    }
     public float segmentLength;
     public Vector2[] points;
     public bool[] pinned;
-    
+    public void FillArr(Vector2[] linePoints)
+    {
+        for (int i = 0; i < linePoints.Length; i++)
+        {
+            linePoints[i] = points[i];
+        }
+    }
     private void ResolveInner(int index)
     {
         if (pinned[index])

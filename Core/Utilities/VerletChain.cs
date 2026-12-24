@@ -64,6 +64,7 @@ namespace Stellamod.Core.Utilities
         public int subdivisionCount;
         public bool noTileCollide;
         public Vector2 externalForces;
+        float TerminalGravity => 12;
 
         public void ShrinkByOne()
         {
@@ -95,7 +96,8 @@ namespace Stellamod.Core.Utilities
                     continue;
 
                 Vector2 velocity = point.position - point.oldPosition;
-                velocity.Y += gravity;
+                if(velocity.Y < TerminalGravity)
+                    velocity.Y += gravity;
                 velocity += externalForces;
                 point.oldPosition = point.position;
 
@@ -103,9 +105,13 @@ namespace Stellamod.Core.Utilities
                 //If it doesn't we can just invert it lol
                 if (!noTileCollide)
                 {
-                    Vector2 collisionVelocity = Collision.TileCollision(point.position, velocity, pointRadius, pointRadius);
-                    point.position += collisionVelocity;
-
+                    var nextPosition = point.position + velocity;
+                    var tile = Main.tile[nextPosition.ToTileCoordinates()];
+                    if (Main.tileSolid[tile.TileType] && tile.HasTile)
+                    {
+                        continue;
+                    }
+                    point.position += velocity;
                 }
                 else
                 {

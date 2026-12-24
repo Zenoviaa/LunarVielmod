@@ -1,18 +1,15 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Assets;
-using Stellamod.Core.Shaders;
+﻿using Stellamod.Assets;
 using Stellamod.Content.Areas.PunkerTown.TilesPT;
-using Stellamod.Content.Areas.Terror.TilesTR;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
-using Stellamod.Core.Utilities;
-using Stellamod.Helpers;
-using System;
+using Stellamod.Core.Shaders;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.Bases
@@ -21,6 +18,7 @@ namespace Stellamod.Core.Bases
     {
         public Vector2? ropePosition;
         public bool slowFall;
+        public bool jump;
         public override void PreUpdateMovement()
         {
             base.PreUpdateMovement();
@@ -29,7 +27,15 @@ namespace Stellamod.Core.Bases
                 Vector2 positionToRopeTo = ropePosition.Value;
                 Vector2 targetVelocity = positionToRopeTo - Player.Center;
                 Player.velocity = targetVelocity;
+                Player.noFallDmg = true;
+
                 ropePosition = null;
+            }
+            if (jump)
+            {
+                if(Player.velocity.Y > -6)
+                    Player.velocity.Y = -6;
+                jump = false;
             }
             if (slowFall)
             {
@@ -97,15 +103,15 @@ namespace Stellamod.Core.Bases
 
             Point topLeftTile = topLeftWorld.ToTileCoordinates();
             Point bottomRightTile = bottomRightWorld.ToTileCoordinates();
-            for(int x = topLeftTile.X; x < bottomRightTile.X; x++)
+            for (int x = topLeftTile.X; x < bottomRightTile.X; x++)
             {
-                for(int y = topLeftTile.Y; y < bottomRightTile.Y; y++)
+                for (int y = topLeftTile.Y; y < bottomRightTile.Y; y++)
                 {
                     Point tilePoint = new Point(x, y);
                     Tile tile = Main.tile[tilePoint];
                     if (!tile.HasTile)
                         continue;
-                    if(tile.TileType == ModContent.TileType<AcaciaTreeTop>())
+                    if (tile.TileType == ModContent.TileType<AcaciaTreeTop>())
                     {
                         Rectangle acaciaTreeHookRectangle = new Rectangle(0, 0, 170, 54);
                         Vector2 worldCoordinates = tilePoint.ToWorldCoordinates();
@@ -113,7 +119,7 @@ namespace Stellamod.Core.Bases
                         acaciaTreeHookRectangle.Y = (int)(worldCoordinates.Y - acaciaTreeHookRectangle.Height / 2);
                         acaciaTreeHookRectangle.Y -= 64;
                         _hookPoints.Add(acaciaTreeHookRectangle);
-                    } 
+                    }
                     else if (tile.TileType == ModContent.TileType<MangroveTreeTop>())
                     {
                         Rectangle mangroveTreeHookRectangle = new Rectangle(0, 0, 584, 92);
@@ -133,11 +139,16 @@ namespace Stellamod.Core.Bases
             }
             return false;
         }
-            
+
     }
 
     public abstract class GrappleLine : ModProjectile
     {
+        bool _canReelIn;
+        float _segmentLength;
+        float _reelTimer;
+        float _maxLineLength;
+        float _maxSegmentLength;
         private enum AIState
         {
             Shoot,
@@ -161,9 +172,10 @@ namespace Stellamod.Core.Bases
                 return _grappleLinePoints;
             }
         }
-
+        float ReelTime => 30;
         private Vector2 TargetHookPoint;
         private Vector2 ResizeShrinkPosition;
+        float _initialLength;
         private VerletChain VerletChain;
         private ref float Timer => ref Projectile.ai[0];
         private AIState State
@@ -179,13 +191,22 @@ namespace Stellamod.Core.Bases
             base.SendExtraAI(writer);
             writer.WriteVector2(ResizeShrinkPosition);
             writer.WriteVector2(TargetHookPoint);
+            writer.Write(_reelTimer);
+            writer.Write(_segmentLength);
+            writer.Write(_maxLineLength);
+            writer.Write(_maxSegmentLength);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             base.ReceiveExtraAI(reader);
             ResizeShrinkPosition = reader.ReadVector2();
             TargetHookPoint = reader.ReadVector2();
+            _reelTimer = reader.ReadSingle();
+            _segmentLength = reader.ReadSingle();
+            _maxLineLength = reader.ReadSingle();
+            _maxSegmentLength = reader.ReadSingle();
         }
+
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -201,6 +222,11 @@ namespace Stellamod.Core.Bases
         public override void AI()
         {
             base.AI();
+            if (!Owner.controlUseItem)
+            {
+                _canReelIn = true;
+            }
+
             switch (State)
             {
                 case AIState.Shoot:
@@ -213,13 +239,45 @@ namespace Stellamod.Core.Bases
                     AI_Retract();
                     break;
             }
-
-           // Owner.itemAnimation = 2;
-           // Owner.itemTime = 2;
-//Owner.heldProj = Projectile.whoAmI;
+            Projectile.timeLeft = 2;
+            VerletChain?.gravity = 0.4f;
+            VerletChain?.pointRadius = 2;
+            VerletChain?.subdivisionCount = 64;
             VerletChain?.Update();
         }
+        void CreateHookEffect()
+        {
+            var pos = Projectile.Center;
 
+
+            var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, TriColorPalette.Moonly, new Vector2(4, 12));
+            ParticleUtils.CreateSwirlingDustCircle(fac);
+
+
+            for (float i = 0; i < 2; i++)
+            {
+                float progress = i / 2f;
+                float rot = progress * MathHelper.ToRadians(360);
+                rot += Main.rand.NextFloat(-0.5f, 0.5f);
+                Vector2 offset = rot.ToRotationVector2() * 24;
+                var particle = FXUtil.GlowCircleLongBoom(pos,
+                    innerColor: Color.White,
+                    glowColor: Color.LightGray,
+                    outerGlowColor: Color.Black,
+                    baseSize: Main.rand.NextFloat(0.05f, 0.1f),
+                    duration: Main.rand.NextFloat(5, 10));
+                particle.Rotation = rot + MathHelper.ToRadians(45);
+                particle.VectorScale.X *= 2f;
+            }
+
+            FXUtil.ShakeCamera(pos, 1024, 4);
+            FXUtil.GlowCircleBoom(pos,
+                innerColor: Color.White,
+                glowColor: Color.Black,
+                outerGlowColor: Color.Black, duration: 12, baseSize: 0.24f);
+            var hitSound = AssetReferences.Assets.Sounds.AssassinsKnifeHit2.Asset with { PitchVariance = 0.7F };
+            SoundEngine.PlaySound(hitSound, Projectile.position);
+        }
         private void SwitchState(AIState state)
         {
             if (this.OwnedByLocalClient())
@@ -255,17 +313,17 @@ namespace Stellamod.Core.Bases
                     TargetHookPoint = Main.MouseWorld;
                     Projectile.netUpdate = true;
                 }
-              
+
                 SoundStyle hookSound = AssetRegistry.Sounds.Gun.GrappleShoot;
                 hookSound.PitchVariance = 0.3f;
                 SoundEngine.PlaySound(hookSound, Projectile.Center);
             }
 
-            if(Timer >= 2)
+            if (Timer >= 2)
             {
                 float distance = Vector2.Distance(Projectile.position, Projectile.oldPosition);
                 _traveledDistance += distance;
-                if(_traveledDistance >= Distance)
+                if (_traveledDistance >= Distance)
                 {
                     SwitchState(AIState.Retract);
                 }
@@ -297,7 +355,7 @@ namespace Stellamod.Core.Bases
             Projectile.velocity = velocityToPlayer;
             Projectile.rotation = -Projectile.velocity.ToRotation();
             float distance = Vector2.Distance(Owner.Center, Projectile.Center);
-            if(distance <= 32 || Timer >= 60)
+            if (distance <= 32 || Timer >= 60)
             {
                 Projectile.Kill();
             }
@@ -308,85 +366,71 @@ namespace Stellamod.Core.Bases
             Timer++;
             if (Timer == 1)
             {
-                float segmentLength = 16;
-                VerletChain = new VerletChain(Owner.Center, Projectile.Center, segmentLength);
+                float segmentLength = 8;
+                var pos = Owner.Center;
+              //  pos = pos.MoveTowards(Projectile.Center, 64);
+                VerletChain = new VerletChain(pos, Projectile.Center, segmentLength);
+              
+                _initialLength = Vector2.Distance(pos, Projectile.Center);
+                _maxLineLength = Distance;
+                _maxSegmentLength = _maxLineLength / (float)VerletChain.points.Length;
+
                 SoundStyle hookSound = AssetRegistry.Sounds.Gun.GrappleCharge;
                 hookSound.PitchVariance = 0.3f;
                 SoundEngine.PlaySound(hookSound, Projectile.Center);
 
-                float num = 4;
-                for (float f = 0; f < num; f++)
-                {
-                    Vector2 velocity = -Projectile.velocity;
-                    velocity = velocity.RotatedByRandom(0.5f);
-                    velocity *= Main.rand.NextFloat(0.3f, 0.6f);
-                    var particle = FXUtil.GlowStretch(Projectile.Center, velocity);
-                    particle.InnerColor = Color.White;
-                    particle.GlowColor = Color.LightGray;
-                    particle.OuterGlowColor = Color.Black;
-                    particle.Duration = Main.rand.NextFloat(12, 25);
-                    particle.BaseSize = Main.rand.NextFloat(0.09f, 0.18f);
-                    particle.VectorScale *= 0.25f;
-                }
+                CreateHookEffect();
+
+                _segmentLength = segmentLength;
             }
             if (VerletChain == null)
                 return;
 
+
             if (VerletChain.points.Length <= 1)
             {
                 Projectile.Kill();
                 return;
             }
-        
+
 
             //Shrink if you hold the use down
-            if (this.OwnedByLocalClient() && Owner.controlUseItem && Owner.HeldItem.shoot == Type && VerletChain.points.Length > 3)
+            if (this.OwnedByLocalClient() && Owner.HeldItem.shoot == Type)
             {
-                ref VerletPoint currentPoint = ref VerletChain.points[0];
-                ref VerletPoint nextPoint = ref VerletChain.points[1];
-                currentPoint.position = Vector2.Lerp(currentPoint.position, nextPoint.position, 0.5f);
-                currentPoint.oldPosition = currentPoint.position;
-                currentPoint.pinned = true;
-                float distance = Vector2.Distance(currentPoint.position, nextPoint.oldPosition);
-                if(distance <= 1)
+                if ((Main.mouseRight || Owner.controlDown) && _canReelIn)
                 {
-                    VerletChain.ShrinkByOne();
-                    ResizeShrinkPosition = VerletChain.points[1].position;
+                    _reelTimer++;
+                    ref var segmentLength = ref VerletChain.segmentLength;
+                    segmentLength = MathHelper.Lerp(segmentLength, _maxSegmentLength, MathHelper.Lerp(0f, 0.01f, EasingFunction.InSine(_reelTimer / ReelTime)));
+                    _segmentLength = segmentLength;
                     Projectile.netUpdate = true;
                 }
-
-
+                else if ((Owner.controlUseItem || Owner.controlUp) && _canReelIn)
+                {
+                    _reelTimer++;
+                    ref var segmentLength = ref VerletChain.segmentLength;
+                    segmentLength = MathHelper.Lerp(segmentLength, 1f, MathHelper.Lerp(0f, 0.03f, EasingFunction.InSine(_reelTimer / ReelTime)));
+                    _segmentLength = segmentLength;
+                    Projectile.netUpdate = true;
+                }
+                else
+                {
+                    _reelTimer--;
+                }
+                _reelTimer = MathHelper.Clamp(_reelTimer, 0f, ReelTime);
             }
             else
             {
-                VerletChain.points[0].pinned=false;
-
+                VerletChain.points[0].pinned = false;
             }
 
-            //Kill the projectile if you right click
-            if (this.OwnedByLocalClient() && Owner.controlUseItem && Owner.HeldItem.shoot == Type && Owner.altFunctionUse == 2)
-            {
-                Projectile.Kill();
-                return;
-            }
-
-            if(ResizeShrinkPosition != Vector2.Zero)
-            {
-                float segmentLength = 16;
-
-
-                VerletChain = new VerletChain(ResizeShrinkPosition, Projectile.Center, segmentLength);
-                ResizeShrinkPosition = Vector2.Zero;
-            }
-
-
-
-            if (VerletChain.points.Length <= 1)
-                return;
-
+            VerletChain.segmentLength = _segmentLength;
             ref VerletPoint point = ref VerletChain.points[VerletChain.points.Length - 1];
             point.position = Projectile.Center;
-            VerletChain.externalForces = Owner.direction * Vector2.UnitX * 0.1f;
+            if (Owner.controlLeft || Owner.controlRight)
+                VerletChain.externalForces = Owner.direction * Vector2.UnitX * 0.1f;
+            else
+                VerletChain.externalForces = Vector2.Zero;
             point.pinned = true;
 
             Vector2 ropePosition = VerletChain.points[0].position;
@@ -394,12 +438,14 @@ namespace Stellamod.Core.Bases
             grapplePlayer.ropePosition = ropePosition;
             Projectile.rotation = (Projectile.Center - Owner.Center).ToRotation();
             Owner.itemRotation = Projectile.rotation;
-            if(Owner.direction == -1)
+            if (Owner.direction == -1)
             {
                 Owner.itemRotation -= MathHelper.Pi;
             }
+
             if (Owner.controlJump)
             {
+                grapplePlayer.jump = true;
                 Projectile.Kill();
             }
         }
@@ -411,8 +457,9 @@ namespace Stellamod.Core.Bases
 
         private float WidthFunction(float completionRatio)
         {
-            return 2;
+            return 4;
         }
+
         public void DrawPixelated(GraphicsDevice graphicsDevice)
         {
             switch (State)
@@ -435,7 +482,7 @@ namespace Stellamod.Core.Bases
         private void DrawHook(ref Color lightColor)
         {
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
             Vector2 drawOrigin = texture.Size() / 2f;
             Vector2 drawCenter = Projectile.Center - Main.screenPosition;
             spriteBatch.Draw(texture, drawCenter, null, lightColor, Projectile.rotation, drawOrigin, Projectile.scale, SpriteEffects.None, 0);
@@ -451,15 +498,15 @@ namespace Stellamod.Core.Bases
             float segmentLength = 16;
             float numPoints = Vector2.Distance(Owner.Center, Projectile.Center) / segmentLength;
             numPoints += 1;
-      
+
             List<Vector2> hookTrail = new List<Vector2>();
             for (float n = 0; n < numPoints; n++)
             {
-                float completionRatio = n / numPoints;
+                float completionRatio = n / (numPoints - 1);
                 Vector2 position = Vector2.Lerp(Owner.Center, Projectile.Center, completionRatio);
                 hookTrail.Add(position);
             }
-
+  
             //This just applis the shader changes
             TrailDrawer.Draw(Main.spriteBatch, hookTrail.ToArray(), ColorFunction, WidthFunction, shader);
         }
