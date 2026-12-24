@@ -289,8 +289,8 @@ public class NPCSpawnHelper : GlobalNPC
         }
         if (spawnInfo.Player.ZoneNormalUnderground)
         {
-            pool.TryAdd(NPCID.Butterfly, 1f);
-            pool.TryAdd(NPCID.Bird, 1f);
+            pool.TryAdd(NPCID.Butterfly, 0.1f);
+            pool.TryAdd(NPCID.Bird, 0.1f);
             AddEnemiesFromSpawnSet(SpawnSets.SpringFish, pool, spawnInfo);
         }
      

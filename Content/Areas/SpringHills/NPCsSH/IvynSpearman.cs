@@ -323,7 +323,10 @@ public class IvynSpearman : ModNPC,
         {
             NPC.noTileCollide = false;
         }
-        if (Timer >= 30 && NPC.collideY && NPC.velocity.Y > 0 && !NPC.noTileCollide)
+        if (Timer >= 30 
+            && NPC.velocity.Y > 0
+            && NPC.IsGrounded(1, true)
+            && !NPC.noTileCollide)
         {
             SwitchState(AIState.Slam);
         }
