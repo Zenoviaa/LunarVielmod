@@ -31,7 +31,7 @@ namespace Stellamod.Core.Bases
        
                 ropePosition = null;
             }
-         
+
             if (jump)
             {
                 if(Player.velocity.Y > -6)
