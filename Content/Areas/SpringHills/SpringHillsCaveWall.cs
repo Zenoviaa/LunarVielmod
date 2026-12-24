@@ -1,18 +1,15 @@
-﻿using Stellamod.Content.Biomes;
-using Stellamod.Core.BackgroundRendering;
-using Stellamod.Core.Backgrounds;
+﻿using Stellamod.Core.BackgroundRendering;
 using Stellamod.Core.LunarLightingSystem;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
 using Stellamod.WorldG;
-using System;
 using System.Collections.Generic;
+using System.Threading;
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.SpringHills;
+
 public class SpringHillsCaveWall : ABackground
 {
     int _drawBufferLength;
@@ -21,6 +18,20 @@ public class SpringHillsCaveWall : ABackground
 
     public Vector2 GodrayDirection => LightingGlobals.ShadowDirection;
     public int VariantCount => 9;
+
+
+    public readonly bool[] IsSmall = new bool[]
+    {
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+    };
     public record struct Cutout(Point TilePosition, int Frame);
     public override bool IsCaveLayer()
     {
@@ -29,23 +40,44 @@ public class SpringHillsCaveWall : ABackground
     public override void OnEnterWorld()
     {
         base.OnEnterWorld();
-        RerollCutouts();
+        //RerollCutouts();
+        QueueCutouts();
+
     }
 
+    void QueueCutouts()
+    {
+        //This is just a visual thing, so we can just call it on the threadpool and forget about it
+        ThreadPool.QueueUserWorkItem((object? s) => RerollCutouts());
+    }
     void RerollCutouts()
     {
         _cutouts = new Cutout[1000];
+        var deadZones = new List<Rectangle>();
+        bool IntersectsSomething(Rectangle myDeadZone)
+        {
+            foreach(var otherDeadZone in deadZones)
+            {
+                if (otherDeadZone.Intersects(myDeadZone))
+                    return true;
+            }
+            return false;
+        }
         for (var i = 0; i < _cutouts.Length; i++)
         {
             ref var ct = ref _cutouts[i];
             ct.TilePosition = new Point(
                 Rnd.Next(0, Main.maxTilesX),
                 Rnd.Next((int)Main.worldSurface, (int)Main.rockLayer));
+            ct.Frame = Rnd.Next(0, VariantCount);
+
+            var size = IsSmall[ct.Frame] ? 8 : 25;
+            var myDeadZone = TileUtilities.CenterTileRectangle(ct.TilePosition, size, size);
             for (var a = 0; a < 32; a++)
             {
 
                 var tile = Main.tile[ct.TilePosition];
-                if (VeilGen.DensityPleaseNoWater(ct.TilePosition.X, ct.TilePosition.Y, 25) <= 0.18f)
+                if (VeilGen.DensityPleaseNoWater(ct.TilePosition.X, ct.TilePosition.Y, 25) <= 0.18f && !IntersectsSomething(myDeadZone))
                 {
                     break;
                 }
@@ -54,11 +86,14 @@ public class SpringHillsCaveWall : ABackground
                     ct.TilePosition = new Point(
                         Rnd.Next(0, Main.maxTilesX),
                         Rnd.Next((int)Main.worldSurface, (int)Main.rockLayer));
+                    myDeadZone = TileUtilities.CenterTileRectangle(ct.TilePosition, size, size);
                 }
             }
-            ct.Frame = Rnd.Next(0, VariantCount);
+
+            deadZones.Add(myDeadZone);
         }
     }
+
     public override void Update()
     {
         base.Update();
@@ -102,9 +137,11 @@ public class SpringHillsCaveWall : ABackground
     public override void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw)
     {
         /*
-        if (Main.mouseRight)
+        
+        if (Main.mouseRight && Main.mouseRightRelease)
         {
-            RerollCutouts();
+                QueueCutouts();
+
         }*/
         spriteBatch.EndOut(out var oldParameters);
         using var rt = RT.Context(RenderTargets.ScreenTarget);
@@ -220,7 +257,7 @@ public class SpringHillsCaveWall : ABackground
             var cutoutDrawer2 = SpritebatchDrawer.FromTextureWhite(holeCutoutOutliner);
 
             var outlineColor = Color.DarkGreen.Darken(0.85f);
-         //   outlineColor = Color.Red;
+            //   outlineColor = Color.Red;
             cutoutDrawer2.color = outlineColor;
 
             for (var i = 0; i < _drawBufferLength; i++)
