@@ -82,8 +82,8 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                     velocity = velocity.SafeNormalize(Vector2.Zero) * -8;
 
                     Color color = Color.White;
-                    color.A = 0;
-                    LegacyParticle.NewBlackParticle<BloodSparkleParticle>(spawnPoint, velocity, color);
+                    ParticleUtils.ElementalMagic.CreateBloodSparkle(spawnPoint, velocity);
+                    
                 }
             }
         }
@@ -109,8 +109,8 @@ namespace Stellamod.Content.Items.MoonlightMagic.Elements
                 velocity = velocity.SafeNormalize(Vector2.Zero) * -2;
 
                 Color color = Color.White;
-                color.A = 0;
-                LegacyParticle.NewBlackParticle<BloodSparkleParticle>(spawnPoint, velocity, color);
+                ParticleUtils.ElementalMagic.CreateBloodSparkle(spawnPoint, velocity);
+
             }
 
             for (float f = 0f; f < 1f; f += 0.2f)

@@ -24,12 +24,9 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Bloodlet
             {
                 for (int i = 0; i < 6; i++)
                 {
-                    Vector2 spawnPoint = Projectile.Center + Main.rand.NextVector2Circular(8, 8);
-                    Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-
-                    Color color = Color.White;
-                    color.A = 0;
-                    LegacyParticle.NewBlackParticle<BloodSparkleParticle>(spawnPoint, velocity, color);
+                    Vector2 spawnPoint = Projectile.Center + Rnd.NextVector2Circular(8, 8);
+                    Vector2 velocity = Rnd.NextVector2Circular(8, 8);
+                    ParticleUtils.ElementalMagic.CreateBloodSparkle(spawnPoint, velocity);   
                 }
 
                 float damage = Projectile.damage;
@@ -46,10 +43,7 @@ namespace Stellamod.Content.Items.MoonlightMagic.Enchantments.Bloodlet
             {
                 Vector2 spawnPoint = player.Center + Main.rand.NextVector2Circular(8, 8);
                 Vector2 velocity = Main.rand.NextVector2Circular(8, 8);
-
-                Color color = Color.White;
-                color.A = 0;
-                LegacyParticle.NewBlackParticle<BloodSparkleParticle>(spawnPoint, velocity, color);
+                ParticleUtils.ElementalMagic.CreateBloodSparkle(spawnPoint, velocity);
             }
             CombatText.NewText(player.getRect(), Color.Red, "-25", true);
             return true;

@@ -455,7 +455,7 @@ public class NiiviBlastBreath : ModProjectile
         shearShader.Time = MathHelper.Lerp(0f, 1f, EasingFunction.InExpo(Timer / Time));
         Main.spriteBatch.Restart(effect: shearShader.Effect);
 
-        SpritebatchDrawer crackDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Visual.Particles.BigCrackParticle.Asset, _hitPoint);
+        SpritebatchDrawer crackDrawer = SpritebatchDrawer.FromTextureGetLightingColor(AssetReferences.Assets.Textures.Particle.BigCrackParticle.Asset, _hitPoint);
         crackDrawer.color = Color.Lerp(Color.White, DrawUtilities.Prismatic, EasingFunction.InSine(Timer / Time));
         crackDrawer.color.A = 0;
         crackDrawer.scale = Vector2.One * 2f;
