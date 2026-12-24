@@ -48,7 +48,7 @@ public class SpringHillsCaveWall : ABackground
     void QueueCutouts()
     {
         //This is just a visual thing, so we can just call it on the threadpool and forget about it
-        ThreadPool.QueueUserWorkItem((object? s) => RerollCutouts());
+        ThreadPool.QueueUserWorkItem((x) => RerollCutouts());
     }
     void RerollCutouts()
     {
