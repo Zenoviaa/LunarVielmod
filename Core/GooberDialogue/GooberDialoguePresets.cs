@@ -45,6 +45,7 @@ public static class GooberDialoguePresets
     };
     public static GooberProfile Bulbtrifier => Default with
     {
+        boxStyle = new WitchTownDialogueStyle(),
         bigPortraitTextureAsset = AssetReferences.Assets.Textures.UI.Dialogue.Bulbtrifier.Asset,
         portraitTextureAsset = null,
         name = "Bulbtrifier"
@@ -104,6 +105,7 @@ public static class GooberDialoguePresets
     public static GooberProfile Rysa => Default with
     {
         bigPortraitTextureAsset = AssetReferences.Assets.Textures.UI.Dialogue.Rysa.Asset,
+        boxStyle = new WitchTownDialogueStyle(),
         portraitTextureAsset = null,
         name = "Rysa"
     };
