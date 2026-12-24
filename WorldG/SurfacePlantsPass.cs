@@ -246,7 +246,7 @@ public class SurfacePlantsPass : GenPass
                 Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
                     continue;
-                if (!random.NextBool(24))
+                if (!random.NextBool(12))
                     continue;
 
                 var isNearGrass = NearGrass(x, y);

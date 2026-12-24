@@ -1,18 +1,12 @@
-﻿using Microsoft.Xna.Framework.Input;
-using ReLogic.Content;
-using Steamworks;
-using Stellamod.Assets;
-using Stellamod.Core;
+﻿using ReLogic.Content;
 using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox.Projectiles;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;
-using Stellamod.Core;
+using Stellamod.Core.BossTracking;
 using Stellamod.Core.CameraHelpers;
 using Stellamod.Core.InverseKinematics;
-using Stellamod.Core.Palettes;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Core.Utilities;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Visual.Particles;
 using System;
@@ -21,7 +15,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Stellamod.Core.BossTracking;
 
 namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox;
 
@@ -50,7 +43,7 @@ public partial class RoyalFox : ScarletBoss,
     private float _swingTrailEndRatio;
     private float _swingTrailAlpha;
     private Vector2 _swingVelocity;
-    
+
     //Teleport
     private float _teleportAlpha;
     private Vector2 _teleportTelegraphPosition;
@@ -106,7 +99,7 @@ public partial class RoyalFox : ScarletBoss,
     {
         get
         {
-            if(_verletTail == null)
+            if (_verletTail == null)
             {
                 _verletTail = new VerletChain(128, NPC.Center, -Vector2.UnitX);
                 _verletTail.gravity = 0;
@@ -147,7 +140,7 @@ public partial class RoyalFox : ScarletBoss,
 
 
     private ref float AttackCycle => ref NPC.ai[2];
-   // private ref float AttackCounter => ref NPC.ai[3];
+    // private ref float AttackCounter => ref NPC.ai[3];
     private bool IsAClone
     {
         get
@@ -185,7 +178,7 @@ public partial class RoyalFox : ScarletBoss,
         }
     }
 
-  
+
 
     private Armature[] _tails;
     private Armature[] Tails
@@ -412,7 +405,7 @@ public partial class RoyalFox : ScarletBoss,
     {
         get
         {
-           var npcHitbox = DrawUtilities.CenterRectangle(Rig.bodyParts[2].worldPosition, 154, 154);
+            var npcHitbox = DrawUtilities.CenterRectangle(Rig.bodyParts[2].worldPosition, 154, 154);
             return npcHitbox;
         }
     }
@@ -440,11 +433,11 @@ public partial class RoyalFox : ScarletBoss,
 
     public bool IsADarkMoon()
     {
-        foreach(var npc in Main.ActiveNPCs)
+        foreach (var npc in Main.ActiveNPCs)
         {
             if (npc.type != Type)
                 continue;
-            if(npc.ModNPC is RoyalFox fox)
+            if (npc.ModNPC is RoyalFox fox)
             {
                 if (fox._darkMoon)
                     return true;
@@ -463,13 +456,13 @@ public partial class RoyalFox : ScarletBoss,
     public bool NoClonesAlive()
     {
         int count = 0;
-        foreach(var npc in Main.ActiveNPCs)
+        foreach (var npc in Main.ActiveNPCs)
         {
-            if(npc.type == Type)
+            if (npc.type == Type)
             {
                 count++;
             }
-         
+
         }
         return count == 1;
     }
@@ -500,10 +493,10 @@ public partial class RoyalFox : ScarletBoss,
         if (IsADarkMoon())
         {
             _darkMoonTimer++;
-            if(_darkMoonTimer == 1)
+            if (_darkMoonTimer == 1)
             {
                 _moonPosition = MyTarget.Center;
-            }   
+            }
         }
         else
         {
@@ -515,16 +508,16 @@ public partial class RoyalFox : ScarletBoss,
         targetPos = targetPos.RotatedBy(Main.GlobalTimeWrappedHourly);
         Vector2 targetMoonPos = MyTarget.Center + targetPos;
         _moonPosition = Vector2.Lerp(_moonPosition, targetMoonPos, 0.2f);
-      
+
 
         if (_killYoSelf)
         {
             _goInvisible = true;
             Timer++;
-            if(Timer >= 90)
+            if (Timer >= 90)
             {
                 NPC.active = false;
-        
+
             }
             return;
         }
@@ -534,19 +527,19 @@ public partial class RoyalFox : ScarletBoss,
             NPC.TargetClosest();
             if (!NPC.HasValidTarget)
             {
-            
+
                 if (IsAClone)
                 {
-                  //  Main.NewText("IM A CLONE");
+                    //  Main.NewText("IM A CLONE");
                     _killYoSelf = true;
                 }
-      
+
                 if (State != AIState.Despawn)
                 {
                     SwitchState(AIState.Despawn);
-                  
+
                 }
-           
+
             }
         }
 
@@ -558,8 +551,8 @@ public partial class RoyalFox : ScarletBoss,
         _spinningCRot = MathHelper.Lerp(_spinningCRot, 0f, 0.1f);
         Rig.useSword = false;
         _tailInFront = true;
-      //  _darkMoon = true;
-        
+        //  _darkMoon = true;
+
         if (!_killYoSelf)
         {
             switch (State)
@@ -616,7 +609,7 @@ public partial class RoyalFox : ScarletBoss,
                     break;
             }
         }
-        
+
         if (State == AIState.Despawn)
         {
             AI_Despawn();
@@ -661,7 +654,7 @@ public partial class RoyalFox : ScarletBoss,
                 Vector2 end = start - RegularRotation.ToRotationVector2() * 398;
                 for (int j = 0; j < Tails[i].segments.Length; j++)
                 {
-                    Vector2 p =Vector2.Lerp(start, end, (float)j / (float)(Tails[i].segments.Length));
+                    Vector2 p = Vector2.Lerp(start, end, j / (float)(Tails[i].segments.Length));
                     ref Vector2 a = ref Tails[i].segments[j].a;
                     ref Vector2 b = ref Tails[i].segments[j].b;
 
@@ -679,10 +672,10 @@ public partial class RoyalFox : ScarletBoss,
         _dashTrailAlpha = MathHelper.Lerp(_dashTrailAlpha, targetDashTrailAlpha, 0.1f);
         _outliner.Update();
         UpdateRig();
- 
+
         Vector2 diff = Rig.bodyParts[3].worldPosition - _wingPos;
         diff *= 0.8f;
-      
+
         _wingPos += diff; //Vector2.Lerp(_wingPos, Rig.bodyParts[3].worldPosition, 0.4f);
 
     }
@@ -698,8 +691,8 @@ public partial class RoyalFox : ScarletBoss,
                 ref Vector2 a = ref Tails[i].segments[j].a;
                 ref Vector2 b = ref Tails[i].segments[j].b;
 
-                float ratio = (float)j / (float)Tails[i].segments.Length;
-               // ratio = 1f - ratio;
+                float ratio = j / (float)Tails[i].segments.Length;
+                // ratio = 1f - ratio;
                 a += angularVelocity;
                 b += angularVelocity;
             }
@@ -734,7 +727,7 @@ public partial class RoyalFox : ScarletBoss,
                 ref Vector2 a = ref Tails[i].segments[j].a;
                 ref Vector2 b = ref Tails[i].segments[j].b;
 
-                float ratio = (float)j / (float)Tails[i].segments.Length;
+                float ratio = j / (float)Tails[i].segments.Length;
                 ratio = 1f - ratio;
                 a = a.RotatedBy(angleDiff * ratio, Rig.rootSegment.worldPosition);
                 b = b.RotatedBy(angleDiff * ratio, Rig.rootSegment.worldPosition);
@@ -747,7 +740,7 @@ public partial class RoyalFox : ScarletBoss,
     private void FakeButtTail()
     {
         float newAngle = Rig.rootSegment.eulerAngles.W;
-       
+
         float oldAngle = _oldButtRotation;
 
         float f = 0.02f;
@@ -761,7 +754,7 @@ public partial class RoyalFox : ScarletBoss,
                 ref Vector2 a = ref Tails[i].segments[j].a;
                 ref Vector2 b = ref Tails[i].segments[j].b;
 
-                float ratio = (float)j / (float)Tails[i].segments.Length;
+                float ratio = j / (float)Tails[i].segments.Length;
                 ratio = 1f - ratio;
                 a = a.RotatedBy(angleDiff * ratio, Rig.rootSegment.worldPosition);
                 b = b.RotatedBy(angleDiff * ratio, Rig.rootSegment.worldPosition);
@@ -778,9 +771,9 @@ public partial class RoyalFox : ScarletBoss,
             Timer = 0;
             AttackCycle = 0;
             AttackCounter = 0;
-            
+
             _killYoSelf = true;
-          
+
             return;
         }
         _darkMoon = false;
@@ -817,7 +810,7 @@ public partial class RoyalFox : ScarletBoss,
     public override void HitEffect(NPC.HitInfo hit)
     {
         base.HitEffect(hit);
-        if(InPhase2 && !_phase2)
+        if (InPhase2 && !_phase2)
         {
 
             _phase2 = true;
@@ -844,7 +837,7 @@ public partial class RoyalFox : ScarletBoss,
     {
         void SpinFaster()
         {
-            foreach(var proj in Main.ActiveProjectiles)
+            foreach (var proj in Main.ActiveProjectiles)
             {
                 if (proj.type != ModContent.ProjectileType<FenixSaw>())
                     continue;
@@ -872,7 +865,7 @@ public partial class RoyalFox : ScarletBoss,
         {
             case 0:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         NPC.velocity *= 0f;
                         NPC.TargetClosest();
@@ -908,7 +901,7 @@ public partial class RoyalFox : ScarletBoss,
                     _renderDashTrail = true;
                     Rig.useSword = true;
                     NPC.velocity *= 0.8f;
-    
+
                     RegularRotation -= MathHelper.Lerp(0f, 0.1f, Timer / time);
                     ZRotation = Utils.AngleLerp(ZRotation, MathHelper.ToRadians(90), 0.1f);
                     if (Timer >= time)
@@ -921,7 +914,7 @@ public partial class RoyalFox : ScarletBoss,
                         }
                         Timer = 0;
                         AttackCycle++;
-                    } 
+                    }
                 }
                 break;
             case 1:
@@ -940,14 +933,14 @@ public partial class RoyalFox : ScarletBoss,
                     Rig.useSword = true;
 
                     _startDashPoint = NPC.Center;
-             
+
                     float ratio = Timer / SpinningChargePrepTime;
                     _roaringCircleScale = MathHelper.SmoothStep(5f, 0f, ratio);
                     _roaringCircleAlpha = MathHelper.SmoothStep(0f, 1f, EasingFunction.QuadraticBump(ratio));
                     _roaringCircleColor = Color.Lerp(Color.Pink, Color.Blue, ratio);
-               
+
                     RegularRotation -= MathHelper.Lerp(0f, 0.25f, EasingFunction.InOutExpo(ratio));
-                    ZRotation = Utils.AngleLerp(ZRotation, MathHelper.ToRadians(90), 0.1f); 
+                    ZRotation = Utils.AngleLerp(ZRotation, MathHelper.ToRadians(90), 0.1f);
 
                     Vector2 lerp1 = Vector2.Lerp(Vector2.Zero, -_dashLineVelocity * 32, EasingFunction.InOutExpo(ratio));
                     Vector2 lerp2 = Vector2.Lerp(Vector2.Zero, _dashLineVelocity * 8, EasingFunction.InExpo(ratio));
@@ -968,7 +961,7 @@ public partial class RoyalFox : ScarletBoss,
                     }
 
                     AnimateTorpedo();
-                
+
                     if (Timer % 60 == 0)
                     {
                         PixelPrimitiveCircleFactory.CreateGenericInBoom(HeadPosition, Color.Transparent, Color.White, 35, 500);
@@ -977,7 +970,7 @@ public partial class RoyalFox : ScarletBoss,
                     ChargeParticles(HeadPosition, in Timer);
                     if (Timer >= SpinningChargePrepTime)
                     {
-          
+
                         SoundStyle airdashSound = AssetRegistry.Sounds.AlcaricFox.FenixWindStartup;
                         SoundEngine.PlaySound(airdashSound, HeadPosition);
                         Timer = 0;
@@ -1005,7 +998,7 @@ public partial class RoyalFox : ScarletBoss,
                         _dashLineVelocity = pointToJumpTo;
                         SpinFaster();
                         _slowDown = false;
-                       
+
                         if (MultiplayerHelper.IsHost)
                         {
                             Projectile.NewProjectile(SourceFromThis, HeadPosition, Vector2.Zero, ModContent.ProjectileType<SpiralDashTrail>(), 1, 1, Main.myPlayer, ai1: NPC.whoAmI);
@@ -1015,7 +1008,7 @@ public partial class RoyalFox : ScarletBoss,
                     CameraTargetSystem.AddTarget(Vector2.Lerp(MyTarget.Center, NPC.Center, 0.12f));
                     float time = 62 * SlowdownMult;
                     bool secondVersion = InPhase2 || IsAClone;
-                    if(secondVersion)
+                    if (secondVersion)
                         time *= 1.2f;
                     float ease = Timer / time;
 
@@ -1055,7 +1048,7 @@ public partial class RoyalFox : ScarletBoss,
                     Vector2 vel = (m3 - NPC.Center);
                     NPC.velocity = vel;
                     */
-                       
+
                     ZRotation = Utils.AngleLerp(ZRotation, MathHelper.ToRadians(90), 0.1f);
                     RegularRotation -= (0.25f + MathHelper.Lerp(0.25f, 0f, EasingFunction.InOutExpo(ease)));
                     Rig.useSword = true;
@@ -1074,25 +1067,25 @@ public partial class RoyalFox : ScarletBoss,
                         var donut = LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, -NPC.velocity.SafeNormalize(Vector2.Zero));
                     }
 
-    
 
-                    if(Timer == 30)
+
+                    if (Timer == 30)
                     {
-         
+
                         SoundStyle soundS = AssetRegistry.Sounds.AlcaricFox.FenixClosebounce;
                         SoundEngine.PlaySound(soundS, MyTarget.Center);
                     }
 
                     if (Timer >= time)
                     {
-              
+
                         Timer = 0;
                         _miniAttackCount++;
 
                         AttackCycle++;
-                        if(_miniAttackCount >= AirbounceChainCount)
+                        if (_miniAttackCount >= AirbounceChainCount)
                         {
-                    
+
                             AttackCycle++;
                         }
                     }
@@ -1114,7 +1107,7 @@ public partial class RoyalFox : ScarletBoss,
                     {
 
                         Timer = 0;
-                     
+
                         if (_miniAttackCount >= AirbounceChainCount)
                         {
                             AttackCycle++;
@@ -1180,7 +1173,7 @@ public partial class RoyalFox : ScarletBoss,
         {
             case 0:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         Vector2 teleportOffset = -Vector2.UnitY * 384;
                         float radiansOffset = AttackCounter / 4 * MathHelper.TwoPi;
@@ -1201,7 +1194,7 @@ public partial class RoyalFox : ScarletBoss,
                         Teleport(teleportPosition);
                     }
 
-                    if(Timer == 3)
+                    if (Timer == 3)
                     {
 
                         PixelPrimitiveCircleFactory.CreateGenericInBoom(NPC.Center, Color.White, Color.Transparent, 60, 384);
@@ -1211,15 +1204,15 @@ public partial class RoyalFox : ScarletBoss,
 
                     //OKAY
                     //So we have the point to make hte slash, it's just like any other slash
-                    if(Timer < SwordSlashSlashTime * 0.75f)
+                    if (Timer < SwordSlashSlashTime * 0.75f)
                         _startDashPoint = MyTarget.Center + _dashLineVelocity;
                     if (Timer >= SwordSlashSlashTime * 0.79f)
                         _goInvisible = true;
 
                     int halfTime = (int)(SwordSlashSlashTime * 0.5f);
- 
+
                     Vector2 shootVelocity = -_dashLineVelocity;
-               
+
                     float swingRange = MathHelper.ToRadians(245);
                     float interpolant = Timer / SwordSlashSlashTime;
                     float ease = MathHelper.Lerp(0f, 0.3f, EasingFunction.QuickOutSlowIn(interpolant));
@@ -1230,20 +1223,20 @@ public partial class RoyalFox : ScarletBoss,
 
                     Vector2 point = swingPosition;
                     point += _swingVelocity.SafeNormalize(Vector2.Zero) * 196;
-                  
+
                     if (Timer == halfTime)
                     {
                         ShakeScreenPosition.Shake = 4;
                         FXUtil.ShakeCamera(NPC.Center, 1024, 4);
                         if (MultiplayerHelper.IsHost)
                         {
-                      
+
                             Projectile.NewProjectile(SourceFromThis, _startDashPoint + shootVelocity, Vector2.Zero, ModContent.ProjectileType<MagicSwordSlash>(), SwordSlashDamage, 1, Main.myPlayer);
                         }
                         PlaySwordSwingSword(MyTarget.Center);
                     }
 
-                    if(Timer >= SwordSlashSlashTime * 0.5f)
+                    if (Timer >= SwordSlashSlashTime * 0.5f)
                     {
                         _swingTrailEndRatio = MathHelper.Lerp(0f, 1f, ease3);
                         _swingTrailAlpha = EasingFunction.QuadraticBump(ease3 * EasingFunction.InSine(interpolant));
@@ -1251,7 +1244,7 @@ public partial class RoyalFox : ScarletBoss,
 
                     if (Timer < 30 && Timer > 6)
                     {
-                        float t = Timer; 
+                        float t = Timer;
                         float pr = t / 30f;
                         _eyeFlashAlpha = EasingFunction.QuadraticBump(pr);
                         _eyeFlashPosition = Rig.headPart.worldPosition;
@@ -1265,7 +1258,7 @@ public partial class RoyalFox : ScarletBoss,
                         p += _swingVelocity.SafeNormalize(Vector2.Zero) * 200;
                         var fx = FXUtil.GlowCircleBoom(p, Color.White, Color.Blue, Color.DarkBlue, 35, 0.24f);
                         fx.Scale *= 1.9f;
-                        for(float f = 0; f < 18; f++)
+                        for (float f = 0; f < 18; f++)
                         {
                             Vector2 ve = (p - _startDashPoint).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(5f, 45f);
                             ve = ve.RotatedByRandom(MathHelper.ToRadians(65));
@@ -1278,27 +1271,27 @@ public partial class RoyalFox : ScarletBoss,
                             d.Scale *= 2;
                         }
                     }
-                  
+
                     _swingVelocity = shootVelocity;
-                    for(int i = 0; i < Rig.bodyParts.Length; i++)
+                    for (int i = 0; i < Rig.bodyParts.Length; i++)
                     {
                         var part = Rig.bodyParts[i];
                         float radians = MathHelper.ToRadians(MathHelper.Lerp(45, -45, ease3));
                         part.eulerAngles.W = radians;// MathHelper.Lerp(radians, 0, (float)i / (float)Rig.bodyParts.Length);
                     }
 
-                    if(Timer < SwordSlashSlashTime * 0.05f)
+                    if (Timer < SwordSlashSlashTime * 0.05f)
                     {
                         _goInvisible = true;
                     }
-                    if(Timer >= SwordSlashSlashTime * 0.4f)
+                    if (Timer >= SwordSlashSlashTime * 0.4f)
                     {
                         Vector2 so = CalculateSwingOffset(shootVelocity, Main.rand.NextFloat(0f, 1f));//OvalSwing.CalculateXY(ease3, shootVelocity, swingRange, new Vector2(128, 192), 1);
                         Vector2 sp = _startDashPoint + so;
                         sp += _swingVelocity.SafeNormalize(Vector2.Zero) * 196;
                         SpawnCometStarParticle(sp, Vector2.Zero, 70);
                         SpawnSmokeParticle(sp + Main.rand.NextVector2Circular(32, 32), Vector2.Zero, 100);
-             
+
                         if (Main.rand.NextBool(4))
                         {
                             var dp = DustParticle.Spawn(sp, Vector2.Zero);
@@ -1314,23 +1307,23 @@ public partial class RoyalFox : ScarletBoss,
                             dp.Scale *= 0.3f;
                         }
                     }
-                  
-                    if(Timer <= SwordSlashSlashTime * 0.1f)
+
+                    if (Timer <= SwordSlashSlashTime * 0.1f)
                     {
-                        ZRotation =0;
+                        ZRotation = 0;
                     }
-                    else if(Timer >= SwordSlashSlashTime * 0.5f)
+                    else if (Timer >= SwordSlashSlashTime * 0.5f)
                     {
-                 
-                       // WalkParticles();
+
+                        // WalkParticles();
                         ZRotation += 0.12f;
                     }
                     else
                     {
-                  //      _renderDashTrail = true;
+                        //      _renderDashTrail = true;
                         ZRotation = Utils.AngleLerp(ZRotation, MathHelper.ToRadians(90), 0.1f);
                     }
-           
+
                     AnimateTorpedo();
 
                     Vector2 moveVelocity = swingPosition - NPC.Center;
@@ -1338,9 +1331,9 @@ public partial class RoyalFox : ScarletBoss,
 
                     float targetRotation = (swingPosition - _startDashPoint).ToRotation();
                     RegularRotation = targetRotation;
-              
+
                     _outliner.attacking = true;
-                    if(Timer >= SwordSlashSlashTime)
+                    if (Timer >= SwordSlashSlashTime)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -1351,11 +1344,11 @@ public partial class RoyalFox : ScarletBoss,
                 {
                     _goInvisible = true;
                     NPC.velocity *= 0.98f;
-                    if(Timer >= SwordSlashBetweenTime)
+                    if (Timer >= SwordSlashBetweenTime)
                     {
                         Timer = 0;
                         AttackCounter++;
-                        if(AttackCounter >= SwordSlashCount)
+                        if (AttackCounter >= SwordSlashCount)
                         {
                             AttackCycle++;
                         }
@@ -1389,7 +1382,7 @@ public partial class RoyalFox : ScarletBoss,
             offset = offset.RotatedBy(ratio * MathHelper.TwoPi + (MathHelper.TwoPi * 3 * (AttackCounter / CometTeleportCount)));
             targetPos += offset;
             _teleportTelegraphPosition = Vector2.Lerp(_teleportTelegraphPosition, targetPos, MathHelper.Lerp(0.18f, 0.0f, EasingFunction.InOutExpo(ratio)));
-          //  _teleportTelegraphPosition = _teleportTelegraphPosition.MoveTowards(MyTarget.Center, maxAllowToMove);
+            //  _teleportTelegraphPosition = _teleportTelegraphPosition.MoveTowards(MyTarget.Center, maxAllowToMove);
         }
         Timer++;
         switch (AttackCycle)
@@ -1400,13 +1393,13 @@ public partial class RoyalFox : ScarletBoss,
                     {
                         NPC.TargetClosest();
                         _teleportTelegraphPosition = MyTarget.Center;
-                     
+
                     }
                     MoveTeleportIndicator(CometTeleportPrepTime);
                     FaceTargetWhileFlying();
                     AnimateFlying();
                     _outliner.warning = true;
-                    if(Timer >= CometTeleportPrepTime)
+                    if (Timer >= CometTeleportPrepTime)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -1415,14 +1408,14 @@ public partial class RoyalFox : ScarletBoss,
                 break;
             case 1:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         _slowDown = false;
-                       // TeleportEffect(_teleportTelegraphPosition);
+                        // TeleportEffect(_teleportTelegraphPosition);
                         Teleport(_teleportTelegraphPosition);
                         if (MultiplayerHelper.IsHost)
                         {
-                            Projectile.NewProjectile(SourceFromThis, _teleportTelegraphPosition, Vector2.Zero, 
+                            Projectile.NewProjectile(SourceFromThis, _teleportTelegraphPosition, Vector2.Zero,
                                 ModContent.ProjectileType<CoolTeleport>(), 1, 1, Main.myPlayer);
                             Vector2 midVelocity = (MyTarget.Center - _teleportTelegraphPosition);
                             midVelocity = midVelocity.SafeNormalize(Vector2.Zero);
@@ -1430,11 +1423,11 @@ public partial class RoyalFox : ScarletBoss,
 
                             float spread = MathHelper.ToRadians(MathHelper.Lerp(60, 180, AttackCounter / CometTeleportCount));
                             float num = MathHelper.Lerp(3, 6, AttackCounter / CometTeleportCount);
-                            for(int i = 0; i < num; i++)
+                            for (int i = 0; i < num; i++)
                             {
-                                float ratio = (float)i / num;
+                                float ratio = i / num;
 
-                                Vector2 vel = midVelocity.RotatedBy(MathHelper.Lerp(-spread * 0.5f, spread * 0.5f, (float)i / num));
+                                Vector2 vel = midVelocity.RotatedBy(MathHelper.Lerp(-spread * 0.5f, spread * 0.5f, i / num));
                                 vel = vel.RotatedBy(spread * 0.25f);
                                 Projectile.NewProjectile(SourceFromThis, _teleportTelegraphPosition, vel,
                                     ModContent.ProjectileType<SpiralComet>(), CometTeleportDamage, 1, Main.myPlayer);
@@ -1457,7 +1450,7 @@ public partial class RoyalFox : ScarletBoss,
                         Vector2 v4 = (v3 - NPC.Center);
                         NPC.velocity = v4;
 
-                        if(AttackCounter == CometTeleportCount - 1)
+                        if (AttackCounter == CometTeleportCount - 1)
                         {
                             float dp = Vector2.Dot(NPC.velocity.SafeNormalize(Vector2.Zero), (MyTarget.Center - NPC.Center).SafeNormalize(Vector2.Zero));
                             if (dp < 0)
@@ -1465,14 +1458,14 @@ public partial class RoyalFox : ScarletBoss,
                                 _slowDown = true;
                             }
                         }
-                      
+
                     }
 
                     if (_slowDown)
                     {
                         NPC.velocity *= 0.97f;
                     }
-            
+
 
                     _renderDashTrail = true;
                     AnimateTorpedo();
@@ -1484,11 +1477,11 @@ public partial class RoyalFox : ScarletBoss,
                     RegularRotation = NPC.velocity.ToRotation();
                     ZRotation += 0.12f;
                     _outliner.attacking = true;
-                    if(Timer >= CometBackflipTime)
+                    if (Timer >= CometBackflipTime)
                     {
                         Timer = 0;
                         AttackCounter++;
-                        if(AttackCounter >= CometTeleportCount)
+                        if (AttackCounter >= CometTeleportCount)
                         {
                             Timer = 0;
                             AttackCycle++;
@@ -1577,7 +1570,7 @@ public partial class RoyalFox : ScarletBoss,
 
             case 1:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         //So basically
                         //Take the current point, then get a point behind the player
@@ -1590,7 +1583,7 @@ public partial class RoyalFox : ScarletBoss,
                     Vector2 directionToTarget = (MyTarget.Center - NPC.Center);
                     directionToTarget = directionToTarget.SafeNormalize(Vector2.Zero);
                     Vector2 targetVelocity = directionToTarget * SpinningChargeSpeed;
-                    ZRotation += MathHelper.Lerp(0.45f, 0.12f, EasingFunction.InOutExpo(Timer /40f));
+                    ZRotation += MathHelper.Lerp(0.45f, 0.12f, EasingFunction.InOutExpo(Timer / 40f));
                     RegularRotation = NPC.velocity.ToRotation();
                     AnimateTorpedo();
                     WalkParticles();
@@ -1599,24 +1592,24 @@ public partial class RoyalFox : ScarletBoss,
                     _contactDamage = true;
                     _outliner.attacking = true;
                     _renderDashTrail = true;
-                    if(Timer % 8 == 0)
+                    if (Timer % 8 == 0)
                     {
                         var donut = LegacyParticle.NewParticle<GlowDonutParticle>(NPC.Center, -NPC.velocity.SafeNormalize(Vector2.Zero));
                     }
 
                     float dp = Vector2.Dot(directionToTarget, NPC.velocity.SafeNormalize(Vector2.Zero));
-                    if(dp > 0)
+                    if (dp > 0)
                     {
                         NPC.velocity = NPC.velocity.MoveTowards(targetVelocity, 0.6f);
                         NPC.velocity *= MathHelper.Lerp(1.02f, 1.01f, _miniAttackCount / SpinningChargeBurstCount);
                     }
-                    
-                    if(Timer >= 40)
+
+                    if (Timer >= 40)
                     {
                         Timer = 0;
                         AttackCycle++;
                     }
-                 
+
                 }
                 break;
             case 2:
@@ -1628,13 +1621,13 @@ public partial class RoyalFox : ScarletBoss,
                     _outliner.warning = true;
                     if (Timer >= 10)
                     {
-                 
+
                         Timer = 0;
                         _miniAttackCount++;
-                        if(_miniAttackCount >= AirbounceChainCount)
+                        if (_miniAttackCount >= AirbounceChainCount)
                         {
                             AttackCounter++;
-                            if(AttackCounter >= SpinningChargeBurstCount)
+                            if (AttackCounter >= SpinningChargeBurstCount)
                             {
                                 AttackCycle++;
                             }
@@ -1649,7 +1642,7 @@ public partial class RoyalFox : ScarletBoss,
                             PlayAirbounceSuond(MyTarget.Center);
                             FXUtil.CreateRipple(HeadPosition);
                             FXUtil.GlowCircleBoom(HeadPosition, Color.White, Color.Blue, Color.DarkBlue, duration: 40, baseSize: 0.23f);
-                            for(float f = 0; f < 3; f++)
+                            for (float f = 0; f < 3; f++)
                             {
                                 Vector2 vel = NPC.velocity.SafeNormalize(Vector2.Zero);
                                 vel *= MathHelper.Lerp(3f, 9f, f / 3f);
@@ -1658,7 +1651,7 @@ public partial class RoyalFox : ScarletBoss,
 
                             }
 
-                            for(float f = 0; f < 16; f++)
+                            for (float f = 0; f < 16; f++)
                             {
                                 Vector2 vel = NPC.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(5, 45);
                                 vel = vel.RotatedByRandom(MathHelper.ToRadians(60));
@@ -1685,7 +1678,7 @@ public partial class RoyalFox : ScarletBoss,
                         NPC.TargetClosest();
 
                     }
-                    if(NPC.velocity.Length() < 30)
+                    if (NPC.velocity.Length() < 30)
                         NPC.velocity *= 1.1f;
                     ZRotation += MathHelper.Lerp(0.15f, 0f, EasingFunction.InOutExpo(Timer / 25f));
                     RegularRotation = NPC.velocity.ToRotation();
@@ -1702,7 +1695,7 @@ public partial class RoyalFox : ScarletBoss,
     private void AI_ZoomTired()
     {
         AI_Tired();
-        if(AttackCycle == 3)
+        if (AttackCycle == 3)
         {
             SwitchState(AIState.Precision_CometTeleportShots);
         }
@@ -1711,7 +1704,7 @@ public partial class RoyalFox : ScarletBoss,
     private void AI_PrecisionTired()
     {
         AI_Tired2();
-        if(AttackCycle == 2)
+        if (AttackCycle == 2)
         {
             SwitchState(AIState.Zoom_CometStarDash);
         }
@@ -1906,7 +1899,7 @@ public partial class RoyalFox : ScarletBoss,
     private void AI_Despawn()
     {
         Timer++;
-        if(Timer >= 90)
+        if (Timer >= 90)
         {
             NPC.active = false;
         }
@@ -1941,7 +1934,7 @@ public partial class RoyalFox : ScarletBoss,
 
     }
 
- 
+
     public Vector2 CalculateLaserSpawnPoint(float ratio = 1f)
     {
         Vector2 startDashPoint = _initialStartDashPosition.RotatedBy(MathHelper.PiOver4, _ballPosition);
@@ -1966,7 +1959,7 @@ public partial class RoyalFox : ScarletBoss,
 
     private void FaceTargetWhileFlying()
     {
-        Vector2 facingDirection = Vector2.UnitX ;
+        Vector2 facingDirection = Vector2.UnitX;
         Vector2 up = facingDirection.RotatedBy(-MathHelper.ToRadians(85));
         RegularRotation = up.ToRotation();
 
@@ -1982,7 +1975,7 @@ public partial class RoyalFox : ScarletBoss,
         AttackCycle = 1;
         State = AIState.Zoom_SparkleStarRain;
         AttackCounter = 0;
-        NPC.netUpdate=true;
+        NPC.netUpdate = true;
     }
 
     private void AI_SparkleStarRain()
@@ -1993,7 +1986,7 @@ public partial class RoyalFox : ScarletBoss,
         {
             case 0:
                 {
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         NPC.TargetClosest();
                         float dir = Main.rand.NextBool(2) ? 1 : -1;
@@ -2003,7 +1996,7 @@ public partial class RoyalFox : ScarletBoss,
                         Teleport(pointToTeleportTo);
 
                     }
-                    if(Timer == 1)
+                    if (Timer == 1)
                     {
                         NPC.velocity.Y = -10;
                     }
@@ -2011,10 +2004,10 @@ public partial class RoyalFox : ScarletBoss,
                     _tailAnimation = TailAnimation.Loose;
                     FaceTargetWhileFlying();
                     AnimateFlying();
-            
+
                     NPC.velocity *= 0.94f;
                     _outliner.warning = true;
-                    if(Timer >= 30)
+                    if (Timer >= 30)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -2023,7 +2016,7 @@ public partial class RoyalFox : ScarletBoss,
                 break;
             case 1:
                 {
-                    if(Timer % TimeBetweenSparkleStars == 0)
+                    if (Timer % TimeBetweenSparkleStars == 0)
                     {
                         if (MultiplayerHelper.IsHost)
                         {
@@ -2049,7 +2042,7 @@ public partial class RoyalFox : ScarletBoss,
                     AnimateFlying();
                     FloatParticles();
                     _outliner.attacking = true;
-                    if(Timer >= SparkleStarRainTime)
+                    if (Timer >= SparkleStarRainTime)
                     {
                         Timer = 0;
                         AttackCycle++;
@@ -2145,7 +2138,7 @@ public partial class RoyalFox : ScarletBoss,
                 {
                     if (Timer == 1)
                     {
-            
+
                         NPC.TargetClosest();
                         PoofParticles(NPC.Center);
                         float dir = Main.rand.NextBool(2) ? 1 : -1;
@@ -2230,7 +2223,7 @@ public partial class RoyalFox : ScarletBoss,
                     if (Timer == 1)
                     {
                         Vector2 up = (NPC.Center - _ballPosition).SafeNormalize(Vector2.Zero);
-                   
+
                         Vector2 forward = up.RotatedBy(MathHelper.ToRadians(90));
                         _startDashPoint = NPC.Center;
                         _dashLineVelocity = NPC.Center + forward * 512;
@@ -2292,10 +2285,10 @@ public partial class RoyalFox : ScarletBoss,
                         Vector2 forward = up.RotatedBy(MathHelper.ToRadians(90));
                         _startDashPoint = NPC.Center;
                         _dashLineVelocity = NPC.Center + forward * 666;
-              
+
                         _initialStartDashPosition = _startDashPoint;
                         _initialStartDashVelocity = _dashLineVelocity;
-                        if(AttackCounter == 0)
+                        if (AttackCounter == 0)
                         {
                             SoundStyle chargeSound = AssetRegistry.Sounds.AlcaricFox.FenixWindStartup;
                             SoundEngine.PlaySound(chargeSound, MyTarget.Center);
@@ -2304,7 +2297,7 @@ public partial class RoyalFox : ScarletBoss,
 
 
 ;
-                    float rotAmount = MathHelper.ToRadians(45 ) / BigFatLaserFireTime;
+                    float rotAmount = MathHelper.ToRadians(45) / BigFatLaserFireTime;
                     _startDashPoint = _startDashPoint.RotatedBy(rotAmount, _ballPosition);
                     _dashLineVelocity = _dashLineVelocity.RotatedBy(rotAmount, _ballPosition);
 
@@ -2481,7 +2474,7 @@ public partial class RoyalFox : ScarletBoss,
 
                         _dashLineVelocity = MyTarget.Center;
                         _dashLineVelocity.Y -= 1000;
-                    
+
                     }
 
                     WalkParticles();
@@ -2491,7 +2484,7 @@ public partial class RoyalFox : ScarletBoss,
                     float cloneDirection = IsAClone ? -1 : 1;
                     _startDashPoint.X += 4 * cloneDirection;
                     _dashLineVelocity.X += 4 * cloneDirection;
-             
+
                     float ratio = Timer / time;
                     float inOut = EasingFunction.OutExpo(ratio);
                     _dashLineVelocity.Y += MathHelper.Lerp(1, 4, EasingFunction.InOutExpo(ratio));
@@ -2524,7 +2517,7 @@ public partial class RoyalFox : ScarletBoss,
 
                     if (Timer >= time)
                     {
-                 
+
                         ExplodeBall();
                         Timer = 0;
                         AttackCycle++;
@@ -2532,7 +2525,7 @@ public partial class RoyalFox : ScarletBoss,
                 }
                 break;
             default:
-                
+
                 SwitchState(AIState.Zoom_Tired);
                 break;
         }
@@ -2662,7 +2655,7 @@ public partial class RoyalFox : ScarletBoss,
                             if (AttackCounter == 0)
                                 damage += 20;
                             Projectile.NewProjectile(SourceFromThis, _startDashPoint, _dashLineVelocity * 2500, ModContent.ProjectileType<RoyalMagicStarryDashTrail>(), damage, 1, Main.myPlayer, ai1: NPC.whoAmI);
-        
+
                             for (int i = 0; i < 15; i++)
                             {
                                 Vector2 launchVelocity = _dashLineVelocity.RotatedBy(MathHelper.ToRadians(-45)) * 45;
@@ -2888,7 +2881,7 @@ public partial class RoyalFox : ScarletBoss,
             case 0:
                 if (Timer == 1)
                 {
-                  
+
                     NPC.TargetClosest();
                     _direction = FacingDirectionToTarget;
                 }

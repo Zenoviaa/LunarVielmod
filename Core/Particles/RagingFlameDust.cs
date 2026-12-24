@@ -1,5 +1,4 @@
-﻿using Steamworks;
-using Stellamod.Core.Pixelation;
+﻿using Stellamod.Core.Pixelation;
 using System;
 using Terraria;
 
@@ -52,13 +51,13 @@ public class RagingFlameDust : ParticleUpdater<RagingFlameDustData>
         {
             ref RagingFlameDustData particle = ref _particles[i];
             particle.position += particle.velocity;
-            if(particle.style == 2)
+            if (particle.style == 2)
             {
                 particle.velocity.Y -= 0.05f;
-            } 
+            }
             else
                 particle.velocity.Y -= 0.1f;
-            if(particle.style != 2)
+            if (particle.style != 2)
                 particle.velocity.X = MathF.Sin(particle.timeleft * 0.2f + Main.GlobalTimeWrappedHourly * 8) * 0.5f;
             else
                 particle.velocity.X = MathF.Sin(particle.timeleft * 0.2f + Main.GlobalTimeWrappedHourly * 8 + i * 3) * 0.5f;
@@ -149,7 +148,7 @@ public class RagingFlameDust : ParticleUpdater<RagingFlameDustData>
                     drawer.color *= 0.25f;
                     spriteBatch.Draw(drawer);
                 }
-                    
+
                 break;
             case 2:
                 {
@@ -185,7 +184,7 @@ public class RagingFlameDust : ParticleUpdater<RagingFlameDustData>
                 }
                 break;
         }
-     
+
 
     }
 }
