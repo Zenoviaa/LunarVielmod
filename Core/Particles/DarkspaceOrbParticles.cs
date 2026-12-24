@@ -36,6 +36,9 @@ public class DarkspaceOrbParticles : ModSystem
         orig();
         if (Main.gameMenu)
             return;
+        if (Main.mapFullscreen)
+            return;
+
         BackgroundOrbs.scale = 1.1f;
         ForegroundOrbs.scale = 0.5F;
         if (BackgroundOrbs.Length > 0)
