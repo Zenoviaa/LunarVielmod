@@ -28,7 +28,7 @@ namespace Stellamod.Core.Bases
                 Vector2 targetVelocity = positionToRopeTo - Player.Center;
                 Player.velocity = targetVelocity;
                 Player.noFallDmg = true;
-
+       
                 ropePosition = null;
             }
             if (jump)
