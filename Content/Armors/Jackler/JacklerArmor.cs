@@ -56,7 +56,7 @@ namespace Stellamod.Content.Armors.Jackler
                 for (float f = 0; f < 8; f++)
                 {
                     Vector2 velocity = Main.rand.NextVector2Circular(16, 16);
-                    var rose = Particle<RosePetalParticle>.SpawnInAlphaLayer(Projectile.Center, velocity, Scale: Main.rand.NextFloat(0.8f, 2.5f));
+                    ParticleUtils.Generic.CreateRosePetal(Projectile.Center, velocity, Rnd.NextFloat(0.8f, 2.5f));
                 }
 
                 for (float i = 0; i < 8; i++)
