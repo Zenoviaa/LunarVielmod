@@ -54,10 +54,7 @@ public partial class StellaWorld : ModSystem
     public Point MistyHillStartLocation { get; private set; }
     public Point MistyHillEndLocation { get; private set; }
     public Point MistyDungeonLocation { get; private set; }
-    public Point FableFarEdgeLocation { get; private set; }
-    public Point FableLocation { get; private set; }
-    public Point FableHillStartLocation { get; private set; }
-    public Point FableHillEndLocation { get; private set; }
+
     public Point DesertLocation { get; private set; }
     public Point WitchTownLocation { get; private set; }
     public Point ManorLocation { get; private set; }
@@ -3657,7 +3654,7 @@ public partial class StellaWorld : ModSystem
         progress.Message = "A Mysterious Hill...";
 
         //Calculate the starting location
-        Point startHillTile = FableFarEdgeLocation;
+        Point startHillTile = SavedGenerationParameters.FableFarEdgeLocation;
         startHillTile.X += 150;
         startHillTile.Y -= 200;
         startHillTile = FallToSolidTile(startHillTile.X, startHillTile.Y);
@@ -3726,7 +3723,7 @@ public partial class StellaWorld : ModSystem
         startHillTile.Y -= 200;
         startHillTile = FallToSolidTile(startHillTile.X, startHillTile.Y);
         startHillTile.Y += 36;
-        FableHillStartLocation = startHillTile;
+        SavedGenerationParameters.FableHillStartLocation = startHillTile;
 
         //Calculate the ending location
         Point endHillTile = startHillTile;
@@ -3734,7 +3731,7 @@ public partial class StellaWorld : ModSystem
         endHillTile.Y -= 200;
         endHillTile = FallToSolidTile(endHillTile.X, endHillTile.Y);
         endHillTile.Y += 10;
-        FableHillEndLocation = endHillTile;
+        SavedGenerationParameters.FableHillEndLocation = endHillTile;
 
         float hillHeight = 200;
         float width = endHillTile.X - startHillTile.X;
@@ -3756,14 +3753,14 @@ public partial class StellaWorld : ModSystem
         placementTile = FallToSolidTile(placementTile.X, placementTile.Y);
         placementTile += new Point(10, 53);
 
-        FableLocation = placementTile;
+        SavedGenerationParameters.FableLocation = placementTile;
 
 
 
 
         //Placing a falling off slope at the end of the structure
         Rectangle fableRect = Structurizer.ReadRectangle(StructureAssets.Fable);
-        Point fableFalloffStart = FableLocation + new Point(fableRect.Width, 0);
+        Point fableFalloffStart = SavedGenerationParameters.FableLocation + new Point(fableRect.Width, 0);
         fableFalloffStart.Y -= 54;
         fableFalloffStart.X -= 20;
 
@@ -3785,7 +3782,7 @@ public partial class StellaWorld : ModSystem
             }
         }
 
-        FableFarEdgeLocation = fableFalloffEnd;
+        SavedGenerationParameters.FableFarEdgeLocation = fableFalloffEnd;
     }
 
     public void PlantNewTrees(GenerationProgress progress, GameConfiguration configuration)
@@ -3804,11 +3801,11 @@ public partial class StellaWorld : ModSystem
             structurePath = StructureAssets.Fable,
             tileBlend = Structurizer.DefaultTileBlend
         });*/
-        Point caveOrigin = FableLocation + new Point(352, -183);
+        Point caveOrigin = SavedGenerationParameters.FableLocation + new Point(352, -183);
 
         //Placing a falling off slope at the end of the structure
         Rectangle fableRect = Structurizer.ReadRectangle(StructureAssets.Fable);
-        Point fableFalloffStart = FableLocation + new Point(fableRect.Width, 0);
+        Point fableFalloffStart = SavedGenerationParameters.FableLocation + new Point(fableRect.Width, 0);
         fableFalloffStart.Y -= 54;
         fableFalloffStart.X -= 20;
 
@@ -3817,17 +3814,7 @@ public partial class StellaWorld : ModSystem
         fableFalloffEnd = FallToSolidTile(fableFalloffEnd.X, fableFalloffEnd.Y);
         fableFalloffEnd.Y += 10;
 
-        float width = fableFalloffEnd.X - fableFalloffStart.X;
-        for (int x = fableFalloffStart.X; x < fableFalloffEnd.X; x++)
-        {
-            float ratio = (x - fableFalloffStart.X) / width;
-            int startY = (int)MathHelper.SmoothStep(fableFalloffStart.Y, fableFalloffEnd.Y, ratio);
-            Point tilePlace = new Point(x, startY);
-            for (int y = startY; y < fableFalloffEnd.Y; y++)
-            {
-                //          VeilGen.QuickPlaceTile(tilePlace.X, y, TileID.Dirt);
-            }
-        }
+
         GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("FableSurface");
         var tiletoPlace = (ushort)ModContent.TileType<WitchCarvedStone>();
 
@@ -3851,7 +3838,7 @@ public partial class StellaWorld : ModSystem
         Rectangle bounds = prefab.GetBounds(caveOrigin.X, caveOrigin.Y, PrefabPlacementType.FromTopRight);
         prefab.PasteErase(caveOrigin, PrefabPlacementType.FromTopRight, SetTile);
 
-        FableFarEdgeLocation = fableFalloffEnd;
+        SavedGenerationParameters.FableFarEdgeLocation = fableFalloffEnd;
     }
 
 
@@ -4246,7 +4233,7 @@ public partial class StellaWorld : ModSystem
             TileID.RubyGemspark
         };
         Point rysaHousePoint = new Point();
-        rysaHousePoint = FableFarEdgeLocation;
+        rysaHousePoint = SavedGenerationParameters.FableFarEdgeLocation;
         rysaHousePoint.X += 400;
         rysaHousePoint.Y -= 300;
         rysaHousePoint = FallToSolidTile(rysaHousePoint.X, rysaHousePoint.Y);
@@ -4272,7 +4259,7 @@ public partial class StellaWorld : ModSystem
 
 
         Point gilatineHousePoint = new Point();
-        gilatineHousePoint = FableFarEdgeLocation;
+        gilatineHousePoint = SavedGenerationParameters.FableFarEdgeLocation;
         gilatineHousePoint.X += 800;
         gilatineHousePoint.Y -= 330;
         gilatineHousePoint = FallToSolidTile(gilatineHousePoint.X, gilatineHousePoint.Y);
@@ -4516,14 +4503,14 @@ public partial class StellaWorld : ModSystem
         }
 
         path = "Structures/DelgrimHill";
-        Point delgrimHillPoint = FableHillStartLocation;
+        Point delgrimHillPoint = SavedGenerationParameters.FableHillStartLocation;
         delgrimHillPoint.X += 130;
         delgrimHillPoint.Y -= 10;
         Structurizer.ReadStruct(delgrimHillPoint, path, tileBlend);
         Structurizer.ProtectStructure(delgrimHillPoint, path);
 
         path = "Structures/EveroseVillage";
-        Point everosePoint = FableHillEndLocation;
+        Point everosePoint = SavedGenerationParameters.FableHillEndLocation;
         everosePoint.X += 8;
         everosePoint = FallToSolidTile(everosePoint);
         everosePoint.Y += 19;
@@ -6365,7 +6352,6 @@ public partial class StellaWorld : ModSystem
     public override void SaveWorldData(TagCompound tag)
     {
         tag["MarshLocation"] = MarshLocation;
-        tag["FableHillLocation"] = FableHillStartLocation;
         tag["CoralwaysLocation"] = CoralwaysLocation;
         tag["CindersparkStart"] = CindersparkStart;
         tag["CindersparkEnd"] = CindersparkEnd;
@@ -6379,7 +6365,6 @@ public partial class StellaWorld : ModSystem
     public override void LoadWorldData(TagCompound tag)
     {
         MarshLocation = tag.Get<Point>("MarshLocation");
-        FableHillStartLocation = tag.Get<Point>("FableHillLocation");
         CoralwaysLocation = tag.Get<Point>("CoralwaysLocation");
         CindersparkStart = tag.Get<int>("CindersparkStart");
         CindersparkEnd = tag.Get<int>("CindersparkEnd");

@@ -19,6 +19,17 @@ public static class SavedGenerationParameters
     public static Point DarkspaceTopRightCenter;
     public static Point[] GenerationPoints = new Point[32];
     public static ref Point MoonspiralTowerLocation => ref GenerationPoints[0];
+    public static ref Point FableFarEdgeLocation => ref GenerationPoints[1];
+    public static ref Point FableLocation => ref GenerationPoints[2];
+    public static ref Point FableHillStartLocation => ref GenerationPoints[3];
+    public static ref Point FableHillEndLocation => ref GenerationPoints[4];
+    public static Rectangle FableTileRectangle
+    {
+        get
+        {
+            return new Rectangle(FableLocation.X - 32, FableLocation.Y - 150, 384, 272);
+        }
+    }
     public static Point GetDarkspaceCenterTile(float ratio)
     {
         return Vector2.Lerp(DarkspaceBottomLeftCenter.ToVector2(), DarkspaceTopRightCenter.ToVector2(), ratio).ToPoint();
