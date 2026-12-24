@@ -13,6 +13,8 @@ public class AudioRefreshesPlayer : ModPlayer
     {
         //check tile below
         var pointBelow = Player.Bottom.ToTileCoordinates();
+        pointBelow = TileUtilities.Clamp(pointBelow);
+
         var standingTile = Main.tile[pointBelow];
 
         //We're actually walking on a snow tile
