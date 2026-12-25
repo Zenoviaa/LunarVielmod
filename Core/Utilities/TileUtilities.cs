@@ -151,6 +151,37 @@ public static class TileUtilities
         var p = worldCoordinate.ToTileCoordinates();
         return FallToSolidTile(p.X, p.Y, direction).ToWorldCoordinates();
     }
+    public static Vector2 FallThenRise(Vector2 worldCoordinate)
+    {
+        var startTile = worldCoordinate.ToTileCoordinates();
+        var currentTile = startTile;
+
+        bool IsSolid(Point p)
+        {
+            var t = Main.tile[p];
+            return t.HasTile && (Main.tileSolid[t.TileType] || Main.tileSolidTop[t.TileType]);
+        }
+        for(var x = 0; x < 100; x++)
+        {
+            if (IsSolid(currentTile))
+                break;
+            else
+                currentTile.Y++;
+        }
+
+
+        for (var x = 0; x < 100; x++)
+        {
+            var pointAbove = currentTile + new Point(0, -1);
+            if (!IsSolid(pointAbove))
+                break;
+            else
+                currentTile.Y--;
+        }
+
+
+        return currentTile.ToWorldCoordinates();
+    }
     public static Vector2 FallToSolidTileOrPlatform(Vector2 worldCoordinate)
     {
         return FallToSolidTileOrPlatform(worldCoordinate.ToTileCoordinates()).ToWorldCoordinates();

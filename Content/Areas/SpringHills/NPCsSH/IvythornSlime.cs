@@ -9,6 +9,7 @@ using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using System;
 
 namespace Stellamod.Content.Areas.SpringHills.NPCsSH;
 
@@ -95,7 +96,7 @@ public class IvythornSlime : ModNPC,
     Vector2 _hopStart;
     Vector2 _hopEnd;
     float _hopDirection;
-
+    float _wetTimer;
     float IdleTime => 60;
     float AttackDist => 196 * 196;
     float HopReadyTime => 90;
@@ -181,6 +182,18 @@ public class IvythornSlime : ModNPC,
         }
         _outliner.SetDefaults();
         _contactDamage = false;
+
+        if (NPC.wet)
+        {
+            _wetTimer = 60;
+            if (NPC.velocity.Y > -5)
+                NPC.velocity.Y -= 0.5f;
+        }
+        if(_wetTimer > 0)
+        {
+            _wetTimer--;
+        }
+
         switch (State)
         {
             case AIState.Idle:
@@ -216,24 +229,40 @@ public class IvythornSlime : ModNPC,
         NPC.DrawOrigin = new Vector2(28, 26);
     }
 
+
+
     void AI_Idle()
     {
         Timer++;
-        NPC.velocity.X *= 0.9f;
+
+        if(_wetTimer > 0)
+        {
+            NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, NPC.direction, 0.1f);
+        }
+        else
+        {
+
+            NPC.velocity.X *= 0.9f;
+        }
+
         NPC.rotation = Utils.AngleLerp(NPC.rotation, 0, 0.03f);
         NPC.VectorScale = Vector2.Lerp(NPC.VectorScale, Vector2.One, 0.12f);
         NPC.PlayAnimationLooped(ANIM_IDLE);
         if (Timer >= IdleTime)
         {
             NPC.TargetClosest();
-            if (NPC.HasValidTarget && Vector2.DistanceSquared(NPC.Center, NPC.PlayerImTargeting.Center) < AttackDist)
+            if(_wetTimer <= 0)
             {
-                SwitchState(AIState.EvilHopReady);
+                if (NPC.HasValidTarget && Vector2.DistanceSquared(NPC.Center, NPC.PlayerImTargeting.Center) < AttackDist)
+                {
+                    SwitchState(AIState.EvilHopReady);
+                }
+                else
+                {
+                    SwitchState(AIState.HopReady);
+                }
             }
-            else
-            {
-                SwitchState(AIState.HopReady);
-            }
+        
         }
     }
 
@@ -262,6 +291,25 @@ public class IvythornSlime : ModNPC,
         NPC.VectorScale = Vector2.Lerp(new Vector2(0.8f, 1.2f), Vector2.One, EasingFunction.InSine(ratio));
     }
 
+    Vector2 CalculateHopPosition(Vector2 startWanted)
+    {
+        var pos = TileUtilities.FallThenRise(startWanted);
+        pos.Y -= NPC.height;
+        pos.Y += 4;
+
+        var yDiff = MathF.Abs(pos.Y - NPC.Bottom.Y);
+        if (yDiff > 80)
+        {
+            pos = TileUtilities.FallThenRise(NPC.Bottom);
+            pos.Y -= NPC.height;
+            pos.Y += 4;
+
+            return pos;
+        }
+          
+        return pos;
+    }
+
     void AI_Hop()
     {
         Timer++;
@@ -275,10 +323,8 @@ public class IvythornSlime : ModNPC,
                 }
 
                 _hopStart = NPC.Bottom;
-                _hopEnd = _hopStart + new Vector2(_hopDirection * HopDistance, 0) + new Vector2(0, -252);
-                _hopEnd = TileUtilities.FallToSolidTileOrPlatform(_hopEnd);
-                _hopEnd.Y -= NPC.height;
-                _hopEnd.Y += 4;
+                _hopEnd = CalculateHopPosition(_hopStart + new Vector2(_hopDirection * HopDistance, -19));
+
                 NPC.netUpdate = true;
             }
         }
@@ -339,10 +385,8 @@ public class IvythornSlime : ModNPC,
                     dir = dir.Resize(MaxHopDistance);
                     targetPos = _hopStart + dir;
                 }
-                _hopEnd = targetPos + new Vector2(0, -252);
-                _hopEnd = TileUtilities.FallToSolidTileOrPlatform(_hopEnd);
-                _hopEnd.Y -= NPC.height;
-                _hopEnd.Y += 4;
+                _hopEnd = CalculateHopPosition(targetPos);
+                
                 NPC.netUpdate = true;
             }
 
