@@ -21,7 +21,7 @@ public class FireParticle : ParticleUpdater<FireParticle.Data>
         public byte frame;
         public bool IsActive => timeLeft > 0;
     }
-    public override DrawLayer PixelatingLayer => DrawLayer.OverNPCsAdditive;
+    public override DrawLayer PixelatingLayer => DrawLayer.OverNPCs;
     public override ParticleFrameData FrameData => base.FrameData with { FrameCount = 4, Texture = AssetReferences.Assets.Textures.Particle.FireParticle.KEY };
     public override void OnSpawn(ref Data particle, in int index)
     {

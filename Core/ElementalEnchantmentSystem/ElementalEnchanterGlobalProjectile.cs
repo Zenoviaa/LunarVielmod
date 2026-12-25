@@ -84,7 +84,7 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                 break;
             case ElementEnchantment.Uvilis:
                 swingProject?.outlineColor = Color.Aqua;
-                if(swingProject != null && !_firedProj && swingProject.Interpolant >= 0.35f)
+                if(swingProject != null && !_firedProj && swingProject.EasedInterpolant >= 0.5f)
                 {
                     if(projectile.whoAmI == Main.myPlayer)
                     {

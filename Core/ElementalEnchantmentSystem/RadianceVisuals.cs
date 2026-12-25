@@ -46,7 +46,7 @@ public static partial class ElementalEnchanterHelper
                 Rnd.NextFloat(1f, 1f),
                 Rnd.Next(20, 36));
         }
-        if (Rnd.NextBool(3))
+        if (Rnd.NextBool(2))
         {
 
 
@@ -58,7 +58,7 @@ public static partial class ElementalEnchanterHelper
                 Rnd.NextFloat(0.8f, 1f),
                 Rnd.Next(45, 65));
         }
-        if (Rnd.NextBool(2))
+        if (Rnd.NextBool(1))
         {
 
             var pos = pos3;

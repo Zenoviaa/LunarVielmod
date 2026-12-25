@@ -27,7 +27,7 @@ public class XScissor : BaseSwingItemV2
         Item.damage = 15;
         Item.shoot = ModContent.ProjectileType<XScissorSlash>();
         staminaProjectileShoot = ModContent.ProjectileType<XScissorStaminaSlash>();
-        meleeWeaponType = MeleeWeaponType.Dualsword;
+        meleeWeaponType = MeleeWeaponType.Sword;
         staminaDamageMultiplier=3;
     }
 
