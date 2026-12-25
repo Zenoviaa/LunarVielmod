@@ -298,7 +298,7 @@ public class IvythornSlime : ModNPC,
         pos.Y += 4;
 
         var yDiff = MathF.Abs(pos.Y - NPC.Bottom.Y);
-        if (yDiff > 80)
+        if (yDiff > 144)
         {
             pos = TileUtilities.FallThenRise(NPC.Bottom);
             pos.Y -= NPC.height;
