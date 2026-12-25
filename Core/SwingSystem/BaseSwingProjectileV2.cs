@@ -8,7 +8,6 @@ using Stellamod.Core.Effects;
 using Stellamod.Core.Pixelation;
 using Stellamod.Effects.RoyalMagic;
 using Stellamod.Visual.Particles;
-using System;
 using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
@@ -19,79 +18,6 @@ using Terraria.ModLoader;
 using Stellamod.Core.ElementalEnchantmentSystem;
 
 namespace Stellamod.Core.SwingSystem;
-
-public struct Bloom
-{
-    public Color innerBloomColor;
-    public Color outerBloomColor;
-    public Func<float, Color> bloomColorFunction;
-    public Func<float, float> bloomWidthFunction;
-
-    public Color GetBloomColor(float ratio)
-    {
-        if (bloomColorFunction == null)
-            return Color.White;
-        return bloomColorFunction(ratio);
-    }
-
-    public float GetBloomWidth(float ratio)
-    {
-        if (bloomWidthFunction == null)
-            return 64;
-        return bloomWidthFunction(ratio);
-    }
-}
-
-public class MeleeEffectsPlayer : ModPlayer
-{
-    public List<AbstractMeleeAddon> addons = new List<AbstractMeleeAddon>();
-    public int safunaiChainBonus;
-    public int steinWordBonus;
-    public float steinDistanceBonus;
-    public float noProjectionDamageBonus;
-    public float projectionOnlyDamageBonus;
-    public bool noOwnerHitCheck;
-    public bool smokyPendant;
-    public bool superExtender;
-
-
-    public override void ResetEffects()
-    {
-        base.ResetEffects();
-        noOwnerHitCheck = false;
-        safunaiChainBonus = 0;
-        steinDistanceBonus = 0f;
-        noProjectionDamageBonus = 0f;
-        projectionOnlyDamageBonus = 0f;
-        steinWordBonus = 0;
-        smokyPendant = false;
-        superExtender = false;
-        addons ??= new List<AbstractMeleeAddon>();
-        addons.Clear();
-    }
-}
-
-public abstract class AbstractMeleeAddon : ModItem
-{
-    public sealed override void SetDefaults()
-    {
-        base.SetDefaults();
-        Item.DefaultToAccessory();
-    }
-    public override void UpdateAccessory(Player player, bool hideVisual)
-    {
-        base.UpdateAccessory(player, hideVisual);
-        player.GetModPlayer<MeleeEffectsPlayer>().addons.Add(this);
-    }
-
-    public virtual void DefineCombo(BaseSwingProjectileV2 projectile) { }
-    public virtual void OnSpawn(BaseSwingProjectileV2 projectile) { }
-    public virtual void AI(BaseSwingProjectileV2 projectile) { }
-    public virtual void OnModifyHitNPC(BaseSwingProjectileV2 projectile, NPC target, ref NPC.HitModifiers modifiers) { }
-    public virtual void OnHitNPC(BaseSwingProjectileV2 projectile, NPC target, NPC.HitInfo hit, int damageDone) { }
-    public virtual void PreDrawEffects(BaseSwingProjectileV2 projectile, ref Color lightColor) { }
-    public virtual void PostDrawEffects(BaseSwingProjectileV2 projectile, ref Color lightColor) { }
-}
 
 
 public abstract class BaseSwingProjectileV2 : ScarletProjectile,
@@ -419,7 +345,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             sp.color *= 0.7f;
             sp.fast = true;
 
-            FXUtil.GlowStretch(target.Center, Main.rand.NextVector2Circular(1, 1));
+            FXUtil.GlowStretch(target.Center, Rnd.NextVector2Circular(1, 1));
         }
 
         foreach (var addon in MeleeEffectsPlayer.addons)

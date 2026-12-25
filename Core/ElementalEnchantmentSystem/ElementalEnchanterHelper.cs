@@ -8,7 +8,8 @@ public static partial class ElementalEnchanterHelper
     {
         null,
         DrawRadianceTrail,
-        DrawUvilisTrail
+        DrawUvilisTrail,
+        DrawDeeyaTrail
     };
     public static void DrawTrail(ElementTrailParameters parameters, ElementEnchantment enchantment)
     {

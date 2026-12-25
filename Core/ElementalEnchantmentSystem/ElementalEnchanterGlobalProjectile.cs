@@ -112,11 +112,17 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                 projectile.light = 0.7f;
                 ElementalEnchanterHelper.RadianceParticles(parameters);
                 break;
+
             case ElementEnchantment.Uvilis:
                 swingProject?.outlineColor = Color.Aqua;
-
                 projectile.light = 0.7f;
                 ElementalEnchanterHelper.UvilisParticles(parameters);
+                break;
+
+            case ElementEnchantment.Deeya:
+                swingProject?.outlineColor = Color.Magenta;
+                projectile.light = 0.7f;
+                ElementalEnchanterHelper.DeeyaParticles(parameters);
                 break;
         }
     }
@@ -139,6 +145,9 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
         {
             case ElementEnchantment.Radiance:
                 target.AddBuff(BuffID.OnFire3, 60);
+                break;
+            case ElementEnchantment.Deeya:
+                target.AddBuff(ModContent.BuffType<DeeyaWeakness>(), 120);
                 break;
         }
     }

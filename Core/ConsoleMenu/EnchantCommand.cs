@@ -15,6 +15,7 @@ public class EnchantCommand : ConsoleCommand
         args.potentialArguments.Add("radiance");
         args.potentialArguments.Add("none");
         args.potentialArguments.Add("uvilis");
+        args.potentialArguments.Add("deeya");
         return args;
     }
 
@@ -32,6 +33,9 @@ public class EnchantCommand : ConsoleCommand
                 break;
             case "uvilis":
                 player.HeldItem.ElementEnchantment = ElementEnchantment.Uvilis;
+                break;
+            case "deeya":
+                player.HeldItem.ElementEnchantment = ElementEnchantment.Deeya;
                 break;
         }
 

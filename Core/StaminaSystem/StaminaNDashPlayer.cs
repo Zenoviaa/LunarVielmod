@@ -13,7 +13,6 @@ using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
@@ -88,33 +87,6 @@ public class DashProjectile : ModProjectile
         shader.OuterColor = Color.Lerp(Color.DarkGray, Color.Black, alpha);
         shader.LaserTexture = TrailRegistry.Dashtrail;
         TrailDrawer.Draw(Main.spriteBatch, _oldSwingPos, ColorFunction, WidthFunction, shader);
-    }
-}
-
-public class StaminaDoubleDamage : GlobalProjectile
-{
-    public override void OnSpawn(Projectile projectile, IEntitySource source)
-    {
-        base.OnSpawn(projectile, source);
-        Player player = Main.player[projectile.owner];
-        StaminaNDashPlayer dashPlayer = player.GetModPlayer<StaminaNDashPlayer>();
-        if(dashPlayer.justConsumedStamina && dashPlayer.doubleStaminaCost)
-        {
-            projectile.damage *= 2;
-        }
-    }
-}
-
-
-public class StaminaRegenerationSystem : ModSystem
-{
-    public override void PostUpdateEverything()
-    {
-        base.PostUpdateEverything();
-        foreach(var player in Main.ActivePlayers)
-        {
-            player.GetModPlayer<StaminaNDashPlayer>().UpdateStamina();
-        }
     }
 }
 public static class StaminaPlayerExtensions
