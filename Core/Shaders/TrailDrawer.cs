@@ -301,7 +301,10 @@ namespace Stellamod.Core.Shaders
            Effect shader,
            Vector2? offset = null)
         {
-       
+
+            if (oldPos == null)
+                return;
+
             Vector2 trailOffset = offset == null ? Vector2.Zero : (Vector2)offset;
             float numPoints = oldPos.Length * 2;
 

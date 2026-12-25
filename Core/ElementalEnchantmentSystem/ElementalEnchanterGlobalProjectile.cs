@@ -13,6 +13,7 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
 {
     float _oldRot;
     float _traveledRotation;
+    bool _firedProj;
     public override bool InstancePerEntity => true;
     public ElementEnchantment elementEnchantment;
     public override void OnSpawn(Projectile projectile, IEntitySource source)
@@ -21,6 +22,8 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
         elementEnchantment = projectile.PlayerOwner.HeldItem.ElementEnchantment;
         if (projectile.PlayerOwner.GetModPlayer<DragoncrestMoldPlayer>().hasDragonCrestMold)
             elementEnchantment = ElementEnchantment.Radiance;
+        projectile.GetGlobalProjectile<ElementalEnchanterGlobalProjectile>()._firedProj = false;
+        //_firedProj = false;
     }
 
     public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -66,16 +69,36 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
         if (projectile.ModProjectile is not IElementalTrail elementalTrail)
             return;
         var parameters = elementalTrail.GetTrailParameters();
+        BaseSwingProjectileV2 swingProject = null;
+        if(projectile.ModProjectile is BaseSwingProjectileV2 sp )
+        {
+            swingProject = sp;
+        }
+     
         switch (elementEnchantment)
         {
             case ElementEnchantment.Radiance:
-                if (projectile.ModProjectile is BaseSwingProjectileV2 swingProjectile)
-                {
-                    swingProjectile.outlineColor = Color.OrangeRed;
-                }
-           
+                swingProject?.outlineColor = Color.OrangeRed;
                 projectile.light = 0.7f;
                 ElementalEnchanterHelper.RadianceParticles(parameters);
+                break;
+            case ElementEnchantment.Uvilis:
+                swingProject?.outlineColor = Color.Aqua;
+                if(swingProject != null && !_firedProj && swingProject.Interpolant >= 0.35f)
+                {
+                    if(projectile.whoAmI == Main.myPlayer)
+                    {
+                        var firer = ProjFirer.From<UvilisWave>(projectile);
+                        firer.position = projectile.PlayerOwner.Center;
+                        firer.velocity = projectile.velocity.Resize(15);
+                        firer.damage /= 2;
+                        firer.knockback /= 2F;
+                        firer.New();
+                        _firedProj = true;
+                    }
+                }
+                projectile.light = 0.7f;
+                ElementalEnchanterHelper.UvilisParticles(parameters);
                 break;
         }
     }

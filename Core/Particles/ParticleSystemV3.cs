@@ -109,6 +109,10 @@ public sealed class PS : ModSystem
     public static readonly FireParticle FireParticle = new();
     public static readonly FireSmoke FireSmokeParticle = new();
     public static readonly FireGlow FireGlowParticle = new();
+
+
+    public static readonly UvilisDrip UvilisDrip = new();
+    public static readonly UvilisSplash UvilisSplash = new();
     public override void Load()
     {
         base.Load();
@@ -194,7 +198,9 @@ public sealed class PS : ModSystem
             RosePetalParticle,
             FireParticle,
             FireSmokeParticle,
-            FireGlowParticle
+            FireGlowParticle,
+            UvilisDrip,
+            UvilisSplash
         };
 
         if (Main.netMode == NetmodeID.Server)

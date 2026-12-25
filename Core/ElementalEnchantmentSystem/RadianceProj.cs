@@ -7,7 +7,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.Core.ElementalEnchantmentSystem;
-
 public class RadianceProj : ModProjectile,
      IDrawToRenderTarget
 {

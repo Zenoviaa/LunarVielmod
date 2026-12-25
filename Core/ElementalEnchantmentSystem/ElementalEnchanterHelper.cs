@@ -7,7 +7,8 @@ public static partial class ElementalEnchanterHelper
     public static readonly ElementalEnchanterDrawTrail[] TrailDrawFunctions = new ElementalEnchanterDrawTrail[]
     {
         null,
-        DrawRadianceTrail
+        DrawRadianceTrail,
+        DrawUvilisTrail
     };
     public static void DrawTrail(ElementTrailParameters parameters, ElementEnchantment enchantment)
     {
