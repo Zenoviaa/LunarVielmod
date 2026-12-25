@@ -1,4 +1,39 @@
 Common: {
+	Enchanted: Enchanted with {0}! {1}
+	RadianceEnchantmentMelee: 25% increased attack speed, enemies will burn...
+	UvilisEnchantmentMelee: Cast out a damaging wave of water!
+	DeeyaEnchantmentMelee:
+		'''
+		Your stamina does twice the damage!
+		Struck enemies have reduced defense
+		'''
+	HexEnchantmentMelee:
+		'''
+		Your weapon has a large ghostly extender!
+		Struck enemies will take much more damage from weapons that are not hexxed.
+		'''
+	PhantasmalEnchantmentMelee: Adds a second, phantom weapon behind your own!
+	BloodletEnchantmentMelee: Striking enemies slowly builds up a blood clot that eventually explodes and heals you!
+	NaturalEnchantmentMelee:
+		'''
+		You can now dual-wield! Right-click to swap out the weapon you're dual-wielding with.
+		+35% attack speed
+		'''
+	RadianceEnchantmentRanged:
+		'''
+		When you hit an enemy, sometimes a glowing spot appears
+		Hit it to explode for big damage!
+		'''
+	UvilisEnchantmentRanged: No Effect
+	DeeyaEnchantmentRanged: All projectiles go through a portal that aims directly at enemies
+	HexEnchantmentRanged:
+		'''
+		When you hit an enemy, create a small magnetic field around them
+		Attracts projectiles into it and makes them bounce!
+		'''
+	PhantasmalEnchantmentRanged: When you attack, a second and weaker phantom attack comes from behind you
+	BloodletEnchantmentRanged: No Effect
+	NaturalEnchantmentRanged: No Effect
 	WeaponTypeMeteor: Meteor Hammer Weapon Type
 	SlimeRain: Slime Rain
 	SpecialAttack: Special Attack

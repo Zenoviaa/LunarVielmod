@@ -19,10 +19,16 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
     public override void OnSpawn(Projectile projectile, IEntitySource source)
     {
         base.OnSpawn(projectile, source);
+   
         elementEnchantment = projectile.PlayerOwner.HeldItem.ElementEnchantment;
         if (projectile.PlayerOwner.GetModPlayer<DragoncrestMoldPlayer>().hasDragonCrestMold)
             elementEnchantment = ElementEnchantment.Radiance;
-        projectile.GetGlobalProjectile<ElementalEnchanterGlobalProjectile>()._firedProj = false;
+        if (!ElementalEnchanterHelper.AppliesTo(elementEnchantment, projectile.PlayerOwner.HeldItem))
+        {
+            elementEnchantment = ElementEnchantment.None;
+            return;
+        }
+        _firedProj = false;
         //_firedProj = false;
     }
 
@@ -78,6 +84,16 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                     }
                 }
                 break;
+            case ElementEnchantment.Phantasmal:
+                if (swingProject != null && !_firedProj && swingProject.EasedInterpolant >= 0.75f)
+                {
+                    if (projectile.owner == Main.myPlayer)
+                    {
+                        swingProject.AfterImageProjectile();
+                        _firedProj = true;
+                    }
+                }
+                break;
         }
 
     }
@@ -123,6 +139,13 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                 swingProject?.outlineColor = Color.Magenta;
                 projectile.light = 0.7f;
                 ElementalEnchanterHelper.DeeyaParticles(parameters);
+                break;
+
+
+            case ElementEnchantment.Phantasmal:
+                swingProject?.outlineColor = Color.Turquoise;
+                projectile.light = 0.7f;
+                ElementalEnchanterHelper.PhantasmalParticles(parameters);
                 break;
         }
     }

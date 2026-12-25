@@ -114,6 +114,7 @@ public sealed class PS : ModSystem
     public static readonly UvilisDrip UvilisDrip = new();
     public static readonly UvilisSplash UvilisSplash = new();
     public static readonly DeeyaBit DeeyaBit = new();
+    public static readonly SpiralSmoke SpiralSmoke = new();
     public override void Load()
     {
         base.Load();
@@ -202,7 +203,8 @@ public sealed class PS : ModSystem
             FireGlowParticle,
             UvilisDrip,
             UvilisSplash,
-            DeeyaBit
+            DeeyaBit,
+            SpiralSmoke
         };
 
         if (Main.netMode == NetmodeID.Server)

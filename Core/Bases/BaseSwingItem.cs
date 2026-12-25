@@ -21,7 +21,8 @@ namespace Stellamod.Core.Bases
         Hammer,
         Stein,
         Dualsword,
-        Chakrams
+        Chakrams,
+        None
     }
     public abstract class BaseSwingItem : ClassSwapItem
     {

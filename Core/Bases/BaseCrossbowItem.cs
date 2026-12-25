@@ -1,11 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Core.StaminaSystem;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Helpers;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -18,6 +13,23 @@ public struct MagicCircle
     public Asset<Texture2D> textureAsset;
     public Color color;
 }
+
+public static class CrossbowExtension
+{
+    extension(Item item)
+    {
+        public bool IsBow
+        {
+            get
+            {
+                if (item.ModItem is BaseCrossbowItem)
+                    return true;
+                return false;
+            }
+        }
+    }
+}
+
 public abstract class BaseCrossbowItem : ModItem,
     IStaminaAttack
 {
@@ -90,7 +102,7 @@ public abstract class BaseCrossbowItem : ModItem,
         CrossbowPlayer crossbowPlayer = player.GetModPlayer<CrossbowPlayer>();
         if (player.altFunctionUse == 2)
         {
-            if(staminaProjectileShoot != 0)
+            if (staminaProjectileShoot != 0)
             {
                 StaminaNDashPlayer comboPlayer = player.GetModPlayer<StaminaNDashPlayer>();
                 if (comboPlayer.CanConsume(staminaCost))
@@ -120,7 +132,7 @@ public abstract class BaseCrossbowItem : ModItem,
                     return false;
                 }
             }
-   
+
         }
         else
         {
@@ -133,7 +145,7 @@ public abstract class BaseCrossbowItem : ModItem,
     {
         StaminaNDashPlayer comboPlayer = player.GetModPlayer<StaminaNDashPlayer>();
         comboPlayer.Consume(staminaCost);
-      
+
         Projectile.NewProjectile(source, position, velocity, type, damage, knockback,
             player.whoAmI);
     }
@@ -145,15 +157,16 @@ public abstract class BaseCrossbowItem : ModItem,
         if (crossbowPlayer.countShots)
         {
             crossbowPlayer.shotCount++;
-            if(crossbowPlayer.shotCount % 3 == 0)
+            if (crossbowPlayer.shotCount % 3 == 0)
             {
                 shootParams.damage *= 5;
                 shootParams.velocity *= 1.5f;
                 shootParams.speed *= 1.5f;
                 crossbowPlayer.gothinEnchant++;
-            } else
+            }
+            else
             {
-   
+
             }
         }
 

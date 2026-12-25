@@ -5,7 +5,6 @@ using System;
 using Terraria;
 
 namespace Stellamod.Core.Particles;
-
 public class DeeyaBit : ParticleUpdater<DeeyaBit.Data>
 {
     public struct Data : IParticleData

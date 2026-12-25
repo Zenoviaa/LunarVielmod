@@ -1312,3 +1312,8 @@ Hooked: {
 	DisplayName: Hooked
 	Description: Mods.Stellamod.Buffs.Hooked.Description
 }
+
+DeeyaWeakness: {
+	DisplayName: Deeya Weakness
+	Description: Mods.Stellamod.Buffs.DeeyaWeakness.Description
+}
