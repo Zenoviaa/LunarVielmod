@@ -1141,7 +1141,7 @@ public class HeartbreakSwing : ModProjectile
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedTrailGlow, DrawLayer.OverNPCsAdditive);
         PixelationManager.QueuePrimitivesDrawAction(DrawFaintTrail, DrawLayer.OverNPCsAdditive);
         PixelationManager.QueuePrimitivesDrawAction(DrawWhiteTrail, DrawLayer.OverNPCs);
-        Main.NewText(Projectile.spriteDirection);
+    
         var trail = CoolSwingHandler.TrailCacheBuffer;
         var rot = new float[trail.Length];
         SwingHandler.CalculateTrailingPoints(Projectile, ref trail, ref rot);

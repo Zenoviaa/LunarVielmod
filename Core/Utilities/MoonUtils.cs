@@ -176,6 +176,21 @@ public static class MoonUtils
             return (r * (max - min) + min);
         }
     }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 GetSpawnVelocity(float inteprolant, Vector2[] swingTrailCache)
+    {
+        int index = (int)(inteprolant * swingTrailCache.Length) % swingTrailCache.Length;
+        index = (int)(inteprolant * swingTrailCache.Length) % swingTrailCache.Length;
+        int nextIndex = index + 4;
+        nextIndex %= swingTrailCache.Length;
+
+        Vector2 spawnPos = swingTrailCache[index];
+        Vector2 spawnPos2 = swingTrailCache[nextIndex];
+        Vector2 spawnVelocity = spawnPos2 - spawnPos;
+        spawnVelocity = spawnVelocity.SafeNormalize(Vector2.Zero);
+
+        return spawnVelocity;
+    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Vector2 GetDownVector(Vector2 position, float maxDistance)

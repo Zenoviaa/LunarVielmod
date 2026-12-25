@@ -16,6 +16,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
+using Stellamod.Core.ElementalEnchantmentSystem;
 
 namespace Stellamod.Core.SwingSystem;
 
@@ -94,6 +95,7 @@ public abstract class AbstractMeleeAddon : ModItem
 
 
 public abstract class BaseSwingProjectileV2 : ScarletProjectile,
+    IElementalTrail,
     ISwingProjectile
 {
     public static int SwingTrailCacheLength => 128;
@@ -308,6 +310,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             if (hitCount > 1)
             {
                 float duration = swing.GetDuration(1f / Owner.GetTotalAttackSpeed(Projectile.DamageType)) / hitCount;
+               
                 duration *= EXTRA_UPDATE_COUNT - 1;
                 Projectile.localNPCHitCooldown = (int)duration;
             }
@@ -1034,7 +1037,6 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             spriteEffects = SpriteEffects.FlipHorizontally;
         }
 
-
         Texture2D texture = RequestHologramTexture().Value;
         Vector2 offset = (Projectile.rotation + MathHelper.ToRadians(-45)).ToRotationVector2() * swordBeamLength / 2;
         Vector2 origin = texture.Size() / 2f;
@@ -1046,9 +1048,9 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
 
         SpriteBatch spriteBatch = Main.spriteBatch;
         float drawScale = 1.15f + growScale;
-        spriteBatch.Restart(blendState: BlendState.AlphaBlend, effect: swordBeamShader.Effect);
-
-
+        spriteBatch.Restart(
+            blendState: BlendState.AlphaBlend,
+            effect: swordBeamShader.Effect);
         for (int a = 0; a < afterImageCache.Length; a++)
         {
             float interpolant = a;
@@ -1066,13 +1068,9 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
                 null, drawColor2, drawRotation + rotationOffset, origin, drawScale, spriteEffects, 0); // drawing the sword itself
         }
 
-
         spriteBatch.Draw(texture,
            drawPos,
               null, drawColor, Projectile.rotation + rotationOffset, origin, drawScale, spriteEffects, 0);
-
-
-
         spriteBatch.RestartDefaults();
     }
 
@@ -1093,15 +1091,21 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             addon.OnHitNPC(this, target, hit, damageDone);
         }
        
-
         Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Projectile.velocity,
             ModContent.ProjectileType<BaseHitEffect>(), Projectile.damage * 0, 0f, Projectile.owner, 0f, 0f);
-
-
     }
 
     public void Add(ISwing swing)
     {
         _swings.Add(swing);
+    }
+
+    public ElementTrailParameters GetTrailParameters()
+    {
+        float GetTrailWidthProj(float ratio)
+        {
+            return MathHelper.SmoothStep(4, 64, ratio) * EasingFunction.QuadraticBump(EasingFunction.InSine(ratio));
+        }
+        return new(Projectile, swingTrailCache, GetTrailWidthProj, Interpolant);
     }
 }
