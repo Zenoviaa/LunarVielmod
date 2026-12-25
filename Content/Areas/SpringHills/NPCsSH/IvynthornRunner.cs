@@ -186,11 +186,7 @@ public class IvynthornRunner : ModNPC
             }
         }
 
-        if (NPC.collideX)
-        {
-            Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
-        }
-
+        Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
         //Check fi should turn
         if (Timer >= 400)
         {
