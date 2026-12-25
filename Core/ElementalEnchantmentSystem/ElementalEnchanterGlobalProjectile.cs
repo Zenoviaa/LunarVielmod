@@ -70,7 +70,7 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                     {
                         var firer = ProjFirer.From<UvilisWave>(projectile);
                         firer.position = projectile.PlayerOwner.Center;
-                        firer.velocity = projectile.velocity.Resize(15);
+                        firer.velocity = projectile.velocity.Resize(18);
                         firer.damage /= 2;
                         firer.knockback /= 2F;
                         firer.New();

@@ -55,7 +55,7 @@ public class MoonSlasher : AbstractMeleeAddon
         if (!_hasShotSwingProj[projectile] && projectile.EasedInterpolant >= 0.3f)
         {
             Projectile.NewProjectile(projectile.Projectile.GetSource_FromAI(), projectile.Owner.Center,
-                projectile.Projectile.velocity.SafeNormalize(Vector2.Zero) * 45, ModContent.ProjectileType<FlyingMoonSlash>(),
+                projectile.Projectile.velocity.SafeNormalize(Vector2.Zero) * 30, ModContent.ProjectileType<FlyingMoonSlash>(),
                 (int)(projectile.Projectile.damage * 0.45f), projectile.Projectile.knockBack, projectile.Projectile.owner, ai1: projectile.Type, ai2: projectile.Size);
             _hasShotSwingProj[projectile] = true;
         }
