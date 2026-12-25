@@ -48,9 +48,39 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
     {
         base.AI(projectile);
         SwingingElementalParticles(projectile);
+        ElementalEffect(projectile);
     }
 
 
+    void ElementalEffect(Projectile projectile)
+    {
+        if (elementEnchantment == ElementEnchantment.None)
+            return;
+        BaseSwingProjectileV2 swingProject = null;
+        if (projectile.ModProjectile is BaseSwingProjectileV2 sp)
+        {
+            swingProject = sp;
+        }
+        switch (elementEnchantment)
+        {
+            case ElementEnchantment.Uvilis:
+                if (swingProject != null && !_firedProj && swingProject.EasedInterpolant >= 0.5f)
+                {
+                    if (projectile.owner == Main.myPlayer)
+                    {
+                        var firer = ProjFirer.From<UvilisWave>(projectile);
+                        firer.position = projectile.PlayerOwner.Center;
+                        firer.velocity = projectile.velocity.Resize(15);
+                        firer.damage /= 2;
+                        firer.knockback /= 2F;
+                        firer.New();
+                        _firedProj = true;
+                    }
+                }
+                break;
+        }
+
+    }
     void SwingingElementalParticles(Projectile projectile)
     {
         if (elementEnchantment == ElementEnchantment.None)
@@ -84,19 +114,7 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                 break;
             case ElementEnchantment.Uvilis:
                 swingProject?.outlineColor = Color.Aqua;
-                if(swingProject != null && !_firedProj && swingProject.EasedInterpolant >= 0.5f)
-                {
-                    if(projectile.whoAmI == Main.myPlayer)
-                    {
-                        var firer = ProjFirer.From<UvilisWave>(projectile);
-                        firer.position = projectile.PlayerOwner.Center;
-                        firer.velocity = projectile.velocity.Resize(15);
-                        firer.damage /= 2;
-                        firer.knockback /= 2F;
-                        firer.New();
-                        _firedProj = true;
-                    }
-                }
+
                 projectile.light = 0.7f;
                 ElementalEnchanterHelper.UvilisParticles(parameters);
                 break;
