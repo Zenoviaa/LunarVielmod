@@ -16,7 +16,7 @@ public class GrassySwingHook : ModItem
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Item.DefaultToGrapple(grappleTileDistance: 24);
+        Item.DefaultToGrapple(grappleTileDistance: 12);
         Item.damage = 16;
         Item.DamageType = DamageClass.Ranged;
         Item.useStyle = ItemUseStyleID.Shoot;
