@@ -614,7 +614,27 @@ public abstract class AHarpoonProjectile : ModProjectile
         d.rotation += MathHelper.PiOver4;
         if(State == AIState.Charge)
             d.worldPosition += _shakeOffset;
-        sb.Draw(d);
+        var drawer3 = SpritebatchDrawer.FromTextureGetLightingColor(
+          AssetReferences.Assets.Textures.SpringHills.Items.IronHarpoonSplit.Asset, Owner.MountedCenter);
+        drawer3.rotation = (Projectile.Center - Owner.MountedCenter).ToRotation() + MathHelper.PiOver4;
+        drawer3.worldPosition += (drawer3.rotation-MathHelper.PiOver4).ToRotationVector2() * 15;
+        drawer3.VerticalFrame(0, 2);
+        drawer3.LeftCenterOrigin();
+        drawer3.drawOrigin.Y = drawer3.Height;
+        drawer3.scale = d.scale;
+        sb.Draw(drawer3);
+
+
+        var drawer2 = SpritebatchDrawer.FromTextureGetLightingColor(
+            AssetReferences.Assets.Textures.SpringHills.Items.IronHarpoonSplit.Asset, d.worldPosition);
+        drawer2.rotation = d.rotation;
+        drawer2.VerticalFrame(1, 2);
+        drawer2.CenterOrigin();
+        drawer2.scale = d.scale;
+        sb.Draw(drawer2);
+
+
+
     }
     void DrawReelPopup(SpriteBatch sb, Vector2 sp)
     {
