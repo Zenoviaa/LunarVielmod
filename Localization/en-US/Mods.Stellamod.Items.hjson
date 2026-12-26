@@ -12534,3 +12534,8 @@ GrassySwingHook: {
 	DisplayName: Grassy Swing Hook
 	Tooltip: Swing around!
 }
+
+IvythornLantern: {
+	DisplayName: Ivythorn Lantern
+	Tooltip: Did this grow naturally or was it handmade?
+}

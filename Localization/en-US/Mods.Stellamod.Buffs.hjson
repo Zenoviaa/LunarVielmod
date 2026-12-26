@@ -3,6 +3,11 @@ VoidMinionBuff: {
 	DisplayName: Void Minion Buff
 }
 
+IvythornLanternBuff: {
+	Description: I can see...
+	DisplayName: Thorny Lights
+}
+
 TheBurningRodMinionBuff: {
 	Description: It burns with passion
 	DisplayName: The Burning Rod Buff
