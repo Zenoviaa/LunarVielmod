@@ -18,7 +18,7 @@ public class DeeyaBit : ParticleUpdater<DeeyaBit.Data>
         public bool IsActive => timeLeft > 0;
     }
 
-    public override DrawLayer PixelatingLayer => DrawLayer.OverNPCs;
+    public override DrawLayer PixelatingLayer => DrawLayer.BehindTiles;
     public override ParticleFrameData FrameData => base.FrameData with
     {
         FrameCount = 8,

@@ -45,7 +45,7 @@ public static partial class ElementalEnchanterHelper
             Color GetTrailColor(float ratio)
             {
                 var alpha = 1F;
-                if (parameters.Projectile.ModProjectile is BaseSwingProjectileV2 sp && sp.isAfterImageProjectile)
+                if (parameters.Projectile.ModProjectile is BaseSwingProjectileV2 sp && sp.isPhantasmalProjectile)
                     alpha *= 0.4f;
                 return Color.Lerp(Color.Transparent, Color.White, ratio) * alpha;
             }

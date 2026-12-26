@@ -89,7 +89,7 @@ public class ElementalEnchanterGlobalProjectile : GlobalProjectile
                 {
                     if (projectile.owner == Main.myPlayer)
                     {
-                        swingProject.AfterImageProjectile();
+                        swingProject.PhantasmalProjectile();
                         _firedProj = true;
                     }
                 }

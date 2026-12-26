@@ -72,6 +72,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
     public bool drawCentered;
     public bool isChildProjectile;
     public bool isAfterImageProjectile;
+    public bool isPhantasmalProjectile;
     public bool isStaminaMove;
     public bool additive;
     public float bigSwingTrailOffset;
@@ -135,6 +136,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
         writer.Write(bounceTimer);
         writer.Write(isAfterImageProjectile);
         writer.Write(isStaminaMove);
+        writer.Write(isPhantasmalProjectile);
       
     }
 
@@ -144,6 +146,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
         bounceTimer = reader.ReadSingle();
         isAfterImageProjectile = reader.ReadBoolean();
         isStaminaMove = reader.ReadBoolean();
+        isPhantasmalProjectile = reader.ReadBoolean();
     }
 
 
@@ -530,13 +533,24 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             Init_Rendering();
             _hasInitializedRendering = true;
         }
- 
-  
+        if (isPhantasmalProjectile)
+        {
+            PhantasmalFaintSwordRenderer.PrimitiveDraws.Add(DrawPixelatedSwingTrails);
+            if (useBloom)
+                PhantasmalFaintSwordRenderer.PrimitiveDraws.Add(DrawBloom);
+            var color = lightColor;
+            PhantasmalFaintSwordRenderer.SpriteDraws.Add((SpriteBatch sb, Vector2 sp) => DrawAngelSwordBeam(ref color));
+            PhantasmalFaintSwordRenderer.SpriteDraws.Add((SpriteBatch sb, Vector2 sp) => DrawSwordBeam(ref color));
+            PhantasmalFaintSwordRenderer.SpriteDraws.Add((SpriteBatch sb, Vector2 sp) => DrawSwordSprite(ref color));
+            return false;
+        }
+
         foreach (var addon in MeleeEffectsPlayer.addons)
             addon.PreDrawEffects(this, ref lightColor);
         //Draw the texture, by 
         if (useAfterImage && Timer > 64)
             DrawAfterImage(ref lightColor, afterImageCache);
+        
         PixelationManager.QueuePrimitivesDrawAction(DrawPixelatedSwingTrails, DrawLayer.OverNPCs);
         if (additive)
         {
@@ -563,6 +577,26 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
     {
         Primitives2D.DrawLine(Main.spriteBatch, _hitboxStart - Main.screenPosition, _hitboxProjectionEnd - Main.screenPosition, Color.Blue);
 
+    }
+    public void PhantasmalProjectile()
+    {
+        if (isChildProjectile)
+            return;
+
+        if (Main.myPlayer == Projectile.owner)
+        {
+            ComboPlayer comboPlayer = Owner.GetModPlayer<ComboPlayer>();
+            int combo = ComboIndex;
+            float dir = SwingDirection;
+            var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity,
+                Type, (int)(Projectile.damage * 0.5f), Projectile.knockBack,
+                           Owner.whoAmI, ai2: combo, ai1: dir);
+            BaseSwingProjectileV2 swingProj = p.ModProjectile as BaseSwingProjectileV2;
+            swingProj.isChildProjectile = true;
+            swingProj.isPhantasmalProjectile = true;
+            swingProj.isStaminaMove = isStaminaMove;
+            swingProj.Projectile.netUpdate = true;
+        }
     }
     public void AfterImageProjectile()
     {
