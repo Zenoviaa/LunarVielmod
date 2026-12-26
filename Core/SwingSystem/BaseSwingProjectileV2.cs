@@ -589,7 +589,7 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
             int combo = ComboIndex;
             float dir = SwingDirection;
             var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity,
-                Type, (int)(Projectile.damage * 0.5f), Projectile.knockBack,
+                Type, (int)(Projectile.damage * 0.25f), Projectile.knockBack,
                            Owner.whoAmI, ai2: combo, ai1: dir);
             BaseSwingProjectileV2 swingProj = p.ModProjectile as BaseSwingProjectileV2;
             swingProj.isChildProjectile = true;
