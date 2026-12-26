@@ -2,15 +2,10 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Core.MagicCauldron
+namespace Stellamod.Core.MagicCauldron;
+
+public class MoldGlobalItem : GlobalItem
 {
-    public class MoldGlobalItem : GlobalItem
-    {
-        public override bool InstancePerEntity => true;
-        public bool isMold;
-        public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
-        {
-            base.ModifyTooltips(item, tooltips);
-        }
-    }
+    public override bool InstancePerEntity => true;
+    public bool isMold;
 }
