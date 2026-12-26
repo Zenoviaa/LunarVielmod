@@ -31,7 +31,7 @@ public class IvynSpearman : ModNPC,
         Slam,
         Pullout,
     }
-
+    float _wetTimer;
     ref float Timer => ref NPC.ai[0];
     AIState State
     {
@@ -64,13 +64,16 @@ public class IvynSpearman : ModNPC,
         base.SendExtraAI(writer);
         _pathfinder.NetSend(writer);
         writer.WriteVector2(_jumpDirection);
+        writer.Write(_wetTimer);
     }
     public override void ReceiveExtraAI(BinaryReader reader)
     {
         base.ReceiveExtraAI(reader);
         _pathfinder.NetReceive(reader);
         _jumpDirection = reader.ReadVector2();
+        _wetTimer = reader.ReadSingle();
     }
+
     public override bool CanHitPlayer(Player target, ref int cooldownSlot)
     {
         return base.CanHitPlayer(target, ref cooldownSlot) && _contactDamage;
@@ -105,6 +108,19 @@ public class IvynSpearman : ModNPC,
         _targetAFAlpha = 0;
         NPC.noGravity = false;
         _contactDamage = false;
+
+        if (NPC.wet)
+        {
+            _wetTimer = 60;
+            if (NPC.velocity.Y > -5)
+                NPC.velocity.Y -= 0.5f;
+        }
+        if (_wetTimer > 0)
+        {
+            _wetTimer--;
+        }
+
+
         switch (State)
         {
             case AIState.Idle:
@@ -163,9 +179,9 @@ public class IvynSpearman : ModNPC,
             Dir = 1;
             NPC.netUpdate = true;
         }
-        if (MultiplayerHelper.IsHost && Main.rand.NextBool(5) && Timer == 1)
+        if (MultiplayerHelper.IsHost && Rnd.NextBool(3) && Timer == 1)
         {
-            Dir = Main.rand.NextBool(2) ? -1 : 1;
+            Dir = Rnd.NextBool(2) ? -1 : 1;
             NPC.netUpdate = true;
         }
 

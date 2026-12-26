@@ -1,4 +1,5 @@
-﻿using Stellamod.Core.InverseKinematics;
+﻿using ReLogic.Utilities;
+using Stellamod.Core.InverseKinematics;
 using Stellamod.Core.Particles;
 using System;
 using System.Collections.Generic;
@@ -7,10 +8,12 @@ using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Shaders;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.UI.Chat;
 
 namespace Stellamod.Core.FishingHarpoonSystem;
 public abstract class AHarpoonProjectile : ModProjectile
@@ -434,7 +437,7 @@ public abstract class AHarpoonProjectile : ModProjectile
             SwitchState(AIState.ReelBack);
         }
     }
-
+    SlotId _reelingSound;
 
     void AI_ReelBack()
     {
@@ -460,6 +463,19 @@ public abstract class AHarpoonProjectile : ModProjectile
             }
        
         }
+
+        if(!SoundEngine.TryGetActiveSound(_reelingSound, out var activeSound) ||
+            activeSound.Style.SoundPath != AssetReferences.Assets.Sounds.RefreshNAmbience.FishingRodWind.KEY)
+        {
+            if((Owner.controlUseItem && _canClickAgain))
+            {
+                var sound = AssetReferences.Assets.Sounds.RefreshNAmbience.FishingRodWind.Asset;
+                sound.Volume = 0.42f;
+                _reelingSound = SoundEngine.PlaySound(sound, Owner.position);
+            }
+ 
+        }
+        
 
         if ((Owner.controlUseItem && _canClickAgain) || !IsWet())
         {
@@ -599,6 +615,22 @@ public abstract class AHarpoonProjectile : ModProjectile
             d.worldPosition += _shakeOffset;
         sb.Draw(d);
     }
+    void DrawReelPopup(SpriteBatch sb, Vector2 sp)
+    {
+        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.Textures.UI.ReelPopup.Asset);
+        var centerPos = Owner.Top;
+        centerPos.Y -= 56;
+        drawer.worldPosition = centerPos;
+        drawer.scale *= ExtraMath.Osc(0.8f, 1f, speed: 12);
+        drawer.color = Color.Black;
+        sb.Draw(drawer);
+
+        string text = LangText.Common("Reel");
+        var size = FontAssets.DeathText.Value.MeasureString(text);
+        var origin = size * 0.5f;
+        ChatManager.DrawColorCodedStringWithShadow(sb, FontAssets.DeathText.Value, text,
+            centerPos - Main.screenPosition, Color.White, 0, origin, Vector2.One * ExtraMath.Osc(1f, 1.2f, 12) * 0.7f);
+    }
 
     public override bool PreDraw(ref Color lightColor)
     {
@@ -622,6 +654,8 @@ public abstract class AHarpoonProjectile : ModProjectile
 
         DrawHarpoon(Main.spriteBatch, Main.screenPosition);
         DrawShine(Main.spriteBatch, Main.screenPosition);
+        if(State == AIState.ReelBack && HookedNpc != -1)
+            DrawReelPopup(Main.spriteBatch, Main.screenPosition);
         return false;
     }
 

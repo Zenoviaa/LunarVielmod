@@ -1,5 +1,6 @@
 Common: {
-	Enchanted: Enchanted with {0}! {1}
+	Reel: Reel!
+	Enchanted: Enchanted with {0}! {1}1
 	RadianceEnchantmentMelee: 25% increased attack speed, enemies will burn...
 	UvilisEnchantmentMelee: Cast out a damaging wave of water!
 	DeeyaEnchantmentMelee:
@@ -12538,4 +12539,14 @@ GrassySwingHook: {
 IvythornLantern: {
 	DisplayName: Ivythorn Lantern
 	Tooltip: Did this grow naturally or was it handmade?
+}
+
+GreenFinItem: {
+	DisplayName: Green Fin Item
+	Tooltip: ""
+}
+
+ScaredyBlueFishItem: {
+	DisplayName: Scaredy Blue Fish Item
+	Tooltip: ""
 }

@@ -6,7 +6,6 @@ using Terraria;
 using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.SpringHills.NPCsSH;
-
 public class SpringWaterFish : ASimpleFish
 {
     Vector2 _swimDirection;
