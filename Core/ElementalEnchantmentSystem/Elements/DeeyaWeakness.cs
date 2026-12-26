@@ -28,6 +28,22 @@ public class DeeyaWeaknessGlobalNPC : GlobalNPC
 
         modifiers.Defense.Flat -= 15;
     }
+    public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        base.PostDraw(npc, spriteBatch, screenPos, drawColor);
+        if (!npc.HasBuff(DeeyaWeaknessType))
+            return;
+
+
+        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.DeeyaMark.Asset);
+        var maxFrame = 4;
+        var frame = (Main.GlobalTimeWrappedHourly * 4F) % maxFrame;
+        drawer.VerticalFrame((int)frame, 4);
+        drawer.CenterOrigin();
+        drawer.worldPosition = npc.Top;
+        drawer.worldPosition.Y -= 48;
+        spriteBatch.Draw(drawer);
+    }
 }
 
 public class DeeyaWeakness : ModBuff
@@ -41,6 +57,17 @@ public class DeeyaWeakness : ModBuff
     public override void Update(NPC npc, ref int buffIndex)
     {
         base.Update(npc, ref buffIndex);
+        var timeLeft = npc.buffTime[buffIndex];
+        if(timeLeft == 1)
+        {
+            for(var i = 0; i < 16; i++)
+            {
+                var pos = npc.Top;
+                pos += Rnd.NextVector2Circular(24, 24);
+                pos.Y -= 48;
+                ParticleUtils.ElementalMagic.CreateDeeyaBit(pos, Rnd.NextVector2Circular(3, 3), Rnd.NextFloat(0, 6.28f), Rnd.NextFloat(0.5f, 1f), Rnd.NextFloat(25, 45));
+            }
+        }
         if (Rnd.NextBool(4))
         {
             var pos = npc.RandomPositionInNPCRect();

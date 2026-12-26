@@ -12527,7 +12527,7 @@ IronHarpoon: {
 }
 
 SpringWaterFishItem: {
-	DisplayName: Spring Water Fish Item
+	DisplayName: Dweeble Cwobblecop
 	Tooltip: ""
 }
 
@@ -12542,7 +12542,7 @@ IvythornLantern: {
 }
 
 GreenFinItem: {
-	DisplayName: Green Fin Item
+	DisplayName: Seepling Wisplefish
 	Tooltip: ""
 }
 

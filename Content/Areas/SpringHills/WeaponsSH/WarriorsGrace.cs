@@ -294,8 +294,12 @@ namespace Stellamod.Content.Areas.SpringHills.WeaponsSH
                 {
                     dir = 1;
                 }
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity, Projectile.type, Projectile.damage, Projectile.knockBack,
+                var d = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity, Projectile.type, Projectile.damage, Projectile.knockBack,
                     Owner.whoAmI, ai2: combo, ai1: dir);
+                if(d.ModProjectile is BaseSwingProjectileV2 swingProj)
+                {
+                    swingProj.isStaminaMove = isStaminaMove;
+                }
             }
 
         }

@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 namespace Stellamod.Core.ElementalEnchantmentSystem;
 
 
+
 public static partial class ElementalEnchanterHelper
 {
 
