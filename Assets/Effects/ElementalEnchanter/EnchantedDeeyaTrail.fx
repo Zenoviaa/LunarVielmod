@@ -71,7 +71,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
     float4 trailColor = tex2D(trailTex, offsetCoords);
     float4 multipleColor = lerp(leftColor, rightColor, coords.x);
     float4 gradientizedColor = trailColor * multipleColor;
-    return gradientizedColor * input.Color;
+    return gradientizedColor * input.Color * 2.0;
 }
 
 technique Technique1

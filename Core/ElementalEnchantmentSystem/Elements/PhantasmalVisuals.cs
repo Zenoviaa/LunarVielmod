@@ -1,12 +1,9 @@
-﻿using Stellamod.Core.Particles;
+﻿using Microsoft.Xna.Framework.Graphics.PackedVector;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Shaders;
 using Stellamod.Core.SwingSystem;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace Stellamod.Core.ElementalEnchantmentSystem;
@@ -17,25 +14,57 @@ public static partial class ElementalEnchanterHelper
     public static void PhantasmalParticles(ElementTrailParameters parameters)
     {
         float interpolant = parameters.Interpolant;
+        if (interpolant <= 0.2f)
+            return;
         var trailCache = parameters.TrailCache;
         var projectile = parameters.Projectile;
 
         int index = (int)(interpolant * trailCache.Length) % trailCache.Length;
         var pos3 = trailCache[index];
-        if (Rnd.NextBool(1))
+        var alpha = 1f;
+        if (parameters.Projectile.ModProjectile is BaseSwingProjectileV2 bp && bp.isPhantasmalProjectile)
+            alpha *= 0.02f;
+        if (Rnd.NextBool(3))
         {
             var pos = pos3;
-            pos += Rnd.NextVector2Circular(16, 16);
+            pos += Rnd.NextVector2Circular(32, 32);
             var vel = MoonUtils.GetSpawnVelocity(interpolant, trailCache);
-            vel *= 6;
-            var col = DrawUtilities.InterpolateColorArray(Rnd.NextFloat(0f, 1f), Color.White, Color.Turquoise, Color.DarkBlue);
+            vel *= 2;
+            var col = DrawUtilities.InterpolateColorArray(Rnd.NextFloat(0f, 1f), Color.Turquoise, Color.White);
+            col *= Rnd.NextFloat(0.82f, 1f);
+            col *= alpha;
+            var scale = 0.55f;
+            ParticleUtils.ElementalMagic.CreateSpiralSmokeBack(pos, vel, col,
+               vel.ToRotation() + Rnd.NextFloat(0, 0.05f),
+               (0.85f + Rnd.NextFloat(-0.15f, 0.15f)) * scale,
+               24);
             ParticleUtils.ElementalMagic.CreateSpiralSmoke(pos, vel, col,
-                Rnd.NextFloat(0, 6.28f),
-                Rnd.NextFloat(0.3f, 0.6f),
-                Rnd.Next(15, 35));
+                vel.ToRotation() + Rnd.NextFloat(0, 0.05f),
+                (0.85f + Rnd.NextFloat(-0.15f, 0.15f)) * scale,
+                24);
 
 
         }
+        if (Rnd.NextBool(8))
+        {
+            var pos = pos3;
+            pos += Rnd.NextVector2Circular(32, 32);
+            var vel = MoonUtils.GetSpawnVelocity(interpolant, trailCache);
+            vel *= 2;
+            var col = Color.White;
+            col *= Rnd.NextFloat(0.82f, 1f);
+            col *= alpha;
+            var scale = 0.55f;
+            ParticleUtils.ElementalMagic.CreateSpiralSmokeStars(pos, vel, col,
+               vel.ToRotation() + Rnd.NextFloat(0, 0.05f),
+               1f,
+               24);
+
+
+
+        }
+
+
     }
 
     public static void DrawPhantasmalTrail(ElementTrailParameters parameters)
@@ -46,13 +75,16 @@ public static partial class ElementalEnchanterHelper
             {
                 var alpha = 1F;
                 if (parameters.Projectile.ModProjectile is BaseSwingProjectileV2 sp && sp.isPhantasmalProjectile)
-                    alpha *= 0.4f;
+                    alpha *= 1f;
                 return Color.Lerp(Color.Transparent, Color.White, ratio) * alpha;
             }
 
             float GetTrailWidth(float ratio)
             {
-                return MathHelper.SmoothStep(7, 56, ratio);
+                var scale = 1f;
+                if (parameters.Projectile.ModProjectile is BaseSwingProjectileV2 sp && sp.isPhantasmalProjectile)
+                    scale *= 2f;
+                return MathHelper.SmoothStep(7, 56, ratio) * scale;
             }
             Func<float, float> getTraildWidth = GetTrailWidth;
             if (parameters.TrailWidthFunctionOverride != null)

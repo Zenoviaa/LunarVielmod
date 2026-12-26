@@ -863,6 +863,8 @@ public abstract class BaseSwingProjectileV2 : ScarletProjectile,
 
         SpriteBatch spriteBatch = Main.spriteBatch;
         float drawScale = 1 + growScale;
+        if (isPhantasmalProjectile)
+            drawScale *= 2;
 
 
         float rotation = Projectile.rotation;

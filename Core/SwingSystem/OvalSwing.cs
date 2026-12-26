@@ -293,6 +293,8 @@ public class OvalSwing : ISwing
         {
             trailOffset = swingProjectile.trailOffsetOverride.Value;
         }
+        if (swingProjectile.isPhantasmalProjectile)
+            trailOffset *= 1.2f;
         //Alright, calculating trail points
         //The points will be offset by the position matrix
         //So we just calculate the local points here

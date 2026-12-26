@@ -470,7 +470,8 @@ public abstract class AHarpoonProjectile : ModProjectile
             if((Owner.controlUseItem && _canClickAgain))
             {
                 var sound = AssetReferences.Assets.Sounds.RefreshNAmbience.FishingRodWind.Asset;
-                sound.Volume = 0.42f;
+                sound.Volume = 0.85f;
+                sound.Pitch = -0.5f;
                 _reelingSound = SoundEngine.PlaySound(sound, Owner.position);
             }
  
@@ -628,7 +629,7 @@ public abstract class AHarpoonProjectile : ModProjectile
         string text = LangText.Common("Reel");
         var size = FontAssets.DeathText.Value.MeasureString(text);
         var origin = size * 0.5f;
-        ChatManager.DrawColorCodedStringWithShadow(sb, FontAssets.DeathText.Value, text,
+        ChatManager.DrawColorCodedString(sb, FontAssets.DeathText.Value, text,
             centerPos - Main.screenPosition, Color.White, 0, origin, Vector2.One * ExtraMath.Osc(1f, 1.2f, 12) * 0.7f);
     }
 

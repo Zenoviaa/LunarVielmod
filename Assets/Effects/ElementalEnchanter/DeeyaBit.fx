@@ -20,8 +20,8 @@ float4 PixelShaderFunction(float2 coords : TEXCOORD0, float4 tintColor : COLOR0)
     float4 gradientizedColor = lerp(leftColor, rightColor, coords.x);
     color *= gradientizedColor;
     color *= tintColor;
-    color = floor(color * 5.0) / 5.0;
-    
+   // color = floor(color * 5.0) / 5.0;
+    color *= 1.76;
     /*
     float4 colorToMapTo = tex3D(ColorSpectrumTextureSampler, color.rgb);
     color.rgb = colorToMapTo.rgb;*/

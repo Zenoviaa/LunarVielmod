@@ -9,6 +9,7 @@ namespace Stellamod.Core.Palettes;
 public class PaletteAssets : ModSystem
 {
     private readonly static Dictionary<string, Asset<Palette>> _paletteAssetLookup = new();
+    public const string PHANTASMAL = "Phantasmal";
     public const string SPRINGWATER = "SpringWater";
     public const string HEARTBREAK = "Heartbreak";
     public const string ABYSSWATER = "AbyssWater";
