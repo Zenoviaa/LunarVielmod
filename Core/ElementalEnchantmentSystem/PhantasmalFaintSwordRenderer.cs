@@ -56,6 +56,7 @@ public class PhantasmalFaintSwordRenderer : ModSystem
         using var rt = RT.Context(RenderTargets.ScreenTarget);
         using(RT.Clear(rt, Color.Transparent))
         {
+            sb.GraphicsDevice.RasterizerState = RasterizerState.CullNone;
             for (var i = 0; i < PrimitiveDraws.Count; i++)
             {
                 PrimitiveDraws[i](sb.GraphicsDevice);
