@@ -33,6 +33,7 @@ public static partial class ElementalEnchanterHelper
             return true;
         return false;
     }
+
     public static bool AppliesTo(ElementEnchantment elementalEnchant, Item item)
     {
         switch (item.MeleeWeaponType)
