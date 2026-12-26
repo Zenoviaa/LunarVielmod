@@ -1,4 +1,5 @@
 ﻿using Stellamod.Core.Shaders;
+using Stellamod.Core.Tooltips;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,6 +12,21 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace Stellamod.Core.ElementalEnchantmentSystem;
+
+public class ElementalEffectTooltip : AbstractExpandingTooltip
+{
+    public override void ModifyExpandableTooltips(Item item, List<TooltipLine> lines)
+    {
+        var elementEnchantment = item.ElementEnchantment;
+        if (elementEnchantment == ElementEnchantment.None)
+            return;
+        var isRanged = ElementalEnchanterHelper.IsRanged(item);
+        var text = isRanged ? ElementalEnchanterGlobalItem.ElementRangedTextLookup[elementEnchantment]() : ElementalEnchanterGlobalItem.ElementMeleeTextLookup[elementEnchantment]();
+        var line = new TooltipLine("Enchanted", LangText.Common("Enchanted", elementEnchantment.ToString(), text));
+        line.OverrideColor = Color.LightGreen;
+        lines.Add(line);
+    }
+}
 
 public class ElementalEnchanterGlobalItem : GlobalItem
 {
@@ -67,13 +83,7 @@ public class ElementalEnchanterGlobalItem : GlobalItem
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
     {
         base.ModifyTooltips(item, tooltips);
-        if (elementEnchantment == ElementEnchantment.None)
-            return;
-        var isRanged = ElementalEnchanterHelper.IsRanged(item);
-        var text = isRanged ? ElementRangedTextLookup[elementEnchantment]() : ElementMeleeTextLookup[elementEnchantment]();
-        var line = new TooltipLine("Enchanted", LangText.Common("Enchanted", elementEnchantment.ToString(), text));
-        line.OverrideColor = Color.LightGreen;
-        tooltips.Add(line);
+
     }
 
     public override bool PreDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
