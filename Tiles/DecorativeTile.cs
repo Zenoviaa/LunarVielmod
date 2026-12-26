@@ -1,4 +1,5 @@
 ﻿using Stellamod.Content.Areas.Fable.BossesFB.DaedusTheDevoted;
+using Stellamod.Core.Shaders;
 using System;
 using Terraria;
 using Terraria.GameContent;
@@ -259,8 +260,10 @@ public abstract class SpecialDecorativeWall : BaseSpecialWall
     public virtual void Update(int i, int j) { }
     public void DrawDecor(int i, int j, SpriteBatch spriteBatch)
     {
+      //  using var t = new TickTimer();
         int lightI = i;
         int lightJ = j;
+
         while (WorldGen.SolidTile(lightI, lightJ))
         {
             switch (Origin)
@@ -274,6 +277,7 @@ public abstract class SpecialDecorativeWall : BaseSpecialWall
                     break;
             }
         }
+
         Color color2 = Lighting.GetColor(lightI, lightJ);
 
         Texture2D texture = TextureAssets.Wall[Type].Value; //ModContent.Request<Texture2D>(Texture).Value;
@@ -386,53 +390,37 @@ public abstract class SpecialDecorativeWall : BaseSpecialWall
         }
         drawColor *= Alpha;
         Rotation = leafSway;
-        if (ClickFunc != null && MathF.Sin(Main.GlobalTimeWrappedHourly * 8) < 0f)
+
+        void DrawWhite()
         {
             float o = 2;
-            spriteBatch.Restart(sortMode: SpriteSortMode.Immediate, blendState: BlendState.Additive);
+            var whiteShader = ShaderContent.GetInstance<SpriteWhiteShader>();
+            spriteBatch.Restart(sortMode: SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend, effect: whiteShader);
 
-            for (int c = 0; c < 8; c++)
-            {
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition + Vector2.UnitX * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition - Vector2.UnitX * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition + Vector2.UnitY * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition - Vector2.UnitY * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-            }
+            spriteBatch.Draw(texture,
+                drawPos - Main.screenPosition + Vector2.UnitX * o,
+                drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
+            spriteBatch.Draw(texture,
+                drawPos - Main.screenPosition - Vector2.UnitX * o,
+                drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
+            spriteBatch.Draw(texture,
+                drawPos - Main.screenPosition + Vector2.UnitY * o,
+                drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
+            spriteBatch.Draw(texture,
+                drawPos - Main.screenPosition - Vector2.UnitY * o,
+                drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
 
             spriteBatch.RestartDefaults();
+        }
+        if (ClickFunc != null && MathF.Sin(Main.GlobalTimeWrappedHourly * 8) < 0f)
+        {
+            DrawWhite();
+
         }
 
         if (isMouseHovering)
         {
-            float o = 2;
-            spriteBatch.Restart(sortMode: SpriteSortMode.Immediate, blendState: BlendState.Additive);
-
-
-            for (int c = 0; c < 8; c++)
-            {
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition + Vector2.UnitX * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition - Vector2.UnitX * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition + Vector2.UnitY * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-                spriteBatch.Draw(texture,
-                    drawPos - Main.screenPosition - Vector2.UnitY * o,
-                    drawFrame, Color.White, leafSway, drawOrigin, DrawScale, GetSpriteEffects(i, j), 0);
-            }
-
-            spriteBatch.RestartDefaults();
+            DrawWhite();
             if (HoverFunc != null)
             {
                 HoverFunc();
