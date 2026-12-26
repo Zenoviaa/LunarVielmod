@@ -63,6 +63,7 @@ public class ElementalEnchanterGlobalItem : GlobalItem
         { ElementEnchantment.Bloodlet,  () => LangText.Common("BloodletEnchantmentRanged") },
         { ElementEnchantment.Natural,  () => LangText.Common("NaturalEnchantmentRanged") },
     };
+
     public override float UseSpeedMultiplier(Item item, Player player)
     {
         var mult = 1f;

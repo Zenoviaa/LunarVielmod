@@ -115,12 +115,7 @@ public enum MeteorHammerState : byte
     Hold,
 }
 
-public class MeteorHammerGlobalProjectile : GlobalProjectile
-{
-    public override bool InstancePerEntity => true;
-    public bool isMeteorHammerProjectile;
 
-}
 public class MeteorHammerGlobalItem : GlobalItem
 {
     public override bool AltFunctionUse(Item item, Player player)
