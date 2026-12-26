@@ -3,11 +3,7 @@ using Stellamod.Core.Tooltips;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
@@ -35,7 +31,7 @@ public class ElementalEnchanterGlobalItem : GlobalItem
     public ElementEnchantment elementEnchantment;
     public static readonly Dictionary<ElementEnchantment, (Color, Color)> ElementColorLookup = new()
     {
-        { ElementEnchantment.Radiance, new(Color.OrangeRed, Color.Red) },
+        { ElementEnchantment.Radiance, new(Color.OrangeRed, Color.Yellow) },
         { ElementEnchantment.Uvilis, new(Color.LightSeaGreen, Color.DarkSeaGreen) },
         { ElementEnchantment.Deeya, new(Color.Magenta, Color.DarkRed) },
         { ElementEnchantment.Phantasmal, new(Color.Turquoise, Color.DarkGreen) },
@@ -100,7 +96,7 @@ public class ElementalEnchanterGlobalItem : GlobalItem
         pass.Parameters.topColor = colors.Item1.ToVector4();
         pass.Parameters.bColor = colors.Item2.ToVector4();
         pass.Apply();
-        using(spriteBatch.Ctx(spriteBatch.Parameters with {  effect = pass.Shader, blendState = BlendState.Additive }))
+        using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = pass.Shader, blendState = BlendState.Additive }))
         {
             var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.Textures.Particle.EnchantAuraSmoke.Asset);
             drawer.worldPosition = position + Main.screenPosition;
@@ -109,10 +105,10 @@ public class ElementalEnchanterGlobalItem : GlobalItem
             spriteBatch.Draw(drawer);
         }
 
-  
+
         float sizeLimit = 32;
         var white = ShaderContent.GetInstance<SpriteWhiteShader>();
-        using(spriteBatch.Ctx(spriteBatch.Parameters with { effect = white, blendState = BlendState.Additive }))
+        using (spriteBatch.Ctx(spriteBatch.Parameters with { effect = white, blendState = BlendState.Additive }))
         {
 
             var i = 0;
@@ -120,7 +116,7 @@ public class ElementalEnchanterGlobalItem : GlobalItem
             {
                 var offset2 = offset;
                 offset2 = offset2.RotatedBy(i * MathHelper.PiOver2 + Main.GlobalTimeWrappedHourly * 2.0f);
-                Main.DrawItemIcon(spriteBatch, item, position + offset2 * scale * 6 , colors.Item1 * 0.6f, sizeLimit * ExtraMath.Osc(0.5f, 1f, speed: 2,i));
+                Main.DrawItemIcon(spriteBatch, item, position + offset2 * scale * 6, colors.Item1 * 0.6f, sizeLimit * ExtraMath.Osc(0.5f, 1f, speed: 2, i));
                 i++;
             }
 
