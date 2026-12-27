@@ -19,7 +19,7 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
         public override void SetDefaults2()
         {
             base.SetDefaults2();
-            Item.damage = 33;
+            Item.damage = 29;
             Item.shoot = ModContent.ProjectileType<IyxTheInfamousSlash>();
             staminaProjectileShoot = ModContent.ProjectileType<IyxTheInfamousStaminaSlash>();
             meleeWeaponType = MeleeWeaponType.Sword;
@@ -378,7 +378,7 @@ namespace Stellamod.Content.Areas.Cinderspark.WeaponsCS
             spearHit2.PitchVariance = 0.2f;
             SoundEngine.PlaySound(spearHit2, Projectile.position);
 
-            modifiers.FinalDamage *= 3;
+            modifiers.FinalDamage *= 1.5f;
             modifiers.Knockback *= 4;
 
         }
