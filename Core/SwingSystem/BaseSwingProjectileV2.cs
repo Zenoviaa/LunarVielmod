@@ -6,7 +6,6 @@ using Stellamod.Core.Shaders;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Effects;
 using Stellamod.Core.Pixelation;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Visual.Particles;
 using System.Buffers;
 using System.Collections.Generic;
@@ -16,6 +15,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Stellamod.Core.ElementalEnchantmentSystem;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Core.SwingSystem;
 

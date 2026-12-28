@@ -8,7 +8,6 @@ using Stellamod.Core;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Visual.Particles;
 using System;
 using System.Collections.Generic;
@@ -18,6 +17,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 

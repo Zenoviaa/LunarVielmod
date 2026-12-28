@@ -1,6 +1,5 @@
 ﻿using Stellamod.Core.Shaders;
 using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox.Projectiles;
-using Stellamod.Effects.RoyalMagic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +9,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.PlayerDrawLayer;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Core.DrawEffects;
 

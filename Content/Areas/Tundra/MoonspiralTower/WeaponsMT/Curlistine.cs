@@ -8,13 +8,13 @@ using Stellamod.Core;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Effects.Trails;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Items;
 using Stellamod.Trailing;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 

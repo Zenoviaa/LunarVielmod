@@ -1,5 +1,5 @@
-﻿using Stellamod.Core.Shaders;
-using Stellamod.Effects.RoyalMagic;
+﻿using Stellamod.Assets.Effects.RoyalMagic;
+using Stellamod.Core.Shaders;
 using Stellamod.Helpers;
 using Terraria;
 using Terraria.ModLoader;

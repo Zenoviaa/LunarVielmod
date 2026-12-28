@@ -5,13 +5,13 @@ using Stellamod.Core.Shaders;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Items;
 using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.WeaponsMT;
 

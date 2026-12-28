@@ -4,7 +4,6 @@ using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Utilities;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Helpers;
 using System;
 using System.Collections.Generic;
@@ -12,6 +11,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using static Terraria.GameContent.Animations.Actions.Sprites;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox;
 

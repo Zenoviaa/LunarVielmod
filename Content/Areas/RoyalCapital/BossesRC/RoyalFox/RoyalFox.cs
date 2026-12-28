@@ -1,4 +1,5 @@
 ﻿using ReLogic.Content;
+using Stellamod.Assets.Effects.RoyalMagic;
 using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox.Projectiles;
 using Stellamod.Content.Areas.Tundra.MoonspiralTower.VerliaBoss.Projectiles;
 using Stellamod.Core.BossTracking;
@@ -7,7 +8,6 @@ using Stellamod.Core.InverseKinematics;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Visual.Particles;
 using System;
 using System.IO;

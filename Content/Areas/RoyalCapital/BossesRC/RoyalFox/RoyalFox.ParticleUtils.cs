@@ -1,8 +1,8 @@
 ﻿using Stellamod.Assets;
+using Stellamod.Assets.Effects.RoyalMagic;
 using Stellamod.Content.Areas.RoyalCapital.BossesRC.RoyalFox.Projectiles;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Utilities;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Helpers;
 using Stellamod.Visual.Particles;
 using Terraria;

@@ -7,12 +7,12 @@ using Stellamod.Core.Pixelation;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Effects.GothinFlames;
 using Stellamod.Effects.RekFlames;
-using Stellamod.Effects.RoyalMagic;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.Cinderspark.BossesCS.Rek;
 

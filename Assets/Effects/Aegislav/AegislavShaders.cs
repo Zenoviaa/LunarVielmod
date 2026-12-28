@@ -6,11 +6,11 @@ using Stellamod.Core.Shaders;
 using Stellamod.Content.Biomes;
 using Stellamod.Core.Effects;
 using Stellamod.Core.Rendering.RTs;
-using Stellamod.Effects.RoyalMagic;
 using System;
 using Terraria;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Effects.Aegislav;
 

@@ -2,7 +2,7 @@
 using Stellamod.Helpers;
 using Terraria;
 
-namespace Stellamod.Effects.RoyalMagic;
+namespace Stellamod.Assets.Effects.RoyalMagic;
 
 public class RoyalMagicSwordParticle :
     Particle<RoyalMagicSwordParticle>

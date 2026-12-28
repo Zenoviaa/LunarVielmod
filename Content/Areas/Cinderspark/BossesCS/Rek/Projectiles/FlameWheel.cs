@@ -2,10 +2,10 @@
 using Stellamod.Core.Shaders;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.ProjectileHelpers;
-using Stellamod.Effects.RoyalMagic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.Cinderspark.BossesCS.Rek.Projectiles;
 

@@ -1,7 +1,7 @@
-﻿using Stellamod.Core.Particles;
+﻿using Stellamod.Assets.Effects.RoyalMagic;
+using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Core.Shaders;
-using Stellamod.Effects.RoyalMagic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;

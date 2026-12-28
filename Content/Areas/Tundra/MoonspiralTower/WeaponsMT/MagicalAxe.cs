@@ -1,4 +1,5 @@
 ﻿using Stellamod.Assets;
+using Stellamod.Assets.Effects.RoyalMagic;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Core.Bases;
 using Stellamod.Core.NPCHelpers;
@@ -8,7 +9,6 @@ using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
 using Stellamod.Core.ShockCircleSystem;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System;

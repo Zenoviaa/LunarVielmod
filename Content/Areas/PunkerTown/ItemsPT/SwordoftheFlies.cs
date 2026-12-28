@@ -10,7 +10,6 @@ using Stellamod.Core.Pixelation;
 using Stellamod.Core.SwingSystem;
 using Stellamod.Core.Utilities;
 using Stellamod.Core.ZTileSystem;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Helpers;
 using Stellamod.Items;
 using Stellamod.Trailing;
@@ -22,6 +21,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 
 namespace Stellamod.Content.Areas.PunkerTown.ItemsPT;

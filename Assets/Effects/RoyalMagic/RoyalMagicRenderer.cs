@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace Stellamod.Effects.RoyalMagic;
+namespace Stellamod.Assets.Effects.RoyalMagic;
 
 public class FenixBackClouds : CrystalShader<FenixBackClouds>
 {

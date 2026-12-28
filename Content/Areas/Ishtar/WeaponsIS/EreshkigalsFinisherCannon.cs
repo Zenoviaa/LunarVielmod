@@ -11,7 +11,6 @@ using Stellamod.Core.Particles;
 using Stellamod.Core.Pixelation;
 using Stellamod.Effects.Ereshkigal;
 using Stellamod.Effects.Generic;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using System;
@@ -23,6 +22,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 namespace Stellamod.Content.Areas.Ishtar.WeaponsIS;
 

@@ -8,7 +8,6 @@ using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;
 using Stellamod.Core.Pixelation;
-using Stellamod.Effects.RoyalMagic;
 using Stellamod.Items;
 using Stellamod.Visual.Particles;
 using Terraria;
@@ -17,6 +16,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static System.Net.Mime.MediaTypeNames;
+using Stellamod.Assets.Effects.RoyalMagic;
 
 
 namespace Stellamod.Content.Areas.Tundra.MoonspiralTower.AccMT;

@@ -1,25 +1,16 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+﻿using ReLogic.Content;
 using Stellamod.Assets;
-using Stellamod.Core.Shaders;
-using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.CommonMaterials;
 using Stellamod.Content.Dusts;
 using Stellamod.Core.Bases;
-using Stellamod.Core.Effects;
 using Stellamod.Core.Effects.Trails;
 using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.SwingSystem;
-using Stellamod.Effects.RoyalMagic;
-using Stellamod.Helpers;
 using Stellamod.Items;
-using Stellamod.Trailing;
 using Stellamod.Visual.Particles;
-using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -64,7 +55,7 @@ namespace Stellamod.Content.Areas.Illuria.WeaponsIL
                 },
                 TrailColorFunction = (interpolant) =>
                 {
-                    return DrawUtilities.InterpolateColorArray(interpolant, Color.Purple, Color.Blue, Color.SkyBlue, Color.White) * MathHelper.SmoothStep(0f,  1f, EasingFunction.OutSine(interpolant));
+                    return DrawUtilities.InterpolateColorArray(interpolant, Color.Purple, Color.Blue, Color.SkyBlue, Color.White) * MathHelper.SmoothStep(0f, 1f, EasingFunction.OutSine(interpolant));
 
                 }
 
@@ -80,7 +71,7 @@ namespace Stellamod.Content.Areas.Illuria.WeaponsIL
 
 
             //Bloom
-      //      additive = true;
+            //      additive = true;
             useBloom = true;
             bloom.innerBloomColor = Color.SkyBlue;
             bloom.outerBloomColor = Color.DarkBlue;
@@ -349,7 +340,7 @@ namespace Stellamod.Content.Areas.Illuria.WeaponsIL
         public override void AI()
         {
             Timer++;
-            if(Timer % 2 == 0)
+            if (Timer % 2 == 0)
             {
                 Vector2 pos = Projectile.Center;
                 pos += Main.rand.NextVector2CircularEdge(80, 80);
@@ -407,7 +398,7 @@ namespace Stellamod.Content.Areas.Illuria.WeaponsIL
 
             vortexDrawer.color = Color.Lerp(Color.Black, Color.LightSkyBlue, EasingFunction.QuadraticBump(Timer / 60f)) * 0.2f;
             vortexDrawer.color.A = 0;
-            vortexDrawer.rotation = Projectile.rotation  + Main.GlobalTimeWrappedHourly * 2f;
+            vortexDrawer.rotation = Projectile.rotation + Main.GlobalTimeWrappedHourly * 2f;
             vortexDrawer.scale *= 1.5f;
             spriteBatch.Draw(vortexDrawer);
             return false;

@@ -1,6 +1,6 @@
 ﻿using Stellamod.Assets;
+using Stellamod.Assets.Effects.RoyalMagic;
 using Stellamod.Core.Shaders;
-using Stellamod.Effects.RoyalMagic;
 using System;
 using System.Collections.Generic;
 using Terraria;

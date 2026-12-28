@@ -1,8 +1,8 @@
 ﻿using ReLogic.Content;
 using Stellamod.Assets;
+using Stellamod.Assets.Effects.RoyalMagic;
 using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
-using Stellamod.Effects.RoyalMagic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
