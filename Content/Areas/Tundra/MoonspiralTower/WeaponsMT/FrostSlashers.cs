@@ -21,7 +21,7 @@ public class FrostSlashers : BaseSwingItemV2
     public override void SetDefaults2()
     {
         base.SetDefaults2();
-        Item.damage = 18;
+        Item.damage = 20;
         Item.shoot = ModContent.ProjectileType<FrostSlashersSwing>();
         staminaProjectileShoot = ModContent.ProjectileType<FrostSlashersStaminaThrow>();
         meleeWeaponType = MeleeWeaponType.Knives;
