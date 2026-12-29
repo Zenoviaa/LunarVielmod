@@ -1,6 +1,7 @@
 ﻿using Stellamod.Core.Bases;
 using Stellamod.Core.Effects.Trails;
 using Stellamod.Core.Particles;
+using Stellamod.Core.Shaders;
 using Stellamod.Core.SwingSystem;
 using System.IO;
 using Terraria;
@@ -25,7 +26,7 @@ public class HolmbergScythe : BaseSwingItemV2
     }
     public override void ShootSwing(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
     {
-        if (player.IsGrounded())
+        if (player.IsGrounded()&& Vector2.Distance(player.Center, Main.MouseWorld) > 128)
         {
             Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<HolmbergScytheHook>(), damage, knockback, player.whoAmI);
         }
@@ -76,12 +77,14 @@ public class HolmbergScytheHook : ModProjectile
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.width = 16;
-        Projectile.height = 16;
+        Projectile.width = 32;
+        Projectile.height = 32;
+        Projectile.friendly = true;
         Projectile.tileCollide = false;
         Projectile.timeLeft = 360;
         Projectile.ignoreWater = true;
         Projectile.LocalHitOnce = true;
+        Projectile.light = 0.6f;
     }
 
     public override void AI()
@@ -96,7 +99,19 @@ public class HolmbergScytheHook : ModProjectile
                 AI_HookIn();
                 break;
         }
-
+        if (Rnd.NextBool(4))
+        {
+            var pos = Projectile.Center + Rnd.NextVector2Circular(32, 32);
+            var vel = (pos - Projectile.Center).Resize(Main.rand.NextFloat(1, 2));
+            PS.GlowDust.Spawn(new()
+            {
+                position = pos,
+                velocity = vel,
+                color = Color.Yellow,
+                scale = Main.rand.NextFloat(0.2f, 0.35f),
+                timeLeft = Main.rand.Next(24, 60)
+            });
+        }
         if (Timer % 3 == 0)
         {
             var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center + Rnd.NextVector2Circular(24, 24), Projectile.Center + Projectile.velocity, TriColorPalette.Moonly, new Vector2(1, 4));
@@ -144,14 +159,31 @@ public class HolmbergScytheHook : ModProjectile
         }
     }
 
+    bool _slashed;
     void AI_HookIn()
     {
         Timer++;
-
+        if(Timer == 1)
+        {
+            var sound = AssetReferences.Assets.Sounds.Melee.SlashLoad1.Asset with { PitchVariance = 0.6f, Volume = 0.4f };
+            SoundEngine.PlaySound(sound, Projectile.position);
+        }
         var player = Projectile.PlayerOwner;
         var ratio = Timer / TravelTime;
         var ease = EasingFunction.InQuad(ratio);
         player.moveToPosition = Vector2.Lerp(_startPosition, EndPosition, ease);
+        if(ratio >= 0.6f && !_slashed)
+        {
+            if (this.OwnedByLocalClient())
+            {
+                var firer = ProjFirer.From<HolmbergScytheSlash>(Projectile);
+                firer.velocity = (Main.MouseWorld - Projectile.Center);
+                firer.ai1 = 1;
+                firer.ai2 = 0;
+                firer.New();
+            }
+            _slashed = true;
+        }
         if (ratio >= 1f)
         {
             Slash();
@@ -171,7 +203,7 @@ public class HolmbergScytheHook : ModProjectile
 
     void Slash()
     {
-
+ 
         var player = Projectile.PlayerOwner;
         player.moveToPosition = null;
         player.velocity = new Vector2(0, -8);
@@ -215,6 +247,7 @@ public class HolmbergScytheHook : ModProjectile
     }
 
 }
+
 public class HolmbergScytheSlash : BaseSwingProjectileV2
 {
     public override void DefineCombo()
@@ -260,41 +293,55 @@ public class HolmbergScytheSlash : BaseSwingProjectileV2
         }); 
         
         hitStopTime = 4 * EXTRA_UPDATE_COUNT;
-        var trailer = BuildBladeSlashesTrailer();
-        Trailer = trailer;
+
 
         useAfterImage = true;
         hitStopTime = EXTRA_UPDATE_COUNT * 4;
     }
-    public SlashTrailer BuildBladeSlashesTrailer()
+    public override void DrawSwingTrail(ref Color lightColor, Vector2[] swingTrailCache)
     {
-        float GetTrailWidth(float interpolant)
-        {
-            if (EasedInterpolant < 0.2f)
-                return 0;
-            float w = ComboIndex > 1 ? 0.35f : 1f;
-            return MathHelper.SmoothStep(0, 64, interpolant) * MathHelper.SmoothStep(1f, 0f, EasingFunction.InQuad(Interpolant));
-        }
-        Color GetTrailColor(float interpolant)
-        {
-            return Color.Gold;
-        }
-        SlashEffect slashEffect = new SlashEffect();
-        slashEffect.BaseColor = Color.DarkGray;
-        slashEffect.HighlightColor = Color.Goldenrod;
-        slashEffect.RimHighlightColor = Color.LightGoldenrodYellow;
-        slashEffect.WindColor = Color.DarkGoldenrod;
-        slashEffect.BlendState = BlendState.Additive;
+        base.DrawSwingTrail(ref lightColor, swingTrailCache);
+        var pass = AssetReferences.Assets.Effects.Abyss.SingularTrail.CreatePrimitivesPass();
+        pass.Parameters.transformMatrix = TrailDrawer.WorldViewPoint2;
+        pass.Parameters.insideColor = Color.White.ToVector3();
+        pass.Parameters.bloomColor = Color.White.ToVector3();
+        //  pass.Parameters.time = Main.GlobalTimeWrappedHourly * 
 
-        SlashTrailer bladeSlashes = new SlashTrailer();
-        bladeSlashes.Shader = slashEffect;
-        bladeSlashes.TrailWidthFunction = GetTrailWidth;
-        bladeSlashes.TrailColorFunction = GetTrailColor;
-        return bladeSlashes;
+        var hlsl = new HlslSampler();
+        hlsl.Sampler = SamplerState.LinearWrap;
+        hlsl.Texture = AssetReferences.Assets.LaserTextures.Beamlight.Asset.Value;
+        pass.Parameters.laserSampler = hlsl;
+        pass.Apply();
+
+        TrailDrawer.Draw(swingTrailCache, GetTrailColor, GetTrailWidth, pass.Shader);
     }
+
+    private float GetTrailWidth(float ratio)
+    {
+        return MathHelper.SmoothStep(0, 32, ratio) * EasingFunction.QuadraticBump(ratio);
+    }
+
+    private Color GetTrailColor(float ratio)
+    {
+        return Color.Lerp(Color.White, Color.Gold, ratio) * MathHelper.SmoothStep(1f, 0f, EasedInterpolant);
+    }
+
     public override void AI()
     {
         base.AI();
+        if (Rnd.NextBool(16))
+        {
+            var pos = Projectile.Center + Rnd.NextVector2Circular(32, 32);
+            var vel = (pos - Projectile.Center).Resize(Main.rand.NextFloat(1, 2));
+            PS.GlowDust.Spawn(new()
+            {
+                position = pos,
+                velocity = vel,
+                color = Color.Yellow,
+                scale = Main.rand.NextFloat(0.2f, 0.35f),
+                timeLeft = Main.rand.Next(24, 60)
+            });
+        }
         glowColor = Color.Lerp(Color.Transparent, Color.LightGoldenrodYellow, EasingFunction.QuadraticBump(Interpolant));
         growScale = MathHelper.Lerp(0f, 0.15f, EasingFunction.QuadraticBump(Interpolant));
     }
@@ -302,13 +349,15 @@ public class HolmbergScytheSlash : BaseSwingProjectileV2
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         base.OnHitNPC(target, hit, damageDone);
+        var fac = ParticleUtils.ParticleFactory.FromSmallBurst(target.Center, TriColorPalette.Moonly, new Vector2(3, 9));
+        ParticleUtils.CreateSwirlingDustCircle(fac);
 
     }
 
     public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
     {
         base.ModifyHitNPC(target, ref modifiers);
-        if (ComboIndex == ComboCount - 1)
+        if (IsFinishingSwing())
         {
             modifiers.FinalDamage *= 2;
         }
@@ -438,21 +487,10 @@ public class HolmbergScytheProj : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-        Main.spriteBatch.End();
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
-
-        // Redraw the projectile with the color not influenced by light
-        Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f);
-        for (int k = 0; k < Projectile.oldPos.Length; k++)
-        {
-            Vector2 drawPos = (Projectile.oldPos[k] - Main.screenPosition) + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
-            Color color = Projectile.GetAlpha(Color.Gold) * (float)(((Projectile.oldPos.Length - k) / (float)Projectile.oldPos.Length) / 2);
-            Main.EntitySpriteDraw(texture, drawPos, null, color, Projectile.rotation, drawOrigin, Projectile.scale, SpriteEffects.None, 0);
-        }
-        Main.spriteBatch.End();
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        return true;
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Gold with { A = 0 }, Color.Transparent, 0.2f);
+        var drawer = Projectile.Drawer;
+        Main.spriteBatch.Draw(drawer);
+        return false;
     }
 }
 
@@ -462,9 +500,7 @@ public class HolmbergScytheMirageProjBlue : ModProjectile
 {
     public override void SetStaticDefaults()
     {
-        // DisplayName.SetDefault("Gladiator Spear");
-        ProjectileID.Sets.TrailingMode[Type] = 1;
-        ProjectileID.Sets.TrailCacheLength[Type] = 10;
+        Projectile.SetTrailCacheLength(16);
     }
 
     public override void SetDefaults()
@@ -534,46 +570,23 @@ public class HolmbergScytheMirageProjBlue : ModProjectile
 
     public override void OnKill(int timeLeft)
     {
-        for (int i = 0; i < 20; i++)
-        {
-            int num1 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Gold, 0f, -2f, 0, default(Color), .8f);
-            Main.dust[num1].noGravity = true;
-            Main.dust[num1].position.X += Main.rand.Next(-50, 51) * .05f - 1.5f;
-            Main.dust[num1].position.Y += Main.rand.Next(-50, 51) * .05f - 1.5f;
-            if (Main.dust[num1].position != Projectile.Center)
-                Main.dust[num1].velocity = Projectile.DirectionTo(Main.dust[num1].position) * 6f;
-            int num = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Gold, 0f, -2f, 0, default(Color), .8f);
-            Main.dust[num].noGravity = true;
-            Main.dust[num].position.X += Main.rand.Next(-50, 51) * .05f - 1.5f;
-            Main.dust[num].position.Y += Main.rand.Next(-50, 51) * .05f - 1.5f;
-            if (Main.dust[num].position != Projectile.Center)
-                Main.dust[num].velocity = Projectile.DirectionTo(Main.dust[num].position) * 6f;
-        }
-        float boomSize = Main.rand.NextFloat(0.025f, 0.08f);
-        FXUtil.GlowCircleBoom(Projectile.Center,
-            innerColor: Color.White,
-            glowColor: Color.LightBlue,
-            outerGlowColor: Color.Blue, duration: 25, baseSize: boomSize);
+        var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.SlateBlue, Color.DarkBlue, Color.Black, 24);
+
+        fx.Scale *= 1.2f;
+        var fac = ParticleUtils.ParticleFactory.FromSmallBurst(Projectile.Center, Projectile.Center + Projectile.velocity, TriColorPalette.Moonly, new Vector2(5, 18));
+
+        ParticleUtils.CreateSwirlingDustCircle(fac);
 
         SoundStyle slashSound = new SoundStyle("Stellamod/Assets/Sounds/AssassinsKnifeHit");
         slashSound.PitchVariance = 0.3f;
         SoundEngine.PlaySound(slashSound, Projectile.position);
     }
-
     public override bool PreDraw(ref Color lightColor)
     {
-        Main.spriteBatch.End();
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        Vector2 drawOrigin = new Vector2(TextureAssets.Projectile[Projectile.type].Value.Width * 0.5f, Projectile.height * 0.5f);
-        for (int k = 0; k < Projectile.oldPos.Length; k++)
-        {
-            Vector2 drawPos = Projectile.oldPos[k] - Main.screenPosition + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
-            Color color = Projectile.GetAlpha(Color.Lerp(new Color(189, 79, 242), new Color(79, 165, 242), 1f / Projectile.oldPos.Length * k) * (1f - 1f / Projectile.oldPos.Length * k));
-            Main.spriteBatch.Draw(TextureAssets.Projectile[Projectile.type].Value, drawPos, null, color, Projectile.rotation, drawOrigin, Projectile.scale, SpriteEffects.None, 0f);
-        }
-        Main.spriteBatch.End();
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        return true;
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.SkyBlue with { A = 0 }, Color.Transparent, 0.2f);
+        var drawer = Projectile.Drawer;
+        Main.spriteBatch.Draw(drawer);
+        return false;
     }
 }
 
@@ -581,8 +594,7 @@ public class HolmbergScytheMirageProj : ModProjectile
 {
     public override void SetStaticDefaults()
     {
-        ProjectileID.Sets.TrailingMode[Type] = 1;
-        ProjectileID.Sets.TrailCacheLength[Type] = 10;
+        Projectile.SetTrailCacheLength(16);
     }
 
     public override void SetDefaults()
@@ -680,9 +692,9 @@ public class HolmbergScytheMirageProj : ModProjectile
 
 
         var particle = FXUtil.GlowCircleLongBoom(Projectile.Center,
-            innerColor: Color.White,
-            glowColor: Color.LightBlue,
-            outerGlowColor: Color.DarkBlue,
+            innerColor: Color.LightPink,
+            glowColor: Color.Purple,
+            outerGlowColor: Color.DarkViolet,
             baseSize: Main.rand.NextFloat(0.1f, 0.2f),
             duration: Main.rand.NextFloat(15, 25));
         SoundStyle slashSound = new SoundStyle("Stellamod/Assets/Sounds/AssassinsKnifeHit");
@@ -692,18 +704,10 @@ public class HolmbergScytheMirageProj : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-        Main.spriteBatch.End();
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        Vector2 drawOrigin = new Vector2(TextureAssets.Projectile[Projectile.type].Value.Width * 0.5f, Projectile.height * 0.5f);
-        for (int k = 0; k < Projectile.oldPos.Length; k++)
-        {
-            Vector2 drawPos = Projectile.oldPos[k] - Main.screenPosition + drawOrigin + new Vector2(0f, Projectile.gfxOffY);
-            Color color = Projectile.GetAlpha(Color.Lerp(new Color(81, 26, 255), new Color(26, 255, 255), 1f / Projectile.oldPos.Length * k) * (1f - 1f / Projectile.oldPos.Length * k));
-            Main.spriteBatch.Draw(TextureAssets.Projectile[Projectile.type].Value, drawPos, null, color, Projectile.rotation, drawOrigin, Projectile.scale, SpriteEffects.None, 0f);
-        }
-        Main.spriteBatch.End();
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        return true;
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Purple with { A = 0 }, Color.Transparent, 0.2f);
+        var drawer = Projectile.Drawer;
+        Main.spriteBatch.Draw(drawer);
+        return false;
     }
 
     public override void PostDraw(Color lightColor)

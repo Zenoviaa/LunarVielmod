@@ -3396,7 +3396,7 @@ HolmbergScythe: {
 	DisplayName: Holmberg Scythe
 	Tooltip: Rip the universe in half!
 	StaminaSlash: Summons a barrage of homing scythes!
-	BasicSlash: ""
+	BasicSlash: "Aim far to hook and spin at your target!"
 	BasicEffectLocalizedText: No Effect
 	StaminaEffectLocalizedText: No Effect
 }
