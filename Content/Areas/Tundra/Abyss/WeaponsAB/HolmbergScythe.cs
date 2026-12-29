@@ -3,6 +3,7 @@ using Stellamod.Core.Effects.Trails;
 using Stellamod.Core.Particles;
 using Stellamod.Core.Shaders;
 using Stellamod.Core.SwingSystem;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -40,6 +41,7 @@ public class HolmbergScythe : BaseSwingItemV2
 
 public class HolmbergScytheHook : ModProjectile
 {
+    bool _hit;
     float MaxTravelDistance => 512;
     float TravelSpeed => 21;
     Vector2 _startPosition;
@@ -79,7 +81,7 @@ public class HolmbergScytheHook : ModProjectile
         base.SetDefaults();
         Projectile.width = 32;
         Projectile.height = 32;
-        Projectile.friendly = true;
+        Projectile.friendly = false;
         Projectile.tileCollide = false;
         Projectile.timeLeft = 360;
         Projectile.ignoreWater = true;
@@ -153,6 +155,10 @@ public class HolmbergScytheHook : ModProjectile
         var ease = EasingFunction.OutSine(ratio);
         Projectile.Center = Vector2.Lerp(_startPosition, EndPosition, ease);
         Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+        if (ease > 0.8f)
+            Projectile.friendly = true;
+
+      
         if (Timer >= t)
         {
             SwitchState(AIState.HookIn);
@@ -162,6 +168,8 @@ public class HolmbergScytheHook : ModProjectile
     bool _slashed;
     void AI_HookIn()
     {
+        if(_hit)
+            Owner.SetImmuneTimeForAllTypes(8);
         Timer++;
         if(Timer == 1)
         {
@@ -172,16 +180,17 @@ public class HolmbergScytheHook : ModProjectile
         var ratio = Timer / TravelTime;
         var ease = EasingFunction.InQuad(ratio);
         player.moveToPosition = Vector2.Lerp(_startPosition, EndPosition, ease);
-        if(ratio >= 0.6f && !_slashed)
+        if(ratio >= 0.6f && !_slashed && _hit)
         {
             if (this.OwnedByLocalClient())
             {
-                var firer = ProjFirer.From<HolmbergScytheSlash>(Projectile);
+                var firer = ProjFirer.From<HolmbergScytheBackSlash>(Projectile);
                 firer.velocity = (Main.MouseWorld - Projectile.Center);
                 firer.ai1 = 1;
                 firer.ai2 = 0;
                 firer.New();
             }
+       
             _slashed = true;
         }
         if (ratio >= 1f)
@@ -194,6 +203,7 @@ public class HolmbergScytheHook : ModProjectile
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         base.OnHitNPC(target, hit, damageDone);
+        _hit = true;
         if (this.OwnedByLocalClient())
         {
             Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Projectile.velocity,
@@ -247,6 +257,19 @@ public class HolmbergScytheHook : ModProjectile
     }
 
 }
+public class HolmbergScytheBackSlash : HolmbergScytheSlash
+{
+
+    public override void AI()
+    {
+        base.AI();
+        Owner.Spin(MathHelper.TwoPi  / swingTime, 2);
+    }
+}
+
+
+
+
 
 public class HolmbergScytheSlash : BaseSwingProjectileV2
 {
@@ -323,7 +346,7 @@ public class HolmbergScytheSlash : BaseSwingProjectileV2
 
     private Color GetTrailColor(float ratio)
     {
-        return Color.Lerp(Color.White, Color.Gold, ratio) * MathHelper.SmoothStep(1f, 0f, EasedInterpolant);
+        return Color.Lerp(Color.White, new Color(216, 197, 123), ratio) * MathHelper.SmoothStep(1f, 0f, EasedInterpolant);
     }
 
     public override void AI()
@@ -351,7 +374,8 @@ public class HolmbergScytheSlash : BaseSwingProjectileV2
         base.OnHitNPC(target, hit, damageDone);
         var fac = ParticleUtils.ParticleFactory.FromSmallBurst(target.Center, TriColorPalette.Moonly, new Vector2(3, 9));
         ParticleUtils.CreateSwirlingDustCircle(fac);
-
+        Projectile.PlayerOwner.velocity = -Projectile.velocity.Resize(7);
+        Projectile.PlayerOwner.velocity.Y = -5;
     }
 
     public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

@@ -136,13 +136,6 @@ public class SpringHillsCaveWall : ABackground
 
     public override void Draw(SpriteBatch spriteBatch, in BackgroundDrawing draw)
     {
-        /*
-        
-        if (Main.mouseRight && Main.mouseRightRelease)
-        {
-                QueueCutouts();
-
-        }*/
         spriteBatch.EndOut(out var oldParameters);
         using var rt = RT.Context(RenderTargets.ScreenTarget);
         using (RT.Clear(rt, Color.Transparent))
@@ -291,33 +284,8 @@ public class SpringHillsCaveWall : ABackground
         }
 
         PixelationManager.QueueSpritebatchDrawAction(DrawGodraysFull, DrawLayer.OverWater);
-
-        //     cutoutDrawer.color =
-
-        /*
-        spriteBatch.Begin(SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend);
-
-        for (var i = 0; i < _drawBufferLength; i++)
-        {
-            ref var ct = ref _cutouts[_drawBuffer[i]];
-            cutoutDrawer.VerticalFrame(ct.Frame + VariantCount, FrameCount);
-            cutoutDrawer.CenterOrigin();
-            cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
-            spriteBatch.Draw(cutoutDrawer);
-        }
-
-        spriteBatch.End();
-        */
-
-
-
         DrawCutoutHoleSky(spriteBatch, rt);
 
-        /*
-        var outlinePass = AssetReferences.Assets.Effects.Generic.Outliner.CreatePixelPass();
-        outlinePass.Parameters.texelSize = rt.Target.GetTexelSize()  ;
-        outlinePass.Apply();
-        */
         spriteBatch.Begin(
             SpriteSortMode.Deferred,
             BlendState.AlphaBlend,
@@ -327,17 +295,11 @@ public class SpringHillsCaveWall : ABackground
             null,
             oldParameters.matrix);
         spriteBatch.Draw(rt, Vector2.Zero, null, Color.White, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
+
         spriteBatch.End();
-
         spriteBatch.Begin(oldParameters);
-        //throw new NotImplementedException();
     }
 
-
-    void EmitLightFromCutoutHoles()
-    {
-
-    }
 
     void DrawCutoutHoleSky(SpriteBatch sb, RenderTargetHandle cutoutTarget)
     {
@@ -351,21 +313,6 @@ public class SpringHillsCaveWall : ABackground
         AtmosphereOverhaul.Instance.DrawTheNewSky();
         if (sb.beginCalled)
             sb.End();
-        /*
-
-        */
-        /*
-        var holeCutout = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
-        var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);
-        for (var i = 0; i < _drawBufferLength; i++)
-        {
-            ref var ct = ref _cutouts[_drawBuffer[i]];
-            cutoutDrawer.VerticalFrame(ct.Frame, VariantCount);
-            cutoutDrawer.CenterOrigin();
-            cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
-            sb.Draw(cutoutDrawer);
-        }
-        */
     }
 
     void DrawGodrayMask(SpriteBatch sb, RenderTargetHandle rt)

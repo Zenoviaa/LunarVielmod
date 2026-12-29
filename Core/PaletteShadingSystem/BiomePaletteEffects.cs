@@ -141,8 +141,9 @@ namespace Stellamod.Core.PaletteShadingSystem
         {
          
 
+            /*
             if (player.ZoneUndergroundDesert && !Main.LocalPlayer.ZoneOverworldHeight)
-                return true;
+                return true;*/
             return false;
         }
     }
@@ -154,6 +155,7 @@ namespace Stellamod.Core.PaletteShadingSystem
 
         public override bool IsActive(Player player)
         {
+            /*
             if (player.GetModPlayer<BiomePlayer>().ZoneSpringHills)
                 return false;
 
@@ -168,7 +170,7 @@ namespace Stellamod.Core.PaletteShadingSystem
                 return false;
             if (player.ZoneDesert)
                 return true;
-   
+   */
             return false;
         }
 

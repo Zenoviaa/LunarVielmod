@@ -1,0 +1,7 @@
+﻿namespace Stellamod.Core.DeepBackgroundSystem;
+
+//Sorry but im just gnona hardcode this sytem
+public enum BackgroundType : byte
+{
+    SandyDesert
+}

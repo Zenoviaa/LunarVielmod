@@ -3396,7 +3396,7 @@ HolmbergScythe: {
 	DisplayName: Holmberg Scythe
 	Tooltip: Rip the universe in half!
 	StaminaSlash: Summons a barrage of homing scythes!
-	BasicSlash: "Aim far to hook and spin at your target!"
+	BasicSlash: Aim far to hook and spin at your target!
 	BasicEffectLocalizedText: No Effect
 	StaminaEffectLocalizedText: No Effect
 }
@@ -12556,4 +12556,9 @@ DarkBloodSwitchSword: {
 	StaminaSlash: Consume all charge to temporarily empower your sword with life-stealing hits!
 	DisplayName: Dark Blood Switch Sword
 	Tooltip: It yearns...
+}
+
+DeepGrounder: {
+	DisplayName: Deep Grounder
+	Tooltip: ""
 }
