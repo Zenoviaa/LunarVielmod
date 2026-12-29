@@ -1325,10 +1325,10 @@ DeeyaWeakness: {
 
 DarkBloodied: {
 	DisplayName: Dark Bloodied
-	Description: Mods.Stellamod.Buffs.DarkBloodied.Description
+	Description: I feel blood rushing through me!
 }
 
 DarkDraining: {
 	DisplayName: Dark Draining
-	Description: Mods.Stellamod.Buffs.DarkDraining.Description
+	Description: It's sucking my blood dry...
 }
