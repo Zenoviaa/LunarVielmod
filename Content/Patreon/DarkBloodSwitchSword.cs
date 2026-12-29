@@ -24,7 +24,7 @@ public class DarkBloodSwitchSword : BaseSwingItemV2
     public override void SetDefaults2()
     {
         base.SetDefaults2();
-        Item.damage = 232;
+        Item.damage = 10;
         Item.shoot = ModContent.ProjectileType<DarkBloodSlash>();
         staminaProjectileShoot = ModContent.ProjectileType<DarkBloodBind>();
         meleeWeaponType = MeleeWeaponType.Sword;
@@ -434,7 +434,7 @@ public class DarkBloodSlash : BaseSwingProjectileV2
   
 
 
-        swordBeamLength = 180;
+        //swordBeamLength = 180;
         bigTrailAlpha = 0.16f;
         hitStopTime = 4 * EXTRA_UPDATE_COUNT;
         var trailer = BuildBladeSlashesTrailer();
@@ -574,7 +574,7 @@ public class DarkBloodSlash : BaseSwingProjectileV2
         {
             s = new SoundStyle("Stellamod/Assets/Sounds/CleanestCleaver2");
         }
-        s = s with { PitchVariance = 0.8F, Volume = 0.35F };
+        s = s with { PitchVariance = 0.8F, Volume = 0.12F };
         SoundEngine.PlaySound(s, Projectile.position);
 
         var fac = ParticleUtils.ParticleFactory.FromSmallBurst(target.Center, Projectile.velocity, TriColorPalette.Bloody, new Vector2(5, 15));
