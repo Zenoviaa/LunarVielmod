@@ -1322,3 +1322,13 @@ DeeyaWeakness: {
 	DisplayName: Deeya Weakness
 	Description: Mods.Stellamod.Buffs.DeeyaWeakness.Description
 }
+
+DarkBloodied: {
+	DisplayName: Dark Bloodied
+	Description: Mods.Stellamod.Buffs.DarkBloodied.Description
+}
+
+DarkDraining: {
+	DisplayName: Dark Draining
+	Description: Mods.Stellamod.Buffs.DarkDraining.Description
+}

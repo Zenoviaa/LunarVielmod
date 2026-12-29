@@ -12550,3 +12550,10 @@ ScaredyBlueFishItem: {
 	DisplayName: Bullet Skeedskinfish
 	Tooltip: ""
 }
+
+DarkBloodSwitchSword: {
+	BasicSlash: Slowly drains your life, but gains power with each strike...
+	StaminaSlash: Consume all charge to temporarily empower your sword with life-stealing hits!
+	DisplayName: Dark Blood Switch Sword
+	Tooltip: It yearns...
+}
