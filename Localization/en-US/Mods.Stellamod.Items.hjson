@@ -4384,9 +4384,9 @@ PotOfGreed: {
 
 Ripper: {
 	DisplayName: Ripper
-	Tooltip: Summons a storm of swords towards your cursor!
-	BasicSlash: No Effect
-	StaminaSlash: No Effect
+	Tooltip: Rip em' up
+	BasicSlash: Throws forward a short-ranged knife that bounces back after hitting something
+	StaminaSlash: A knife storm!
 	BasicEffectLocalizedText: No Effect
 	StaminaEffectLocalizedText: No Effect
 }
