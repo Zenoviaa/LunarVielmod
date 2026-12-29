@@ -77,9 +77,18 @@ public class DarkBloodPlayer : ModPlayer
 
     public void Charge(Vector2 startPos, float amount)
     {
+        bool canMaxChargeEffect = StoredCharge < MaxCharge;
         StoredCharge += amount;
         if (StoredCharge >= MaxCharge)
+        {
+            if (canMaxChargeEffect)
+            {
+                SoundStyle chargeSound = new SoundStyle("Stellamod/Assets/Sounds/SingularityFragment_Shot") with { PitchVariance = 0.3f };
+                SoundEngine.PlaySound(chargeSound, startPos);
+                FXUtil.GlowCircleBoom(startPos, Color.Red, Color.DarkRed, Color.Black, duration: 30, baseSize: 0.2f);
+            }
             StoredCharge = MaxCharge;
+        }
         for(var n = 0; n < 4; n++)
         {
             var pos = startPos;
@@ -423,7 +432,7 @@ public class DarkBloodSlash : BaseSwingProjectileV2
             });
         }
   
-        glowAfterImageColor = Color.SkyBlue * 0.2f;
+
 
         swordBeamLength = 180;
         bigTrailAlpha = 0.16f;
@@ -493,7 +502,7 @@ public class DarkBloodSlash : BaseSwingProjectileV2
         growScale = EasingFunction.QuadraticBump(EasedInterpolant) * 0.2f;
         if (_flashTimer > 0)
             _flashTimer--;
-
+        glowAfterImageColor = Color.Red * (0.12f + 0.15f * Owner.GetModPlayer<DarkBloodPlayer>().ChargeProgress);
         _traveledRotation += MathF.Abs(Projectile.rotation - _oldRot);
         _oldRot = Projectile.rotation;
 
