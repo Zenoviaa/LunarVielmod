@@ -160,6 +160,12 @@ public class VeliozaPlayer : ModPlayer
     public override void PostUpdateEquips()
     {
         base.PostUpdateEquips();
+
+    }
+
+    public override void PostUpdateMiscEffects()
+    {
+        base.PostUpdateMiscEffects();
         if (!hasSetBonus)
         {
             alphaTimer -= 0.05f;
@@ -206,8 +212,12 @@ public class VeliozaPlayer : ModPlayer
             }
         }
         float scale = MathHelper.Clamp(stacks / 20f, 0f, 1f);
-      //  Main.NewText(scale);
         Player.GetAttackSpeed(DamageClass.Generic) += scale;
+    }
+    public override void UpdateLifeRegen()
+    {
+        base.UpdateLifeRegen();
+
     }
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
