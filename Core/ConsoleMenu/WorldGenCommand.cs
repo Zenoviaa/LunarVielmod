@@ -22,7 +22,9 @@ public class WorldGenCommand : ConsoleCommand
         {
             "abyss",
             "square",
-            "darkspace"
+            "darkspace",
+            "desert",
+            "platforms"
         };
 
         return arguments0;
@@ -34,6 +36,21 @@ public class WorldGenCommand : ConsoleCommand
             return false;
         switch (args[1])
         {
+            case "platforms":
+                {
+                    var point = Main.LocalPlayer.Center.ToTileCoordinates();
+                    point.Y += 2;
+                    var tile = Main.tile[point];
+                    //  WorldGen.PlaceTile(point.X, point.Y, TileID.Platforms, true, style: 42);
+                    //tile.TileType = TileID.Platforms;
+                    //tile.HasTile = true;
+                    //  tile.TileFrameNumber = 42;
+                    //tile.TileFrameY = 18 * 42;
+                    WorldGen.PlaceTile(point.X - 1, point.Y, TileID.Platforms, true, true, style: 42);
+                    WorldGen.PlaceTile(point.X, point.Y, TileID.Platforms, true, true, style: 42);
+                    WorldGen.PlaceTile(point.X + 1, point.Y, TileID.Platforms, true, true, style: 42);
+                }
+                return true;
             case "desert":
                 {
                     GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("DesertSurface");

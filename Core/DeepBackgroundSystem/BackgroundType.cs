@@ -4,5 +4,6 @@
 public enum BackgroundType : byte
 {
     None = 0,
-    SandyDesert = 1
+    SandyDesert = 1,
+    SpringCaves=2
 }

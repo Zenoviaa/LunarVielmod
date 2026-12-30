@@ -32,6 +32,8 @@ public class SpringHillsBiome : BaseUrdveilBiome
 
     public override bool IsBiomeActive(Player player)
     {
+        if (player.ZoneDesert)
+            return false;
         bool isaActive = BiomeTileCounts.InForest && player.ZoneOverworldHeight || BiomeTileCounts.InSpringHills;
         if (!isaActive)
             return false;

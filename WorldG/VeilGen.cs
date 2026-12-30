@@ -8,7 +8,9 @@ using Stellamod.Core.ZTileSystem;
 using Stellamod.TilesNew.RainforestTiles;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -156,6 +158,16 @@ public partial class VeilGen
 
     public static readonly Room[] MineshaftPrefabs = DungeonSaveUtility.GetDungeonPrefabs("Mineshafts");
 
+    public static void ForcePlaceObject(int x, int y, int type)
+    {
+
+        TileObject.CanPlace(x, y, type, 0, -1, out var objectData);
+        objectData.random = -1;
+        if (TileObject.Place(objectData))
+        {
+            WorldGen.SquareTileFrame(x, y);
+        }
+    }
 
     public static bool IsFilledEnough(Rectangle tileBounds, float tilePercent)
     {

@@ -3,6 +3,7 @@ using Stellamod.Content.Areas.Cinderspark.WeaponsCS;
 using Stellamod.Content.Areas.Collosseum.TilesCL;
 using Stellamod.Content.Areas.Fable.TilesFB;
 using Stellamod.Content.Areas.Junkyard.TilesJY;
+using Stellamod.Content.Areas.SpecialTiles;
 using Stellamod.Content.Areas.SpringHills.WeaponsSH;
 using Stellamod.Content.Areas.Terror.TilesTR;
 using Stellamod.Content.Areas.ThunderForest;
@@ -35,6 +36,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.Biomes;
 using Terraria.GameContent.Biomes.Desert;
 using Terraria.GameContent.Generation;
@@ -2290,7 +2292,7 @@ public partial class StellaWorld : ModSystem
             {
                 //Place water
                 tile.ClearTile();
-                tile.HasTile = true;
+                tile.HasTile = false;
                 tile.LiquidAmount = 255;
                 tile.LiquidType = LiquidID.Water;
             } else if (IsCloseEnough(105, 50, 21, marginOfError))
@@ -2305,14 +2307,50 @@ public partial class StellaWorld : ModSystem
             {
                 //Place bridge
                 tile.ClearTile();
-                tile.HasTile = true;
-                tile.TileType = TileID.Sandstone;
-                tile.TileFrameX = -1;
-                tile.TileFrameY = -1;
+
+                //  WorldGen.PlaceTile(point.X, point.Y, TileID.Platforms, true, style: 42);
+                WorldGen.PlaceTile(x, y, TileID.Platforms, true, true, style: 4);
+            }
+            else if (IsCloseEnough(18, 96, 25, marginOfError))
+            {
+                tile.ClearTile();
+                tile.ClearWallPaintAndCoating();
+                tile.WallType = WallID.None;
+                tile.DeepCaveWallType = BackgroundType.SpringCaves;
+            } else if (IsCloseEnough(255, 221, 4, marginOfError))
+            {
+                VeilGen.ForcePlaceObject(x, y, ModContent.TileType<CheckpointBellTile>());
+                ModContent.GetInstance<CheckpointBellTileEntity>().Place(x, y);
+                //TileEntity.PlaceEntityNet(x, y, ModContent.TileEntityType<CheckpointBellTileEntity>());
+                //WorldGen.PlaceObject(x, y, ModContent.TileType<CheckpointBellTile>(), true);
             }
         }
        colosseumPoint.Y += 127;
         prefab.PasteErase(colosseumPoint.X, colosseumPoint.Y, PrefabPlacementType.FromBottomCenter, SetTile);
+        var area = TileUtilities.CenterTileRectangle(colosseumPoint, 1400, 800);
+        //area = area.CenterPad(128);
+        area = TileUtilities.Clamp(area);
+        var random = WorldGen.genRand;
+        var w1 = ModContent.WallType<DarkHardenedSandWall>();
+        var w2= ModContent.WallType<DarkSandstoneWall>();
+        for (int x = area.Left; x < area.Right; x++)
+        {
+            for (int y = area.Top; y < area.Bottom; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (!tile.HasTile)
+                    continue;
+                if (!VeilGen.IsTileExposedToAirCardinal(x, y))
+                    continue;
+
+                if ((tile.TileType == TileID.Sand || tile.TileType == TileID.Sandstone))
+                {
+                    VeilGen.WallWalker(x, y, random.Next(6, 18), w1, 3);
+                    if (random.NextBool(2))
+                        VeilGen.WallWalker(x, y, random.Next(6, 18), w2, 3);
+                }
+            }
+        }
 
 
         /*

@@ -3,6 +3,7 @@ using Stellamod.Content.Biomes;
 using Stellamod.Core.BackgroundRendering;
 using System;
 using Terraria;
+using Terraria.ID;
 
 namespace Stellamod.Content.Areas.SpringHills;
 
@@ -80,14 +81,15 @@ public class SpringHillsBackground : ABackground
             DrawBackgroundLayer(spriteBatch, draw, AssetReferences.Assets.Textures.Backgrounds.SpringHills.Asset, 3, 4, scale: sizeUp, parallaxX: 0.1f, parallaxY: 0.25f, drawOffset: new Vector2(0, 533 * sizeUp), 0.1f);
         }
 
-
+       
 
 
     }
 
     public override bool IsActive()
     {
-
+        if (Main.LocalPlayer.ZoneDesert)
+            return false;
         BiomePlayer biomePlayer = Main.LocalPlayer.GetModPlayer<BiomePlayer>();
         bool isActive = biomePlayer.ZoneForest || biomePlayer.ZoneSpringHills || biomePlayer.ZoneEveroseVillage || Main.LocalPlayer.GetModPlayer<MyPlayer>().ZoneVillage;
         return isActive;

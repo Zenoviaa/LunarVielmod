@@ -1,5 +1,6 @@
 ﻿using Stellamod.Content.Areas.SpringHills.TilesSH;
 using Stellamod.WorldG.Caves;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.IO;
@@ -24,7 +25,14 @@ public class SurfacePlantsPass : GenPass
         var random = WorldGen.genRand;
 
 
-
+        bool TooCloseToDesert(int x, int y)
+        {
+            int desertCenterX = (GenVars.desertHiveLeft + GenVars.desertHiveRight) / 2;
+            int diffX = Math.Abs(x - desertCenterX);
+            if (diffX < 1400)
+                return true;
+            return false;
+        }
 
 
 
@@ -40,6 +48,8 @@ public class SurfacePlantsPass : GenPass
                 if (!tile.HasTile)
                     continue;
                 if (!VeilGen.IsTileExposedToAirCardinal(x, y))
+                    continue;
+                if (TooCloseToDesert(x, y))
                     continue;
 
                 if ((tile.TileType == TileID.Dirt || tile.TileType == TileID.Stone || tile.TileType == TileID.Grass))
@@ -59,6 +69,9 @@ public class SurfacePlantsPass : GenPass
             {
                 for (int y = area.Top; y < area.Bottom; y++)
                 {
+                    if (TooCloseToDesert(x, y))
+                        continue;
+
                     Tile tile = Main.tile[x, y];
                     if (tile.HasTile)
                         continue;
@@ -84,6 +97,9 @@ public class SurfacePlantsPass : GenPass
             {
                 for (int y = area.Top; y < area.Bottom; y++)
                 {
+                    if (TooCloseToDesert(x, y))
+                        continue;
+
                     Tile tile = Main.tile[x, y];
                     if (tile.HasTile)
                         continue;
@@ -110,6 +126,9 @@ public class SurfacePlantsPass : GenPass
             {
                 for (int y = area.Top; y < area.Bottom; y++)
                 {
+                    if (TooCloseToDesert(x, y))
+                        continue;
+
                     Tile tile = Main.tile[x, y];
                     if (tile.HasTile)
                         continue;
@@ -154,6 +173,9 @@ public class SurfacePlantsPass : GenPass
         {
             for (int y = area.Top; y < area.Bottom; y++)
             {
+                if (TooCloseToDesert(x, y))
+                    continue;
+
                 Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
                     continue;
@@ -173,6 +195,9 @@ public class SurfacePlantsPass : GenPass
         {
             for (int y = area.Top; y < area.Bottom; y++)
             {
+                if (TooCloseToDesert(x, y))
+                    continue;
+
                 Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
                     continue;
@@ -192,6 +217,9 @@ public class SurfacePlantsPass : GenPass
         {
             for (int y = area.Top; y < area.Bottom; y++)
             {
+                if (TooCloseToDesert(x, y))
+                    continue;
+
                 Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
                     continue;
