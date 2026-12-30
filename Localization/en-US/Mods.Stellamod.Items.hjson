@@ -12562,3 +12562,8 @@ DeepGrounder: {
 	DisplayName: Deep Grounder
 	Tooltip: ""
 }
+
+ForegroundPlacer: {
+	DisplayName: Foreground Placer
+	Tooltip: ""
+}
