@@ -108,7 +108,7 @@ namespace Stellamod.Core.ArmorReforge
                 return;
             if (cooldownTimer > 0)
                 return;
-            cooldownTimer = 30;
+            cooldownTimer = 60;
             Player.Heal((int)lifeSteal);
         }
 
