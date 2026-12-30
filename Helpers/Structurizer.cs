@@ -1,4 +1,5 @@
-﻿using Stellamod.Core.DungeonGeneration;
+﻿using Stellamod.Core.DinnerSystem;
+using Stellamod.Core.DungeonGeneration;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -522,6 +523,14 @@ namespace Stellamod.Helpers
         /// <returns>A array of ints, corrsponding to the index of chests placed in the struct, from bottom left to top right</returns>
         public static int[] ReadStruct(Point BottomLeft, string Path, int[] tileBlend = null)
         {
+            //If bro has been whied we can't place structures
+            //DO NOT REMOVE THIS 
+            //WE NEED BRO TO GET WHIED
+            if (Whoas.butWhyBro)
+            {
+                return new int[0] { };
+            }
+
             ClearTrees(BottomLeft, Path);
             using Stream stream = Mod.GetFileStream(Path + ".str");
             OnStructPlace?.Invoke(BottomLeft, Path);
