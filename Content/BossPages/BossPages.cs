@@ -318,7 +318,7 @@ namespace Stellamod.Content.BossPages
             bossNPC = ModContent.GetInstance<LeviathanEel>();
             progression = 8;
             flag = DownedBossFlag.LeviathanEel;
-            StarRanking = 6;
+            StarRanking = 5;
             AddMasterModeReward<LeviathanEelRelicItem>(stack: 1);
         }
     }
