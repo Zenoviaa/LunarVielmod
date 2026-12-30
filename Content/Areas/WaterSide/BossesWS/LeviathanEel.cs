@@ -2656,6 +2656,10 @@ public class LeviathanEel : ScarletBoss
             segmentCounter++;
             float ratio = segmentCounter / (float)(Chain.points.Length - 2);
             int segmentTextureIndex = (int)MathHelper.Lerp(3, 1, ratio);
+            if(i == Chain.points.Length - 1)
+            {
+                segmentTextureIndex = 4;
+            }
             DrawSegment(i, segmentTextureIndex, overrideColor);
         }
 

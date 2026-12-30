@@ -18,7 +18,7 @@ public class JewelsBow : BaseCrossbowItem
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Item.damage = 8;
+        Item.damage = 10;
         Item.rare = ModContent.RarityType<BossRewardRarity>();
     }
 
