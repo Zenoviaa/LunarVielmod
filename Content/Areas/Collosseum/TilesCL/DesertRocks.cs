@@ -137,3 +137,23 @@ public class DesertTent : ZTile
         frameCount = 1;
     }
 }
+public class DesertBone : ZTile
+{
+    public override string Texture => AssetReferences.Assets.Textures.Desert.Tiles.DesertBone.KEY;
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        drawOrigin = TileDrawOrigin.BottomUp;
+        frameCount = 6;
+    }
+}
+public class SandSpike : ZTile
+{
+    public override string Texture => AssetReferences.Assets.Textures.Desert.Tiles.SandSpike.KEY;
+    public override void SetStaticDefaults()
+    {
+        base.SetStaticDefaults();
+        drawOrigin = TileDrawOrigin.BottomUp;
+        frameCount = 2;
+    }
+}
