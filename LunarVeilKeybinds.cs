@@ -38,7 +38,7 @@ namespace Stellamod
         public static ModKeybind QuestKeybind { get; private set; }
         public static ModKeybind BellKeybind { get; private set; }
         public static ModKeybind ToolKeybind { get; private set; }
-
+        public static ModKeybind ReloadKeybind { get; private set; }
         public static ModKeybind DecorRotateLeft { get; private set; }
         public static ModKeybind DecorRotateRight { get; private set; }
         public static ModKeybind DecorPrevFrame { get; private set; }
@@ -56,7 +56,7 @@ namespace Stellamod
             FlaskKeybind = KeybindLoader.RegisterKeybind(Mod, "Use Xixian Flask", "G");
             BellKeybind = KeybindLoader.RegisterKeybind(Mod, "Use Summoning Bell", "R");
             ToolKeybind = KeybindLoader.RegisterKeybind(Mod, "Use Combat Tool", "T");
-
+            ReloadKeybind = KeybindLoader.RegisterKeybind(Mod, "Quick Reload", "R");
 
             DecorRotateLeft = KeybindLoader.RegisterKeybind(Mod, "Rotate Decoration Left", "T");
             DecorRotateRight = KeybindLoader.RegisterKeybind(Mod, "Rotate Decoration Right", "Y");
@@ -73,6 +73,7 @@ namespace Stellamod
         public override void Unload()
         {
             base.Unload();
+            ReloadKeybind = null;
             AbilityKeybind = null;
             DashKeybind = null;
             QuestKeybind = null;

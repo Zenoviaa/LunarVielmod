@@ -8,6 +8,7 @@ namespace Stellamod.Core.GunSystem;
 
 public class GunHoldPlayer : ModPlayer
 {
+    bool _quickReloadedThisFrame;
     public bool gunSling;
     public bool isReloading;
     public float reloadTimer;
@@ -19,6 +20,7 @@ public class GunHoldPlayer : ModPlayer
     public bool forgivingReload;
     public int numberOfReloadsNeeded;
     public int successfulReloads;
+    public bool forceReload;
     public float reloadRatio => reloadTimer / reloadTime;
     public BaseGun HeldGun
     {
@@ -37,6 +39,7 @@ public class GunHoldPlayer : ModPlayer
     public override void ResetEffects()
     {
         base.ResetEffects();
+        _quickReloadedThisFrame = false;
         gunSling = false;
         forgivingReload = false;
         isReloading = false;
@@ -49,11 +52,18 @@ public class GunHoldPlayer : ModPlayer
             reloadTime = heldGun.GetReloadWindow();
     }
 
+    bool TriedInput()
+    {
+        if (Main.mouseLeft && Main.mouseLeftRelease)
+            return true;
+        if (LunarVeilKeybinds.ReloadKeybind.JustPressed && !_quickReloadedThisFrame)
+            return true;
+        return false;
+
+    }
     public bool TimedReload()
     {
-        if (!Main.mouseLeft)
-            return false;
-        if (!Main.mouseLeftRelease)
+        if (!TriedInput())
             return false;
 
         float center = reloadTime / 2f;
@@ -82,6 +92,21 @@ public class GunHoldPlayer : ModPlayer
         HandleReloading();
     }
 
+    public override void PreUpdateMovement()
+    {
+        base.PreUpdateMovement();
+        if(Main.myPlayer == Player.whoAmI && LunarVeilKeybinds.ReloadKeybind.JustPressed)
+        {
+            _quickReloadedThisFrame = true;
+            forceReload = true;
+        }
+    }
+
+
+    bool NeedsToReload(BaseGun gun)
+    {
+        return gun.NeedsReloading() || forceReload;
+    }
 
     private void HandleReloading()
     {
@@ -105,12 +130,11 @@ public class GunHoldPlayer : ModPlayer
             Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero,
                 ModContent.ProjectileType<GunHold>(), 1, 1, Player.whoAmI);
         }
-        if (heldGun.NeedsReloading() && !Player.channel)
+        if (NeedsToReload(heldGun) && !Player.channel)
         {
             var type = ModContent.ProjectileType<GunSlingThrow>();
             if (gunSling && Player.ownedProjectileCounts[type]== 0)
             {
-    
                 if (Main.myPlayer == Player.whoAmI)
                 {
                     var firer = ProjFirer.From<GunSlingThrow>(Player);
@@ -171,6 +195,7 @@ public class GunHoldPlayer : ModPlayer
         successfulReloads++;
         if (successfulReloads >= numberOfReloadsNeeded)
         {
+            forceReload = false;
             successfulReloads = 0;
             heldGun.Reload();
             reloadFireDelay = 60;
