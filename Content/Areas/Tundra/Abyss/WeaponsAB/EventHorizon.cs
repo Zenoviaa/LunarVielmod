@@ -123,7 +123,7 @@ namespace Stellamod.Content.Areas.Tundra.Abyss.WeaponsAB
 
         public override bool PreDraw(ref Color lightColor)
         {
-            PixelationManager.QueuePrimitivesDrawAction(RenderPixelatedTrails, DrawLayer.OverNPCs);
+            PixelationManager.QueuePrimitivesDrawAction(RenderPixelatedTrails, DrawLayer.BehindNPCsWithOutline);
             return false;
         }
 
