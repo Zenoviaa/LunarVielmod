@@ -122,6 +122,10 @@ public class GenerationPrefab : IDisposable
                 originX -= Width / 2;
                 originY -= Height / 2;
                 break;
+            case PrefabPlacementType.FromBottomCenter:
+                originX -= Width / 2;
+                originY -= Height;
+                break;
             case PrefabPlacementType.FromTopRight:
                 originX -= Width;
                 break;

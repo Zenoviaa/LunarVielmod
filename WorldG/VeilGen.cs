@@ -23,7 +23,8 @@ public enum PrefabPlacementType : byte
     FromTopLeft,
     FromTopCenter,
     FromCenter,
-    FromTopRight
+    FromTopRight,
+    FromBottomCenter,
 }
 
 

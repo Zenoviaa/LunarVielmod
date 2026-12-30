@@ -2297,6 +2297,8 @@ public partial class StellaWorld : ModSystem
             {
                 //Place the wall thingy
                 tile.ClearTile();
+                tile.ClearWallPaintAndCoating();
+                tile.WallType = WallID.None;
                 tile.DeepCaveWallType = BackgroundType.SandyDesert;
                 //DeepBackgrounds.Instance.PlaceStamp(new Point(x, y), new(BackgroundType.SandyDesert));
             } else if (IsCloseEnough(146, 137, 133, marginOfError))
@@ -2309,8 +2311,8 @@ public partial class StellaWorld : ModSystem
                 tile.TileFrameY = -1;
             }
         }
-
-        prefab.PasteErase(colosseumPoint.X, colosseumPoint.Y, PrefabPlacementType.FromCenter, SetTile);
+     //   colosseumPoint.Y += 30;
+        prefab.PasteErase(colosseumPoint.X, colosseumPoint.Y, PrefabPlacementType.FromBottomCenter, SetTile);
 
 
         /*
