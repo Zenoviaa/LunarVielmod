@@ -47,22 +47,28 @@ public class DeepBackgroundRenderer : ModSystem
   
         if (Main.GameUpdateCount % 15 == 0)
         {
-            ActivePoints.Clear();
-            var rect = TileUtilities.CameraTileRectangle(666);
-            for (var y = rect.Top; y < rect.Bottom; y++)
-            {
-                for (var x = rect.Left; x < rect.Right; x++)
-                {
-                    QueueRender(x, y);
-                }
-            }
+            Rebuild();
+        }
+    }
 
-            for (var i = 0; i < PlaceableBackgrounds.Length; i++)
+    public void Rebuild()
+    {
+        ActivePoints.Clear();
+        var rect = TileUtilities.CameraTileRectangle(666);
+        for (var y = rect.Top; y < rect.Bottom; y++)
+        {
+            for (var x = rect.Left; x < rect.Right; x++)
             {
-                var bg = PlaceableBackgrounds[i];
-                bg.SetTileMask(ActivePoints);
+                QueueRender(x, y);
             }
         }
+
+        for (var i = 0; i < PlaceableBackgrounds.Length; i++)
+        {
+            var bg = PlaceableBackgrounds[i];
+            bg.SetTileMask(ActivePoints);
+        }
+
     }
 
     public void QueueRender(int i, int j)

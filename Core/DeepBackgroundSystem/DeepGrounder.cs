@@ -64,7 +64,7 @@ public class DeepGrounder : ModItem
                     NetMessage.SendTileSquare(-1, tilePoint.X, tilePoint.Y, 2, 2);
                 }
             }
-
+            ModContent.GetInstance<DeepBackgroundRenderer>().Rebuild();
 
         }
 
