@@ -209,9 +209,7 @@ namespace Stellamod.NPCs.Bosses.IrradiaNHavoc.Irradia
                 }
                 else
                 {
-                    Stellamod.WriteToPacket(Stellamod.Instance.GetPacket(),
-                        (byte)MessageType.StartDialogue,
-                        (int)DialogueType.Start_Irradia).Send(-1);
+
                 }
 
 

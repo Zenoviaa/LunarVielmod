@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
@@ -26,9 +27,7 @@ public class DeepGrounder : ModItem
         Item.useAnimation = 2;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.autoReuse = true;
-        Item.noUseGraphic = true;
         Item.noMelee = true;
-        Item.UseSound = SoundID.Item42;
     }
 
     public override bool AltFunctionUse(Player player)
@@ -43,6 +42,7 @@ public class DeepGrounder : ModItem
 
     public override bool? UseItem(Player player)
     {
+       
         if (Main.myPlayer == player.whoAmI)
         {
             float mouseX = Main.MouseWorld.X;
@@ -50,40 +50,22 @@ public class DeepGrounder : ModItem
 
             var tilePoint = new Vector2(mouseX, mouseY).ToTileCoordinates();
             var tile = Main.tile[tilePoint];
-            tile.DeepCaveWallType = GetPlaceableBackgroundType();
-            /*
-            Vector2 proposedPosition = new Vector2(mouseX, mouseY);
+            var nextType = GetPlaceableBackgroundType();
             if (player.altFunctionUse == 2)
             {
-                DeepBackgrounds.Instance.KillStamp(proposedPosition.ToTileCoordinates());
-
+                nextType = BackgroundType.None;
             }
-            else
+
+            if (tile.DeepCaveWallType != nextType)
             {
-                if (startPosition == null)
+                tile.DeepCaveWallType = nextType;
+                if (Main.netMode != NetmodeID.SinglePlayer)
                 {
-                    startPosition = proposedPosition;
-
+                    NetMessage.SendTileSquare(-1, tilePoint.X, tilePoint.Y, 2, 2);
                 }
-                else if (endPosition == null)
-                {
-                    endPosition = proposedPosition;
-                }
+            }
 
-                if (startPosition != null && endPosition != null)
-                {
-                    Vector2 start = startPosition.Value;
-                    Vector2 end = endPosition.Value;
-                    Vector2 temp = start;
 
-                    var rectangle = new Rectangle((int)start.X, (int)start.Y, (int)(end.X - start.X), (int)(end.Y - start.Y));
-                    DeepBackgrounds.Instance.PlaceStamp(
-                        start.ToTileCoordinates(),
-                        new(GetPlaceableBackgroundType()));
-                    startPosition = null;
-                    endPosition = null;
-                }
-            }*/
         }
 
         return true;

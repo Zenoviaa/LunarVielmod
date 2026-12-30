@@ -1,76 +1,70 @@
-﻿namespace Stellamod.Helpers
+﻿namespace Stellamod.Helpers;
+
+public enum MessageType : byte
 {
-    public enum MessageType : byte
-    {
-        None = 0,
-        ProjectileData,
-        Dodge,
-        Dash,
-        BossSpawnFromClient,
-        SpawnExplosiveBarrel,
-        BoonData,
-        CompleteMerenaQuest,
-        CompleteZuiQuest,
-        CreatePortal,
-        StartBossFromDialogue,
-        StartDialogue,
-        STARBLOCK,
-        BreakString,
-        DashPlayerSync,
-        ResetColosseum,
-        StartColosseum,
-        HandleDoor,
-        ScarecrowPlayerSync,
+    None = 0,
+    ProjectileData,
+    Dodge,
+    Dash,
+    BossSpawnFromClient,
+    SpawnExplosiveBarrel,
+    BoonData,
+    CompleteMerenaQuest,
+    CompleteZuiQuest,
+    CreatePortal,
+    StartBossFromDialogue,
+    StartDialogue,
+    STARBLOCK,
+    BreakString,
+    DashPlayerSync,
+    ResetColosseum,
+    StartColosseum,
+    HandleDoor,
+    ScarecrowPlayerSync,
 
-        PlaceRibbon,
-        BreakRibbon,
+    PlaceRibbon,
+    BreakRibbon,
 
-        PlaceDecoration,
-        BreakDecoration,
-        AggroSync,
-        RecoilPlayerSync,
-        RomanceDodge,
-        BossDowned,
-        CauldronSync,
-        WaypointActivate,
-        SpawnNPC,
-        ZTileSync,
-        ChangeNPCAI,
-        LevelingPlayerSync,
-        ClassReworkPlayerSync,
+    PlaceDecoration,
+    BreakDecoration,
+    AggroSync,
+    RecoilPlayerSync,
+    RomanceDodge,
+    BossDowned,
+    CauldronSync,
+    WaypointActivate,
+    SpawnNPC,
+    ZTileSync,
+    ChangeNPCAI,
+    LevelingPlayerSync,
+    ClassReworkPlayerSync,
 
-        RequestZTileData,
+    RequestZTileData,
 
-        RequestTileOverlayData,
-        TileOverlaySync,
+    RequestTileOverlayData,
+    TileOverlaySync,
 
-        RequestWaterfallData,
-        WaterfallSync,
-        CutsceneSync,
+    RequestWaterfallData,
+    WaterfallSync,
+    CutsceneSync,
 
-        GameFlagClear,
-        GameFlagReset,
+    GameFlagClear,
+    GameFlagReset,
 
-        SetDisableNPCSpawns,
-        SetFrozenTime,
-        SetTime,
-        ClearItems,
+    SetDisableNPCSpawns,
+    SetFrozenTime,
+    SetTime,
+    ClearItems,
 
-        RequestMushroomData,
-        MushroomSync,
+    RequestMushroomData,
+    MushroomSync,
 
 
-        RequestSpringVineData,
-        SpringVineSync,
+    RequestSpringVineData,
+    SpringVineSync,
 
-        RequestStampData,
-        StampSync,
-    }
-
-    public enum DialogueType : byte
-    {
-        Start_Verlia,
-        Start_Irradia,
-        Start_Goth
-    }
+    RequestStampData,
+    StampSync,
+    DeepCaveSync,
+    RequestDeepCaveData,
 }

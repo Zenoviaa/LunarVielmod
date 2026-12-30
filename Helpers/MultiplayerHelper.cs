@@ -7,6 +7,7 @@ using Stellamod.Content.Areas.WondrousDarkspace.TilesWD;
 using Stellamod.Content.Special.DeadRomancesExcalibur;
 using Stellamod.Core.BossTracking;
 using Stellamod.Core.ClassReworkSystem;
+using Stellamod.Core.DeepBackgroundSystem;
 using Stellamod.Core.DevTools;
 using Stellamod.Core.DialogueTowning;
 using Stellamod.Core.DungeonGeneration;
@@ -85,6 +86,15 @@ public static class MultiplayerHelper
         byte player;
         switch (id)
         {
+            case MessageType.DeepCaveSync:
+                DeepCaveTileDataSystem.ReceiveDeepCaveSync(reader, whoAmI);
+                break;
+            case MessageType.RequestDeepCaveData:
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    DeepCaveTileDataSystem.HandleRequestPacket(reader, whoAmI);
+                }
+                break;
             case MessageType.StampSync:
                 StampManager.ReceiveSync(reader, whoAmI);
                 break;
@@ -197,14 +207,6 @@ public static class MultiplayerHelper
 
             case MessageType.CompleteZuiQuest:
                 ZuiQuestSystem.QuestsCompleted++;
-                break;
-
-            case MessageType.StartBossFromDialogue:
-                StartBossFromDialogue((DialogueType)reader.ReadInt32());
-                break;
-
-            case MessageType.StartDialogue:
-                StartDialogue((DialogueType)reader.ReadInt32());
                 break;
 
             case MessageType.STARBLOCK:
@@ -400,66 +402,6 @@ public static class MultiplayerHelper
         }
     }
 
-    private static void StartBossFromDialogue(DialogueType dialogueType)
-    {
-        switch (dialogueType)
-        {
-            case DialogueType.Start_Verlia:
-                break;
-
-            case DialogueType.Start_Irradia:
-                foreach (NPC npc in Main.ActiveNPCs)
-                {
-                    if (npc.type == ModContent.NPCType<StartIrradia>())
-                    {
-                        StartIrradia verlia = npc.ModNPC as StartIrradia;
-                        verlia.State = StartIrradia.ActionState.Death;
-                        verlia.ResetTimers();
-                    }
-                }
-
-                break;
-            case DialogueType.Start_Goth:
-
-                break;
-        }
-    }
-    private static void StartDialogue(DialogueType dialogueType)
-    {
-        if (Main.netMode == NetmodeID.Server)
-            return;
-        /*
-        switch (dialogueType)
-        {
-            case DialogueType.Start_Verlia:
-                {
-
-                }
-                break;
-            case DialogueType.Start_Irradia:
-                {
-                    DialogueSystem dialogueSystem = ModContent.GetInstance<DialogueSystem>();
-
-                    //2. Create a new instance of your dialogue
-                    IrradiaDialogue exampleDialogue = new IrradiaDialogue();
-
-                    //3. Start it
-                    dialogueSystem.StartDialogue(exampleDialogue);
-                }
-                break;
-            case DialogueType.Start_Goth:
-                {
-                    DialogueSystem dialogueSystem = ModContent.GetInstance<DialogueSystem>();
-
-                    //2. Create a new instance of your dialogue
-                    GothiviaDialogue exampleDialogue = new GothiviaDialogue();
-
-                    //3. Start it
-                    dialogueSystem.StartDialogue(exampleDialogue);
-                }
-                break;
-        }*/
-    }
     public static void SpawnNPCFromClient(byte whoAmI, int type, int x, int y, float ai0 = 0, float ai1 = 0, float ai2 = 0, float ai3 = 0) =>
         Stellamod.WriteToPacket(Stellamod.Instance.GetPacket(), (byte)MessageType.SpawnNPC, whoAmI, type, x, y, ai0, ai1, ai2, ai3).Send(-1);
     public static void SpawnBossFromClient(byte whoAmI, int type, int x, int y, float ai0 = 0, float ai1 = 0, float ai2 = 0, float ai3 = 0) =>

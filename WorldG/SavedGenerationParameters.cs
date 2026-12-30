@@ -78,12 +78,21 @@ public static class SavedGenerationParameters
         writer.Write(SnowRight);
         writer.Write(SnowTop);
         writer.Write(SnowBottom);
+
         writer.Write(DarkspaceTop);
         writer.Write(RockLayerHigh);
         writer.Write(AbyssTempleRectangle);
+
         writer.Write(StarrHouseRectangle);
         writer.Write(IlluriaTreeLocation.X);
         writer.Write(IlluriaTreeLocation.Y);
+
+        writer.Write(DarkspaceBottomLeftCenter.X);
+        writer.Write(DarkspaceBottomLeftCenter.Y);
+        writer.Write(DarkspaceTopRightCenter.X);
+        writer.Write(DarkspaceTopRightCenter.Y);
+
+
         writer.Write(GenerationPoints.Length);
         for (var i = 0; i < GenerationPoints.Length; i++)
         {
@@ -96,12 +105,15 @@ public static class SavedGenerationParameters
         SnowRight = reader.ReadInt32();
         SnowTop = reader.ReadInt32();
         SnowBottom = reader.ReadInt32();
+
         DarkspaceTop = reader.ReadInt32();
         RockLayerHigh = reader.ReadDouble();
         AbyssTempleRectangle = reader.ReadRectangle();
+
         StarrHouseRectangle = reader.ReadRectangle();
         IlluriaTreeLocation.X = reader.ReadInt32();
         IlluriaTreeLocation.Y = reader.ReadInt32();
+
         DarkspaceBottomLeftCenter.X = reader.ReadInt32();
         DarkspaceBottomLeftCenter.Y = reader.ReadInt32();
         DarkspaceTopRightCenter.X = reader.ReadInt32();
