@@ -57,7 +57,7 @@ public class AuroraEffectRenderer : ModSystem
                 eff.UseOpacity(opacity);
                 eff.Apply();
 
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.AnisotropicWrap, DepthStencilState.None, Main.Rasterizer, eff.Shader, Main.BackgroundViewMatrix.TransformationMatrix);
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.AnisotropicClamp, DepthStencilState.None, Main.Rasterizer, eff.Shader, Main.BackgroundViewMatrix.TransformationMatrix);
                 spriteBatch.Draw(starsTexture.Value,
                    new Rectangle(0, 0, Main.screenWidth, Main.screenHeight),
                     null, Color.White * 0.3f);
@@ -65,7 +65,7 @@ public class AuroraEffectRenderer : ModSystem
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred,
                       BlendState.AlphaBlend,
-                      SamplerState.AnisotropicWrap,
+                      SamplerState.AnisotropicClamp,
                       DepthStencilState.None,
                       RasterizerState.CullCounterClockwise,
                       null);

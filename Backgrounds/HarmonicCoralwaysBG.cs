@@ -69,6 +69,8 @@ public class HarmonicCoralwaysBG : CustomBG
 
     public override bool IsActive()
     {
+        return false;
+
         /*
         Shader = HologramShader.Instance;
         Shader.NoiseTexture = ModContent.Request<Texture2D>("Stellamod/Assets/NoiseTextures/CloudNoise3").Value;

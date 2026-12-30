@@ -68,6 +68,7 @@ public class HarmonicMagicalFish : ForegroundLayer
 
     public override bool IsActive()
     {
+
         return
             Main.LocalPlayer.ZoneHarmonicCoralways;
     }
