@@ -226,7 +226,7 @@ namespace Stellamod.Core.DialogueTowning
             if (_talkWorld != Vector2.Zero)
             {
                 float dist = Vector2.Distance(Main.LocalPlayer.position, _talkWorld);
-                if (dist > 160)
+                if (dist > 80)
                 {
                     CloseUI();
                 }
