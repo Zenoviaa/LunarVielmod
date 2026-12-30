@@ -56,7 +56,7 @@ public class VixylPlayer : ModPlayer
     public void StartParry()
     {
         hitParry = false;
-        parryTimer = 4;
+        parryTimer = 12;
     }
 
     public void ParryEffects()

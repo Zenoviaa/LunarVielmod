@@ -117,6 +117,9 @@ class DeepCaveTileDataSystem : ModSystem
     }
     public static void SendDeepCaveSync(int requester, int ignore, Rectangle areaToSend)
     {
+        if (Main.netMode == NetmodeID.SinglePlayer)
+            return;
+
         var packet = Stellamod.Instance.GetPacket();
         packet.Write((byte)MessageType.DeepCaveSync);
         packet.Write(areaToSend);

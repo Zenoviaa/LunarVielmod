@@ -2311,7 +2311,7 @@ public partial class StellaWorld : ModSystem
                 tile.TileFrameY = -1;
             }
         }
-     //   colosseumPoint.Y += 30;
+       colosseumPoint.Y += 127;
         prefab.PasteErase(colosseumPoint.X, colosseumPoint.Y, PrefabPlacementType.FromBottomCenter, SetTile);
 
 
