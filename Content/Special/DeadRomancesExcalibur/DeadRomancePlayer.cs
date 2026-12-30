@@ -120,7 +120,7 @@ public class DeadRomancePlayer : ModPlayer
     public void StartParry()
     {
         hitParry = false;
-        parryTimer = 7;
+        parryTimer = 9;
     }
     public void ConsumeGreatBlade()
     {
