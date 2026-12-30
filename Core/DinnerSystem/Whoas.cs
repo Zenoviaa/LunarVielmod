@@ -25,11 +25,12 @@ public class Whoas : ModSystem
         if(butWhyBro && !Main.gameMenu)
         {
             Main.LocalPlayer.Center = new Vector2(2500);
+            if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Enter))
+            {
+                EreshkigalSaidNuhUh();
+            }
         }
-        if (Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Enter))
-        {
-            EreshkigalSaidNuhUh();
-        }
+  
     }
 
     /// <summary>
