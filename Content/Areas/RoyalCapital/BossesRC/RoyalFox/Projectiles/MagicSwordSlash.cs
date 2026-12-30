@@ -15,7 +15,7 @@ public class MagicSwordSlash : ModProjectile,
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Projectile.hostile = true;
+        Projectile.hostile = false;
         Projectile.width = 256;
         Projectile.height = 256;
         Projectile.timeLeft = 32;
@@ -35,6 +35,8 @@ public class MagicSwordSlash : ModProjectile,
     {
         base.AI();
         Timer++;
+        if (Timer >= 4)
+            Projectile.hostile = true;
     }
     public override bool PreDraw(ref Color lightColor)
     {
