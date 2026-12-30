@@ -3,5 +3,6 @@
 //Sorry but im just gnona hardcode this sytem
 public enum BackgroundType : byte
 {
-    SandyDesert
+    None = 0,
+    SandyDesert = 1
 }

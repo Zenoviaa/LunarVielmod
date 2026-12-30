@@ -1,5 +1,7 @@
 ﻿using Stellamod.Content.Biomes;
+using Stellamod.Core.DeepBackgroundSystem;
 using Stellamod.WorldG;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -32,6 +34,83 @@ public class WorldGenCommand : ConsoleCommand
             return false;
         switch (args[1])
         {
+            case "desert":
+                {
+                    GenerationPrefab prefab = ModContent.GetInstance<GenerationTextureManager>().GetPrefab("DesertSurface");
+                    void SetTile(int x, int y, Color c)
+                    {
+                        var tile = Main.tile[x, y];
+                        bool IsCloseEnough(int r, int g, int b, int marginOfError)
+                        {
+                            int diffR = Math.Abs(r - c.R);
+                            int diffG = Math.Abs(g - c.G);
+                            int diffB = Math.Abs(b - c.B);
+                            int totalDiff = diffR + diffG + diffB;
+                            return totalDiff <= marginOfError;
+                        }
+                        var marginOfError = 5;
+                        if (IsCloseEnough(191, 167, 111, marginOfError))
+                        {
+                            //Place Sand
+                            tile.ClearTile();
+                            tile.HasTile = true;
+                            tile.TileType = TileID.Sand;
+                            tile.TileFrameX = -1;
+                            tile.TileFrameY = -1;
+                        }
+                        else if (IsCloseEnough(155, 88, 52, marginOfError))
+                        {
+                            //Place Sandstone
+                            tile.ClearTile();
+                            tile.HasTile = true;
+                            tile.HasTile = true;
+                            tile.TileType = TileID.Sandstone;
+                            tile.TileFrameX = -1;
+                            tile.TileFrameY = -1;
+                        }
+                        else if (IsCloseEnough(66, 123, 36, marginOfError))
+                        {
+                            //Place Grass
+                            tile.ClearTile();
+                            tile.HasTile = true;
+                            tile.TileFrameX = -1;
+                            tile.TileFrameY = -1;
+                            tile.TileType = TileID.Dirt;
+                            if (WorldGen.TileIsExposedToAir(x, y))
+                            {
+                                tile.TileType = TileID.Grass;
+                            }
+                        }
+                        else if (IsCloseEnough(79, 140, 219, marginOfError))
+                        {
+                            //Place water
+                            tile.ClearTile();
+                            tile.LiquidAmount = 255;
+                            tile.LiquidType = LiquidID.Water;
+                        }
+                        else if (IsCloseEnough(105, 50, 21, marginOfError))
+                        {
+                            //Place the wall thingy
+                            tile.ClearTile();
+                            tile.DeepCaveWallType = BackgroundType.SandyDesert;
+                            //DeepBackgrounds.Instance.PlaceStamp(new Point(x, y), new(BackgroundType.SandyDesert));
+                        }
+                        else if (IsCloseEnough(146, 137, 133, marginOfError))
+                        {
+                            //Place bridge
+                            tile.ClearTile();
+                            tile.TileType = TileID.Sandstone;
+                            tile.HasTile = true;
+                            tile.TileFrameX = -1;
+                            tile.TileFrameY = -1;
+                        }
+                    }
+
+                    var t = Main.LocalPlayer.Center.ToTileCoordinates();
+                    t.Y -= 1000;
+                    prefab.PasteErase(t.X, t.Y, PrefabPlacementType.FromTopCenter, SetTile);
+                }
+                return true;
             case "darkspace":
 
                 {

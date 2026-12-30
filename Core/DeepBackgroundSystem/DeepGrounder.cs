@@ -22,10 +22,10 @@ public class DeepGrounder : ModItem
         Item.width = 16;
         Item.height = 16;
         Item.rare = ItemRarityID.Green;
-        Item.useTime = 30;
-        Item.useAnimation = 30;
+        Item.useTime = 2;
+        Item.useAnimation = 2;
         Item.useStyle = ItemUseStyleID.Swing;
-        Item.autoReuse = false;
+        Item.autoReuse = true;
         Item.noUseGraphic = true;
         Item.noMelee = true;
         Item.UseSound = SoundID.Item42;
@@ -48,6 +48,10 @@ public class DeepGrounder : ModItem
             float mouseX = Main.MouseWorld.X;
             float mouseY = Main.MouseWorld.Y;//(int)(Main.MouseWorld.Y / 16);
 
+            var tilePoint = new Vector2(mouseX, mouseY).ToTileCoordinates();
+            var tile = Main.tile[tilePoint];
+            tile.DeepCaveWallType = GetPlaceableBackgroundType();
+            /*
             Vector2 proposedPosition = new Vector2(mouseX, mouseY);
             if (player.altFunctionUse == 2)
             {
@@ -75,11 +79,11 @@ public class DeepGrounder : ModItem
                     var rectangle = new Rectangle((int)start.X, (int)start.Y, (int)(end.X - start.X), (int)(end.Y - start.Y));
                     DeepBackgrounds.Instance.PlaceStamp(
                         start.ToTileCoordinates(),
-                        new(GetPlaceableBackgroundType(), rectangle));
+                        new(GetPlaceableBackgroundType()));
                     startPosition = null;
                     endPosition = null;
                 }
-            }
+            }*/
         }
 
         return true;

@@ -6,6 +6,7 @@ using Stellamod.Core.Rendering.RTs;
 using Stellamod.Core.Shaders;
 using System.Collections.Generic;
 using Terraria;
+using static Stellamod.Core.DeepBackgroundSystem.DeepBackgroundRenderer;
 
 namespace Stellamod.Core.DeepBackgroundSystem;
 
@@ -14,11 +15,13 @@ namespace Stellamod.Core.DeepBackgroundSystem;
 public abstract class APlaceableDeepCaveBackground : ABackground
 {
     public record struct Cutout(Point TilePosition, int Frame);
-    private readonly List<Rectangle> _tileMask = new();
+    private readonly List<Point> _tileMask = new();
     private readonly List<Cutout> _cutouts = new();
     public abstract Asset<Texture2D> BackgroundTextureAsset { get; }
     public abstract Asset<Texture2D> BackgroundHoleTextureAsset { get; }
     public abstract Asset<Texture2D> BackgroundHoleOutlinerTextureAsset { get; }
+
+    public abstract Asset<Texture2D> TileMaskTextureAsset { get; }
     public abstract int VariantCount { get;  }
     public abstract BackgroundType Type { get; }
     public virtual Color OutlineColor => Color.DarkGreen.Darken(0.85f);
@@ -38,30 +41,32 @@ public abstract class APlaceableDeepCaveBackground : ABackground
             Lighting.AddLight(pos, new Vector3(1.4f));
         }
     }
-    public void SetTileMask(List<DeepBackgroundData> deepBackgroundData)
+    public void SetTileMask(List<DeepBackgroundRenderData> deepBackgroundData)
     {
         _tileMask.Clear();
         _cutouts.Clear();
         for(var i = 0; i < deepBackgroundData.Count; i++)
         {
             var data = deepBackgroundData[i];
-            if (data.Type != Type)
+            if (data.BackgroundType != Type)
                 continue;
-            _tileMask.Add(data.BackgroundRectangle);
+            _tileMask.Add(data.TilePoint);
         }
     }
 
-    void DrawTileMask(SpriteBatch spriteBatch, IList<Rectangle> maskRectangles)
+    void DrawTileMask(SpriteBatch spriteBatch, IList<Point> maskRectangles)
     {
         //So to d
-        var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
-        drawer.drawOrigin = Vector2.Zero;
+        var drawer = SpritebatchDrawer.FromTextureWhite(TileMaskTextureAsset);
+       // drawer.drawOrigin = Vector2.Zero;
         for (var i = 0; i < maskRectangles.Count; i++)
         {
+            drawer.worldPosition = maskRectangles[i].ToWorldCoordinates();
+            /*
             var rect = maskRectangles[i];
             rect.Location += new Point(-(int)Main.screenPosition.X, -(int)Main.screenPosition.Y);
             drawer.dstRect = rect;
-
+            */
             spriteBatch.Draw(drawer);
         }
     }

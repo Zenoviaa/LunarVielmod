@@ -1,6 +1,7 @@
 ﻿using Stellamod.Content.Areas.SpringHills.TilesSH;
 using Stellamod.Core.BackgroundRendering;
 using Stellamod.Core.Pixelation;
+using Stellamod.Core.TileOverlaySystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,8 @@ namespace Stellamod.Core.DeepBackgroundSystem;
 [Autoload(Side = ModSide.Client)]
 public class DeepBackgroundRenderer : ModSystem
 {
-    public static readonly List<DeepBackgroundData> DeepBackgroundsToRnder = new();
+    public readonly record struct DeepBackgroundRenderData(Point TilePoint, BackgroundType BackgroundType);
+    public static readonly List<DeepBackgroundRenderData> ActivePoints = new();
     public static APlaceableDeepCaveBackground[] PlaceableBackgrounds;
     public static int[] TypeToBackground;
     public override void Load()
@@ -42,9 +44,10 @@ public class DeepBackgroundRenderer : ModSystem
         orig();
         if (Main.gameMenu)
             return;
-        if (Main.GameUpdateCount % 6 == 0)
+  
+        if (Main.GameUpdateCount % 15 == 0)
         {
-            DeepBackgroundsToRnder.Clear();
+            ActivePoints.Clear();
             var rect = TileUtilities.CameraTileRectangle(666);
             for (var y = rect.Top; y < rect.Bottom; y++)
             {
@@ -57,19 +60,17 @@ public class DeepBackgroundRenderer : ModSystem
             for (var i = 0; i < PlaceableBackgrounds.Length; i++)
             {
                 var bg = PlaceableBackgrounds[i];
-                bg.SetTileMask(DeepBackgroundsToRnder);
+                bg.SetTileMask(ActivePoints);
             }
         }
     }
 
     public void QueueRender(int i, int j)
     {
-        Point tile = new(i, j);
-        if (!DeepBackgrounds.Instance.Data.ContainsKey(tile))
+        var tile = Main.tile[i, j];
+        if (tile.DeepCaveWallType == BackgroundType.None)
             return;
-
-        var data = DeepBackgrounds.Instance.Data[tile];
-        DeepBackgroundsToRnder.Add(data);
+        ActivePoints.Add(new(new Point(i, j), tile.DeepCaveWallType));
         //SpringVinesToRender.Add(SpringVines.Instance.Data[tile]);
     }
 }
