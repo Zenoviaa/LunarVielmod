@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,14 +8,172 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
+
 namespace Stellamod.Core.StampSystem;
 
-public abstract class AStampSystem<DataType> :
-    BaseStampSystem where DataType : struct
+public class StampChunkingSystem : ModSystem
 {
+    public const int MAX_CHUNKS = 9;
+    public static Point[] ActiveChunks = new Point[MAX_CHUNKS];
+
+    public const int CHUNK_SIZE = 48;
+    float _renderNow;
+    public override void Load()
+    {
+        base.Load();
+        On_Main.CheckMonoliths += UpdateChunking;
+    }
+
+    private void UpdateChunking(On_Main.orig_CheckMonoliths orig)
+    {
+        orig();
+        if (Main.gameMenu)
+            return;
+        _renderNow--;
+        if(_renderNow <= 0)
+        {
+            _renderNow = 15;
+            SetActiveChunks();
+        }
+    }
+    public static void SetActiveChunks()
+    {
+        var center = Main.Camera.Center.ToTileCoordinates();
+        var centerChunk = new Point(center.X / CHUNK_SIZE, center.Y / CHUNK_SIZE);
+        var index = 0;
+        for (int i = -1; i <= 1; i++)
+        {
+            for (int j = -1; j <= 1; j++)
+            {
+                ActiveChunks[index++] = centerChunk + new Point(i, j);
+            }
+        }
+    }
+}
+
+public abstract class AStampSystem<DataType> :
+    BaseStampSystem, IEnumerable where DataType : struct
+{
+    #region Chunk Enumeration
+    public struct ActiveStampDataEnum : IEnumerator
+    {
+        Chunk _chunk;
+        private int _chunkIndex;
+        private int _itemIndex;
+        public Rectangle _rectangle;
+        AStampSystem<DataType> _instance;
+        public ActiveStampDataEnum(AStampSystem<DataType> instance)
+        {
+            _instance = instance;
+            _itemIndex = -1;
+            _chunkIndex = 0;
+            _chunk = instance.KeyToChunk(StampChunkingSystem.ActiveChunks[_chunkIndex]);
+        }
+
+        public bool MoveNext()
+        {
+            _itemIndex++;
+            while(_itemIndex >= _chunk.stampData.Count)
+            {
+                _itemIndex = 0;
+                _chunkIndex++;
+                if(_chunkIndex >= StampChunkingSystem.ActiveChunks.Length)
+                {
+                    return false;
+                }
+                else
+                {
+                    _chunk = _instance.KeyToChunk(StampChunkingSystem.ActiveChunks[_chunkIndex]);
+                }
+            }
+
+            return true;
+        }
+
+        public void Reset()
+        {
+            _itemIndex = -1;
+            _chunkIndex = 0;
+        }
+
+        object IEnumerator.Current
+        {
+            get
+            {
+                return Current;
+            }
+        }
+
+        public StampData Current
+        {
+            get
+            {
+                return _chunk.stampData[_itemIndex];
+            }
+        }
+    }
+    public IEnumerator GetEnumerator()
+    {
+        return new ActiveStampDataEnum(this);
+    }
+    #endregion
+    public struct StampData
+    {
+        public Point tilePoint;
+        public DataType data;
+    }
+
+    public class Chunk
+    {
+        public Chunk()
+        {
+            stampData = new List<StampData>();
+        }
+        public List<StampData> stampData;
+
+        public bool TryFind(Point tilePoint, out DataType data)
+        {
+            data = default;
+            for(var i = 0; i < stampData.Count; i++)
+            {
+                data = stampData[i].data;
+                if (stampData[i].tilePoint == tilePoint)
+                    return true;
+            }
+            return false;
+        }
+  
+        public void Kill(Point tilePoint)
+        {
+            stampData.RemoveAll(x => x.tilePoint == tilePoint);
+        }
+
+        public void Add(Point tilePoint, DataType data)
+        {
+            var stamp = new StampData();
+            stamp.tilePoint = tilePoint;
+            stamp.data = data;
+
+            for(var i = 0; i < stampData.Count; i++)
+            {
+                var s = stampData[i];
+                if (stamp.tilePoint == s.tilePoint)
+                {
+                    stampData[i] = stamp;
+                    return;
+                }
+            }
+
+            
+            stampData.Add(stamp);
+        }
+    }
+
     public string SaveKey => typeof(DataType).Name;
     public static AStampSystem<DataType> Instance { get; set; }
-    public Dictionary<Point, DataType> Data { get; set; }
+    public Dictionary<Point, Chunk> ChunkData { get; set; }
+
+    
     public override void Init()
     {
         Instance = this;
@@ -23,14 +182,14 @@ public abstract class AStampSystem<DataType> :
 
     public override void ClearWorld()
     {
-        Data = new Dictionary<Point, DataType>();
+        ChunkData = new Dictionary<Point, Chunk>();
         Instance = this;
     }
 
     public override void Load()
     {
         base.Load();
-        Data = new Dictionary<Point, DataType>();
+        ChunkData = new Dictionary<Point, Chunk>();
     }
 
     public override void Unload()
@@ -65,9 +224,12 @@ public abstract class AStampSystem<DataType> :
             for (int y = bottomLeft.Y; y >= topRight.Y; y--)
             {
                 Point point = new Point(x, y);
-                if (!Data.ContainsKey(point))
+                var chunk = TileToChunk(point);
+                if (!chunk.TryFind(point, out var data))
                     continue;
-                var data = Data[point];
+
+
+         
                 int xOffset = x - bottomLeft.X;
                 int yOffset = bottomLeft.Y - y;
 
@@ -82,8 +244,19 @@ public abstract class AStampSystem<DataType> :
 
     public override void SaveWorldData(TagCompound tag)
     {
-        tag[$"{SaveKey}_Keys"] = Data.Keys.ToList();
-        tag[$"{SaveKey}_Values"] = Data.Values.ToList();
+        List<Point> keys = new();
+        List<DataType> datas = new();
+        foreach(var chunk in ChunkData.Values)
+        {
+            foreach(var stampData in chunk.stampData)
+            {
+                keys.Add(stampData.tilePoint);
+                datas.Add(stampData.data);
+            }
+        }
+
+        tag[$"{SaveKey}_Keys"] = keys.ToList();
+        tag[$"{SaveKey}_Values"] = datas.ToList();
     }
 
     public override void LoadWorldData(TagCompound tag)
@@ -91,94 +264,134 @@ public abstract class AStampSystem<DataType> :
         var keys = tag.Get<List<Point>>($"{SaveKey}_Keys");
         var values = tag.Get<List<DataType>>($"{SaveKey}_Values");
 
+        ChunkData = new Dictionary<Point, Chunk>();
+        for(var i = 0; i < keys.Count; i++)
+        {
+            PlaceStamp(keys[i], values[i]);
+        }
+        /*
         Data = new Dictionary<Point, DataType>();
         for (var i = 0; i < keys.Count; i++)
         {
             Data.Add(keys[i], values[i]);
+        }*/
+    }
+    public Chunk KeyToChunk(Point chunkTile)
+    {
+        if (ChunkData.ContainsKey(chunkTile))
+        {
+            return ChunkData[chunkTile];
+        }
+        else
+        {
+            var chunk = new Chunk();
+            ChunkData.Add(chunkTile, chunk);
+            return chunk;
+
         }
     }
+    public Point TileToChunkKey(Point tilePoint)
+    {
+        Point chunkTile = new Point(
+            tilePoint.X / StampChunkingSystem.CHUNK_SIZE,
+            tilePoint.Y / StampChunkingSystem.CHUNK_SIZE);
+        return chunkTile;
 
+    }
+    public Chunk TileToChunk(Point tilePoint)
+    {
+        return KeyToChunk(TileToChunkKey(tilePoint));
+
+    }
     public void KillStamp(Point start)
     {
-        if (!Data.ContainsKey(start))
-            return;
-        Data.Remove(start);
+        var chunk = TileToChunk(start);
+        chunk.Kill(start);
         if (Main.netMode != NetmodeID.SinglePlayer)
-            SendSync(-1, -1, start.X, start.Y, 1, 1);
+            ChunkNetSend(TileToChunkKey(start));
     }
 
     public void PlaceStamp(Point start, DataType data)
     {
-        if (Data.ContainsKey(start))
-        {
-            Data[start] = data;
-        }
-        else
-        {
-            Data.Add(start, data);
-        }
-
+        var chunk = TileToChunk(start);
+        chunk.Add(start, data);
         if (Main.netMode != NetmodeID.SinglePlayer)
-            SendSync(-1, -1, start.X, start.Y, 1, 1);
-    }
-
-    public void SendSync(int requester, int ignore, int x, int y, int width, int height)
-    {
-        Rectangle rect = new Rectangle(x, y, width, height);
-        List<ValueTuple<Point, DataType>> points = new();
-        foreach (var kvp in Data)
-        {
-            if (rect.Contains(kvp.Key))
-            {
-                points.Add(new(kvp.Key, kvp.Value));
-            }
-        }
-
-        SendSync(requester, ignore, rect, points);
+            ChunkNetSend(TileToChunkKey(start));
+                //  SendSync(-1, -1, start.X, start.Y, 1, 1);
     }
 
 
-    public void SendSync(int requester, int ignore, Rectangle areaToSend, List<ValueTuple<Point, DataType>> points)
+
+
+    public void ChunkNetSend(Point chunkTile)
     {
+        var chunk = KeyToChunk(chunkTile);
         var packet = Stellamod.Instance.GetPacket();
-        packet.Write((byte)MessageType.StampSync);
-        packet.Write(Type);
-        packet.Write(areaToSend.X);
-        packet.Write(areaToSend.Y);
-        packet.Write(areaToSend.Width);
-        packet.Write(areaToSend.Height);
-        packet.Write(points.Count);
-        foreach (var p in points)
-        {
-            packet.Write((ushort)p.Item1.X);
-            packet.Write((ushort)p.Item1.Y);
-            NetSend(packet, p.Item2);
-        }
+        packet.Write((byte)MessageType.StampChunkSync);
+        ChunkNetWrite(packet, chunkTile, chunk);
         packet.Send(-1);
     }
 
+
+
+    public void ChunkNetWrite(ModPacket packet, Point chunkTile, Chunk chunk)
+    {
+        packet.Write(chunkTile);
+        packet.Write(chunk.stampData.Count);
+        foreach (var sd in chunk.stampData)
+        {
+            packet.Write((ushort)sd.tilePoint.X);
+            packet.Write((ushort)sd.tilePoint.Y);
+            NetSend(packet, sd.data);
+        }    
+    }
+
+    public void ChunkNetRead(BinaryReader reader, out Point chunkTile)
+    {
+        chunkTile = reader.ReadPoint();
+        var chunk = KeyToChunk(chunkTile);
+        var count = reader.ReadInt32();
+        for(var c = 0; c < count; c++)
+        {
+            var tx = reader.ReadUInt16();
+            var ty = reader.ReadUInt16();
+            var tilePoint = new Point(tx, ty);
+            var data = NetReceive(reader, tilePoint);
+            chunk.Add(tilePoint, data);
+        }
+    }
+
+    public void SendSync(int requester, int ignore, params Point[] chunksToSend)
+    {
+        foreach(var chunkTile in chunksToSend)
+        {
+            ChunkNetSend(chunkTile);
+        }
+    }
+    
+
     public override void HandleRequestPacket(BinaryReader reader, int whoAmI)
     {
-        //This should loop over the world, appending points and when it gets to big it cuts it off and goes next
-        List<ValueTuple<Point, DataType>> points = new();
-        foreach (var wf in Data)
+        List<Point> chunksToSend = new();
+        foreach(var kvp in ChunkData)
         {
-            points.Add(new(wf.Key, wf.Value));
-            if (points.Count >= 1000)
-            {
-                SendSync(whoAmI, -1, Rectangle.Empty, points);
-                points.Clear();
-            }
+            if (kvp.Value.stampData.Count <= 0)
+                continue;
+            chunksToSend.Add(kvp.Key);
         }
 
-        if (points.Count > 0)
+        if (chunksToSend.Count > 0)
         {
-            SendSync(whoAmI, -1, Rectangle.Empty, points);
+            foreach( var chunkToSync in chunksToSend)
+            {
+                ChunkNetSend(chunkToSync);
+            }
         }
     }
 
     public override void ReceiveSync(BinaryReader reader, int whoAmI)
     {
+        /*
         int x = reader.ReadInt32();
         int y = reader.ReadInt32();
         int width = reader.ReadInt32();
@@ -203,11 +416,12 @@ public abstract class AStampSystem<DataType> :
             Data.Add(tp, data);
             points.Add(vtp);
         }
-
+        */
+        ChunkNetRead(reader, out Point chunkTile);
         if (Main.netMode == NetmodeID.Server)
         {
             // Forward the changes to the other clients
-            SendSync(-1, -1, rect, points);
+            ChunkNetSend(chunkTile);
         }
     }
 

@@ -53,6 +53,14 @@ public class SpringVineHelper : ModSystem
             
             Main.spriteBatch.Begin();
             
+            foreach(SpringVines.StampData vineData in SpringVines.Instance)
+            {
+                var drawer = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
+                drawer.worldPosition = vineData.data.Start.ToWorldCoordinates();
+                drawer.color = Color.Red * ExtraMath.Osc(0.5f, 1f);
+                Main.spriteBatch.Draw(drawer);
+            }
+            /*
             var rect = TileUtilities.CameraTileRectangle(384);
             for (var y = rect.Top; y < rect.Bottom; y++)
             {
@@ -67,7 +75,7 @@ public class SpringVineHelper : ModSystem
                         Main.spriteBatch.Draw(drawer);
                     }
                 }
-            }
+            }*/
 
             var drawer2 = SpritebatchDrawer.FromTextureWhite(AssetReferences.Assets.GlowMasks.WhiteSquare.Asset);
             drawer2.worldPosition = Main.MouseWorld.ToTileCoordinates().ToWorldCoordinates();
@@ -221,16 +229,12 @@ public class SpringVineRenderer : ModSystem
         orig();
         if (Main.gameMenu)
             return;
-        if(Main.GameUpdateCount % 4 == 0)
+        if(Main.GameUpdateCount % 15 == 0)
         {
             SpringVinesToRender.Clear();
-            var rect = TileUtilities.CameraTileRectangle(666);
-            for(var y = rect.Top; y < rect.Bottom; y++)
+            foreach (SpringVines.StampData vineData in SpringVines.Instance)
             {
-                for(var x = rect.Left; x < rect.Right; x++)
-                {
-                    QueueRender(x, y);
-                }
+                SpringVinesToRender.Add(vineData.data);
             }
         }
       //  Main.NewText(SpringVinesToRender.Count);
@@ -252,6 +256,7 @@ public class SpringVineRenderer : ModSystem
 
     void DrawVines(SpriteBatch sb, Vector2 sp)
     {
+
         var root = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringVineRoot.Asset;
         var vine = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringVine.Asset;
         var height = 9F;
@@ -311,15 +316,6 @@ public class SpringVineRenderer : ModSystem
             Draw(0f, 0.01f);
             Draw(1f, 0.98f);
         }
-    }
-
-    public void QueueRender(int i,  int j)
-    {
-        Point tile = new(i, j);
-        if (!SpringVines.Instance.Data.ContainsKey(tile))
-            return;
-
-        SpringVinesToRender.Add(SpringVines.Instance.Data[tile]);
     }
 }
 

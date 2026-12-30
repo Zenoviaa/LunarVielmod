@@ -64,7 +64,7 @@ public enum MessageType : byte
     SpringVineSync,
 
     RequestStampData,
-    StampSync,
+    StampChunkSync,
     DeepCaveSync,
     RequestDeepCaveData,
 }

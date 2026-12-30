@@ -58,23 +58,9 @@ public class PlaceableForegroundRenderer : ModSystem
     public void Rebuild()
     {
         ActiveForegrounds.Clear();
-        var rect = TileUtilities.CameraTileRectangle(666);
-        for (var y = rect.Top; y < rect.Bottom; y++)
+        foreach(PlaceableForegrounds.StampData foregroundData in PlaceableForegrounds.Instance)
         {
-            for (var x = rect.Left; x < rect.Right; x++)
-            {
-                QueueRender(x, y);
-            }
+            ActiveForegrounds.Add(foregroundData.data);
         }
-    }
-
-
-    public void QueueRender(int i, int j)
-    {
-        Point tile = new(i, j);
-        if (!PlaceableForegrounds.Instance.Data.ContainsKey(tile))
-            return;
-
-        ActiveForegrounds.Add(PlaceableForegrounds.Instance.Data[tile]);
     }
 }

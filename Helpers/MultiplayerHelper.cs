@@ -95,7 +95,7 @@ public static class MultiplayerHelper
                     DeepCaveTileDataSystem.HandleRequestPacket(reader, whoAmI);
                 }
                 break;
-            case MessageType.StampSync:
+            case MessageType.StampChunkSync:
                 StampManager.ReceiveSync(reader, whoAmI);
                 break;
             case MessageType.RequestStampData:
