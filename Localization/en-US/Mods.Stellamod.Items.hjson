@@ -260,7 +260,7 @@ Common: {
 	XixianFlaskLock: This item is LOCKED, continue exploring and you may find it.
 	StaminaFlaskLock: This item is LOCKED, continue exploring and you may find it.
 	StaminaCost: Special attack costs {0} stamina to use
-	ExpandTooltipHelp: Tap [{0}] for more information
+	ExpandTooltipHelp: Hold [{0}] for more information
 	BellLock: Real
 	BellUse: Put your minions into the harp, then hold [{0}] to summon them!
 	CastingTime: "{0} seconds added to your playing time"

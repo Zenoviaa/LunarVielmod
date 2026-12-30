@@ -56,7 +56,6 @@ namespace Stellamod.Core.Tooltips
     {
         private List<TooltipLine> _expandableLines;
         public static bool renderExtraInfo;
-        private bool _keyDown;
         public override void OnModLoad()
         {
             base.OnModLoad();
@@ -65,18 +64,17 @@ namespace Stellamod.Core.Tooltips
         public override void PostUpdateInput()
         {
             base.PostUpdateInput();
-
             Keys keys = Keys.LeftShift;
-            if (!_keyDown && Main.keyState.IsKeyDown(keys))
+            if ( Main.keyState.IsKeyDown(keys))
             {
-                _keyDown = true;
+                renderExtraInfo = true;
             }
-            else if (_keyDown && Main.keyState.IsKeyUp(keys))
+            else if (Main.keyState.IsKeyUp(keys))
             {
-                _keyDown = false;
-                renderExtraInfo = !renderExtraInfo;
+                renderExtraInfo =  false;
             }
         }
+
         public override void UpdateUI(GameTime gameTime)
         {
             base.UpdateUI(gameTime);
