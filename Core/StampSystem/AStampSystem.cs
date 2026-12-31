@@ -328,6 +328,7 @@ public abstract class AStampSystem<DataType> :
         var chunk = KeyToChunk(chunkTile);
         var packet = Stellamod.Instance.GetPacket();
         packet.Write((byte)MessageType.StampChunkSync);
+        packet.Write(Type);
         ChunkNetWrite(packet, chunkTile, chunk);
         packet.Send(-1);
     }
