@@ -32,7 +32,7 @@ public class CutawayHolePreview : ModSystem
                 drawer.color = Color.White * ExtraMath.Osc(0.3f, 0.6f, speed: 4);
                 Main.spriteBatch.Draw(drawer);
             }
-            var item2 = CutawayHoleLoader.Items[holeItem.CutawayType];
+            var item2 = CutawayHoleLoader.Items[holeItem.TypeToPlace];
             var drawer2 = SpritebatchDrawer.FromTextureWhite(item2.CutawayHoleTextureAsset);
             drawer2.VerticalFrame(holeItem.FrameToPlace, item2.VariantCount);
             drawer2.CenterOrigin();

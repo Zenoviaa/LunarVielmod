@@ -12,6 +12,13 @@ public abstract class ACutawayHoleItem : ModItem
     public abstract int VariantCount { get; }
     public int FrameToPlace;
     public int CutawayType { get; set; }
+    public int TypeToPlace
+    {
+        get
+        {
+            return CutawayHoleLoader.GetItemType(Name);
+        }
+    }
     public override void SetDefaults()
     {
         base.SetDefaults();
@@ -20,6 +27,7 @@ public abstract class ACutawayHoleItem : ModItem
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useAnimation = Item.useTime = 15;
     }
+
 
     public override bool AltFunctionUse(Player player)
     {
@@ -43,9 +51,10 @@ public abstract class ACutawayHoleItem : ModItem
                 Vector2 proposedPosition = new Vector2(mouseX, mouseY);
                 CutawayHoleSystem.Instance.PlaceStamp(proposedPosition.ToTileCoordinates(), new CutawayHoleData(
                     proposedPosition.ToTileCoordinates(),
-                    (byte)CutawayType,
+                    (byte)TypeToPlace,
                     (byte)FrameToPlace));
             }
+
         }
 
         return true;

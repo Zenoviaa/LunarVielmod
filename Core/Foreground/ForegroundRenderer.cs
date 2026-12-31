@@ -1,15 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
+﻿using Stellamod.Core.Effects;
 using Stellamod.Core.Shaders;
-using Stellamod.Core.Effects;
-using Stellamod.Helpers;
-using System;
 using System.Linq;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 namespace Stellamod.Core.Foreground
 {
@@ -95,29 +88,29 @@ namespace Stellamod.Core.Foreground
             {
                 ForegroundLayer layer = _layers[i];
                 bool isActive = layer.IsActive();
-             //   Main.NewText($"{layer.GetType().Name} {isActive}");
-                if(layer.fade <= 0 && !layer.showWhenNotGrounded)
+                //   Main.NewText($"{layer.GetType().Name} {isActive}");
+                if (layer.fade <= 0 && !layer.showWhenNotGrounded)
                 {
                     bool isPlayerTouchingGround = Main.LocalPlayer.velocity.Y == 0;
                     if (!isPlayerTouchingGround)
                         isActive = false;
                 }
-     
+
                 if (isActive)
                 {
                     layer.fade += 0.01f;
                 }
                 else
                 {
-                    if(layer.fade > 0)
+                    if (layer.fade > 0)
                     {
                         layer.fade -= 0.01f;
-                        if(layer.fade <= 0)
+                        if (layer.fade <= 0)
                         {
                             layer.totalParallax = Vector2.Zero;
                         }
                     }
-      
+
 
                 }
                 layer.fade = MathHelper.Clamp(layer.fade, 0f, 1f);
@@ -141,10 +134,10 @@ namespace Stellamod.Core.Foreground
 
             void Draw(SpriteBatch spriteBatch, ForegroundLayer layer)
             {
-          
+
                 if (layer.fade > 0)
                 {
-             
+
                     if (layer.tilingInBothAxes)
                     {
                         DrawForegroundXY(spriteBatch, layer);
@@ -158,17 +151,17 @@ namespace Stellamod.Core.Foreground
             SpriteBatch spriteBatch = Main.spriteBatch;
 
 
-           // Main.NewText("e");
+            // Main.NewText("e");
             for (int i = 0; i < _layers.Length; i++)
             {
                 ForegroundLayer layer = _layers[i];
-                if(layer.shader != null)
+                if (layer.shader != null)
                 {
-            
+
                     spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer,
                         layer.shader.Effect, Main.GameViewMatrix.TransformationMatrix);
                     EffectParameter parallaxParameter = layer.shader.Effect.Parameters["uImageOffset"];
-                    if(parallaxParameter != null)
+                    if (parallaxParameter != null)
                     {
                         Vector2 parallax = Vector2.Zero;
                         float zLayer = 0f;
@@ -209,11 +202,11 @@ namespace Stellamod.Core.Foreground
                         Draw(spriteBatch, layer);
                         spriteBatch.End();
                     }
-              
+
                 }
 
             }
-   
+
 
         }
 
@@ -224,7 +217,7 @@ namespace Stellamod.Core.Foreground
             Texture2D foregroundTexture = ModContent.Request<Texture2D>(layer.Texture).Value;
             Vector2 drawOrigin = Vector2.Zero;
 
- 
+
             Vector2 parallax = Vector2.Zero;
             float zLayer = 0f;
             layer.SetLayering(ref zLayer, ref parallax);
@@ -239,7 +232,7 @@ namespace Stellamod.Core.Foreground
             float cameraY = (Main.Camera.Center.Y);
 
 
-          //  Main.NewText("e");
+            //  Main.NewText("e");
             Rectangle drawRectangle = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
             float foregroundAlpha = LunarVeilClientConfig.Instance.Foreground;
             foregroundAlpha /= 100f;
@@ -273,7 +266,7 @@ namespace Stellamod.Core.Foreground
             Color drawColor = Color.Black;
             float foregroundAlpha = LunarVeilClientConfig.Instance.Foreground;
             foregroundAlpha /= 100f;
-            spriteBatch.Draw(foregroundTexture, new Vector2(0, Main.screenHeight), targetRectangle, drawColor * 0.62f * layer.fade * layer.drawAlpha * foregroundAlpha, 0, 
+            spriteBatch.Draw(foregroundTexture, new Vector2(0, Main.screenHeight), targetRectangle, drawColor * 0.62f * layer.fade * layer.drawAlpha * foregroundAlpha, 0,
                 new Vector2(0, foregroundTexture.Height), scale, SpriteEffects.None, 0);
         }
 
