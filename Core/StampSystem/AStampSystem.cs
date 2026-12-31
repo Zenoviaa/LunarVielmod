@@ -16,7 +16,7 @@ public class StampChunkingSystem : ModSystem
     public const int MAX_CHUNKS = 9;
     public static Point[] ActiveChunks = new Point[MAX_CHUNKS];
 
-    public const int CHUNK_SIZE = 48;
+    public const int CHUNK_SIZE = 64;
     float _renderNow;
     public override void Load()
     {
