@@ -351,6 +351,7 @@ public abstract class AStampSystem<DataType> :
     {
         chunkTile = reader.ReadPoint();
         var chunk = KeyToChunk(chunkTile);
+        chunk.stampData.Clear();
         var count = reader.ReadInt32();
         for(var c = 0; c < count; c++)
         {
