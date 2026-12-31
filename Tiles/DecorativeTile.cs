@@ -5,6 +5,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Stellamod.TilesNew;
 
 namespace Stellamod.Tiles;
 
@@ -216,6 +217,7 @@ public abstract class SpecialDecorativeWall : BaseSpecialWall
         StructureTexture = GetType().FullName + "_S";
         StructureTexture = StructureTexture.Replace(".", "/");
         Main.wallHouse[Type] = false;
+        WallID.Sets.DecorDraw[Type] = true;
 
         AddMapEntry(new Color(200, 200, 200));
     }

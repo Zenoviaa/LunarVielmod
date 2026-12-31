@@ -1,15 +1,20 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Stellamod.Tiles;
+﻿using Stellamod.Tiles;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Stellamod.TilesNew;
-
-public interface IDrawBehindWall
+public static class BehindWallDrawLayerExtensions
 {
-    void DrawBehindWall(int i, int j, SpriteBatch spriteBatch);
+    extension(WallID.Sets)
+    {
+        public static bool[] DecorDraw
+        {
+            get => BehindWallLayerDrawSystem.DecorDraw;
+            set => BehindWallLayerDrawSystem.DecorDraw = value;
+        }
+    }
 }
 
 
@@ -23,10 +28,19 @@ public class BehindWallLayerDrawSystem : ModSystem
     //3. Create an ID set for if it uses this special rendering, so we can skip some checks
     //4. Atlas them like the z TIles
     //5. Register the wall data as separate from the actual mod thing itself, so we can access the data without needing a reference to it or the need to call ModContent.GetModWall
-    
+
     //Alternatively, we could port all of this to the optimized z tile system, but that would take a lot of effort as we have to update the structure files
-    private int TileDrawWidth => Main.screenWidth * 2 / 16;
-    private int TileDrawHeight => Main.screenHeight * 2 / 16;
+    float _batchNow;
+    bool _batching;
+    List<WallDrawData> _drawPoints = new();
+    public static bool[] DecorDraw;
+    public override void ResizeArrays()
+    {
+        base.ResizeArrays();
+        DecorDraw = WallID.Sets.Factory.CreateBoolSet();
+    }
+
+    public readonly record struct WallDrawData(Point TilePoint, int WallType);
     public override void Load()
     {
         base.Load();
@@ -37,51 +51,46 @@ public class BehindWallLayerDrawSystem : ModSystem
     private void DrawWalls(On_Main.orig_DoDraw_WallsAndBlacks orig, Main self)
     {
         //Draw Behind the walls
-       
-        DrawBehindWalls();
+        _batchNow--;
+        if (_batchNow <= 0)
+        {
+            Batch();
+            _batchNow = 18;
+        }
+        if (_drawPoints.Count >= 0)
+            DrawBehindWalls();
         orig(self);
-        DrawDecorativeWalls();
+        if (_drawPoints.Count >= 0)
+            DrawDecorativeWalls();
     }
 
-    private void DrawBehindWalls()
-    {     
-        //HOW TO OPTIMIZE THIS:
+    void Batch()
+    {
 
-        Main.tileBatch.Begin();
-        int width = TileDrawWidth;
-        int height = TileDrawHeight;
-        Point bottomLeft = Main.Camera.Center.ToTileCoordinates() - new Point(width / 2, height / 2);
-        int left = bottomLeft.X;
-        int right = left + width;
-        int bottom = bottomLeft.Y;
-        int top = bottom + height;
-        for (int x = left; x < right; x++)
+       // _batching = true;
+        _drawPoints.Clear();
+        Rectangle operationRect = TileUtilities.CameraTileRectangle(196);
+        foreach (Point tilePoint in operationRect.Points)
         {
-            if (x < 0)
+            var wallType = Main.tile[tilePoint].WallType;
+            if (!DecorDraw[wallType])
                 continue;
-            if (x >= Main.maxTilesX)
-                continue;
-            for (int y = bottom; y < top; y++)
-            {
-                if (y >= Main.maxTilesY)
-                    continue;
-                if (y < 0)
-                    continue;
 
-                Tile tile = Main.tile[x, y];
-                if (tile.WallType == WallID.None)
-                    continue;
-      
-                ModWall modWall = ModContent.GetModWall(tile.WallType);
-                if (modWall == null)
-                    continue;
-                
-                if (modWall is BehindDecorativeWall decorativeWall)
-                {
-                    decorativeWall.DrawDecor(x, y, Main.spriteBatch);
-    
-                   
-                }
+            _drawPoints.Add(new(tilePoint, wallType));
+        }
+       
+    }
+    private void DrawBehindWalls()
+    {
+        Main.tileBatch.Begin();
+        foreach (var data in _drawPoints)
+        {
+            var tilePoint = data.TilePoint;
+            var wallType = data.WallType;
+            var modWall = ModContent.GetModWall(wallType);
+            if (modWall is BehindDecorativeWall decorativeWall)
+            {
+                decorativeWall.DrawDecor(tilePoint.X, tilePoint.Y, Main.spriteBatch);
             }
         }
         Main.tileBatch.End();
@@ -89,44 +98,19 @@ public class BehindWallLayerDrawSystem : ModSystem
 
     private void DrawDecorativeWalls()
     {
-
-  
         //Draw In Front Walls
         Main.tileBatch.Begin();
-        int width = TileDrawWidth;
-        int height = TileDrawHeight;
-        Point bottomLeft = Main.Camera.Center.ToTileCoordinates() - new Point(width / 2, height / 2);
-        int left = bottomLeft.X;
-        int right = left + width;
-        int bottom = bottomLeft.Y;
-        int top = bottom + height;
-        for (int x = left; x < right; x++)
+        foreach (var data in _drawPoints)
         {
-            if (x < 0)
-                continue;
-            if (x >= Main.maxTilesX)
-                continue;
-            for (int y = bottom; y < top; y++)
+            var tilePoint = data.TilePoint;
+            var wallType = data.WallType;
+            var modWall = ModContent.GetModWall(wallType);
+            if (modWall is DecorativeWall decorativeWall)
             {
-                if (y >= Main.maxTilesY)
-                    continue;
-                if (y < 0)
-                    continue;
-
-                Tile tile = Main.tile[x, y];
-                if (tile.WallType == WallID.None)
-                    continue;
-                ModWall modWall = ModContent.GetModWall(tile.WallType);
-                if (modWall == null)
-                    continue;
-                if (modWall is DecorativeWall decorativeWall)
-                {
-                    decorativeWall.DrawDecor(x, y, Main.spriteBatch);
-
-                }
+                decorativeWall.DrawDecor(tilePoint.X, tilePoint.Y, Main.spriteBatch);
             }
         }
         Main.tileBatch.End();
-       
+
     }
 }
