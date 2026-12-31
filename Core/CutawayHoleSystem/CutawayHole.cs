@@ -95,11 +95,14 @@ public class CutawayHoleEraser : ModItem
 
     public override bool? UseItem(Player player)
     {
-        float mouseX = Main.MouseWorld.X;
-        float mouseY = Main.MouseWorld.Y;//(int)(Main.MouseWorld.Y / 16);
+        if (Main.myPlayer == player.whoAmI)
+        {
+            float mouseX = Main.MouseWorld.X;
+            float mouseY = Main.MouseWorld.Y;//(int)(Main.MouseWorld.Y / 16);
 
-        Vector2 proposedPosition = new Vector2(mouseX, mouseY);
-        CutawayHoleSystem.Instance.KillStamp(proposedPosition.ToTileCoordinates());
+            Vector2 proposedPosition = new Vector2(mouseX, mouseY);
+            CutawayHoleSystem.Instance.KillStamp(proposedPosition.ToTileCoordinates());
+        }
         return true;
     }
 }
@@ -126,22 +129,26 @@ public abstract class ACutawayHoleItem : ModItem
 
     public override bool? UseItem(Player player)
     {
-        if (player.altFunctionUse == 2)
+        if(Main.myPlayer == player.whoAmI)
         {
-            FrameToPlace++;
-            FrameToPlace %= VariantCount;
-        }
-        else
-        {
-            float mouseX = Main.MouseWorld.X;
-            float mouseY = Main.MouseWorld.Y;//(int)(Main.MouseWorld.Y / 16);
+            if (player.altFunctionUse == 2)
+            {
+                FrameToPlace++;
+                FrameToPlace %= VariantCount;
+            }
+            else
+            {
+                float mouseX = Main.MouseWorld.X;
+                float mouseY = Main.MouseWorld.Y;//(int)(Main.MouseWorld.Y / 16);
 
-            Vector2 proposedPosition = new Vector2(mouseX, mouseY);
-            CutawayHoleSystem.Instance.PlaceStamp(proposedPosition.ToTileCoordinates(), new CutawayHoleData(
-                proposedPosition.ToTileCoordinates(),
-                (byte)CutawayType,
-                (byte)FrameToPlace));
+                Vector2 proposedPosition = new Vector2(mouseX, mouseY);
+                CutawayHoleSystem.Instance.PlaceStamp(proposedPosition.ToTileCoordinates(), new CutawayHoleData(
+                    proposedPosition.ToTileCoordinates(),
+                    (byte)CutawayType,
+                    (byte)FrameToPlace));
+            }
         }
+
         return true;
     }
 }
