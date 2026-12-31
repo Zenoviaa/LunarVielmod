@@ -236,6 +236,8 @@ public partial class LunarLightingRenderer : ModSystem,
     {
         base.ClearWorld();
         ClearLightingData();
+        _pointLightMap = new(252, 16, Main.maxTilesX, Main.maxTilesY);
+        _pointLightMap.SetCastSize(400);
     }
 
     private void ClearLightingData()

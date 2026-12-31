@@ -7,6 +7,8 @@ namespace Stellamod.Core.LunarLightingSystem;
 
 public partial class LunarLightingRenderer
 {
+    WaterSurfacePointLightMap _pointLightMap;
+
     private VertexPositionColorTexture[] _pointLightBuffer = new VertexPositionColorTexture[MAX_POINT_LIGHTS * 4];
     private int[] _pointLightIndicesBackingField;
     private int[] PointLightIndices
@@ -80,6 +82,13 @@ public partial class LunarLightingRenderer
             _pointLights.Clear();
             _pointLights.GatherLights();
 
+            Vector3[] points = new Vector3[_pointLights.UsedLightCount];
+            for(var i = 0; i < _pointLights.UsedLightCount; i++)
+            {
+                var light = _pointLights[i];
+                points[i] = new Vector3(light.position, light.color.A);
+            }
+            _pointLightMap.ApplyWaterSurfacePoints(points, points.Length);
             //TODO: optimization similar to water surface thing
             FastParallel.For(0, _pointLights.UsedLightCount, delegate (int start, int end, object context)
             {
@@ -165,24 +174,48 @@ public partial class LunarLightingRenderer
         if (_pointLights.UsedLightCount <= 0)
             return;
 
-        //We have to use a blend state that takes the brightest color otherwies shadows would be able to blend over other
-        //Lights
-        //Actually not sure if we need that with this specific implementation
-        var shadow2 = LightingShader.Instance;
-        shadow2.ShadowMap = _shadowMap.Texture;
-        shadow2.TransformMatrix = TrailDrawer.WorldViewPoint2;
 
-        //Using the max color state gives a really nice look on colors
-        //Additive seems to just lerp towards white which looks kinda bland
-        graphicsDevice.BlendState = CustomBlendStates.Brightest;
-        graphicsDevice.RasterizerState = RasterizerState.CullNone;
+        void OldDrawLights()
+        {
+            //We have to use a blend state that takes the brightest color otherwies shadows would be able to blend over other
+            //Lights
+            //Actually not sure if we need that with this specific implementation
+            var shadow2 = LightingShader.Instance;
+            shadow2.ShadowMap = _shadowMap.Texture;
+            shadow2.TransformMatrix = TrailDrawer.WorldViewPoint2;
+
+            //Using the max color state gives a really nice look on colors
+            //Additive seems to just lerp towards white which looks kinda bland
+            graphicsDevice.BlendState = CustomBlendStates.Brightest;
+            graphicsDevice.RasterizerState = RasterizerState.CullNone;
 
 
-        shadow2.ApplyPasses();
-        graphicsDevice.RasterizerState = RasterizerState.CullNone;
-        graphicsDevice.DrawUserIndexedPrimitives(
-            PrimitiveType.TriangleList, _pointLightBuffer, 0, _pointLightBuffer.Length, PointLightIndices, 0, primitiveCount);
+            shadow2.ApplyPasses();
+            graphicsDevice.RasterizerState = RasterizerState.CullNone;
+            graphicsDevice.DrawUserIndexedPrimitives(
+                PrimitiveType.TriangleList, _pointLightBuffer, 0, _pointLightBuffer.Length, PointLightIndices, 0, primitiveCount);
 
+
+        }
+
+        void NewDrawLights()
+        {
+            _pointLightMap.SetCastSize(200);
+            var waterlightPass = AssetReferences.Assets.Effects.Generic.WaterLight.CreatePixelPass();
+            Vector2 pos = -Main.screenPosition;
+            //pos += new Vector2(Main.offScreenRange);
+            Vector3 offset = new Vector3(pos, 0);
+            waterlightPass.Parameters.transformMatrix = TrailDrawer.SpritebatchTransformMatrix(Main.spriteBatch, Matrix.CreateTranslation(offset) * Main.GameViewMatrix.TransformationMatrix);
+            waterlightPass.Apply();
+
+            graphicsDevice.RasterizerState = RasterizerState.CullNone;
+            graphicsDevice.SamplerStates[0] = SamplerState.AnisotropicClamp;
+            graphicsDevice.BlendState = CustomBlendStates.Brightest;
+            graphicsDevice.DepthStencilState = DepthStencilState.None;
+            _pointLightMap.Draw(graphicsDevice);
+        }
+
+        OldDrawLights();
 
     }
 }

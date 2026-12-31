@@ -46,8 +46,6 @@ public struct WaterSurfaceLightData
 
 public class WaterSurfacePointLightMap
 {
-    const float LIGHT_RADIUS = 212;
-
     float _lightRadius;
     float _maxSteps;
     float _stepSize;

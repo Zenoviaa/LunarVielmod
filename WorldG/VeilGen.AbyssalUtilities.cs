@@ -12,13 +12,11 @@ using System;
 using System.Collections.Generic;
 
 using System.Linq;
-using System.Net;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
-using static tModPorter.ProgressUpdate;
 
 
 namespace Stellamod.WorldG;
@@ -186,7 +184,7 @@ public partial class VeilGen
         bool IsCloseToAFlower(Point p, int distance)
         {
             int dq = distance * distance;
-            foreach(Point placed in _placedAbyssFlowers)
+            foreach (Point placed in _placedAbyssFlowers)
             {
                 float dist = Vector2.DistanceSquared(p.ToVector2(), placed.ToVector2());
                 if (dist <= dq)
@@ -285,12 +283,12 @@ public partial class VeilGen
             while (scanArea.Contains(cavernPoint.ToPoint()) && failSafe < 500)
             {
                 Point cPoint = cavernPoint.ToPoint();
-                
+
                 connectPointCounter--;
                 if (cavingSteps > 0)
                 {
-               
-                    if(!IsCloseToAFlower(new Point((int)cavernPoint.X, (int)cavernPoint.Y), 100))
+
+                    if (!IsCloseToAFlower(new Point((int)cavernPoint.X, (int)cavernPoint.Y), 100))
                     {
                         if (connectPointCounter <= 0)
                         {
@@ -300,7 +298,7 @@ public partial class VeilGen
                             strength: strength,
                             fastRandom.Next(7, 27), -1);
                     }
-            
+
                     success = true;
                 }
                 cavingSteps--;
@@ -330,7 +328,7 @@ public partial class VeilGen
                 connectPointCounter--;
                 if (cavingSteps > 0)
                 {
-                  
+
                     if (!IsCloseToAFlower(new Point((int)cavernPoint.X, (int)cavernPoint.Y), 100))
                     {
                         if (connectPointCounter <= 0)
@@ -402,15 +400,15 @@ public partial class VeilGen
                 initialDirection *= -1;
 
             bool success = false;
-            if(n % 3 == 0)
+            if (n % 3 == 0)
             {
-                success = CreateAbyssClearing(n, p, initialDirection, operationRectangle); 
+                success = CreateAbyssClearing(n, p, initialDirection, operationRectangle);
             }
             else
             {
                 success = CreateAbyssCavernCave(n, p, initialDirection, operationRectangle);
             }
-          
+
             if (!success)
             {
                 n--;
@@ -450,7 +448,7 @@ public partial class VeilGen
                 VeilGen.CreateAbyssConnectionCave(referencePoint, pointsICanConnectTo[fastRandom.Next(0, min)]);
             }
         }
-          
+
         List<Vector2> FindAnyPointsICanConnectTo(Vector2 referencePoint, float connectRadius = 150)
         {
             float maxConnectionRadiusSquared = connectRadius * connectRadius;
@@ -469,20 +467,20 @@ public partial class VeilGen
             return otherPoints;
         }
 
-        foreach(Point bellFlower in _placedAbyssFlowers)
+        foreach (Point bellFlower in _placedAbyssFlowers)
         {
             List<Vector2> connectionPoints = FindAnyPointsICanConnectTo(bellFlower.ToVector2(), 250);
             connectionPoints.RemoveAll(x => x.Y > bellFlower.Y);
             Vector2 rand = connectionPoints[fastRandom.Next(0, connectionPoints.Count)];
-            VeilGen.CreateAbyssConnectionCaveMini( rand, bellFlower.ToVector2());
+            VeilGen.CreateAbyssConnectionCaveMini(rand, bellFlower.ToVector2());
         }
 
 
-        for(int i = 0; i < 3; i++)
+        for (int i = 0; i < 3; i++)
             VeilGen.PruneLonelyTiles(rect);
         VeilGen.GenerateWaterBowls(rect, 512, new Point(5, 12), new Point(5, 12));
         VeilGen.GenerateWaterBlobs(rect, 4, new Point(64, 100));
-   
+
         var types = new ushort[]
         {
             ModContent.ZTileType<AbyssalFlower>(),
@@ -665,9 +663,9 @@ public partial class VeilGen
         }
     }
     public static Point FindSurfaceOfWater(Point tilePoint, int maxSteps)
-    {     
+    {
         Tile tile = Main.tile[tilePoint];
-        for(int s = 0; s < maxSteps; s++)
+        for (int s = 0; s < maxSteps; s++)
         {
             if (tilePoint.Y <= 0)
             {
@@ -685,8 +683,8 @@ public partial class VeilGen
     public static bool HasNumAirTilesAbove(Point tilePoint, int steps)
     {
         Tile tile = Main.tile[tilePoint];
-      
-        for(int y = 0; y < steps; y++)
+
+        for (int y = 0; y < steps; y++)
         {
             Point nextPoint = tilePoint + new Point(0, -y);
             if (nextPoint.Y < 0)
@@ -847,7 +845,7 @@ public partial class VeilGen
     {
         int solidCount = CountSolids(tileBounds);
         int maxCount = tileBounds.Width * tileBounds.Height;
-        float pct = (float)solidCount / (float)maxCount;
+        float pct = solidCount / (float)maxCount;
         return pct;
     }
 
@@ -862,7 +860,7 @@ public partial class VeilGen
         int maxLiquidCount = tileBounds.Width * tileBounds.Height;
 
 
-        float pct = (float)liquidCount / (float)maxLiquidCount;
+        float pct = liquidCount / (float)maxLiquidCount;
         return pct;
     }
 
@@ -872,9 +870,9 @@ public partial class VeilGen
     /// <param name="tileBounds"></param>
     public static void CreateHalfBlocksOnEdges(Rectangle tileBounds)
     {
-        for(int x = tileBounds.Left; x <= tileBounds.Right; x++)
+        for (int x = tileBounds.Left; x <= tileBounds.Right; x++)
         {
-            for(int y = tileBounds.Top; y <= tileBounds.Bottom; y++)
+            for (int y = tileBounds.Top; y <= tileBounds.Bottom; y++)
             {
                 Tile tile = Main.tile[x, y];
                 Tile tileRight = Main.tile[x + 1, y];
@@ -882,7 +880,7 @@ public partial class VeilGen
                 Tile tileLeft = Main.tile[x - 1, y];
 
                 //Right Half Block
-                if(tile.HasTile &&
+                if (tile.HasTile &&
                     tileLeft.LiquidAmount > 0 &&
                     !tileAbove.HasTile)
                 {
@@ -890,7 +888,7 @@ public partial class VeilGen
                 }
 
                 //Left Half block
-                if(tile.HasTile &&
+                if (tile.HasTile &&
                     tileRight.LiquidAmount > 0 &&
                     !tileAbove.HasTile)
                 {
@@ -955,9 +953,9 @@ public partial class VeilGen
         int top = tilePoint.Y - tileRadius / 2;
         int bottom = tilePoint.Y + tileRadius / 2;
 
-        for(int x = left; x < right; x++)
+        for (int x = left; x < right; x++)
         {
-            for(int y = top; y < bottom; y++)
+            for (int y = top; y < bottom; y++)
             {
                 Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
@@ -974,9 +972,9 @@ public partial class VeilGen
         VeilGen.DecorateEdgeTilesWithWalls(bounds, targetTileTypes, 2,
             (ushort)ModContent.WallType<AbyssalDirtWall>(), 7);
         VeilGen.DecorateWallEdgesWithWallPatches(bounds, new List<int>
-        { 
+        {
             ModContent.WallType<AbyssalDirtWall>(),
-            ModContent.WallType<AbyssalGrassWallDark>() 
+            ModContent.WallType<AbyssalGrassWallDark>()
         }, 32, (ushort)ModContent.WallType<AbyssalGrassWall>());
         BellFlowerSystem.CreateBellFlower(islandPoint + new Point(0, -5));
     }
@@ -1007,7 +1005,7 @@ public partial class VeilGen
         var genRand = WorldGen.genRand;
         for (int x = tileBounds.Left; x < tileBounds.Right; x++)
         {
-            for(int y= tileBounds.Top; y < tileBounds.Bottom; y++)
+            for (int y = tileBounds.Top; y < tileBounds.Bottom; y++)
             {
                 Tile tileBelow = Main.tile[x, y + 1];
                 Tile tile = Main.tile[x, y];
@@ -1029,7 +1027,7 @@ public partial class VeilGen
     /// <param name="y"></param>
     /// <param name="minHeight"></param>
     /// <param name="maxHeight"></param>
-    public static void GrowKelp<KelpTile>(int x, int y, int minHeight, int maxHeight) 
+    public static void GrowKelp<KelpTile>(int x, int y, int minHeight, int maxHeight)
         where KelpTile : ModTile
     {
         var genRand = WorldGen.genRand;
@@ -1037,7 +1035,7 @@ public partial class VeilGen
         int endHeight = y - height;
         int startHeight = y;
         ushort type = (ushort)ModContent.TileType<KelpTile>();
-        for(int j = endHeight; j <= startHeight; j++)
+        for (int j = endHeight; j <= startHeight; j++)
         {
             Tile tile = Main.tile[x, j];
             if (tile.HasTile)
@@ -1073,7 +1071,7 @@ public partial class VeilGen
             float lerp = f / steps;
             Vector2 pos = Vector2.Lerp(start, end, lerp);
             float d = Vector2.DistanceSquared(pos, end);
-            if(d > 30 * 30)
+            if (d > 30 * 30)
             {
                 WorldGen.TileRunner((int)pos.X, (int)pos.Y,
                      strength: strength,
@@ -1225,7 +1223,7 @@ public partial class VeilGen
             {
                 Tile tile = Main.tile[x, y];
                 tile.WallType = WallID.None;
-            
+
             }
         }
     }
@@ -1343,16 +1341,16 @@ public partial class VeilGen
                 Tile tileRight = Main.tile[x + 1, y];
                 Tile tileBottom = Main.tile[x, y + 1];
                 Tile tileTop = Main.tile[x, y - 1];
-                bool hasAny = 
+                bool hasAny =
                     tileLeft.WallType == WallID.None ||
-                    tileRight.WallType == WallID.None || 
-                    tileTop.WallType == WallID.None || 
+                    tileRight.WallType == WallID.None ||
+                    tileTop.WallType == WallID.None ||
                     tileBottom.WallType == WallID.None;
-                
+
                 if (hasAny && genRand.NextBool(16))
                 {
                     //WorldGen.PlaceTile(x, y, TileID.Grass, forced: true);
-      
+
                     Vector2 worldPos = new Vector2(x, y).ToWorldCoordinates();
                     for (int s = 0; s < steps; s++)
                     {
@@ -1361,7 +1359,7 @@ public partial class VeilGen
                         placeTile.WallType = wallType;
                         placeTile.WallFrameX = -1;
                         placeTile.WallFrameY = -1;
-                     
+
                         worldPos += (baseDirection * 8).RotatedByRandom(MathHelper.ToRadians(360));
                     }
                 }

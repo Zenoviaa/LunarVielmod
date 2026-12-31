@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -40,14 +39,14 @@ namespace Stellamod.WorldG.StructureManager
         {
             this.bottomLeft = bottomLeft;
             this.topRight = topRight;
-            int width = (int)(topRight.X - bottomLeft.X);
-            int height = (int)(bottomLeft.Y - topRight.Y);
+            int width = topRight.X - bottomLeft.X;
+            int height = bottomLeft.Y - topRight.Y;
             snap = new TileData[width + 1, height + 1];
             // Console.WriteLine(bottomLeft);
             //    Console.WriteLine(topRight);
-            for (int x = (int)(bottomLeft.X); x <= topRight.X; x++)
+            for (int x = bottomLeft.X; x <= topRight.X; x++)
             {
-                for (int y = (int)(topRight.Y); y <= bottomLeft.Y; y++)
+                for (int y = topRight.Y; y <= bottomLeft.Y; y++)
                 {
                     Tile tile = Main.tile[x, y];
 
@@ -63,9 +62,9 @@ namespace Stellamod.WorldG.StructureManager
 
         public void RestoreSnapshot()
         {
-            for (int x = (int)(bottomLeft.X); x <= topRight.X; x++)
+            for (int x = bottomLeft.X; x <= topRight.X; x++)
             {
-                for (int y = (int)(topRight.Y); y <= bottomLeft.Y; y++)
+                for (int y = topRight.Y; y <= bottomLeft.Y; y++)
                 {
                     Tile tile = Main.tile[x, y];
                     var tileData = snap[x - bottomLeft.X, y - topRight.Y];

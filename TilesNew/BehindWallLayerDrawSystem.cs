@@ -67,7 +67,6 @@ public class BehindWallLayerDrawSystem : ModSystem
     void Batch()
     {
 
-       // _batching = true;
         _drawPoints.Clear();
         Rectangle operationRect = TileUtilities.CameraTileRectangle(196);
         foreach (Point tilePoint in operationRect.Points)
@@ -78,7 +77,8 @@ public class BehindWallLayerDrawSystem : ModSystem
 
             _drawPoints.Add(new(tilePoint, wallType));
         }
-       
+
+
     }
     private void DrawBehindWalls()
     {
