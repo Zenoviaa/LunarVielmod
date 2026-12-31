@@ -32,7 +32,7 @@ public class StampChunkingSystem : ModSystem
         _renderNow--;
         if(_renderNow <= 0)
         {
-            _renderNow = 15;
+            _renderNow = 2;
             SetActiveChunks();
         }
     }

@@ -116,7 +116,7 @@ public abstract class ACutawayHoleItem : ModItem
         Item.useTurn = true;
         Item.autoReuse = true;
         Item.useStyle = ItemUseStyleID.Swing;
-        Item.useAnimation = Item.useTime = 32;
+        Item.useAnimation = Item.useTime = 15;
     }
 
     public override bool AltFunctionUse(Player player)
