@@ -18,7 +18,6 @@ public static class BehindWallDrawLayerExtensions
 }
 
 
-[Autoload(Side = ModSide.Client)]
 public class BehindWallLayerDrawSystem : ModSystem
 {
     //TODO THISIS A PRETTY SIZEABLE PERF BOTTLENECK: (wasting 2ms in worst cases)
