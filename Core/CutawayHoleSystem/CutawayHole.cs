@@ -186,7 +186,7 @@ public class CutawayHoleLoader : ModSystem
             Items[i].CutawayType = i;
         }
     }
-    public static int GetItemType(string name) => Find(name).Type;
+    public static int GetItemType(string name) => Find(name).CutawayType;
     public static string GetItemName(int type) => Items[type].Name;
     public static int ItemType<T>() where T : ACutawayHoleItem
     {
@@ -208,9 +208,9 @@ public class CutawayHoleSerializer : TagSerializer<CutawayHoleData, TagCompound>
 {
     public override CutawayHoleData Deserialize(TagCompound tag)
     {
-        var start = tag.Get<Point>("TP");
-        var type = tag.Get<string>("Type");
-        var frame = tag.Get<byte>("Frame");
+        var start = tag.Get<Point>("CTP");
+        var type = tag.Get<string>("CType");
+        var frame = tag.Get<byte>("CFrame");
         return new(start, (byte)NameToType(type), frame);
     }
 
@@ -218,9 +218,9 @@ public class CutawayHoleSerializer : TagSerializer<CutawayHoleData, TagCompound>
     {
         return new TagCompound
         {
-            ["TP"] = value.TilePoint,
-            ["Type"] = TypeToName(value.Type),
-            ["Frame"] = value.Frame
+            ["CTP"] = value.TilePoint,
+            ["CType"] = TypeToName(value.Type),
+            ["CFrame"] = value.Frame
         };
     }
 
