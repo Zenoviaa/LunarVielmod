@@ -1,5 +1,7 @@
 ﻿using ReLogic.Content;
 using Stellamod.Core.CutawayHoleSystem;
+using Terraria;
+using Terraria.ModLoader;
 
 namespace Stellamod.Content.Areas.Collosseum.TilesCL;
 
@@ -12,3 +14,4 @@ public class DesertCutawayHole : ACutawayHoleItem
     public override Asset<Texture2D> CutawayHoleTextureOutlinerAsset =>
         AssetReferences.Assets.Textures.Desert.Tiles.DesertSandCaveWallCutoutOutliner.Asset;
 }
+
