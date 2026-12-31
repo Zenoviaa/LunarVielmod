@@ -7,6 +7,7 @@ using Stellamod.Core.Shaders;
 using System.Collections.Generic;
 using Terraria;
 using static Stellamod.Core.DeepBackgroundSystem.DeepBackgroundRenderer;
+using Stellamod.Core.CutawayHoleSystem;
 
 namespace Stellamod.Core.DeepBackgroundSystem;
 
@@ -14,13 +15,9 @@ namespace Stellamod.Core.DeepBackgroundSystem;
 //Alright, so for this system we should probably make a base background and each b
 public abstract class APlaceableDeepCaveBackground : ABackground
 {
-    public record struct Cutout(Point TilePosition, int Frame);
     private readonly List<Point> _tileMask = new();
-    private readonly List<Cutout> _cutouts = new();
+    private readonly List<CutawayHoleSystem.CutawayHoleSystem.StampData> _cutouts = new();
     public abstract Asset<Texture2D> BackgroundTextureAsset { get; }
-    public abstract Asset<Texture2D> BackgroundHoleTextureAsset { get; }
-    public abstract Asset<Texture2D> BackgroundHoleOutlinerTextureAsset { get; }
-
     public abstract Asset<Texture2D> TileMaskTextureAsset { get; }
     public abstract int VariantCount { get;  }
     public abstract BackgroundType Type { get; }
@@ -37,7 +34,7 @@ public abstract class APlaceableDeepCaveBackground : ABackground
         base.Update();
         foreach(var ct in _cutouts)
         {
-            var pos = ct.TilePosition.ToWorldCoordinates();
+            var pos = ct.tilePoint.ToWorldCoordinates();
             Lighting.AddLight(pos, new Vector3(1.4f));
         }
     }
@@ -51,6 +48,10 @@ public abstract class APlaceableDeepCaveBackground : ABackground
             if (data.BackgroundType != Type)
                 continue;
             _tileMask.Add(data.TilePoint);
+        }
+        foreach(CutawayHoleSystem.CutawayHoleSystem.StampData data in CutawayHoleSystem.CutawayHoleSystem.Instance)
+        {
+            _cutouts.Add(data);
         }
     }
 
@@ -199,29 +200,32 @@ public abstract class APlaceableDeepCaveBackground : ABackground
 
 
             spriteBatch.Begin(SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend);
-            var holeCutoutOutliner = BackgroundHoleOutlinerTextureAsset;//AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutoutOutliner.Asset;
-            var cutoutDrawer2 = SpritebatchDrawer.FromTextureWhite(holeCutoutOutliner);
-
-            cutoutDrawer2.color = OutlineColor;
+      
             foreach(var ct in _cutouts)
             {
-                cutoutDrawer2.VerticalFrame(ct.Frame, VariantCount);
+                var item = CutawayHoleLoader.Items[ct.data.Type];
+                var holeCutoutOutliner = item.CutawayHoleTextureOutlinerAsset; //AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutoutOutliner.Asset;
+                var cutoutDrawer2 = SpritebatchDrawer.FromTextureWhite(holeCutoutOutliner);
+                cutoutDrawer2.color = OutlineColor;
+                cutoutDrawer2.VerticalFrame(ct.data.Frame, item.VariantCount);
                 cutoutDrawer2.CenterOrigin();
-                cutoutDrawer2.worldPosition = ct.TilePosition.ToWorldCoordinates();
+                cutoutDrawer2.worldPosition = ct.data.TilePoint.ToWorldCoordinates();
                 spriteBatch.Draw(cutoutDrawer2);
             }
 
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, blendState: CustomBlendStates.SubtractSprite);
-            var holeCutout = BackgroundHoleTextureAsset;
-            var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);
-
+ 
 
             foreach (var ct in _cutouts)
             {
-                cutoutDrawer.VerticalFrame(ct.Frame, VariantCount);
+                var item = CutawayHoleLoader.Items[ct.data.Type];
+                var holeCutout = item.CutawayHoleTextureAsset;
+                var cutoutDrawer = SpritebatchDrawer.FromTextureWhite(holeCutout);
+
+                cutoutDrawer.VerticalFrame(ct.data.Frame, item.VariantCount);
                 cutoutDrawer.CenterOrigin();
-                cutoutDrawer.worldPosition = ct.TilePosition.ToWorldCoordinates();
+                cutoutDrawer.worldPosition = ct.data.TilePoint.ToWorldCoordinates();
                 spriteBatch.Draw(cutoutDrawer);
             }
 
@@ -255,8 +259,7 @@ public abstract class APlaceableDeepCaveBackground : ABackground
         var steps = distance / 8f;
         var stepRatios = 1f / steps;
         var direction = GodrayDirection;
-        var tex = AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
-        var drawer = SpritebatchDrawer.FromTextureWhite(tex);
+
 
         //     Main.NewText(direction);
         sb.EndOut(out var oldParameters);
@@ -265,10 +268,13 @@ public abstract class APlaceableDeepCaveBackground : ABackground
             sb.Begin();
             foreach(var ct in _cutouts)
             {
-                var start = ct.TilePosition.ToWorldCoordinates();
+                var item = CutawayHoleLoader.Items[ct.data.Type];
+                var tex = item.CutawayHoleTextureAsset; //AssetReferences.Assets.Textures.SpringHills.Tiles.SpringCaveHoleWallCutout.Asset;
+                var drawer = SpritebatchDrawer.FromTextureWhite(tex);
+                var start = ct.data.TilePoint.ToWorldCoordinates();
                 var end = start + direction * distance;
 
-                drawer.VerticalFrame(ct.Frame, VariantCount);
+                drawer.VerticalFrame(ct.data.Frame, item.VariantCount);
                 //drawer.color = Color.White;
                 for (var j = 1f; j >= 0f; j -= stepRatios)
                 {

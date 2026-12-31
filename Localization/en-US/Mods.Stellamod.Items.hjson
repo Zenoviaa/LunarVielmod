@@ -12567,3 +12567,18 @@ ForegroundPlacer: {
 	DisplayName: Foreground Placer
 	Tooltip: ""
 }
+
+DesertCutawayHole: {
+	DisplayName: Desert Cutaway Hole
+	Tooltip: ""
+}
+
+GrassyCutawayHole: {
+	DisplayName: Grassy Cutaway Hole
+	Tooltip: ""
+}
+
+CutawayHoleEraser: {
+	DisplayName: Cutaway Hole Eraser
+	Tooltip: ""
+}
