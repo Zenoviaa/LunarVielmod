@@ -117,6 +117,7 @@ public sealed class PS : ModSystem
     public static readonly SpiralSmoke SpiralSmoke = new();
     public static readonly SpiralSmokeStars SpiralSmokeStars = new();
     public static readonly DarkBlood DarkBlood = new();
+    public static readonly FireworkStar FireworkStar = new();
     public override void Load()
     {
         base.Load();
@@ -208,7 +209,8 @@ public sealed class PS : ModSystem
             DeeyaBit,
             SpiralSmoke,
             SpiralSmokeStars,
-            DarkBlood
+            DarkBlood,
+            FireworkStar
         };
 
         if (Main.netMode == NetmodeID.Server)

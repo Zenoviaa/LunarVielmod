@@ -12582,3 +12582,8 @@ CutawayHoleEraser: {
 	DisplayName: Cutaway Hole Eraser
 	Tooltip: ""
 }
+
+NewYearsRocket: {
+	DisplayName: New Years Rocket
+	Tooltip: Happy New Years!
+}
