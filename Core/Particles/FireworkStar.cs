@@ -17,7 +17,7 @@ public static partial class ParticleUtils
                 endPosition = endPosition,
                 outTime = outTime,
                 timeLeft = timeLeft,
-                scale = 0.54f,
+                scale = 0.74f,
                 rotation = Rnd.NextFloat(0f, 6F),
                 color = Color.White
             });

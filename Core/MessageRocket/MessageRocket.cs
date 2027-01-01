@@ -198,7 +198,7 @@ public class MessageRocket : ModProjectile
         SoundEngine.PlaySound(explodeSound, Projectile.position);
         FXUtil.ShakeCamera(Projectile.Center, 1024, 16);
         var fx = FXUtil.GlowCircleBoom(Projectile.Center, Color.Red, Color.DarkRed, Color.Black, 25, baseSize: 0.22F);
-        fx.VectorScale *= 2;
+        fx.VectorScale *= 3;
 
         for (var i = 0; i < 64; i++)
         {
@@ -228,7 +228,7 @@ public class MessageRocket : ModProjectile
         foreach (var p in _characterPositionData)
         {
             var p2 = p - new Vector2(Main.screenWidth * 0.5f, Main.screenHeight * 0.5f);
-            p2 *= 2f;
+            p2 *= 3f;
             var startPosition = Projectile.Center;
             var endPosition = startPosition + p2;
             ParticleUtils.Generic.CreateFireworkStar(startPosition, endPosition, 120, 70 + Rnd.Next(0, 36));
@@ -239,7 +239,7 @@ public class MessageRocket : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Red, Color.Transparent, 0.2f);
+        DrawUtilities.DrawSpriteAfterImage(Main.spriteBatch, Projectile, Color.Red with {  A = 0 }, Color.Transparent, 0.2f);
         var drawer = Projectile.Drawer;
 
         drawer.worldPosition += _shakePositionOffset;
